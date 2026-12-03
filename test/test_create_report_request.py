@@ -36,16 +36,22 @@ class TestCreateReportRequest(unittest.TestCase):
         model = CreateReportRequest()
         if include_optional:
             return CreateReportRequest(
-                report_type = 'ADDRESSES',
+                report_type = 'VAULT_ACCOUNTS',
                 output_format = 'CSV',
                 compress = True,
-                filters = fireblocks.models.addresses_filters.AddressesFilters(
+                filters = fireblocks.models.vault_accounts_filters.VaultAccountsFilters(
                     vault_account_ids = ["1","2"], 
-                    assets = ["BTC","ETH"], )
+                    assets = ["BTC","ETH"], 
+                    account_name_prefix = 'Treasury', 
+                    account_name_suffix = 'Ops', 
+                    total_balance_gte = '0.5', 
+                    total_balance_lte = '1000', 
+                    last_updated_after = '2026-10-01T00:00Z', 
+                    last_updated_before = '2026-10-13T00:00Z', )
             )
         else:
             return CreateReportRequest(
-                report_type = 'ADDRESSES',
+                report_type = 'VAULT_ACCOUNTS',
                 output_format = 'CSV',
         )
         """

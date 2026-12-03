@@ -997,7 +997,7 @@ class VaultsApi:
     ) -> Future[ApiResponse[CreateOmnibusAddressesResponse]]:
         """Create omnibus deposit addresses
 
-        Creates a batch of deposit addresses for the omnibus account of the given vault account, protocol and asset. **Note:** This endpoint is currently in beta and might be subject to changes. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+        Creates a batch of deposit addresses for the omnibus account of the given vault account, protocol and asset. **Note:** This endpoint is currently in early availability and might be subject to changes. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
 
         :param vault_account_id: The ID of the omnibus vault account (required)
         :type vault_account_id: str
@@ -2712,7 +2712,7 @@ class VaultsApi:
     ) -> Future[ApiResponse[ListOmnibusAddressesResponse]]:
         """List omnibus deposit addresses
 
-        Returns a page of the deposit addresses of the omnibus account of the given vault account, protocol and asset, ordered by index, highest first. **Note:** This endpoint is currently in beta and might be subject to changes. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
+        Returns a page of the deposit addresses of the omnibus account of the given vault account, protocol and asset, ordered by index, highest first. **Note:** This endpoint is currently in early availability and might be subject to changes. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
 
         :param vault_account_id: The ID of the omnibus vault account (required)
         :type vault_account_id: str

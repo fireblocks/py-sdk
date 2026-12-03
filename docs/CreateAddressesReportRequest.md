@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **report_type** | **str** | The type of report to generate. | 
 **output_format** | [**ReportOutputFormat**](ReportOutputFormat.md) |  | 
-**compress** | **bool** | Gzip the output file. Defaults to true. | [optional] [default to False]
+**compress** | **bool** | Gzip the output file. Defaults to false. | [optional] [default to False]
 **filters** | [**AddressesFilters**](AddressesFilters.md) |  | [optional] 
 
 ## Example

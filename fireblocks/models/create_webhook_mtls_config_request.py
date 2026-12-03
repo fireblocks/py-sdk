@@ -28,7 +28,7 @@ class CreateWebhookMtlsConfigRequest(BaseModel):
     """
     CreateWebhookMtlsConfigRequest
     """ # noqa: E501
-    name: Optional[Annotated[str, Field(strict=True, max_length=255)]] = Field(default=None, description="A label for this mTLS configuration, to tell several certificates apart. Letters, digits and spaces only.")
+    name: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]] = Field(default=None, description="A label for this mTLS configuration, to tell several certificates apart. Letters, digits and spaces only.")
     signed_cert: StrictStr = Field(description="Signed client certificate PEM, issued for the CSR from `GET /v1/webhooks_settings/mtls_csr`. The private key it belongs to is derived from the certificate itself.", alias="signedCert")
     __properties: ClassVar[List[str]] = ["name", "signedCert"]
 

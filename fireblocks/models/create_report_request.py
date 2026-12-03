@@ -19,11 +19,12 @@ import pprint
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, ValidationError, field_validator
 from typing import Any, List, Optional
 from fireblocks.models.create_addresses_report_request import CreateAddressesReportRequest
+from fireblocks.models.create_vault_accounts_report_request import CreateVaultAccountsReportRequest
 from pydantic import StrictStr, Field
 from typing import Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
-CREATEREPORTREQUEST_ONE_OF_SCHEMAS = ["CreateAddressesReportRequest"]
+CREATEREPORTREQUEST_ONE_OF_SCHEMAS = ["CreateAddressesReportRequest", "CreateVaultAccountsReportRequest"]
 
 class CreateReportRequest(BaseModel):
     """
@@ -31,8 +32,10 @@ class CreateReportRequest(BaseModel):
     """
     # data type: CreateAddressesReportRequest
     oneof_schema_1_validator: Optional[CreateAddressesReportRequest] = None
-    actual_instance: Optional[Union[CreateAddressesReportRequest]] = None
-    one_of_schemas: Set[str] = { "CreateAddressesReportRequest" }
+    # data type: CreateVaultAccountsReportRequest
+    oneof_schema_2_validator: Optional[CreateVaultAccountsReportRequest] = None
+    actual_instance: Optional[Union[CreateAddressesReportRequest, CreateVaultAccountsReportRequest]] = None
+    one_of_schemas: Set[str] = { "CreateAddressesReportRequest", "CreateVaultAccountsReportRequest" }
 
     model_config = ConfigDict(
         validate_assignment=True,
@@ -63,12 +66,17 @@ class CreateReportRequest(BaseModel):
             error_messages.append(f"Error! Input type `{type(v)}` is not `CreateAddressesReportRequest`")
         else:
             match += 1
+        # validate data type: CreateVaultAccountsReportRequest
+        if not isinstance(v, CreateVaultAccountsReportRequest):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CreateVaultAccountsReportRequest`")
+        else:
+            match += 1
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when setting `actual_instance` in CreateReportRequest with oneOf schemas: CreateAddressesReportRequest. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when setting `actual_instance` in CreateReportRequest with oneOf schemas: CreateAddressesReportRequest, CreateVaultAccountsReportRequest. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when setting `actual_instance` in CreateReportRequest with oneOf schemas: CreateAddressesReportRequest. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when setting `actual_instance` in CreateReportRequest with oneOf schemas: CreateAddressesReportRequest, CreateVaultAccountsReportRequest. Details: " + ", ".join(error_messages))
         else:
             return v
 
@@ -89,13 +97,19 @@ class CreateReportRequest(BaseModel):
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
+        # deserialize data into CreateVaultAccountsReportRequest
+        try:
+            instance.actual_instance = CreateVaultAccountsReportRequest.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
 
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when deserializing the JSON string into CreateReportRequest with oneOf schemas: CreateAddressesReportRequest. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when deserializing the JSON string into CreateReportRequest with oneOf schemas: CreateAddressesReportRequest, CreateVaultAccountsReportRequest. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when deserializing the JSON string into CreateReportRequest with oneOf schemas: CreateAddressesReportRequest. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when deserializing the JSON string into CreateReportRequest with oneOf schemas: CreateAddressesReportRequest, CreateVaultAccountsReportRequest. Details: " + ", ".join(error_messages))
         else:
             return instance
 
@@ -109,7 +123,7 @@ class CreateReportRequest(BaseModel):
         else:
             return json.dumps(self.actual_instance)
 
-    def to_dict(self) -> Optional[Union[Dict[str, Any], CreateAddressesReportRequest]]:
+    def to_dict(self) -> Optional[Union[Dict[str, Any], CreateAddressesReportRequest, CreateVaultAccountsReportRequest]]:
         """Returns the dict representation of the actual instance"""
         if self.actual_instance is None:
             return None

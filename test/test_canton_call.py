@@ -39,16 +39,24 @@ class TestCantonCall(unittest.TestCase):
                 type = 'DTCC_PARTICIPANT_ONBOARDING',
                 vault_account_id = '12',
                 blockchain_id = 'CANTON',
-                payload = fireblocks.models.allow_list_payload.AllowListPayload(
-                    wallets = ["investor-party::1220abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789"], )
+                payload = fireblocks.models.canton_call_generic_payload.CantonCallGenericPayload(
+                    commands = fireblocks.models.canton_call_js_commands.CantonCallJsCommands(
+                        commands = [{"CreateCommand":{"templateId":"#my-package:MyModule:MyTemplate","createArguments":{"owner":"placeholder-party"}}}], 
+                        command_id = 'my-command-0001', 
+                        act_as = ["placeholder-vault-party"], 
+                        read_as = [], ), )
             )
         else:
             return CantonCall(
                 type = 'DTCC_PARTICIPANT_ONBOARDING',
                 vault_account_id = '12',
                 blockchain_id = 'CANTON',
-                payload = fireblocks.models.allow_list_payload.AllowListPayload(
-                    wallets = ["investor-party::1220abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789"], ),
+                payload = fireblocks.models.canton_call_generic_payload.CantonCallGenericPayload(
+                    commands = fireblocks.models.canton_call_js_commands.CantonCallJsCommands(
+                        commands = [{"CreateCommand":{"templateId":"#my-package:MyModule:MyTemplate","createArguments":{"owner":"placeholder-party"}}}], 
+                        command_id = 'my-command-0001', 
+                        act_as = ["placeholder-vault-party"], 
+                        read_as = [], ), ),
         )
         """
 

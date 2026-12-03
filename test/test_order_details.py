@@ -59,7 +59,8 @@ class TestOrderDetails(unittest.TestCase):
                 note = '',
                 expires_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 failure = fireblocks.models.failure.Failure(
-                    reason = 'INSUFFICIENT_FUNDS', )
+                    reason = 'INSUFFICIENT_FUNDS', ),
+                provider_order_id = 'provider_order_7c1d9e2f'
             )
         else:
             return OrderDetails(

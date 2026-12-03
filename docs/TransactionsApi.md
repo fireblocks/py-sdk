@@ -16,6 +16,7 @@ Method | HTTP request | Description
 [**set_confirmation_threshold_by_transaction_hash**](TransactionsApi.md#set_confirmation_threshold_by_transaction_hash) | **POST** /txHash/{txHash}/set_confirmation_threshold | Set confirmation threshold by transaction hash
 [**set_transaction_confirmation_threshold**](TransactionsApi.md#set_transaction_confirmation_threshold) | **POST** /transactions/{txId}/set_confirmation_threshold | Set confirmation threshold by Fireblocks Transaction ID
 [**unfreeze_transaction**](TransactionsApi.md#unfreeze_transaction) | **POST** /transactions/{txId}/unfreeze | Unfreeze a transaction
+[**utxo_boost_transaction**](TransactionsApi.md#utxo_boost_transaction) | **POST** /transactions/{txId}/utxo/boost | Boost a stuck UTXO transaction
 [**validate_address**](TransactionsApi.md#validate_address) | **GET** /transactions/validate_address/{assetId}/{address} | Validate destination address
 
 
@@ -1005,6 +1006,91 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Unfreeze response |  * X-Request-ID -  <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **utxo_boost_transaction**
+> UtxoBoostTransactionResponse utxo_boost_transaction(tx_id, idempotency_key=idempotency_key, utxo_boost_transaction_request=utxo_boost_transaction_request)
+
+Boost a stuck UTXO transaction
+
+Accelerates a stuck UTXO transaction using CPFP (Child-Pays-For-Parent): a second, small transaction is created that spends the original's change output and carries a fee large enough to pull the original into a block alongside it.
+The original transaction is left untouched - same hash, same recipients - so recipients who have already seen it are unaffected.
+Supported for BTC, LTC and BTC_SIGNET_TEST. Other assets are refused with UTXO_BOOST_STATUS_UNSUPPORTED_ASSET.
+Requires the transaction to have left an unconfirmed change output to spend. If it did not, the boost is refused with UTXO_BOOST_STATUS_NO_CHANGE_OUTPUT. Fees are in satoshi.
+**Note:** This endpoint is in Early Availability (EA).
+Endpoint Permission: Admin, Non-Signing Admin, Signer, Editor.
+
+### Example
+
+
+```python
+from fireblocks.models.utxo_boost_transaction_request import UtxoBoostTransactionRequest
+from fireblocks.models.utxo_boost_transaction_response import UtxoBoostTransactionResponse
+from fireblocks.client import Fireblocks
+from fireblocks.client_configuration import ClientConfiguration
+from fireblocks.exceptions import ApiException
+from fireblocks.base_path import BasePath
+from pprint import pprint
+
+# load the secret key content from a file
+with open('your_secret_key_file_path', 'r') as file:
+    secret_key_value = file.read()
+
+# build the configuration
+configuration = ClientConfiguration(
+        api_key="your_api_key",
+        secret_key=secret_key_value,
+        base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
+)
+
+
+# Enter a context with an instance of the API client
+with Fireblocks(configuration) as fireblocks:
+    tx_id = 'tx_id_example' # str | The ID of the transaction to boost
+    idempotency_key = 'idempotency_key_example' # str | A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. (optional)
+    utxo_boost_transaction_request = fireblocks.UtxoBoostTransactionRequest() # UtxoBoostTransactionRequest |  (optional)
+
+    try:
+        # Boost a stuck UTXO transaction
+        api_response = fireblocks.transactions.utxo_boost_transaction(tx_id, idempotency_key=idempotency_key, utxo_boost_transaction_request=utxo_boost_transaction_request).result()
+        print("The response of TransactionsApi->utxo_boost_transaction:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling TransactionsApi->utxo_boost_transaction: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tx_id** | **str**| The ID of the transaction to boost | 
+ **idempotency_key** | **str**| A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. | [optional] 
+ **utxo_boost_transaction_request** | [**UtxoBoostTransactionRequest**](UtxoBoostTransactionRequest.md)|  | [optional] 
+
+### Return type
+
+[**UtxoBoostTransactionResponse**](UtxoBoostTransactionResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Operation completed successfully |  * X-Request-ID -  <br>  |
+**400** | The boost was refused (boostStatus says why, with the figures needed to retry), or the request was malformed (a message, with no boostStatus). |  * X-Request-ID -  <br>  |
+**0** | Error Response |  * X-Request-ID -  <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

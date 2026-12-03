@@ -36,11 +36,11 @@ class TestSorobanCallData(unittest.TestCase):
         model = SorobanCallData()
         if include_optional:
             return SorobanCallData(
-                envelope_xdr = '[B@75762775'
+                envelope_xdr = '[B@440a6f4c'
             )
         else:
             return SorobanCallData(
-                envelope_xdr = '[B@75762775',
+                envelope_xdr = '[B@440a6f4c',
         )
         """
 

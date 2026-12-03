@@ -20,6 +20,7 @@ from fireblocks.api.audit_logs_api import AuditLogsApi
 from fireblocks.api.blockchain_link_api import BlockchainLinkApi
 from fireblocks.api.blockchains_assets_api import BlockchainsAssetsApi
 from fireblocks.api.canton_api import CantonApi
+from fireblocks.api.canton_beta_api import CantonBetaApi
 from fireblocks.api.compliance_api import ComplianceApi
 from fireblocks.api.compliance_orchestrator_api import ComplianceOrchestratorApi
 from fireblocks.api.compliance_screening_configuration_api import (
@@ -89,6 +90,7 @@ class Fireblocks:
         self._blockchain_link = None
         self._blockchains_assets = None
         self._canton = None
+        self._canton_beta = None
         self._compliance = None
         self._compliance_orchestrator = None
         self._compliance_screening_configuration = None
@@ -184,6 +186,12 @@ class Fireblocks:
         if self._canton is None:
             self._canton = CantonApi(self._api_client)
         return self._canton
+
+    @property
+    def canton_beta(self) -> CantonBetaApi:
+        if self._canton_beta is None:
+            self._canton_beta = CantonBetaApi(self._api_client)
+        return self._canton_beta
 
     @property
     def compliance(self) -> ComplianceApi:

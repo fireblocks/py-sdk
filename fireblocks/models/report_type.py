@@ -28,6 +28,7 @@ class ReportType(str, Enum):
     allowed enum values
     """
     ADDRESSES = 'ADDRESSES'
+    VAULT_ACCOUNTS = 'VAULT_ACCOUNTS'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

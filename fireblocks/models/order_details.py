@@ -56,7 +56,8 @@ class OrderDetails(BaseModel):
     note: Optional[Annotated[str, Field(strict=True, max_length=512)]] = Field(default=None, description="Optional note for the Order")
     expires_at: Optional[datetime] = Field(default=None, alias="expiresAt")
     failure: Optional[Failure] = None
-    __properties: ClassVar[List[str]] = ["id", "via", "status", "createdAt", "updatedAt", "receipt", "generalFees", "executionSteps", "executionResponseDetails", "settlement", "participantsIdentification", "paymentInstructions", "createdBy", "customerInternalReferenceId", "note", "expiresAt", "failure"]
+    provider_order_id: Optional[StrictStr] = Field(default=None, description="The order's own identifier at the provider, when the provider supplies one", alias="providerOrderId")
+    __properties: ClassVar[List[str]] = ["id", "via", "status", "createdAt", "updatedAt", "receipt", "generalFees", "executionSteps", "executionResponseDetails", "settlement", "participantsIdentification", "paymentInstructions", "createdBy", "customerInternalReferenceId", "note", "expiresAt", "failure", "providerOrderId"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -164,7 +165,8 @@ class OrderDetails(BaseModel):
             "customerInternalReferenceId": obj.get("customerInternalReferenceId"),
             "note": obj.get("note"),
             "expiresAt": obj.get("expiresAt"),
-            "failure": Failure.from_dict(obj["failure"]) if obj.get("failure") is not None else None
+            "failure": Failure.from_dict(obj["failure"]) if obj.get("failure") is not None else None,
+            "providerOrderId": obj.get("providerOrderId")
         })
         return _obj
 

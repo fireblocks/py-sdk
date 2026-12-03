@@ -38,7 +38,16 @@ class TestCantonDetails(unittest.TestCase):
             return CantonDetails(
                 offer_response = {"version":1,"domain":"ALLOCATION","responseType":"ALLOCATION_WITHDRAW","originalTransactionId":"9f2b7c14-8d55-4a02-b6e1-5c3f90a7d488","allocationTransactionId":"5a1d8b0f-2c31-4c7e-9d0a-118e7b6c4a21"},
                 call = {"version":1,"domain":"ONBOARDING","type":"DTCC_END_INVESTOR_INVITE","vendor":"DTCC"},
-                settlement = {"version":1,"domain":"ALLOCATION","type":"ALLOCATION_SETTLEMENT","originalTransactionId":"9f2b7c14-8d55-4a02-b6e1-5c3f90a7d488"}
+                settlement = {"version":1,"domain":"ALLOCATION","type":"ALLOCATION_SETTLEMENT","originalTransactionId":"9f2b7c14-8d55-4a02-b6e1-5c3f90a7d488"},
+                generic_call = fireblocks.models.canton_generic_call_details.CantonGenericCallDetails(
+                    version = 1, 
+                    command_type = 'ExerciseCommand', 
+                    template_id = '#my-package:MyModule:MyTemplate', 
+                    contract_id = '00-placeholder-contract-id', 
+                    choice = 'MyChoice', 
+                    command_id = 'my-command-0001', 
+                    update_id = 'placeholder-update-id', 
+                    call_data = {"commandId":"my-command-0001","commands":[{"ExerciseCommand":{"templateId":"#my-package:MyModule:MyTemplate","contractId":"00-placeholder-contract-id","choice":"MyChoice","choiceArgument":{}}}]}, )
             )
         else:
             return CantonDetails(

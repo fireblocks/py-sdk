@@ -28,7 +28,7 @@ class RevokeWebhookOauthKeyRequest(BaseModel):
     """
     Which key to revoke. Omit `kid`, or send an empty body, to revoke the key Fireblocks is signing with.
     """ # noqa: E501
-    kid: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=64)]] = Field(default=None, description="The `kid` of the key to revoke, as the JWKS at `jwksUri` lists it: the signing key, its successor, a key rotated out and still published, or a key left behind by a `signingAlg` change within its 30 days. Omit to revoke the signing key; `null` is refused rather than read as omitted. Required on credentials that no longer use `private_key_jwt`.")
+    kid: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=64)]] = Field(default=None, description="The `kid` of the key to revoke, as the JWKS at `jwksUri` lists it: the signing key, its successor, or a key rotated out and still published. Omit to revoke the signing key; `null` is refused rather than read as omitted.")
     __properties: ClassVar[List[str]] = ["kid"]
 
     model_config = ConfigDict(

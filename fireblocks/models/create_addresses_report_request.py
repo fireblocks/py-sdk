@@ -31,7 +31,7 @@ class CreateAddressesReportRequest(BaseModel):
     """ # noqa: E501
     report_type: StrictStr = Field(description="The type of report to generate.", alias="reportType")
     output_format: ReportOutputFormat = Field(alias="outputFormat")
-    compress: Optional[StrictBool] = Field(default=False, description="Gzip the output file. Defaults to true.")
+    compress: Optional[StrictBool] = Field(default=False, description="Gzip the output file. Defaults to false.")
     filters: Optional[AddressesFilters] = None
     __properties: ClassVar[List[str]] = ["reportType", "outputFormat", "compress", "filters"]
 

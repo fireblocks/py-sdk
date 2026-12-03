@@ -65,7 +65,7 @@ class CantonApi:
     ) -> Future[ApiResponse[CallAccepted]]:
         """Make a Canton call
 
-        Submits a Canton call from a vault account's Canton wallet. `type` selects the call and the shape of `payload`.
+        Submits a Canton call from a vault account's Canton wallet. `type` selects the call and the shape of `payload`.  **Generic calls (`GENERIC_CANTON_CALL`).** `payload.commands` is a Canton JSON Ledger API `JsCommands` object with exactly one `CreateCommand` or `ExerciseCommand`. Fireblocks does not interpret the template arguments and applies no DTCC or Tradeweb defaults. - Send `Numeric` and `Int64` values as JSON strings. A JSON number is read as a floating-point number, so a decimal can be rounded without any error. A number that is not finite, or an integer above 9007199254740991, is a 400. - `actAs` is optional. When present it must be exactly the Canton party of the vault account that signs. `readAs` may be absent, empty, or only that party. Anything else is a 400, and no transaction is created. - Fireblocks sets `userId`, `synchronizerId`, `submissionId` and the deduplication period; sending any of them is a 400. `minLedgerTimeAbs` and `minLedgerTimeRel` are passed on. - `workflowId` is not supported. A non-empty `workflowId` is a 400 with \"workflowId is not supported for generic Canton calls: they are externally signed, and the Canton Ledger API has no workflow id for externally signed commands\". Absent, `null` or `\"\"` means not set. Other `JsCommands` fields that Fireblocks does not use, such as `transactionFormat`, are accepted and not sent to the ledger. - Fields next to `payload` at the top level of the request body are dropped. - `Idempotency-Key` is not an exactly-once guarantee. If you send no `commandId`, Fireblocks makes a new one for every call, so a retry is a second transaction. If you send the same `commandId` again, the ledger refuses the repeat for its configured maximum deduplication window. That window is set on the ledger and is usually much longer than a few seconds. Use a new `commandId` and a new key for each new call. - `201` means the call was accepted for approval and signing, not that it is on the ledger.
 
         :param canton_call: (required)
         :type canton_call: CantonCall
@@ -106,9 +106,11 @@ class CantonApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "CallAccepted",
             '400': "ErrorSchema",
+            '403': None,
             '404': "ErrorSchema",
             '409': "ErrorSchema",
             '501': "ErrorSchema",
+            '503': "ErrorSchema",
             'default': "ErrorSchema",
         }
 

@@ -110,6 +110,13 @@ class TestTransactionsApi(unittest.TestCase):
         """
         pass
 
+    def test_utxo_boost_transaction(self) -> None:
+        """Test case for utxo_boost_transaction
+
+        Boost a stuck UTXO transaction
+        """
+        pass
+
     def test_validate_address(self) -> None:
         """Test case for validate_address
 

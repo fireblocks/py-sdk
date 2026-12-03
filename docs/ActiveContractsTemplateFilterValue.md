@@ -1,0 +1,30 @@
+# ActiveContractsTemplateFilterValue
+
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**template_id** | **str** | The template, as &#x60;#package-name:Module:Entity&#x60;. | 
+**include_created_event_blob** | **bool** | Return &#x60;createdEventBlob&#x60; on each contract. | [optional] [default to False]
+
+## Example
+
+```python
+from fireblocks.models.active_contracts_template_filter_value import ActiveContractsTemplateFilterValue
+
+# TODO update the JSON string below
+json = "{}"
+# create an instance of ActiveContractsTemplateFilterValue from a JSON string
+active_contracts_template_filter_value_instance = ActiveContractsTemplateFilterValue.from_json(json)
+# print the JSON string representation of the object
+print(ActiveContractsTemplateFilterValue.to_json())
+
+# convert the object into a dict
+active_contracts_template_filter_value_dict = active_contracts_template_filter_value_instance.to_dict()
+# create an instance of ActiveContractsTemplateFilterValue from a dict
+active_contracts_template_filter_value_from_dict = ActiveContractsTemplateFilterValue.from_dict(active_contracts_template_filter_value_dict)
+```
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+

@@ -22,6 +22,7 @@ Name | Type | Description | Notes
 **note** | **str** | Optional note for the Order | [optional] 
 **expires_at** | **datetime** |  | [optional] 
 **failure** | [**Failure**](Failure.md) |  | [optional] 
+**provider_order_id** | **str** | The order&#39;s own identifier at the provider, when the provider supplies one | [optional] 
 
 ## Example
 

@@ -25,7 +25,7 @@ from typing_extensions import Self
 
 class DecodedLog(BaseModel):
     """
-    Decoded event log from a blockchain transaction. Note - Additional dynamic properties may be present beyond the required ones.
+    Decoded event log from a blockchain transaction, or null when the event could not be decoded. Note - Additional dynamic properties may be present beyond the required ones.
     """ # noqa: E501
     address: StrictStr = Field(description="Contract address that emitted the log")
     block_hash: StrictStr = Field(description="Hash of the block containing this log", alias="blockHash")

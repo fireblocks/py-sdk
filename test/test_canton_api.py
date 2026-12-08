@@ -33,6 +33,13 @@ class TestCantonApi(unittest.TestCase):
         """
         pass
 
+    def test_get_canton_active_contracts(self) -> None:
+        """Test case for get_canton_active_contracts
+
+        Get active Canton contracts
+        """
+        pass
+
     def test_respond_to_canton_offer(self) -> None:
         """Test case for respond_to_canton_offer
 

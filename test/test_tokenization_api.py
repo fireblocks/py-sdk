@@ -159,6 +159,13 @@ class TestTokenizationApi(unittest.TestCase):
         """
         pass
 
+    def test_get_token_events(self) -> None:
+        """Test case for get_token_events
+
+        Get onchain events for a token
+        """
+        pass
+
     def test_get_token_rbac(self) -> None:
         """Test case for get_token_rbac
 

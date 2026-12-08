@@ -646,7 +646,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_trading_pairs**
-> TradingPairsListPage get_trading_pairs(base_asset=base_asset, quote_asset=quote_asset, base_chain=base_chain, quote_chain=quote_chain, base_rail=base_rail, quote_rail=quote_rail, side=side, trade_class=trade_class, provider_id=provider_id, account_id=account_id, prefunded=prefunded, min=min, max=max, page_size=page_size, page_cursor=page_cursor)
+> TradingPairsListPage get_trading_pairs(base_asset=base_asset, quote_asset=quote_asset, base_chain=base_chain, quote_chain=quote_chain, base_symbol=base_symbol, quote_symbol=quote_symbol, base_rail=base_rail, quote_rail=quote_rail, side=side, trade_class=trade_class, provider_id=provider_id, account_id=account_id, prefunded=prefunded, min=min, max=max, aggregate_by=aggregate_by, page_size=page_size, page_cursor=page_cursor)
 
 Get trading pairs
 
@@ -658,6 +658,10 @@ A provider can return several rows for one pair, one per side and per connected 
   - Which providers support ETH/USDC: `?baseAsset=ETH&quoteAsset=USDC`. Add `providerId` to check one provider; an empty `data` array means it does not support the pair.
   - All pairs of one account: `?providerId=ACME&accountId=<ACCOUNT_ID>`. Page through large results with `pageSize` and `pageCursor`.
   - Everything you can buy with euro: `?baseAsset=EUR&tradeClass=ON_RAMP`.
+  - Symbol pairs for OTC across all accounts: `?tradeClass=OTC&aggregateBy=PROVIDER&aggregateBy=BASE_ASSET&aggregateBy=QUOTE_ASSET`.
+  - Accounts supporting a symbol pair: `?tradeClass=OTC&baseSymbol=BTC&quoteSymbol=USD`.
+
+**Aggregation:** `aggregateBy` collapses rows into one entry per distinct pair. On an aggregated field the response value is `~` ("some") when the group spans more than one distinct value, and the real value when it spans exactly one. `~` is output-only and is never a valid filter value.
 
 **Endpoint Permission:** Owner, Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
 
@@ -669,6 +673,7 @@ For detailed information about error codes and troubleshooting, please refer to 
 
 ```python
 from fireblocks.models.trade_class import TradeClass
+from fireblocks.models.trading_pair_aggregation import TradingPairAggregation
 from fireblocks.models.trading_pair_side import TradingPairSide
 from fireblocks.models.trading_pairs_list_page import TradingPairsListPage
 from fireblocks.models.transfer_rail import TransferRail
@@ -696,6 +701,8 @@ with Fireblocks(configuration) as fireblocks:
     quote_asset = 'quote_asset_example' # str | Filter by quote asset ID. Also matches `*` rows on the chain of this asset. (optional)
     base_chain = 'base_chain_example' # str | Filter by base asset blockchain `legacyId` (e.g. `ETH`, `BASECHAIN_ETH`, `SOL`). Matches both concrete-asset rows and `*` rows on that chain. (optional)
     quote_chain = 'quote_chain_example' # str | Filter by quote asset blockchain `legacyId` (e.g. `ETH`, `BASECHAIN_ETH`, `SOL`). Matches both concrete-asset rows and `*` rows on that chain. (optional)
+    base_symbol = 'base_symbol_example' # str | Filter by base asset display symbol (exact match, case-sensitive). `~` and `*` are not valid filter values. (optional)
+    quote_symbol = 'quote_symbol_example' # str | Filter by quote asset display symbol (exact match, case-sensitive). `~` and `*` are not valid filter values. (optional)
     base_rail = fireblocks.TransferRail() # TransferRail | Filter by base asset transfer rail. (optional)
     quote_rail = fireblocks.TransferRail() # TransferRail | Filter by quote asset transfer rail. (optional)
     side = fireblocks.TradingPairSide() # TradingPairSide | Filter by trading side. `BUY` or `SELL` also matches rows whose side is `BOTH`; `BOTH` matches rows of any side. (optional)
@@ -705,12 +712,13 @@ with Fireblocks(configuration) as fireblocks:
     prefunded = True # bool | Filter by whether the pair requires prefunding. (optional)
     min = 'min_example' # str | An order-size filter, not a bound on the result. Only returns pairs whose own `min` field (the smallest base-asset amount the pair accepts) is at most this value, i.e. pairs that can serve an order of this size. For example, `min=10` returns pairs with a `min` of 10 or less. (optional)
     max = 'max_example' # str | An order-size filter, not a bound on the result. Only returns pairs whose own `max` field (the largest base-asset amount the pair accepts) is at least this value. For example, `max=1000` returns pairs with a `max` of 1000 or more. (optional)
+    aggregate_by = [fireblocks.TradingPairAggregation()] # List[TradingPairAggregation] | Collapse results into one entry per distinct pair along the given dimensions. Repeat the parameter to combine dimensions. See `TradingPairAggregation`. The returned cursor is bound to the aggregation mode; a cursor used with a different `aggregateBy` is rejected. (optional)
     page_size = 100 # int | Page size for pagination. (optional) (default to 100)
     page_cursor = 'page_cursor_example' # str | Page cursor for pagination. (optional)
 
     try:
         # Get trading pairs
-        api_response = fireblocks.trading.get_trading_pairs(base_asset=base_asset, quote_asset=quote_asset, base_chain=base_chain, quote_chain=quote_chain, base_rail=base_rail, quote_rail=quote_rail, side=side, trade_class=trade_class, provider_id=provider_id, account_id=account_id, prefunded=prefunded, min=min, max=max, page_size=page_size, page_cursor=page_cursor).result()
+        api_response = fireblocks.trading.get_trading_pairs(base_asset=base_asset, quote_asset=quote_asset, base_chain=base_chain, quote_chain=quote_chain, base_symbol=base_symbol, quote_symbol=quote_symbol, base_rail=base_rail, quote_rail=quote_rail, side=side, trade_class=trade_class, provider_id=provider_id, account_id=account_id, prefunded=prefunded, min=min, max=max, aggregate_by=aggregate_by, page_size=page_size, page_cursor=page_cursor).result()
         print("The response of TradingApi->get_trading_pairs:\n")
         pprint(api_response)
     except Exception as e:
@@ -728,6 +736,8 @@ Name | Type | Description  | Notes
  **quote_asset** | **str**| Filter by quote asset ID. Also matches &#x60;*&#x60; rows on the chain of this asset. | [optional] 
  **base_chain** | **str**| Filter by base asset blockchain &#x60;legacyId&#x60; (e.g. &#x60;ETH&#x60;, &#x60;BASECHAIN_ETH&#x60;, &#x60;SOL&#x60;). Matches both concrete-asset rows and &#x60;*&#x60; rows on that chain. | [optional] 
  **quote_chain** | **str**| Filter by quote asset blockchain &#x60;legacyId&#x60; (e.g. &#x60;ETH&#x60;, &#x60;BASECHAIN_ETH&#x60;, &#x60;SOL&#x60;). Matches both concrete-asset rows and &#x60;*&#x60; rows on that chain. | [optional] 
+ **base_symbol** | **str**| Filter by base asset display symbol (exact match, case-sensitive). &#x60;~&#x60; and &#x60;*&#x60; are not valid filter values. | [optional] 
+ **quote_symbol** | **str**| Filter by quote asset display symbol (exact match, case-sensitive). &#x60;~&#x60; and &#x60;*&#x60; are not valid filter values. | [optional] 
  **base_rail** | [**TransferRail**](.md)| Filter by base asset transfer rail. | [optional] 
  **quote_rail** | [**TransferRail**](.md)| Filter by quote asset transfer rail. | [optional] 
  **side** | [**TradingPairSide**](.md)| Filter by trading side. &#x60;BUY&#x60; or &#x60;SELL&#x60; also matches rows whose side is &#x60;BOTH&#x60;; &#x60;BOTH&#x60; matches rows of any side. | [optional] 
@@ -737,6 +747,7 @@ Name | Type | Description  | Notes
  **prefunded** | **bool**| Filter by whether the pair requires prefunding. | [optional] 
  **min** | **str**| An order-size filter, not a bound on the result. Only returns pairs whose own &#x60;min&#x60; field (the smallest base-asset amount the pair accepts) is at most this value, i.e. pairs that can serve an order of this size. For example, &#x60;min&#x3D;10&#x60; returns pairs with a &#x60;min&#x60; of 10 or less. | [optional] 
  **max** | **str**| An order-size filter, not a bound on the result. Only returns pairs whose own &#x60;max&#x60; field (the largest base-asset amount the pair accepts) is at least this value. For example, &#x60;max&#x3D;1000&#x60; returns pairs with a &#x60;max&#x60; of 1000 or more. | [optional] 
+ **aggregate_by** | [**List[TradingPairAggregation]**](TradingPairAggregation.md)| Collapse results into one entry per distinct pair along the given dimensions. Repeat the parameter to combine dimensions. See &#x60;TradingPairAggregation&#x60;. The returned cursor is bound to the aggregation mode; a cursor used with a different &#x60;aggregateBy&#x60; is rejected. | [optional] 
  **page_size** | **int**| Page size for pagination. | [optional] [default to 100]
  **page_cursor** | **str**| Page cursor for pagination. | [optional] 
 

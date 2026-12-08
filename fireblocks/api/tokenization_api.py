@@ -44,6 +44,7 @@ from fireblocks.models.get_layer_zero_dvn_config_response import GetLayerZeroDvn
 from fireblocks.models.get_layer_zero_peers_response import GetLayerZeroPeersResponse
 from fireblocks.models.get_linked_collections_paginated_response import GetLinkedCollectionsPaginatedResponse
 from fireblocks.models.linked_tokens_count import LinkedTokensCount
+from fireblocks.models.onchain_events_paged_response import OnchainEventsPagedResponse
 from fireblocks.models.onchain_transactions_paged_response import OnchainTransactionsPagedResponse
 from fireblocks.models.onchain_transfers_paged_response import OnchainTransfersPagedResponse
 from fireblocks.models.reissue_multichain_token_request import ReissueMultichainTokenRequest
@@ -1669,6 +1670,8 @@ class TokenizationApi:
         page_cursor: Annotated[Optional[StrictStr], Field(description="Page cursor to get the next page")] = None,
         page_size: Annotated[Optional[Union[Annotated[float, Field(le=100, strict=True, ge=1)], Annotated[int, Field(le=100, strict=True, ge=1)]]], Field(description="Number of items per page, requesting more then max will return max items")] = None,
         status: Annotated[Optional[Any], Field(description="A comma separated list of statuses to filter. Default is \"COMPLETED\"")] = None,
+        base_asset_id: Annotated[Optional[List[StrictStr]], Field(description="Filter by blockchain base asset ID. Repeat the key to match any of several base assets, for example `baseAssetId=ETH&baseAssetId=MATIC`. Links created before the base asset ID was stored may be excluded by this filter.")] = None,
+        search: Annotated[Optional[List[StrictStr]], Field(description="Case-insensitive substring search over display name, contract address, and, for fungible and non-fungible tokens, name and symbol. Because matching ignores case, results can include contract addresses that differ only by case, which are distinct addresses on blockchains with case-sensitive addresses, such as Solana. Repeat the key to require all terms to match. Contract address matching is applied to each page after it is fetched, so a page can contain fewer than `pageSize` results while `next` is still set.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1684,7 +1687,7 @@ class TokenizationApi:
     ) -> Future[ApiResponse[TokensPaginatedResponse]]:
         """List all linked tokens
 
-        Return all linked tokens (paginated)
+        Return all linked tokens (paginated).  ## Finding the token link ID for a contract  The `/tokenization` endpoints identify a token by its token link ID (`{id}`). If you only have the base asset ID and contract address used by the deprecated `/onchain_data` endpoints, find the ID as follows:  1. Call this endpoint with `baseAssetId` set to the base asset ID and `search` set to the contract address, for example `GET /v1/tokenization/tokens?baseAssetId=ETH&search=0xC2c4e1Db41F0bB97996D0eD0542D2170d146FB66`. Keep only items whose `tokenMetadata.contractAddress` equals the address, compared by the blockchain's address rules: case-insensitively for EVM blockchains, where letter case is only a checksum, and exactly (case-sensitive) for blockchains with case-sensitive addresses, such as Solana. The `search` filter itself ignores case, so on those blockchains it can also return addresses that differ only by case. The address match is applied to each page after it is fetched, so a page can be empty or partial while more results remain: keep requesting pages with `pageCursor` set to `next` until `next` is null. If exactly one item remains, use its `id`; the `baseAssetId` filter already confirms its blockchain. 2. If nothing matches, repeat step 1 without `baseAssetId`. Some older links have no stored base asset ID and are excluded by that filter. Because this search is not limited to one blockchain, the same contract address can match links on different blockchains. Before using an `id`, confirm that the link is on the original blockchain:    - If the link has a `baseAssetId`, use the link only if its `baseAssetId` equals the original      base asset ID. If it differs, the link is on another blockchain: discard it.    - If the link has no `baseAssetId`, verify the blockchain from its type:       - `TOKEN_UTILITY`: call         [Return deployed contract data](https://developers.fireblocks.com/api-reference/deployed-contracts/return-deployed-contract-data)         (`GET /v1/tokenization/contracts/{assetId}/{contractAddress}`) with the original base         asset ID and contract address. The link is on the original blockchain only if its         `refId` equals the returned `id`. This match is exact, because a deployed contract ID         belongs to one blockchain.       - `FUNGIBLE_TOKEN`: the link is on the original blockchain only if         `tokenMetadata.blockchain` equals the original base asset ID.       - `NON_FUNGIBLE_TOKEN`: the link is on the original blockchain only if         `tokenMetadata.blockchainDescriptor` identifies the original blockchain.     Then:       - If exactly one link is confirmed on the original blockchain, use its `id`.       - If this search returns no link with the contract address, or every link it returns is         confirmed to be on a different blockchain, go to step 3.       - Otherwise the match is ambiguous: some links could not be confirmed, or more than one         was. Do not pick one, because the wrong `id` returns data for a different token.         Contact Fireblocks support with the base asset ID and contract address.  3. If there is still no match, no completed link exists for the contract. Link it with [Link a contract](https://developers.fireblocks.com/api-reference/tokenization/link-a-contract) (`POST /v1/tokenization/tokens/link`) using `type`, `baseAssetId` and `contractAddress`; the `id` in the response is the token link ID. If that call returns `409`, a completed link already exists but was not found by the steps above, typically because its blockchain could not be confirmed. The error body does not include its ID; contact Fireblocks support with the base asset ID and contract address.  This endpoint returns only `COMPLETED` links by default. A token issued through Fireblocks has a `PENDING` link until its deployment completes, and a `PENDING` link has no token metadata or contract address yet, so the searches above cannot match it even with `status=PENDING`. Wait for the deployment to complete and the link to become `COMPLETED`, then repeat the lookup.  For an access registry, use the access registry address as the contract address. Its token link ID is the `{id}` for the `/tokenization/access_registries/{id}` endpoints.
 
         :param page_cursor: Page cursor to get the next page
         :type page_cursor: str
@@ -1692,6 +1695,10 @@ class TokenizationApi:
         :type page_size: float
         :param status: A comma separated list of statuses to filter. Default is \"COMPLETED\"
         :type status: object
+        :param base_asset_id: Filter by blockchain base asset ID. Repeat the key to match any of several base assets, for example `baseAssetId=ETH&baseAssetId=MATIC`. Links created before the base asset ID was stored may be excluded by this filter.
+        :type base_asset_id: List[str]
+        :param search: Case-insensitive substring search over display name, contract address, and, for fungible and non-fungible tokens, name and symbol. Because matching ignores case, results can include contract addresses that differ only by case, which are distinct addresses on blockchains with case-sensitive addresses, such as Solana. Repeat the key to require all terms to match. Contract address matching is applied to each page after it is fetched, so a page can contain fewer than `pageSize` results while `next` is still set.
+        :type search: List[str]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1719,6 +1726,8 @@ class TokenizationApi:
             page_cursor=page_cursor,
             page_size=page_size,
             status=status,
+            base_asset_id=base_asset_id,
+            search=search,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1742,6 +1751,8 @@ class TokenizationApi:
         page_cursor,
         page_size,
         status,
+        base_asset_id,
+        search,
         _request_auth,
         _content_type,
         _headers,
@@ -1751,6 +1762,8 @@ class TokenizationApi:
         _host = None
 
         _collection_formats: Dict[str, str] = {
+            'baseAssetId': 'multi',
+            'search': 'multi',
         }
 
         _path_params: Dict[str, str] = {}
@@ -1775,6 +1788,14 @@ class TokenizationApi:
         if status is not None:
             
             _query_params.append(('status', status))
+            
+        if base_asset_id is not None:
+            
+            _query_params.append(('baseAssetId', base_asset_id))
+            
+        if search is not None:
+            
+            _query_params.append(('search', search))
             
         # process the header parameters
         # process the form parameters
@@ -2872,6 +2893,209 @@ class TokenizationApi:
         return self.api_client.param_serialize(
             method='GET',
             resource_path='/tokenization/tokens/{id}/summary',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def get_token_events(
+        self,
+        id: Annotated[StrictStr, Field(description="The token link id")],
+        start_date: Annotated[Optional[datetime], Field(description="Start date of the time range in ISO 8601 format")] = None,
+        end_date: Annotated[Optional[datetime], Field(description="End date of the time range in ISO 8601 format")] = None,
+        page_cursor: Annotated[Optional[StrictStr], Field(description="Page cursor to get the next page")] = None,
+        page_size: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page (max 100), requesting more than 100 will return 100 items")] = None,
+        sort_by: Annotated[Optional[StrictStr], Field(description="Sorting field for events")] = None,
+        order: Annotated[Optional[StrictStr], Field(description="ASC / DESC ordering (default DESC)")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> Future[ApiResponse[OnchainEventsPagedResponse]]:
+        """Get onchain events for a token
+
+        Returns a paginated list of onchain events emitted by the token contract, optionally filtered by date range.  When both `startDate` and `endDate` are omitted, events from the token's entire history are returned. If only one is set, the range is open-ended on the other side. Both bounds are inclusive and apply to the block timestamp.  Events are sorted by `blockTimestamp` in descending order (newest first) by default; set `order=ASC` for oldest first. Each page returns up to 100 events; set `pageSize` to return fewer.
+
+        :param id: The token link id (required)
+        :type id: str
+        :param start_date: Start date of the time range in ISO 8601 format
+        :type start_date: datetime
+        :param end_date: End date of the time range in ISO 8601 format
+        :type end_date: datetime
+        :param page_cursor: Page cursor to get the next page
+        :type page_cursor: str
+        :param page_size: Number of items per page (max 100), requesting more than 100 will return 100 items
+        :type page_size: int
+        :param sort_by: Sorting field for events
+        :type sort_by: str
+        :param order: ASC / DESC ordering (default DESC)
+        :type order: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        validate_not_empty_string(function_name="get_token_events", param_name="id", param_value=id)
+
+        _param = self._get_token_events_serialize(
+            id=id,
+            start_date=start_date,
+            end_date=end_date,
+            page_cursor=page_cursor,
+            page_size=page_size,
+            sort_by=sort_by,
+            order=order,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "OnchainEventsPagedResponse",
+            '404': "NotFoundException",
+            'default': "ErrorSchema",
+        }
+
+        return self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout,
+            _response_types_map=_response_types_map,
+            _operation_id="get_token_events",
+        )
+
+    def _get_token_events_serialize(
+        self,
+        id,
+        start_date,
+        end_date,
+        page_cursor,
+        page_size,
+        sort_by,
+        order,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if id is not None:
+            _path_params['id'] = id
+        # process the query parameters
+        if start_date is not None:
+            if isinstance(start_date, datetime):
+                _query_params.append(
+                    (
+                        'startDate',
+                        start_date.strftime(
+                            self.api_client.configuration.datetime_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('startDate', start_date))
+            
+        if end_date is not None:
+            if isinstance(end_date, datetime):
+                _query_params.append(
+                    (
+                        'endDate',
+                        end_date.strftime(
+                            self.api_client.configuration.datetime_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('endDate', end_date))
+            
+        if page_cursor is not None:
+            
+            _query_params.append(('pageCursor', page_cursor))
+            
+        if page_size is not None:
+            
+            _query_params.append(('pageSize', page_size))
+            
+        if sort_by is not None:
+            
+            _query_params.append(('sortBy', sort_by))
+            
+        if order is not None:
+            
+            _query_params.append(('order', order))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/tokenization/tokens/{id}/events',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

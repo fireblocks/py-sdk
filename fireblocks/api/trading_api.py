@@ -35,6 +35,7 @@ from fireblocks.models.rates_request import RatesRequest
 from fireblocks.models.rates_response import RatesResponse
 from fireblocks.models.submit_order_requirement_request import SubmitOrderRequirementRequest
 from fireblocks.models.trade_class import TradeClass
+from fireblocks.models.trading_pair_aggregation import TradingPairAggregation
 from fireblocks.models.trading_pair_side import TradingPairSide
 from fireblocks.models.trading_pairs_list_page import TradingPairsListPage
 from fireblocks.models.trading_provider import TradingProvider
@@ -1163,6 +1164,8 @@ class TradingApi:
         quote_asset: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True)]], Field(description="Filter by quote asset ID. Also matches `*` rows on the chain of this asset.")] = None,
         base_chain: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True)]], Field(description="Filter by base asset blockchain `legacyId` (e.g. `ETH`, `BASECHAIN_ETH`, `SOL`). Matches both concrete-asset rows and `*` rows on that chain.")] = None,
         quote_chain: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True)]], Field(description="Filter by quote asset blockchain `legacyId` (e.g. `ETH`, `BASECHAIN_ETH`, `SOL`). Matches both concrete-asset rows and `*` rows on that chain.")] = None,
+        base_symbol: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=32)]], Field(description="Filter by base asset display symbol (exact match, case-sensitive). `~` and `*` are not valid filter values.")] = None,
+        quote_symbol: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=32)]], Field(description="Filter by quote asset display symbol (exact match, case-sensitive). `~` and `*` are not valid filter values.")] = None,
         base_rail: Annotated[Optional[TransferRail], Field(description="Filter by base asset transfer rail.")] = None,
         quote_rail: Annotated[Optional[TransferRail], Field(description="Filter by quote asset transfer rail.")] = None,
         side: Annotated[Optional[TradingPairSide], Field(description="Filter by trading side. `BUY` or `SELL` also matches rows whose side is `BOTH`; `BOTH` matches rows of any side.")] = None,
@@ -1172,6 +1175,7 @@ class TradingApi:
         prefunded: Annotated[Optional[StrictBool], Field(description="Filter by whether the pair requires prefunding.")] = None,
         min: Annotated[Optional[Annotated[str, Field(strict=True)]], Field(description="An order-size filter, not a bound on the result. Only returns pairs whose own `min` field (the smallest base-asset amount the pair accepts) is at most this value, i.e. pairs that can serve an order of this size. For example, `min=10` returns pairs with a `min` of 10 or less.")] = None,
         max: Annotated[Optional[Annotated[str, Field(strict=True)]], Field(description="An order-size filter, not a bound on the result. Only returns pairs whose own `max` field (the largest base-asset amount the pair accepts) is at least this value. For example, `max=1000` returns pairs with a `max` of 1000 or more.")] = None,
+        aggregate_by: Annotated[Optional[List[TradingPairAggregation]], Field(description="Collapse results into one entry per distinct pair along the given dimensions. Repeat the parameter to combine dimensions. See `TradingPairAggregation`. The returned cursor is bound to the aggregation mode; a cursor used with a different `aggregateBy` is rejected.")] = None,
         page_size: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]], Field(description="Page size for pagination.")] = None,
         page_cursor: Annotated[Optional[StrictStr], Field(description="Page cursor for pagination.")] = None,
         _request_timeout: Union[
@@ -1189,7 +1193,7 @@ class TradingApi:
     ) -> Future[ApiResponse[TradingPairsListPage]]:
         """Get trading pairs
 
-        Retrieve the base/quote trading pairs supported by the tenant's trading providers. All filters are optional and combined with AND.  A provider can return several rows for one pair, one per side and per connected account, each with its own `tradeClass`. Rows may use the wildcard `*` asset ID or the `BOTH` side and are returned unexpanded (see the `baseAsset`, `side` and `baseChain` filters for how they match).  **Examples**   - Which providers support ETH/USDC: `?baseAsset=ETH&quoteAsset=USDC`. Add `providerId` to check one provider; an empty `data` array means it does not support the pair.   - All pairs of one account: `?providerId=ACME&accountId=<ACCOUNT_ID>`. Page through large results with `pageSize` and `pageCursor`.   - Everything you can buy with euro: `?baseAsset=EUR&tradeClass=ON_RAMP`.  **Endpoint Permission:** Owner, Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.  For detailed information about error codes and troubleshooting, please refer to our [API Error Codes documentation](https://developers.fireblocks.com/reference/api-error-codes). 
+        Retrieve the base/quote trading pairs supported by the tenant's trading providers. All filters are optional and combined with AND.  A provider can return several rows for one pair, one per side and per connected account, each with its own `tradeClass`. Rows may use the wildcard `*` asset ID or the `BOTH` side and are returned unexpanded (see the `baseAsset`, `side` and `baseChain` filters for how they match).  **Examples**   - Which providers support ETH/USDC: `?baseAsset=ETH&quoteAsset=USDC`. Add `providerId` to check one provider; an empty `data` array means it does not support the pair.   - All pairs of one account: `?providerId=ACME&accountId=<ACCOUNT_ID>`. Page through large results with `pageSize` and `pageCursor`.   - Everything you can buy with euro: `?baseAsset=EUR&tradeClass=ON_RAMP`.   - Symbol pairs for OTC across all accounts: `?tradeClass=OTC&aggregateBy=PROVIDER&aggregateBy=BASE_ASSET&aggregateBy=QUOTE_ASSET`.   - Accounts supporting a symbol pair: `?tradeClass=OTC&baseSymbol=BTC&quoteSymbol=USD`.  **Aggregation:** `aggregateBy` collapses rows into one entry per distinct pair. On an aggregated field the response value is `~` (\"some\") when the group spans more than one distinct value, and the real value when it spans exactly one. `~` is output-only and is never a valid filter value.  **Endpoint Permission:** Owner, Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.  For detailed information about error codes and troubleshooting, please refer to our [API Error Codes documentation](https://developers.fireblocks.com/reference/api-error-codes). 
 
         :param base_asset: Filter by base asset ID. Also matches `*` rows on the chain of this asset.
         :type base_asset: str
@@ -1199,6 +1203,10 @@ class TradingApi:
         :type base_chain: str
         :param quote_chain: Filter by quote asset blockchain `legacyId` (e.g. `ETH`, `BASECHAIN_ETH`, `SOL`). Matches both concrete-asset rows and `*` rows on that chain.
         :type quote_chain: str
+        :param base_symbol: Filter by base asset display symbol (exact match, case-sensitive). `~` and `*` are not valid filter values.
+        :type base_symbol: str
+        :param quote_symbol: Filter by quote asset display symbol (exact match, case-sensitive). `~` and `*` are not valid filter values.
+        :type quote_symbol: str
         :param base_rail: Filter by base asset transfer rail.
         :type base_rail: TransferRail
         :param quote_rail: Filter by quote asset transfer rail.
@@ -1217,6 +1225,8 @@ class TradingApi:
         :type min: str
         :param max: An order-size filter, not a bound on the result. Only returns pairs whose own `max` field (the largest base-asset amount the pair accepts) is at least this value. For example, `max=1000` returns pairs with a `max` of 1000 or more.
         :type max: str
+        :param aggregate_by: Collapse results into one entry per distinct pair along the given dimensions. Repeat the parameter to combine dimensions. See `TradingPairAggregation`. The returned cursor is bound to the aggregation mode; a cursor used with a different `aggregateBy` is rejected.
+        :type aggregate_by: List[TradingPairAggregation]
         :param page_size: Page size for pagination.
         :type page_size: int
         :param page_cursor: Page cursor for pagination.
@@ -1249,6 +1259,8 @@ class TradingApi:
             quote_asset=quote_asset,
             base_chain=base_chain,
             quote_chain=quote_chain,
+            base_symbol=base_symbol,
+            quote_symbol=quote_symbol,
             base_rail=base_rail,
             quote_rail=quote_rail,
             side=side,
@@ -1258,6 +1270,7 @@ class TradingApi:
             prefunded=prefunded,
             min=min,
             max=max,
+            aggregate_by=aggregate_by,
             page_size=page_size,
             page_cursor=page_cursor,
             _request_auth=_request_auth,
@@ -1289,6 +1302,8 @@ class TradingApi:
         quote_asset,
         base_chain,
         quote_chain,
+        base_symbol,
+        quote_symbol,
         base_rail,
         quote_rail,
         side,
@@ -1298,6 +1313,7 @@ class TradingApi:
         prefunded,
         min,
         max,
+        aggregate_by,
         page_size,
         page_cursor,
         _request_auth,
@@ -1311,6 +1327,7 @@ class TradingApi:
         _collection_formats: Dict[str, str] = {
             'providerId': 'multi',
             'accountId': 'multi',
+            'aggregateBy': 'multi',
         }
 
         _path_params: Dict[str, str] = {}
@@ -1339,6 +1356,14 @@ class TradingApi:
         if quote_chain is not None:
             
             _query_params.append(('quoteChain', quote_chain))
+            
+        if base_symbol is not None:
+            
+            _query_params.append(('baseSymbol', base_symbol))
+            
+        if quote_symbol is not None:
+            
+            _query_params.append(('quoteSymbol', quote_symbol))
             
         if base_rail is not None:
             
@@ -1375,6 +1400,10 @@ class TradingApi:
         if max is not None:
             
             _query_params.append(('max', max))
+            
+        if aggregate_by is not None:
+            
+            _query_params.append(('aggregateBy', aggregate_by))
             
         if page_size is not None:
             

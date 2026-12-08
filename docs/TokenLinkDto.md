@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **type** | **str** | The type of token | [optional] 
 **ref_id** | **str** | The Fireblocks&#39; reference id | [optional] 
 **display_name** | **str** | The token display name. If was not provided, would be taken from the contract template | [optional] 
+**base_asset_id** | **str** | The base asset ID of the blockchain the token is on. Omitted for some older links whose base asset ID was never stored. | [optional] 
 **token_metadata** | [**TokenLinkDtoTokenMetadata**](TokenLinkDtoTokenMetadata.md) |  | [optional] 
 
 ## Example

@@ -19,6 +19,7 @@ Method | HTTP request | Description
 
 Get the current state of addresses in an access registry
 
+DEPRECATED - Please use the `/tokenization/access_registries/{id}/addresses` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).
 Returns the current state of addresses in the specified access registry. Only addresses that are currently active (added but not removed) are included.
 
 ### Example
@@ -103,6 +104,7 @@ No authorization required
 
 Summary of access registry state
 
+DEPRECATED - Please use the `/tokenization/access_registries/{id}/summary` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).
 Returns a summary of the current state of the access registry for the specified baseAssetId and accessRegistryAddress.
 
 ### Example
@@ -179,6 +181,7 @@ No authorization required
 
 List of active roles for a given contract address and base asset ID
 
+DEPRECATED - Please use the `/tokenization/tokens/{id}/rbac` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).
 Returns a list of currently active roles for the specified baseAssetId and contractAddress.
 
 ### Example
@@ -255,6 +258,7 @@ No authorization required
 
 Get historical balance data for a specific account in a contract
 
+DEPRECATED - Please use the `/tokenization/tokens/{id}/balances/{accountAddress}/history` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).
 Returns the paginated balance history of the specified account in a contract with optional date range and interval filtering.
 
 ### Example
@@ -347,6 +351,7 @@ No authorization required
 
 Get summary for the token contract
 
+DEPRECATED - Please use the `/tokenization/tokens/{id}/summary` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).
 Returns the total number of unique addresses holding balances and the total supply for the specified contract.
 
 ### Example
@@ -423,6 +428,7 @@ No authorization required
 
 Get historical total supply data for a contract
 
+DEPRECATED - Please use the `/tokenization/tokens/{id}/total_supply` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).
 Returns the paginated total supply history of the specified contract with optional date range and interval filtering.
 
 ### Example
@@ -513,6 +519,7 @@ No authorization required
 
 Get latest balances for all addresses holding tokens from a contract
 
+DEPRECATED - Please use the `/tokenization/tokens/{id}/balances` endpoint. If you filter by `accountAddress`, use the `/tokenization/tokens/{id}/balances/{accountAddress}` endpoint instead. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).
 Returns the latest balance for each unique address with support for numeric balance sorting. The `prev` cursor is reserved for future support.
 
 ### Example
@@ -599,6 +606,7 @@ No authorization required
 
 Fetch onchain transactions for a contract
 
+DEPRECATED - Please use the `/tokenization/tokens/{id}/transactions` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).
 Returns a paginated list of onchain transactions for the specified contract address and base asset ID, optionally filtered by date range.
 
 ### Example

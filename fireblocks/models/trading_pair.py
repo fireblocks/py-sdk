@@ -29,7 +29,7 @@ from typing_extensions import Self
 
 class TradingPair(BaseModel):
     """
-    A supported base/quote asset pair for a provider, optionally scoped to a specific connected account, for a given trading side (BUY/SELL, or `BOTH`), with the transfer rails and amount limits that apply to it. `baseAssetId` / `quoteAssetId` may be the wildcard `*`, meaning any asset on `baseChain` / `quoteChain`; such a row is not expanded.
+    A supported base/quote asset pair for a provider, optionally scoped to a specific connected account, for a given trading side (BUY/SELL, or `BOTH`), with the transfer rails and amount limits that apply to it. `baseAssetId` / `quoteAssetId` may be the wildcard `*`, meaning any asset on `baseChain` / `quoteChain`; such a row is not expanded.  **Aggregated results:** when `aggregateBy` is set, an aggregated field carries `~` (\"some\") if the group spans more than one distinct value, and the real value if it spans exactly one. Fields that can carry `~`: `providerId`, `accountId`, `baseAssetId`, `baseChain`, `quoteAssetId`, `quoteChain`. Provider-specific pair identifiers (such as `providerPairId`) are absent. `min` is the smallest and `max` the largest across the group, and absent if any row in the group has none (no limit).
     """ # noqa: E501
     provider_id: Annotated[str, Field(min_length=1, strict=True)] = Field(description="The provider that supports this pair.", alias="providerId")
     account_id: Optional[StrictStr] = Field(default=None, description="The connected account the pair is scoped to. Absent for direct-access providers, and for provider-level pairs that describe what a provider supports before any account is connected. Its absence therefore does not imply the provider is direct-access.", alias="accountId")

@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**data** | [**List[OnchainTransaction]**](OnchainTransaction.md) | Array of onchain transactions | 
+**data** | [**List[OnchainTransaction2]**](OnchainTransaction2.md) | Array of onchain transactions | 
 **next** | **str** | Cursor for next page | [optional] 
 **prev** | **str** | Cursor for previous page | [optional] 
 **total** | **float** | Total count of items | [optional] 

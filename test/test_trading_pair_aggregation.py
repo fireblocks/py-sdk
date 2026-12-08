@@ -14,24 +14,21 @@ Do not edit the class manually.
 
 import unittest
 
-from fireblocks.api.canton_beta_api import CantonBetaApi
+from fireblocks.models.trading_pair_aggregation import TradingPairAggregation
 
 
-class TestCantonBetaApi(unittest.TestCase):
-    """CantonBetaApi unit test stubs"""
+class TestTradingPairAggregation(unittest.TestCase):
+    """TradingPairAggregation unit test stubs"""
 
-    def setUp(self) -> None:
-        self.api = CantonBetaApi()
-
-    def tearDown(self) -> None:
+    def setUp(self):
         pass
 
-    def test_get_canton_active_contracts(self) -> None:
-        """Test case for get_canton_active_contracts
-
-        Get active Canton contracts
-        """
+    def tearDown(self):
         pass
+
+    def testTradingPairAggregation(self):
+        """Test TradingPairAggregation"""
+        # inst = TradingPairAggregation()
 
 
 if __name__ == "__main__":

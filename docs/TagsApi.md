@@ -341,7 +341,7 @@ configuration = ClientConfiguration(
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    page_cursor = 'MjAyMy0xMi0xMyAyMDozNjowOC4zMDI=:MTEwMA==' # str | Page cursor to get the next page. (optional)
+    page_cursor = 'MjAyMy0xMi0xMyAyMDozNjowOC4zMDI=:MTEwMA==' # str | Page cursor to get the next page. Pass the `next` value of a page to get the page after it, or the `prev` value of a page to get the page before it, in the same order. A cursor only works with the same filters that returned it. (optional)
     page_size = 100 # float | Maximum number of items in the page (optional) (default to 100)
     label = 'VIP' # str | Label prefix to filter by. (optional)
     tag_ids = ['tag_ids_example'] # List[str] | List of tag IDs to filter by. (optional)
@@ -366,7 +366,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page_cursor** | **str**| Page cursor to get the next page. | [optional] 
+ **page_cursor** | **str**| Page cursor to get the next page. Pass the &#x60;next&#x60; value of a page to get the page after it, or the &#x60;prev&#x60; value of a page to get the page before it, in the same order. A cursor only works with the same filters that returned it. | [optional] 
  **page_size** | **float**| Maximum number of items in the page | [optional] [default to 100]
  **label** | **str**| Label prefix to filter by. | [optional] 
  **tag_ids** | [**List[str]**](str.md)| List of tag IDs to filter by. | [optional] 

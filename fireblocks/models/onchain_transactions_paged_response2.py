@@ -20,7 +20,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
-from fireblocks.models.onchain_transaction import OnchainTransaction
+from fireblocks.models.onchain_transaction2 import OnchainTransaction2
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -28,7 +28,7 @@ class OnchainTransactionsPagedResponse2(BaseModel):
     """
     OnchainTransactionsPagedResponse2
     """ # noqa: E501
-    data: List[OnchainTransaction] = Field(description="Array of onchain transactions")
+    data: List[OnchainTransaction2] = Field(description="Array of onchain transactions")
     next: Optional[StrictStr] = Field(default=None, description="Cursor for next page")
     prev: Optional[StrictStr] = Field(default=None, description="Cursor for previous page")
     total: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Total count of items")
@@ -92,7 +92,7 @@ class OnchainTransactionsPagedResponse2(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "data": [OnchainTransaction.from_dict(_item) for _item in obj["data"]] if obj.get("data") is not None else None,
+            "data": [OnchainTransaction2.from_dict(_item) for _item in obj["data"]] if obj.get("data") is not None else None,
             "next": obj.get("next"),
             "prev": obj.get("prev"),
             "total": obj.get("total")

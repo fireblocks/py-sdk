@@ -30,7 +30,8 @@ class ListApprovalsResponse(BaseModel):
     """ # noqa: E501
     data: List[ApprovalRequestItem] = Field(description="The approval requests the authenticated user is eligible to act on.")
     next: Optional[StrictStr] = Field(default=None, description="Cursor for the next page of results. Pass it back as the `pageCursor` query param to fetch the next page. Empty or absent when this is the last page.")
-    __properties: ClassVar[List[str]] = ["data", "next"]
+    prev: Optional[StrictStr] = Field(default=None, description="Cursor for the previous page of results. Pass it back as the `pageCursor` query param to fetch the previous page. Empty or absent on the first page.")
+    __properties: ClassVar[List[str]] = ["data", "next", "prev"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -91,7 +92,8 @@ class ListApprovalsResponse(BaseModel):
 
         _obj = cls.model_validate({
             "data": [ApprovalRequestItem.from_dict(_item) for _item in obj["data"]] if obj.get("data") is not None else None,
-            "next": obj.get("next")
+            "next": obj.get("next"),
+            "prev": obj.get("prev")
         })
         return _obj
 

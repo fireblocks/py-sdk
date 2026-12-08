@@ -210,7 +210,6 @@ docs/CallbackHandler.md
 docs/CallbackHandlerRequest.md
 docs/CancelTransactionResponse.md
 docs/CantonApi.md
-docs/CantonBetaApi.md
 docs/CantonCall.md
 docs/CantonCallAllowListAdd.md
 docs/CantonCallAllowListRemove.md
@@ -409,6 +408,7 @@ docs/DAppAddressConfig.md
 docs/DVPSettlement.md
 docs/DVPSettlementType.md
 docs/DecodedLog.md
+docs/DecodedLog2.md
 docs/DefaultNetworkRoutingDest.md
 docs/Delegation.md
 docs/DelegationBlockchainPositionInfo.md
@@ -730,7 +730,10 @@ docs/OfferResponseTransferWithdraw.md
 docs/OffersResponse.md
 docs/OmnibusAddress.md
 docs/OnchainDataApi.md
+docs/OnchainEvent.md
+docs/OnchainEventsPagedResponse.md
 docs/OnchainTransaction.md
+docs/OnchainTransaction2.md
 docs/OnchainTransactionsPagedResponse.md
 docs/OnchainTransactionsPagedResponse2.md
 docs/OnchainTransferEvent.md
@@ -1200,6 +1203,7 @@ docs/TradingAccountType.md
 docs/TradingApi.md
 docs/TradingErrorSchema.md
 docs/TradingPair.md
+docs/TradingPairAggregation.md
 docs/TradingPairSide.md
 docs/TradingPairsListPage.md
 docs/TradingProvider.md
@@ -1419,7 +1423,6 @@ fireblocks/api/audit_logs_api.py
 fireblocks/api/blockchain_link_api.py
 fireblocks/api/blockchains_assets_api.py
 fireblocks/api/canton_api.py
-fireblocks/api/canton_beta_api.py
 fireblocks/api/compliance_api.py
 fireblocks/api/compliance_orchestrator_api.py
 fireblocks/api/compliance_screening_configuration_api.py
@@ -1870,6 +1873,7 @@ fireblocks/models/create_workflow_execution_request_params_inner.py
 fireblocks/models/custom_routing_dest.py
 fireblocks/models/d_app_address_config.py
 fireblocks/models/decoded_log.py
+fireblocks/models/decoded_log2.py
 fireblocks/models/default_network_routing_dest.py
 fireblocks/models/delegation.py
 fireblocks/models/delegation_blockchain_position_info.py
@@ -2177,7 +2181,10 @@ fireblocks/models/offer_response_transfer_reject.py
 fireblocks/models/offer_response_transfer_withdraw.py
 fireblocks/models/offers_response.py
 fireblocks/models/omnibus_address.py
+fireblocks/models/onchain_event.py
+fireblocks/models/onchain_events_paged_response.py
 fireblocks/models/onchain_transaction.py
+fireblocks/models/onchain_transaction2.py
 fireblocks/models/onchain_transactions_paged_response.py
 fireblocks/models/onchain_transactions_paged_response2.py
 fireblocks/models/onchain_transfer_event.py
@@ -2635,6 +2642,7 @@ fireblocks/models/trade_class.py
 fireblocks/models/trading_account_type.py
 fireblocks/models/trading_error_schema.py
 fireblocks/models/trading_pair.py
+fireblocks/models/trading_pair_aggregation.py
 fireblocks/models/trading_pair_side.py
 fireblocks/models/trading_pairs_list_page.py
 fireblocks/models/trading_provider.py
@@ -3067,7 +3075,6 @@ test/test_callback_handler.py
 test/test_callback_handler_request.py
 test/test_cancel_transaction_response.py
 test/test_canton_api.py
-test/test_canton_beta_api.py
 test/test_canton_call.py
 test/test_canton_call_allow_list_add.py
 test/test_canton_call_allow_list_remove.py
@@ -3264,6 +3271,7 @@ test/test_create_workflow_execution_request_params_inner.py
 test/test_custom_routing_dest.py
 test/test_d_app_address_config.py
 test/test_decoded_log.py
+test/test_decoded_log2.py
 test/test_default_network_routing_dest.py
 test/test_delegation.py
 test/test_delegation_blockchain_position_info.py
@@ -3586,7 +3594,10 @@ test/test_offer_response_transfer_withdraw.py
 test/test_offers_response.py
 test/test_omnibus_address.py
 test/test_onchain_data_api.py
+test/test_onchain_event.py
+test/test_onchain_events_paged_response.py
 test/test_onchain_transaction.py
+test/test_onchain_transaction2.py
 test/test_onchain_transactions_paged_response.py
 test/test_onchain_transactions_paged_response2.py
 test/test_onchain_transfer_event.py
@@ -4057,6 +4068,7 @@ test/test_trading_account_type.py
 test/test_trading_api.py
 test/test_trading_error_schema.py
 test/test_trading_pair.py
+test/test_trading_pair_aggregation.py
 test/test_trading_pair_side.py
 test/test_trading_pairs_list_page.py
 test/test_trading_provider.py

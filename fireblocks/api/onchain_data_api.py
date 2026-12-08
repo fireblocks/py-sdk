@@ -72,9 +72,9 @@ class OnchainDataApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Future[ApiResponse[AccessRegistryCurrentStateResponse2]]:
-        """Get the current state of addresses in an access registry
+        """(Deprecated) Get the current state of addresses in an access registry
 
-        Returns the current state of addresses in the specified access registry. Only addresses that are currently active (added but not removed) are included.
+        DEPRECATED - Please use the `/tokenization/access_registries/{id}/addresses` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens). Returns the current state of addresses in the specified access registry. Only addresses that are currently active (added but not removed) are included.
 
         :param base_asset_id: The blockchain base assetId (required)
         :type base_asset_id: str
@@ -109,6 +109,7 @@ class OnchainDataApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("GET /onchain_data/base_asset_id/{baseAssetId}/access_registry_address/{accessRegistryAddress}/list is deprecated.", DeprecationWarning)
 
         validate_not_empty_string(function_name="get_access_registry_current_state", param_name="base_asset_id", param_value=base_asset_id)
         validate_not_empty_string(function_name="get_access_registry_current_state", param_name="access_registry_address", param_value=access_registry_address)
@@ -242,9 +243,9 @@ class OnchainDataApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Future[ApiResponse[AccessRegistrySummaryResponse]]:
-        """Summary of access registry state
+        """(Deprecated) Summary of access registry state
 
-        Returns a summary of the current state of the access registry for the specified baseAssetId and accessRegistryAddress.
+        DEPRECATED - Please use the `/tokenization/access_registries/{id}/summary` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens). Returns a summary of the current state of the access registry for the specified baseAssetId and accessRegistryAddress.
 
         :param base_asset_id: The blockchain base assetId (required)
         :type base_asset_id: str
@@ -271,6 +272,7 @@ class OnchainDataApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("GET /onchain_data/base_asset_id/{baseAssetId}/access_registry_address/{accessRegistryAddress}/summary is deprecated.", DeprecationWarning)
 
         validate_not_empty_string(function_name="get_access_registry_summary", param_name="base_asset_id", param_value=base_asset_id)
         validate_not_empty_string(function_name="get_access_registry_summary", param_name="access_registry_address", param_value=access_registry_address)
@@ -380,9 +382,9 @@ class OnchainDataApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Future[ApiResponse[Dict[str, RoleDetails2]]]:
-        """List of active roles for a given contract address and base asset ID
+        """(Deprecated) List of active roles for a given contract address and base asset ID
 
-        Returns a list of currently active roles for the specified baseAssetId and contractAddress.
+        DEPRECATED - Please use the `/tokenization/tokens/{id}/rbac` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens). Returns a list of currently active roles for the specified baseAssetId and contractAddress.
 
         :param base_asset_id: The blockchain base assetId (required)
         :type base_asset_id: str
@@ -409,6 +411,7 @@ class OnchainDataApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("GET /onchain_data/base_asset_id/{baseAssetId}/contract_address/{contractAddress}/roles is deprecated.", DeprecationWarning)
 
         validate_not_empty_string(function_name="get_active_roles_for_contract", param_name="base_asset_id", param_value=base_asset_id)
         validate_not_empty_string(function_name="get_active_roles_for_contract", param_name="contract_address", param_value=contract_address)
@@ -526,9 +529,9 @@ class OnchainDataApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Future[ApiResponse[BalanceHistoryPagedResponse2]]:
-        """Get historical balance data for a specific account in a contract
+        """(Deprecated) Get historical balance data for a specific account in a contract
 
-        Returns the paginated balance history of the specified account in a contract with optional date range and interval filtering.
+        DEPRECATED - Please use the `/tokenization/tokens/{id}/balances/{accountAddress}/history` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens). Returns the paginated balance history of the specified account in a contract with optional date range and interval filtering.
 
         :param base_asset_id: The blockchain base assetId (required)
         :type base_asset_id: str
@@ -571,6 +574,7 @@ class OnchainDataApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("GET /onchain_data/base_asset_id/{baseAssetId}/contract_address/{contractAddress}/account_address/{accountAddress}/balance_history is deprecated.", DeprecationWarning)
 
         validate_not_empty_string(function_name="get_contract_balance_history", param_name="base_asset_id", param_value=base_asset_id)
         validate_not_empty_string(function_name="get_contract_balance_history", param_name="contract_address", param_value=contract_address)
@@ -745,9 +749,9 @@ class OnchainDataApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Future[ApiResponse[TokenContractSummaryResponse]]:
-        """Get summary for the token contract
+        """(Deprecated) Get summary for the token contract
 
-        Returns the total number of unique addresses holding balances and the total supply for the specified contract.
+        DEPRECATED - Please use the `/tokenization/tokens/{id}/summary` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens). Returns the total number of unique addresses holding balances and the total supply for the specified contract.
 
         :param base_asset_id: The blockchain base assetId (required)
         :type base_asset_id: str
@@ -774,6 +778,7 @@ class OnchainDataApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("GET /onchain_data/base_asset_id/{baseAssetId}/contract_address/{contractAddress}/summary is deprecated.", DeprecationWarning)
 
         validate_not_empty_string(function_name="get_contract_balances_summary", param_name="base_asset_id", param_value=base_asset_id)
         validate_not_empty_string(function_name="get_contract_balances_summary", param_name="contract_address", param_value=contract_address)
@@ -890,9 +895,9 @@ class OnchainDataApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Future[ApiResponse[TotalSupplyPagedResponse2]]:
-        """Get historical total supply data for a contract
+        """(Deprecated) Get historical total supply data for a contract
 
-        Returns the paginated total supply history of the specified contract with optional date range and interval filtering.
+        DEPRECATED - Please use the `/tokenization/tokens/{id}/total_supply` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens). Returns the paginated total supply history of the specified contract with optional date range and interval filtering.
 
         :param base_asset_id: The blockchain base assetId (required)
         :type base_asset_id: str
@@ -933,6 +938,7 @@ class OnchainDataApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("GET /onchain_data/base_asset_id/{baseAssetId}/contract_address/{contractAddress}/total_supply is deprecated.", DeprecationWarning)
 
         validate_not_empty_string(function_name="get_contract_total_supply", param_name="base_asset_id", param_value=base_asset_id)
         validate_not_empty_string(function_name="get_contract_total_supply", param_name="contract_address", param_value=contract_address)
@@ -1107,9 +1113,9 @@ class OnchainDataApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Future[ApiResponse[AddressBalancePagedResponse2]]:
-        """Get latest balances for all addresses holding tokens from a contract
+        """(Deprecated) Get latest balances for all addresses holding tokens from a contract
 
-        Returns the latest balance for each unique address with support for numeric balance sorting. The `prev` cursor is reserved for future support.
+        DEPRECATED - Please use the `/tokenization/tokens/{id}/balances` endpoint. If you filter by `accountAddress`, use the `/tokenization/tokens/{id}/balances/{accountAddress}` endpoint instead. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens). Returns the latest balance for each unique address with support for numeric balance sorting. The `prev` cursor is reserved for future support.
 
         :param base_asset_id: The blockchain base assetId (required)
         :type base_asset_id: str
@@ -1146,6 +1152,7 @@ class OnchainDataApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("GET /onchain_data/base_asset_id/{baseAssetId}/contract_address/{contractAddress}/balances is deprecated.", DeprecationWarning)
 
         validate_not_empty_string(function_name="get_latest_balances_for_contract", param_name="base_asset_id", param_value=base_asset_id)
         validate_not_empty_string(function_name="get_latest_balances_for_contract", param_name="contract_address", param_value=contract_address)
@@ -1291,9 +1298,9 @@ class OnchainDataApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Future[ApiResponse[OnchainTransactionsPagedResponse2]]:
-        """Fetch onchain transactions for a contract
+        """(Deprecated) Fetch onchain transactions for a contract
 
-        Returns a paginated list of onchain transactions for the specified contract address and base asset ID, optionally filtered by date range.
+        DEPRECATED - Please use the `/tokenization/tokens/{id}/transactions` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens). Returns a paginated list of onchain transactions for the specified contract address and base asset ID, optionally filtered by date range.
 
         :param base_asset_id: The blockchain base assetId (required)
         :type base_asset_id: str
@@ -1332,6 +1339,7 @@ class OnchainDataApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("GET /onchain_data/base_asset_id/{baseAssetId}/contract_address/{contractAddress}/transactions is deprecated.", DeprecationWarning)
 
         validate_not_empty_string(function_name="get_onchain_transactions", param_name="base_asset_id", param_value=base_asset_id)
         validate_not_empty_string(function_name="get_onchain_transactions", param_name="contract_address", param_value=contract_address)

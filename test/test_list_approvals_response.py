@@ -37,7 +37,8 @@ class TestListApprovalsResponse(unittest.TestCase):
         if include_optional:
             return ListApprovalsResponse(
                 data = [{"requestPayload":{"requestId":"ccr-1f2e3d4c","requestType":"ADD_USER","requestTimestamp":1750000000000,"expiresAt":1750600000,"requestData":{"type":"ADD_USER","creator":"user-1f2e3d4c","id":"ccr-1f2e3d4c"}},"userStatus":"USER_NOT_APPROVED"}],
-                next = 'cursor for the next page'
+                next = 'cursor for the next page',
+                prev = 'cursor for the previous page'
             )
         else:
             return ListApprovalsResponse(

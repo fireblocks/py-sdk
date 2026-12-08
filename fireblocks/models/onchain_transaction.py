@@ -95,6 +95,11 @@ class OnchainTransaction(BaseModel):
         if self.contract_address is None and "contract_address" in self.model_fields_set:
             _dict['contractAddress'] = None
 
+        # set to None if decoded_logs (nullable) is None
+        # and model_fields_set contains the field
+        if self.decoded_logs is None and "decoded_logs" in self.model_fields_set:
+            _dict['decodedLogs'] = None
+
         # set to None if to_address (nullable) is None
         # and model_fields_set contains the field
         if self.to_address is None and "to_address" in self.model_fields_set:

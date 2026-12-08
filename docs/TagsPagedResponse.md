@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **data** | [**List[Tag]**](Tag.md) |  | 
 **next** | **str** | Cursor to the next page | 
+**prev** | **str** | Cursor to the previous page. Pass it as &#x60;pageCursor&#x60; to get that page. Null on the first page. | [optional] 
 
 ## Example
 

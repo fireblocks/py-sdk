@@ -39,7 +39,7 @@ class TestOnchainTransactionsPagedResponse2(unittest.TestCase):
         if include_optional:
             return OnchainTransactionsPagedResponse2(
                 data = [
-                    fireblocks.models.onchain_transaction.OnchainTransaction(
+                    fireblocks.models.onchain_transaction_2.OnchainTransaction-2(
                         id = '550e8400-e29b-41d4-a716-446655440000', 
                         base_asset_id = 'ETH_TEST3', 
                         block_hash = '0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef', 
@@ -48,7 +48,7 @@ class TestOnchainTransactionsPagedResponse2(unittest.TestCase):
                         chain_id = 1, 
                         contract_address = '0x1234567890123456789012345678901234567890', 
                         cumulative_gas_used = '21000', 
-                        decoded_logs = fireblocks.models.decoded_log.DecodedLog(
+                        decoded_logs = fireblocks.models.decoded_log_2.DecodedLog-2(
                             address = '0x1234567890123456789012345678901234567890', 
                             block_hash = '0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef', 
                             block_number = '12345678', 
@@ -70,7 +70,7 @@ class TestOnchainTransactionsPagedResponse2(unittest.TestCase):
         else:
             return OnchainTransactionsPagedResponse2(
                 data = [
-                    fireblocks.models.onchain_transaction.OnchainTransaction(
+                    fireblocks.models.onchain_transaction_2.OnchainTransaction-2(
                         id = '550e8400-e29b-41d4-a716-446655440000', 
                         base_asset_id = 'ETH_TEST3', 
                         block_hash = '0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef', 
@@ -79,7 +79,7 @@ class TestOnchainTransactionsPagedResponse2(unittest.TestCase):
                         chain_id = 1, 
                         contract_address = '0x1234567890123456789012345678901234567890', 
                         cumulative_gas_used = '21000', 
-                        decoded_logs = fireblocks.models.decoded_log.DecodedLog(
+                        decoded_logs = fireblocks.models.decoded_log_2.DecodedLog-2(
                             address = '0x1234567890123456789012345678901234567890', 
                             block_hash = '0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef', 
                             block_number = '12345678', 

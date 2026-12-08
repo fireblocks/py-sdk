@@ -30,7 +30,8 @@ class TagsPagedResponse(BaseModel):
     """ # noqa: E501
     data: List[Tag]
     next: Optional[StrictStr] = Field(description="Cursor to the next page")
-    __properties: ClassVar[List[str]] = ["data", "next"]
+    prev: Optional[StrictStr] = Field(default=None, description="Cursor to the previous page. Pass it as `pageCursor` to get that page. Null on the first page.")
+    __properties: ClassVar[List[str]] = ["data", "next", "prev"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -83,6 +84,11 @@ class TagsPagedResponse(BaseModel):
         if self.next is None and "next" in self.model_fields_set:
             _dict['next'] = None
 
+        # set to None if prev (nullable) is None
+        # and model_fields_set contains the field
+        if self.prev is None and "prev" in self.model_fields_set:
+            _dict['prev'] = None
+
         return _dict
 
     @classmethod
@@ -96,7 +102,8 @@ class TagsPagedResponse(BaseModel):
 
         _obj = cls.model_validate({
             "data": [Tag.from_dict(_item) for _item in obj["data"]] if obj.get("data") is not None else None,
-            "next": obj.get("next")
+            "next": obj.get("next"),
+            "prev": obj.get("prev")
         })
         return _obj
 

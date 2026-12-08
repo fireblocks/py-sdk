@@ -43,6 +43,7 @@ class TestTokensPaginatedResponse(unittest.TestCase):
                         type = 'NON_FUNGIBLE_TOKEN', 
                         ref_id = 'BQ5R_MY_TOKEN', 
                         display_name = 'My Simple ERC20 Token', 
+                        base_asset_id = 'ETH_TEST5', 
                         token_metadata = null, )
                     ],
                 next = 'eJ0eXAiOiJKV1QiLCJhbGcOiJIUzI1NiJ9'
@@ -56,6 +57,7 @@ class TestTokensPaginatedResponse(unittest.TestCase):
                         type = 'NON_FUNGIBLE_TOKEN', 
                         ref_id = 'BQ5R_MY_TOKEN', 
                         display_name = 'My Simple ERC20 Token', 
+                        base_asset_id = 'ETH_TEST5', 
                         token_metadata = null, )
                     ],
         )

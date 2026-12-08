@@ -51,7 +51,8 @@ class TestTagsPagedResponse(unittest.TestCase):
                             type = 'TAG_UPDATE', 
                             state = 'PENDING', ), )
                     ],
-                next = 'MjAyNS0wNy0wOSAxMDo1MzoxMy40NTI=:NA=='
+                next = 'MjAyNS0wNy0wOSAxMDo1MzoxMy40NTI=:NA==',
+                prev = 'MjAyNS0wNy0wOSAxMDo1MzoxMy40NTI=:NA=='
             )
         else:
             return TagsPagedResponse(

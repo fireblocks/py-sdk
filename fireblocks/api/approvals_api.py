@@ -530,7 +530,7 @@ class ApprovalsApi:
     ) -> Future[ApiResponse[ApprovalRequestItem]]:
         """Get a single approval request
 
-        Retrieve full detail for a single approval request by ID, including the payload to sign and, when requested, the request's `quorumStatus`.  Because this endpoint addresses one request, it accepts `quorumStatusMode=FULL`, which adds the participating approvers and their individual approval state.  `userStatus` reflects the authenticated user by default. Pass `userId` to report it for another user instead.  Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor.
+        Retrieve full detail for a single approval request by ID, including the payload to sign and, when requested, the request's `quorumStatus`.  Because this endpoint addresses one request, it accepts `quorumStatusMode=FULL`, which adds the participating approvers and their individual approval state.  `userStatus` reflects the authenticated user by default. Pass `userId` to report it for another user instead.  Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor, Editor, Viewer, Auditor, NCW Signer, NCW Admin, Collaterals Signer.
 
         :param request_id: The approval request ID. (required)
         :type request_id: str
@@ -678,7 +678,7 @@ class ApprovalsApi:
     ) -> Future[ApiResponse[ListApprovalApiKeysResponse]]:
         """List approval keys
 
-        List the approval public keys registered for the specified API user.  Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor.
+        List the approval public keys registered for the specified API user.  Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor, Editor, Viewer, Auditor, NCW Signer, NCW Admin, Collaterals Signer.
 
         :param user_id: The ID of the API user whose approval keys to list. (required)
         :type user_id: str
@@ -813,7 +813,7 @@ class ApprovalsApi:
         include_all_users: Annotated[Optional[StrictBool], Field(description="When true, return every pending request in the workspace instead of a single user's queue. Defaults to false. Requires an Admin, Non-Signing Admin, Security Admin or Security Auditor role; other roles are rejected with 403. In this mode `userStatus` is always `USER_STATUS_NOT_APPLICABLE`, because the response is not scoped to one user, and `includeUserApproved` has no effect. Cannot be combined with `userId`.")] = None,
         quorum_status_mode: Annotated[Optional[StrictStr], Field(description="How much quorum detail to include in each request's `quorumStatus`. `NONE` (the default) returns it as `null`. `SUMMARY` returns the approval thresholds, current counts and status. `FULL` is rejected with 400 on this endpoint because the per-approver breakdown requires a single request — use `GET /approvals/{requestId}` for it. Any other value is rejected with 400; the parameter is case-sensitive.")] = None,
         page_size: Annotated[Optional[Annotated[int, Field(le=30, strict=True, ge=1)]], Field(description="Number of results per page. Maximum 30. Defaults to 20.")] = None,
-        page_cursor: Annotated[Optional[StrictStr], Field(description="Cursor returned from the previous response (the `next` field) to fetch the next page.")] = None,
+        page_cursor: Annotated[Optional[StrictStr], Field(description="Cursor from a previous response. Pass the `next` value to fetch the next page, or the `prev` value to fetch the previous page. Omit it for the first page.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -829,7 +829,7 @@ class ApprovalsApi:
     ) -> Future[ApiResponse[ListApprovalsResponse]]:
         """List approval requests
 
-        Retrieve the pending approval requests the authenticated API user is eligible to act on, including requests the user has already approved that are still pending overall.  The response is scoped to the authenticated user by default. Pass `userId` to read another user's queue, or `includeAllUsers=true` to read every pending request in the workspace. Both require an Admin, Non-Signing Admin, Security Admin or Security Auditor role and are rejected with 403 otherwise.  Set `quorumStatusMode=SUMMARY` to include each request's approval thresholds and counts. The per-approver breakdown is available only when fetching a single request — see `GET /approvals/{requestId}`.  Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor.
+        Retrieve the pending approval requests the authenticated API user is eligible to act on, including requests the user has already approved that are still pending overall.  The response is scoped to the authenticated user by default. Pass `userId` to read another user's queue, or `includeAllUsers=true` to read every pending request in the workspace. Both require an Admin, Non-Signing Admin, Security Admin or Security Auditor role and are rejected with 403 otherwise.  Set `quorumStatusMode=SUMMARY` to include each request's approval thresholds and counts. The per-approver breakdown is available only when fetching a single request — see `GET /approvals/{requestId}`.  Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor, Editor, Viewer, Auditor, NCW Signer, NCW Admin, Collaterals Signer.
 
         :param include_user_approved: When true, also include requests the authenticated user has already approved that are still pending overall. Defaults to false (only requests the user has not yet acted on).
         :type include_user_approved: bool
@@ -841,7 +841,7 @@ class ApprovalsApi:
         :type quorum_status_mode: str
         :param page_size: Number of results per page. Maximum 30. Defaults to 20.
         :type page_size: int
-        :param page_cursor: Cursor returned from the previous response (the `next` field) to fetch the next page.
+        :param page_cursor: Cursor from a previous response. Pass the `next` value to fetch the next page, or the `prev` value to fetch the previous page. Omit it for the first page.
         :type page_cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

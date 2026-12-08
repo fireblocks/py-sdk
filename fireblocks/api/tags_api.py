@@ -581,7 +581,7 @@ class TagsApi:
     @validate_call
     def get_tags(
         self,
-        page_cursor: Annotated[Optional[StrictStr], Field(description="Page cursor to get the next page.")] = None,
+        page_cursor: Annotated[Optional[StrictStr], Field(description="Page cursor to get the next page. Pass the `next` value of a page to get the page after it, or the `prev` value of a page to get the page before it, in the same order. A cursor only works with the same filters that returned it.")] = None,
         page_size: Annotated[Optional[Union[Annotated[float, Field(le=100, strict=True, ge=1)], Annotated[int, Field(le=100, strict=True, ge=1)]]], Field(description="Maximum number of items in the page")] = None,
         label: Annotated[Optional[StrictStr], Field(description="Label prefix to filter by.")] = None,
         tag_ids: Annotated[Optional[Annotated[List[StrictStr], Field(max_length=100)]], Field(description="List of tag IDs to filter by.")] = None,
@@ -606,7 +606,7 @@ class TagsApi:
 
         Retrieve a paged list of all tags according to filters.
 
-        :param page_cursor: Page cursor to get the next page.
+        :param page_cursor: Page cursor to get the next page. Pass the `next` value of a page to get the page after it, or the `prev` value of a page to get the page before it, in the same order. A cursor only works with the same filters that returned it.
         :type page_cursor: str
         :param page_size: Maximum number of items in the page
         :type page_size: float

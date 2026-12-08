@@ -33,8 +33,9 @@ class TokenLinkDto(BaseModel):
     type: Optional[StrictStr] = Field(default=None, description="The type of token")
     ref_id: Optional[StrictStr] = Field(default=None, description="The Fireblocks' reference id", alias="refId")
     display_name: Optional[StrictStr] = Field(default=None, description="The token display name. If was not provided, would be taken from the contract template", alias="displayName")
+    base_asset_id: Optional[StrictStr] = Field(default=None, description="The base asset ID of the blockchain the token is on. Omitted for some older links whose base asset ID was never stored.", alias="baseAssetId")
     token_metadata: Optional[TokenLinkDtoTokenMetadata] = Field(default=None, alias="tokenMetadata")
-    __properties: ClassVar[List[str]] = ["id", "status", "type", "refId", "displayName", "tokenMetadata"]
+    __properties: ClassVar[List[str]] = ["id", "status", "type", "refId", "displayName", "baseAssetId", "tokenMetadata"]
 
     @field_validator('status')
     def status_validate_enum(cls, value):
@@ -112,6 +113,7 @@ class TokenLinkDto(BaseModel):
             "type": obj.get("type"),
             "refId": obj.get("refId"),
             "displayName": obj.get("displayName"),
+            "baseAssetId": obj.get("baseAssetId"),
             "tokenMetadata": TokenLinkDtoTokenMetadata.from_dict(obj["tokenMetadata"]) if obj.get("tokenMetadata") is not None else None
         })
         return _obj

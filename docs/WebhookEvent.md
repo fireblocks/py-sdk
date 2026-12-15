@@ -13,6 +13,8 @@
 
 * `TRANSACTION_DOT_ALERT_DOT_STUCK` (value: `'transaction.alert.stuck'`)
 
+* `TRANSACTION_DOT_DELETED` (value: `'transaction.deleted'`)
+
 * `EXTERNAL_WALLET_DOT_ASSET_DOT_ADDED` (value: `'external_wallet.asset.added'`)
 
 * `EXTERNAL_WALLET_DOT_ASSET_DOT_REMOVED` (value: `'external_wallet.asset.removed'`)
@@ -116,6 +118,8 @@
 * `ORDER_DOT_UPDATED` (value: `'order.updated'`)
 
 * `AUTOMATION_EXECUTION_DOT_UPDATE` (value: `'automation_execution.update'`)
+
+* `LEDGER_DOT_CANTON_DOT_DEVELOPMENT_FUND_COUPON_RECEIVED` (value: `'ledger.canton.development_fund_coupon_received'`)
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

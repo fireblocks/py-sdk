@@ -59,7 +59,8 @@ class TestListBlockchainsResponse(unittest.TestCase):
                                 base = 'https://example.com', 
                                 address = 'https://example.com/address/{address}', 
                                 tx = 'https://example.com/tx/{tx}', 
-                                token = 'https://example.com/nft/{contract}/{tokenId}', ), ), )
+                                token = 'https://example.com/nft/{contract}/{tokenId}', ), ), 
+                        sla_level = 'STANDARD', )
                     ],
                 next = 'eJ0eXAiOiJKV1QiLCJhbGcOiJIUzI1NiJ9'
             )
@@ -88,7 +89,8 @@ class TestListBlockchainsResponse(unittest.TestCase):
                                 base = 'https://example.com', 
                                 address = 'https://example.com/address/{address}', 
                                 tx = 'https://example.com/tx/{tx}', 
-                                token = 'https://example.com/nft/{contract}/{tokenId}', ), ), )
+                                token = 'https://example.com/nft/{contract}/{tokenId}', ), ), 
+                        sla_level = 'STANDARD', )
                     ],
                 next = 'eJ0eXAiOiJKV1QiLCJhbGcOiJIUzI1NiJ9',
         )

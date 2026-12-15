@@ -11,6 +11,7 @@
 """  # noqa: E501
 
 
+import pytest
 from fireblocks.client_configuration import ClientConfiguration
 from fireblocks.base_path import BasePath
 from fireblocks.additional_options import AdditionalOptions
@@ -52,3 +53,17 @@ def test_additional_options_default_value():
     config = ClientConfiguration()
     assert config.additional_options.user_agent is None
     assert config.additional_options.is_anonymous_platform is False
+
+def test_api_auth_jwt_signer_real_value():
+    signer = lambda message: b"signature"
+    config = ClientConfiguration(api_auth_jwt_signer=signer)
+    assert config.api_auth_jwt_signer is signer
+
+def test_api_auth_jwt_signer_default_value():
+    config = ClientConfiguration()
+    assert config.api_auth_jwt_signer is None
+
+def test_api_auth_jwt_signer_rejects_non_callable():
+    not_callable = "not callable"
+    with pytest.raises(ValueError):
+        ClientConfiguration(api_auth_jwt_signer=not_callable)

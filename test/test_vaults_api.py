@@ -152,6 +152,13 @@ class TestVaultsApi(unittest.TestCase):
         """
         pass
 
+    def test_get_omnibus_balances(self) -> None:
+        """Test case for get_omnibus_balances
+
+        List omnibus deposit address balances
+        """
+        pass
+
     def test_get_paged_vault_accounts(self) -> None:
         """Test case for get_paged_vault_accounts
 
@@ -292,10 +299,24 @@ class TestVaultsApi(unittest.TestCase):
         """
         pass
 
+    def test_trigger_omnibus_sweep(self) -> None:
+        """Test case for trigger_omnibus_sweep
+
+        Sweep omnibus deposit addresses
+        """
+        pass
+
     def test_unhide_vault_account(self) -> None:
         """Test case for unhide_vault_account
 
         Unhide a vault account in the console
+        """
+        pass
+
+    def test_update_omnibus_address_description(self) -> None:
+        """Test case for update_omnibus_address_description
+
+        Update an omnibus deposit address description
         """
         pass
 

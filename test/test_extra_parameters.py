@@ -41,7 +41,7 @@ class TestExtraParameters(unittest.TestCase):
                 contract_call_data = '',
                 program_call_data = '',
                 soroban_call_data = fireblocks.models.soroban_call_data.SorobanCallData(
-                    envelope_xdr = '[B@2a65ecda', ),
+                    envelope_xdr = '[B@54cfffee', ),
                 inputs_selection = { },
                 allow_base_asset_address = True,
                 pii_data = { }

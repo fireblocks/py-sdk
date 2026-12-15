@@ -38,8 +38,10 @@ from fireblocks.models.create_vault_asset_response import CreateVaultAssetRespon
 from fireblocks.models.get_automation_settings_response import GetAutomationSettingsResponse
 from fireblocks.models.get_max_bip_index_used_response import GetMaxBipIndexUsedResponse
 from fireblocks.models.get_max_spendable_amount_response import GetMaxSpendableAmountResponse
+from fireblocks.models.get_omnibus_balances_response import GetOmnibusBalancesResponse
 from fireblocks.models.job_created import JobCreated
 from fireblocks.models.list_omnibus_addresses_response import ListOmnibusAddressesResponse
+from fireblocks.models.omnibus_address import OmnibusAddress
 from fireblocks.models.paginated_address_response import PaginatedAddressResponse
 from fireblocks.models.paginated_asset_wallet_response import PaginatedAssetWalletResponse
 from fireblocks.models.public_key_information import PublicKeyInformation
@@ -49,8 +51,11 @@ from fireblocks.models.save_automation_settings_response import SaveAutomationSe
 from fireblocks.models.set_auto_fuel_request import SetAutoFuelRequest
 from fireblocks.models.set_customer_ref_id_for_address_request import SetCustomerRefIdForAddressRequest
 from fireblocks.models.set_customer_ref_id_request import SetCustomerRefIdRequest
+from fireblocks.models.trigger_omnibus_sweep_request import TriggerOmnibusSweepRequest
+from fireblocks.models.trigger_omnibus_sweep_response import TriggerOmnibusSweepResponse
 from fireblocks.models.unspent_inputs_response import UnspentInputsResponse
 from fireblocks.models.update_automation_settings_request import UpdateAutomationSettingsRequest
+from fireblocks.models.update_omnibus_address_description_request import UpdateOmnibusAddressDescriptionRequest
 from fireblocks.models.update_vault_account_asset_address_request import UpdateVaultAccountAssetAddressRequest
 from fireblocks.models.update_vault_account_request import UpdateVaultAccountRequest
 from fireblocks.models.usdc_gateway_wallet_info_response import UsdcGatewayWalletInfoResponse
@@ -2854,6 +2859,189 @@ class VaultsApi:
         return self.api_client.param_serialize(
             method='GET',
             resource_path='/vault/accounts/{vaultAccountId}/omnibus/{protocol}/{assetId}/addresses',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def get_omnibus_balances(
+        self,
+        vault_account_id: Annotated[StrictStr, Field(description="The ID of the omnibus vault account")],
+        asset_id: Annotated[StrictStr, Field(description="The ID of the asset")],
+        search: Annotated[Optional[Annotated[str, Field(strict=True, max_length=255)]], Field(description="Return only addresses that start with this value (case-insensitive). Surrounding whitespace is ignored. Without `sortBy` and `excludeZeroBalances`, pages line up with the deposit addresses list: the same `search`, `pageSize` and `pageCursor` return the balances of the addresses on that list's page.")] = None,
+        exclude_zero_balances: Annotated[Optional[StrictBool], Field(description="Omit addresses whose available balance is 0. Pages are still filled up to `pageSize`; a page comes back short only on the last page or when a request reaches its scan limit, in which case `next` resumes the scan.")] = None,
+        sort_by: Annotated[Optional[StrictStr], Field(description="Sort descending only: `LAST_DEPOSIT_AT` puts the newest deposit first, `AVAILABLE_BALANCE` the highest available balance first. Every other address follows by index, highest first. With `excludeZeroBalances`, only addresses with an available balance are listed; without it, `LAST_DEPOSIT_AT` lists every address with a recorded deposit first, whatever its balance. When omitted, `excludeZeroBalances` orders by newest deposit first. A `pageCursor` is valid only with the same `sortBy` and `excludeZeroBalances` it was returned for.")] = None,
+        page_cursor: Annotated[Optional[StrictStr], Field(description="The cursor returned in `next` of the previous page. Omit for the first page.")] = None,
+        page_size: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]], Field(description="The number of addresses per page.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> Future[ApiResponse[GetOmnibusBalancesResponse]]:
+        """List omnibus deposit address balances
+
+        Returns a page of the per-address balances of the asset in the EVM omnibus account of the given vault account. Without `sortBy` and `excludeZeroBalances`, addresses are ordered by index, highest first. Every address in the page is returned, including zero balances, unless `excludeZeroBalances` is set. **Note:** This endpoint is currently in early availability and might be subject to changes. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
+
+        :param vault_account_id: The ID of the omnibus vault account (required)
+        :type vault_account_id: str
+        :param asset_id: The ID of the asset (required)
+        :type asset_id: str
+        :param search: Return only addresses that start with this value (case-insensitive). Surrounding whitespace is ignored. Without `sortBy` and `excludeZeroBalances`, pages line up with the deposit addresses list: the same `search`, `pageSize` and `pageCursor` return the balances of the addresses on that list's page.
+        :type search: str
+        :param exclude_zero_balances: Omit addresses whose available balance is 0. Pages are still filled up to `pageSize`; a page comes back short only on the last page or when a request reaches its scan limit, in which case `next` resumes the scan.
+        :type exclude_zero_balances: bool
+        :param sort_by: Sort descending only: `LAST_DEPOSIT_AT` puts the newest deposit first, `AVAILABLE_BALANCE` the highest available balance first. Every other address follows by index, highest first. With `excludeZeroBalances`, only addresses with an available balance are listed; without it, `LAST_DEPOSIT_AT` lists every address with a recorded deposit first, whatever its balance. When omitted, `excludeZeroBalances` orders by newest deposit first. A `pageCursor` is valid only with the same `sortBy` and `excludeZeroBalances` it was returned for.
+        :type sort_by: str
+        :param page_cursor: The cursor returned in `next` of the previous page. Omit for the first page.
+        :type page_cursor: str
+        :param page_size: The number of addresses per page.
+        :type page_size: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        validate_not_empty_string(function_name="get_omnibus_balances", param_name="vault_account_id", param_value=vault_account_id)
+        validate_not_empty_string(function_name="get_omnibus_balances", param_name="asset_id", param_value=asset_id)
+
+        _param = self._get_omnibus_balances_serialize(
+            vault_account_id=vault_account_id,
+            asset_id=asset_id,
+            search=search,
+            exclude_zero_balances=exclude_zero_balances,
+            sort_by=sort_by,
+            page_cursor=page_cursor,
+            page_size=page_size,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "GetOmnibusBalancesResponse",
+            'default': "ErrorSchema",
+        }
+
+        return self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout,
+            _response_types_map=_response_types_map,
+            _operation_id="get_omnibus_balances",
+        )
+
+    def _get_omnibus_balances_serialize(
+        self,
+        vault_account_id,
+        asset_id,
+        search,
+        exclude_zero_balances,
+        sort_by,
+        page_cursor,
+        page_size,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if vault_account_id is not None:
+            _path_params['vaultAccountId'] = vault_account_id
+        if asset_id is not None:
+            _path_params['assetId'] = asset_id
+        # process the query parameters
+        if search is not None:
+            
+            _query_params.append(('search', search))
+            
+        if exclude_zero_balances is not None:
+            
+            _query_params.append(('excludeZeroBalances', exclude_zero_balances))
+            
+        if sort_by is not None:
+            
+            _query_params.append(('sortBy', sort_by))
+            
+        if page_cursor is not None:
+            
+            _query_params.append(('pageCursor', page_cursor))
+            
+        if page_size is not None:
+            
+            _query_params.append(('pageSize', page_size))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/vault/accounts/{vaultAccountId}/omnibus/EVM/{assetId}/balances',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -5866,6 +6054,171 @@ class VaultsApi:
 
 
     @validate_call
+    def trigger_omnibus_sweep(
+        self,
+        vault_account_id: Annotated[StrictStr, Field(description="The ID of the omnibus vault account")],
+        asset_id: Annotated[StrictStr, Field(description="The ID of the asset")],
+        trigger_omnibus_sweep_request: TriggerOmnibusSweepRequest,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> Future[ApiResponse[TriggerOmnibusSweepResponse]]:
+        """Sweep omnibus deposit addresses
+
+        Sweeps the balances of the deposit addresses of the omnibus account of the given vault account and asset into the main vault account. Send an empty object to sweep the available balance of every deposit address, or `addressesAmounts` to sweep specific amounts from specific addresses. The sweep is accepted asynchronously: the response carries the ID of the sweep transaction, and on-chain confirmation follows. Only EVM omnibus accounts can be swept. **Note:** This endpoint is currently in early availability and might be subject to changes. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+
+        :param vault_account_id: The ID of the omnibus vault account (required)
+        :type vault_account_id: str
+        :param asset_id: The ID of the asset (required)
+        :type asset_id: str
+        :param trigger_omnibus_sweep_request: (required)
+        :type trigger_omnibus_sweep_request: TriggerOmnibusSweepRequest
+        :param idempotency_key: A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
+        :type idempotency_key: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        validate_not_empty_string(function_name="trigger_omnibus_sweep", param_name="vault_account_id", param_value=vault_account_id)
+        validate_not_empty_string(function_name="trigger_omnibus_sweep", param_name="asset_id", param_value=asset_id)
+
+        _param = self._trigger_omnibus_sweep_serialize(
+            vault_account_id=vault_account_id,
+            asset_id=asset_id,
+            trigger_omnibus_sweep_request=trigger_omnibus_sweep_request,
+            idempotency_key=idempotency_key,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '202': "TriggerOmnibusSweepResponse",
+            'default': "ErrorSchema",
+        }
+
+        return self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout,
+            _response_types_map=_response_types_map,
+            _operation_id="trigger_omnibus_sweep",
+        )
+
+    def _trigger_omnibus_sweep_serialize(
+        self,
+        vault_account_id,
+        asset_id,
+        trigger_omnibus_sweep_request,
+        idempotency_key,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if vault_account_id is not None:
+            _path_params['vaultAccountId'] = vault_account_id
+        if asset_id is not None:
+            _path_params['assetId'] = asset_id
+        # process the query parameters
+        # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
+        # process the form parameters
+        # process the body parameter
+        if trigger_omnibus_sweep_request is not None:
+            _body_params = trigger_omnibus_sweep_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/vault/accounts/{vaultAccountId}/omnibus/EVM/{assetId}/sweep',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     def unhide_vault_account(
         self,
         vault_account_id: Annotated[StrictStr, Field(description="The vault account to unhide")],
@@ -5987,6 +6340,179 @@ class VaultsApi:
         return self.api_client.param_serialize(
             method='POST',
             resource_path='/vault/accounts/{vaultAccountId}/unhide',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def update_omnibus_address_description(
+        self,
+        vault_account_id: Annotated[StrictStr, Field(description="The ID of the omnibus vault account")],
+        protocol: Annotated[StrictStr, Field(description="The omnibus protocol")],
+        asset_id: Annotated[StrictStr, Field(description="The ID of the asset")],
+        address_index: Annotated[int, Field(strict=True, ge=1, description="The index of the deposit address within the omnibus account")],
+        update_omnibus_address_description_request: UpdateOmnibusAddressDescriptionRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> Future[ApiResponse[OmnibusAddress]]:
+        """Update an omnibus deposit address description
+
+        Sets or clears the description of one deposit address of the omnibus account of the given vault account, protocol and asset. Returns the updated address. For EVM, the description also appears in transaction history. **Note:** This endpoint is currently in early availability and might be subject to changes. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+
+        :param vault_account_id: The ID of the omnibus vault account (required)
+        :type vault_account_id: str
+        :param protocol: The omnibus protocol (required)
+        :type protocol: str
+        :param asset_id: The ID of the asset (required)
+        :type asset_id: str
+        :param address_index: The index of the deposit address within the omnibus account (required)
+        :type address_index: int
+        :param update_omnibus_address_description_request: (required)
+        :type update_omnibus_address_description_request: UpdateOmnibusAddressDescriptionRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        validate_not_empty_string(function_name="update_omnibus_address_description", param_name="vault_account_id", param_value=vault_account_id)
+        validate_not_empty_string(function_name="update_omnibus_address_description", param_name="protocol", param_value=protocol)
+        validate_not_empty_string(function_name="update_omnibus_address_description", param_name="asset_id", param_value=asset_id)
+
+        _param = self._update_omnibus_address_description_serialize(
+            vault_account_id=vault_account_id,
+            protocol=protocol,
+            asset_id=asset_id,
+            address_index=address_index,
+            update_omnibus_address_description_request=update_omnibus_address_description_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "OmnibusAddress",
+            'default': "ErrorSchema",
+        }
+
+        return self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout,
+            _response_types_map=_response_types_map,
+            _operation_id="update_omnibus_address_description",
+        )
+
+    def _update_omnibus_address_description_serialize(
+        self,
+        vault_account_id,
+        protocol,
+        asset_id,
+        address_index,
+        update_omnibus_address_description_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if vault_account_id is not None:
+            _path_params['vaultAccountId'] = vault_account_id
+        if protocol is not None:
+            _path_params['protocol'] = protocol
+        if asset_id is not None:
+            _path_params['assetId'] = asset_id
+        if address_index is not None:
+            _path_params['addressIndex'] = address_index
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if update_omnibus_address_description_request is not None:
+            _body_params = update_omnibus_address_description_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+        ]
+
+        return self.api_client.param_serialize(
+            method='PATCH',
+            resource_path='/vault/accounts/{vaultAccountId}/omnibus/{protocol}/{assetId}/addresses/{addressIndex}',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

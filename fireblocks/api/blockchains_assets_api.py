@@ -18,7 +18,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import Field, StrictBool, StrictStr
+from pydantic import Field, StrictBool, StrictStr, field_validator
 from typing import List, Optional, Union
 from typing_extensions import Annotated
 from fireblocks.models.asset import Asset
@@ -656,6 +656,7 @@ class BlockchainsAssetsApi:
         deprecated: Annotated[Optional[StrictBool], Field(description="Is blockchain deprecated")] = None,
         test: Annotated[Optional[StrictBool], Field(description="Is test blockchain")] = None,
         ids: Annotated[Optional[List[StrictStr]], Field(description="A list of blockchain IDs (max 100)")] = None,
+        sla_level: Annotated[Optional[StrictStr], Field(description="Only blockchains with this SLA level. Applied only for workspaces with the Blockchain SLA feature enabled; otherwise ignored. ")] = None,
         page_cursor: Annotated[Optional[StrictStr], Field(description="Page cursor to fetch")] = None,
         page_size: Annotated[Optional[Union[Annotated[float, Field(le=500, strict=True, ge=1)], Annotated[int, Field(le=500, strict=True, ge=1)]]], Field(description="Items per page (max 500)")] = None,
         _request_timeout: Union[
@@ -683,6 +684,8 @@ class BlockchainsAssetsApi:
         :type test: bool
         :param ids: A list of blockchain IDs (max 100)
         :type ids: List[str]
+        :param sla_level: Only blockchains with this SLA level. Applied only for workspaces with the Blockchain SLA feature enabled; otherwise ignored. 
+        :type sla_level: str
         :param page_cursor: Page cursor to fetch
         :type page_cursor: str
         :param page_size: Items per page (max 500)
@@ -715,6 +718,7 @@ class BlockchainsAssetsApi:
             deprecated=deprecated,
             test=test,
             ids=ids,
+            sla_level=sla_level,
             page_cursor=page_cursor,
             page_size=page_size,
             _request_auth=_request_auth,
@@ -742,6 +746,7 @@ class BlockchainsAssetsApi:
         deprecated,
         test,
         ids,
+        sla_level,
         page_cursor,
         page_size,
         _request_auth,
@@ -782,6 +787,10 @@ class BlockchainsAssetsApi:
         if ids is not None:
             
             _query_params.append(('ids', ids))
+            
+        if sla_level is not None:
+            
+            _query_params.append(('slaLevel', sla_level))
             
         if page_cursor is not None:
             

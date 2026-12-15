@@ -39,12 +39,12 @@ class TestListOmnibusAddressesResponse(unittest.TestCase):
         if include_optional:
             return ListOmnibusAddressesResponse(
                 total = 250,
-                data = [{"index":1,"address":"0x2f1a9b6e3c4d5e6f708192a3b4c5d6e7f8091a2b","description":"customer-1234","createdAt":"1759838400000"}],
+                data = [{"index":1,"address":"0x2f1a9b6e3c4d5e6f708192a3b4c5d6e7f8091a2b","description":"customer-1234","createdAt":1759838400000}],
                 next = 'MTAw'
             )
         else:
             return ListOmnibusAddressesResponse(
-                data = [{"index":1,"address":"0x2f1a9b6e3c4d5e6f708192a3b4c5d6e7f8091a2b","description":"customer-1234","createdAt":"1759838400000"}],
+                data = [{"index":1,"address":"0x2f1a9b6e3c4d5e6f708192a3b4c5d6e7f8091a2b","description":"customer-1234","createdAt":1759838400000}],
         )
         """
 

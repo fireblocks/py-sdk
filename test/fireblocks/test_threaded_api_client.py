@@ -11,6 +11,7 @@
 """  # noqa: E501
 
 
+import threading
 import pytest
 from unittest.mock import MagicMock, ANY
 from concurrent.futures import Future
@@ -82,6 +83,44 @@ def test_fail_to_construct_api_client_with_empty_secret_key(setup_mocks):
         ThreadedApiClient(ClientConfiguration(api_key="my_api_key", secret_key="", base_path="my_base_path"))
     assert exec_info.type == ValueError
     assert str(exec_info.value) == 'secretKey is required either in the configuration or as environment variable FIREBLOCKS_SECRET_KEY'
+
+def empty_signer(message):
+    return b""
+
+
+def test_fail_to_construct_api_client_with_both_secret_key_and_api_auth_jwt_signer(setup_mocks):
+    with pytest.raises(ValueError) as exec_info:
+        ThreadedApiClient(ClientConfiguration(api_key="my_api_key", secret_key="my_secret_key", api_auth_jwt_signer=empty_signer, base_path="my_base_path"))
+    assert str(exec_info.value) == 'Use secret_key or api_auth_jwt_signer, not both'
+
+def test_fail_to_construct_api_client_with_non_callable_api_auth_jwt_signer(setup_mocks):
+    not_callable = "nope"
+    configuration = ClientConfiguration.model_construct(api_key="my_api_key", api_auth_jwt_signer=not_callable, base_path="my_base_path")
+    with pytest.raises(ValueError) as exec_info:
+        ThreadedApiClient(configuration)
+    assert str(exec_info.value) == 'api_auth_jwt_signer must be callable'
+
+def test_fail_to_construct_api_client_with_async_api_auth_jwt_signer(setup_mocks):
+    async def async_signer(message):
+        return b""
+    configuration = ClientConfiguration.model_construct(api_key="my_api_key", api_auth_jwt_signer=async_signer, base_path="my_base_path")
+    with pytest.raises(ValueError) as exec_info:
+        ThreadedApiClient(configuration)
+    assert str(exec_info.value) == 'api_auth_jwt_signer must be a synchronous function returning bytes, not async def'
+
+def test_construct_api_client_with_api_auth_jwt_signer_does_not_call_it_or_read_secret_key_env(setup_mocks, monkeypatch):
+    monkeypatch.setenv("FIREBLOCKS_SECRET_KEY", "env_secret")
+    signer = MagicMock()
+    ThreadedApiClient(ClientConfiguration(api_key="my_api_key", api_auth_jwt_signer=signer, base_path="my_base_path"))
+    signer.assert_not_called()
+    from fireblocks.threaded_api_client import BearerTokenProvider as PatchedProvider
+    PatchedProvider.assert_called_once_with("my_api_key", None, signer)
+
+def test_construct_api_client_uses_secret_key_env_without_api_auth_jwt_signer(setup_mocks, monkeypatch):
+    monkeypatch.setenv("FIREBLOCKS_SECRET_KEY", "env_secret")
+    ThreadedApiClient(ClientConfiguration(api_key="my_api_key", base_path="my_base_path"))
+    from fireblocks.threaded_api_client import BearerTokenProvider as PatchedProvider
+    PatchedProvider.assert_called_once_with("my_api_key", "env_secret", None)
 
 def test_fail_to_construct_api_client_without_base_path(setup_mocks):
     with pytest.raises(ValueError) as exec_info:
@@ -210,3 +249,39 @@ def test_api_response_returns_list_of_unknown_models_when_deserialize_failed(set
     assert isinstance(response, ApiResponse)
     assert isinstance(response.data, list)
     assert all(isinstance(item, UnknownBaseModel) for item in response.data)
+
+signer_configuration = ClientConfiguration(api_key="my_api_key", api_auth_jwt_signer=empty_signer, base_path="my_base_path")
+
+def _minting_threads(mock_bearer_token_provider):
+    minting_threads = []
+    mock_bearer_token_provider.get_token.side_effect = lambda *args: minting_threads.append(threading.get_ident()) or 'mocked_token'
+    return minting_threads
+
+def test_signer_token_is_minted_on_worker_thread(setup_mocks, mock_rest_client, mock_bearer_token_provider):
+    minting_threads = _minting_threads(mock_bearer_token_provider)
+    mock_rest_client.request.return_value = RESTResponse(MockSuccess200Response())
+    api_client_instance = ThreadedApiClient(signer_configuration)
+
+    api_client_instance.call_api("GET", "https://api_endpoint.example.com/data").result()
+
+    assert len(minting_threads) == 1
+    assert minting_threads[0] != threading.get_ident()
+
+def test_secret_key_token_is_still_minted_on_caller_thread(setup_mocks, mock_rest_client, mock_bearer_token_provider):
+    minting_threads = _minting_threads(mock_bearer_token_provider)
+    mock_rest_client.request.return_value = RESTResponse(MockSuccess200Response())
+    api_client_instance = ThreadedApiClient(full_configuration)
+
+    api_client_instance.call_api("GET", "https://api_endpoint.example.com/data").result()
+
+    assert minting_threads == [threading.get_ident()]
+
+def test_failing_signer_surfaces_on_future_and_sends_no_request(setup_mocks, mock_rest_client, mock_bearer_token_provider):
+    mock_bearer_token_provider.get_token.side_effect = RuntimeError("kms down")
+    api_client_instance = ThreadedApiClient(signer_configuration)
+
+    future = api_client_instance.call_api("GET", "https://api_endpoint.example.com/data")
+
+    with pytest.raises(RuntimeError, match="kms down"):
+        future.result()
+    mock_rest_client.request.assert_not_called()

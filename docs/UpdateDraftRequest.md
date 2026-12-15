@@ -7,7 +7,7 @@ Request schema for updating draft with policy types and rules
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **policy_types** | [**List[PolicyType]**](PolicyType.md) |  | 
-**rules** | [**List[PolicyRule]**](PolicyRule.md) | Array of policy rules | 
+**rules** | [**List[PolicyRule]**](PolicyRule.md) | Array of policy rules. Each rule can include amount or amountOverTime, but not both. Neither field is required. | 
 
 ## Example
 

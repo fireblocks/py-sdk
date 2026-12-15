@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **index** | **int** | The index of the deposit address within the omnibus account | 
 **address** | **str** | The deposit address | 
 **description** | **str** | The caller-supplied label of the address. Absent when no label was set. | [optional] 
-**created_at** | **str** | The time the address was created, in epoch milliseconds | 
+**created_at** | **int** | The time the address was created, in epoch milliseconds | 
 
 ## Example
 

@@ -12,6 +12,7 @@ Do not edit the class manually.
 
 import os
 import atexit
+import inspect
 from concurrent.futures import ThreadPoolExecutor, Future
 from typing import Tuple, Optional, List, Dict, Union, Any
 from urllib.parse import urlparse
@@ -37,10 +38,26 @@ class ThreadedApiClient(ApiClient):
             raise ValueError(
                 "apiKey is required either in the configuration or as environment variable FIREBLOCKS_API_KEY"
             )
-        secret_key = client_configuration.secret_key or os.environ.get(
-            "FIREBLOCKS_SECRET_KEY"
+        api_auth_jwt_signer = client_configuration.api_auth_jwt_signer
+        self._api_auth_jwt_signer = api_auth_jwt_signer
+        if api_auth_jwt_signer is not None and not callable(api_auth_jwt_signer):
+            raise ValueError("api_auth_jwt_signer must be callable")
+        if inspect.iscoroutinefunction(api_auth_jwt_signer):
+            raise ValueError(
+                "api_auth_jwt_signer must be a synchronous function returning bytes, not async def"
+            )
+        if api_auth_jwt_signer is not None and client_configuration.secret_key:
+            raise ValueError("Use secret_key or api_auth_jwt_signer, not both")
+        # With an external signer the PEM key is never read, not even from the environment.
+        secret_key = (
+            None
+            if api_auth_jwt_signer is not None
+            else (
+                client_configuration.secret_key
+                or os.environ.get("FIREBLOCKS_SECRET_KEY")
+            )
         )
-        if not secret_key:
+        if not secret_key and api_auth_jwt_signer is None:
             raise ValueError(
                 "secretKey is required either in the configuration or as environment variable FIREBLOCKS_SECRET_KEY"
             )
@@ -58,7 +75,9 @@ class ThreadedApiClient(ApiClient):
         )
         super().__init__(configuration=api_configuration)
 
-        self.token_provider = BearerTokenProvider(self._api_key, secret_key)
+        self.token_provider = BearerTokenProvider(
+            self._api_key, secret_key, api_auth_jwt_signer
+        )
 
         self.user_agent = UserAgentUtil.get_user_agent(
             client_configuration.additional_options.is_anonymous_platform,
@@ -102,19 +121,29 @@ class ThreadedApiClient(ApiClient):
         if parsed_url.query:
             path += f"?{parsed_url.query}"
 
-        self._update_headers(header_params, method, path, body)
+        def send():
+            return ApiClient.call_api(
+                self,
+                method,
+                url,
+                header_params,
+                body,
+                post_params,
+                _request_timeout,
+                _response_types_map,
+                _operation_id,
+            )
 
-        return self.pool.submit(
-            super().call_api,
-            method,
-            url,
-            header_params,
-            body,
-            post_params,
-            _request_timeout,
-            _response_types_map,
-            _operation_id,
-        )
+        if self._api_auth_jwt_signer is None:
+            self._update_headers(header_params, method, path, body)
+            return self.pool.submit(send)
+
+        # An external signer may block on a network call, so mint its token on the worker thread.
+        def sign_and_send():
+            self._update_headers(header_params, method, path, body)
+            return send()
+
+        return self.pool.submit(sign_and_send)
 
     def _update_headers(self, header_params, method, path, body):
         token = self.token_provider.get_token(method, path, body)

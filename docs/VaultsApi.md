@@ -22,6 +22,7 @@ Method | HTTP request | Description
 [**get_max_bip_index_used**](VaultsApi.md#get_max_bip_index_used) | **GET** /vault/accounts/{vaultAccountId}/{assetId}/max_bip44_index_used | Get maximum BIP44 index used
 [**get_max_spendable_amount**](VaultsApi.md#get_max_spendable_amount) | **GET** /vault/accounts/{vaultAccountId}/{assetId}/max_spendable_amount | Get max spendable amount in a transaction
 [**get_omnibus_addresses**](VaultsApi.md#get_omnibus_addresses) | **GET** /vault/accounts/{vaultAccountId}/omnibus/{protocol}/{assetId}/addresses | List omnibus deposit addresses
+[**get_omnibus_balances**](VaultsApi.md#get_omnibus_balances) | **GET** /vault/accounts/{vaultAccountId}/omnibus/EVM/{assetId}/balances | List omnibus deposit address balances
 [**get_paged_vault_accounts**](VaultsApi.md#get_paged_vault_accounts) | **GET** /vault/accounts_paged | Get vault accounts (Paginated)
 [**get_public_key_info**](VaultsApi.md#get_public_key_info) | **GET** /vault/public_key_info | Get the public key for a derivation path
 [**get_public_key_info_for_address**](VaultsApi.md#get_public_key_info_for_address) | **GET** /vault/accounts/{vaultAccountId}/{assetId}/{change}/{addressIndex}/public_key_info | Get an asset&#39;s public key
@@ -42,7 +43,9 @@ Method | HTTP request | Description
 [**set_usdc_gateway_deposit_automation_beta**](VaultsApi.md#set_usdc_gateway_deposit_automation_beta) | **POST** /vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation | Set up a USDC Gateway deposit automation for a vault account
 [**set_vault_account_auto_fuel**](VaultsApi.md#set_vault_account_auto_fuel) | **POST** /vault/accounts/{vaultAccountId}/set_auto_fuel | Set auto fueling to on or off
 [**set_vault_account_customer_ref_id**](VaultsApi.md#set_vault_account_customer_ref_id) | **POST** /vault/accounts/{vaultAccountId}/set_customer_ref_id | Set an AML/KYT ID for a vault account
+[**trigger_omnibus_sweep**](VaultsApi.md#trigger_omnibus_sweep) | **POST** /vault/accounts/{vaultAccountId}/omnibus/EVM/{assetId}/sweep | Sweep omnibus deposit addresses
 [**unhide_vault_account**](VaultsApi.md#unhide_vault_account) | **POST** /vault/accounts/{vaultAccountId}/unhide | Unhide a vault account in the console
+[**update_omnibus_address_description**](VaultsApi.md#update_omnibus_address_description) | **PATCH** /vault/accounts/{vaultAccountId}/omnibus/{protocol}/{assetId}/addresses/{addressIndex} | Update an omnibus deposit address description
 [**update_usdc_gateway_deposit_automation_beta**](VaultsApi.md#update_usdc_gateway_deposit_automation_beta) | **PATCH** /vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation/{automationId} | Change a USDC Gateway deposit automation
 [**update_vault_account**](VaultsApi.md#update_vault_account) | **PUT** /vault/accounts/{vaultAccountId} | Rename a vault account
 [**update_vault_account_asset_address**](VaultsApi.md#update_vault_account_asset_address) | **PUT** /vault/accounts/{vaultAccountId}/{assetId}/addresses/{addressId} | Update address description
@@ -1517,6 +1520,94 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | A page of deposit addresses |  * X-Request-ID -  <br>  |
+**0** | Error Response |  * X-Request-ID -  <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_omnibus_balances**
+> GetOmnibusBalancesResponse get_omnibus_balances(vault_account_id, asset_id, search=search, exclude_zero_balances=exclude_zero_balances, sort_by=sort_by, page_cursor=page_cursor, page_size=page_size)
+
+List omnibus deposit address balances
+
+Returns a page of the per-address balances of the asset in the EVM omnibus account of the given vault account. Without `sortBy` and `excludeZeroBalances`, addresses are ordered by index, highest first. Every address in the page is returned, including zero balances, unless `excludeZeroBalances` is set.
+**Note:** This endpoint is currently in early availability and might be subject to changes.
+Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
+
+### Example
+
+
+```python
+from fireblocks.models.get_omnibus_balances_response import GetOmnibusBalancesResponse
+from fireblocks.client import Fireblocks
+from fireblocks.client_configuration import ClientConfiguration
+from fireblocks.exceptions import ApiException
+from fireblocks.base_path import BasePath
+from pprint import pprint
+
+# load the secret key content from a file
+with open('your_secret_key_file_path', 'r') as file:
+    secret_key_value = file.read()
+
+# build the configuration
+configuration = ClientConfiguration(
+        api_key="your_api_key",
+        secret_key=secret_key_value,
+        base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
+)
+
+
+# Enter a context with an instance of the API client
+with Fireblocks(configuration) as fireblocks:
+    vault_account_id = 'vault_account_id_example' # str | The ID of the omnibus vault account
+    asset_id = 'asset_id_example' # str | The ID of the asset
+    search = 'search_example' # str | Return only addresses that start with this value (case-insensitive). Surrounding whitespace is ignored. Without `sortBy` and `excludeZeroBalances`, pages line up with the deposit addresses list: the same `search`, `pageSize` and `pageCursor` return the balances of the addresses on that list's page. (optional)
+    exclude_zero_balances = False # bool | Omit addresses whose available balance is 0. Pages are still filled up to `pageSize`; a page comes back short only on the last page or when a request reaches its scan limit, in which case `next` resumes the scan. (optional) (default to False)
+    sort_by = 'sort_by_example' # str | Sort descending only: `LAST_DEPOSIT_AT` puts the newest deposit first, `AVAILABLE_BALANCE` the highest available balance first. Every other address follows by index, highest first. With `excludeZeroBalances`, only addresses with an available balance are listed; without it, `LAST_DEPOSIT_AT` lists every address with a recorded deposit first, whatever its balance. When omitted, `excludeZeroBalances` orders by newest deposit first. A `pageCursor` is valid only with the same `sortBy` and `excludeZeroBalances` it was returned for. (optional)
+    page_cursor = 'page_cursor_example' # str | The cursor returned in `next` of the previous page. Omit for the first page. (optional)
+    page_size = 100 # int | The number of addresses per page. (optional) (default to 100)
+
+    try:
+        # List omnibus deposit address balances
+        api_response = fireblocks.vaults.get_omnibus_balances(vault_account_id, asset_id, search=search, exclude_zero_balances=exclude_zero_balances, sort_by=sort_by, page_cursor=page_cursor, page_size=page_size).result()
+        print("The response of VaultsApi->get_omnibus_balances:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling VaultsApi->get_omnibus_balances: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **vault_account_id** | **str**| The ID of the omnibus vault account | 
+ **asset_id** | **str**| The ID of the asset | 
+ **search** | **str**| Return only addresses that start with this value (case-insensitive). Surrounding whitespace is ignored. Without &#x60;sortBy&#x60; and &#x60;excludeZeroBalances&#x60;, pages line up with the deposit addresses list: the same &#x60;search&#x60;, &#x60;pageSize&#x60; and &#x60;pageCursor&#x60; return the balances of the addresses on that list&#39;s page. | [optional] 
+ **exclude_zero_balances** | **bool**| Omit addresses whose available balance is 0. Pages are still filled up to &#x60;pageSize&#x60;; a page comes back short only on the last page or when a request reaches its scan limit, in which case &#x60;next&#x60; resumes the scan. | [optional] [default to False]
+ **sort_by** | **str**| Sort descending only: &#x60;LAST_DEPOSIT_AT&#x60; puts the newest deposit first, &#x60;AVAILABLE_BALANCE&#x60; the highest available balance first. Every other address follows by index, highest first. With &#x60;excludeZeroBalances&#x60;, only addresses with an available balance are listed; without it, &#x60;LAST_DEPOSIT_AT&#x60; lists every address with a recorded deposit first, whatever its balance. When omitted, &#x60;excludeZeroBalances&#x60; orders by newest deposit first. A &#x60;pageCursor&#x60; is valid only with the same &#x60;sortBy&#x60; and &#x60;excludeZeroBalances&#x60; it was returned for. | [optional] 
+ **page_cursor** | **str**| The cursor returned in &#x60;next&#x60; of the previous page. Omit for the first page. | [optional] 
+ **page_size** | **int**| The number of addresses per page. | [optional] [default to 100]
+
+### Return type
+
+[**GetOmnibusBalancesResponse**](GetOmnibusBalancesResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | A page of deposit address balances |  * X-Request-ID -  <br>  |
 **0** | Error Response |  * X-Request-ID -  <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -3124,6 +3215,90 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **trigger_omnibus_sweep**
+> TriggerOmnibusSweepResponse trigger_omnibus_sweep(vault_account_id, asset_id, trigger_omnibus_sweep_request, idempotency_key=idempotency_key)
+
+Sweep omnibus deposit addresses
+
+Sweeps the balances of the deposit addresses of the omnibus account of the given vault account and asset into the main vault account. Send an empty object to sweep the available balance of every deposit address, or `addressesAmounts` to sweep specific amounts from specific addresses.
+The sweep is accepted asynchronously: the response carries the ID of the sweep transaction, and on-chain confirmation follows. Only EVM omnibus accounts can be swept.
+**Note:** This endpoint is currently in early availability and might be subject to changes.
+Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+
+### Example
+
+
+```python
+from fireblocks.models.trigger_omnibus_sweep_request import TriggerOmnibusSweepRequest
+from fireblocks.models.trigger_omnibus_sweep_response import TriggerOmnibusSweepResponse
+from fireblocks.client import Fireblocks
+from fireblocks.client_configuration import ClientConfiguration
+from fireblocks.exceptions import ApiException
+from fireblocks.base_path import BasePath
+from pprint import pprint
+
+# load the secret key content from a file
+with open('your_secret_key_file_path', 'r') as file:
+    secret_key_value = file.read()
+
+# build the configuration
+configuration = ClientConfiguration(
+        api_key="your_api_key",
+        secret_key=secret_key_value,
+        base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
+)
+
+
+# Enter a context with an instance of the API client
+with Fireblocks(configuration) as fireblocks:
+    vault_account_id = 'vault_account_id_example' # str | The ID of the omnibus vault account
+    asset_id = 'asset_id_example' # str | The ID of the asset
+    trigger_omnibus_sweep_request = fireblocks.TriggerOmnibusSweepRequest() # TriggerOmnibusSweepRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. (optional)
+
+    try:
+        # Sweep omnibus deposit addresses
+        api_response = fireblocks.vaults.trigger_omnibus_sweep(vault_account_id, asset_id, trigger_omnibus_sweep_request, idempotency_key=idempotency_key).result()
+        print("The response of VaultsApi->trigger_omnibus_sweep:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling VaultsApi->trigger_omnibus_sweep: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **vault_account_id** | **str**| The ID of the omnibus vault account | 
+ **asset_id** | **str**| The ID of the asset | 
+ **trigger_omnibus_sweep_request** | [**TriggerOmnibusSweepRequest**](TriggerOmnibusSweepRequest.md)|  | 
+ **idempotency_key** | **str**| A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. | [optional] 
+
+### Return type
+
+[**TriggerOmnibusSweepResponse**](TriggerOmnibusSweepResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | The sweep was accepted |  * X-Request-ID -  <br>  |
+**0** | Error Response |  * X-Request-ID -  <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **unhide_vault_account**
 > VaultActionStatus unhide_vault_account(vault_account_id, idempotency_key=idempotency_key)
 
@@ -3197,6 +3372,92 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **201** | OK |  * X-Request-ID -  <br>  |
+**0** | Error Response |  * X-Request-ID -  <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **update_omnibus_address_description**
+> OmnibusAddress update_omnibus_address_description(vault_account_id, protocol, asset_id, address_index, update_omnibus_address_description_request)
+
+Update an omnibus deposit address description
+
+Sets or clears the description of one deposit address of the omnibus account of the given vault account, protocol and asset. Returns the updated address.
+For EVM, the description also appears in transaction history.
+**Note:** This endpoint is currently in early availability and might be subject to changes.
+Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+
+### Example
+
+
+```python
+from fireblocks.models.omnibus_address import OmnibusAddress
+from fireblocks.models.update_omnibus_address_description_request import UpdateOmnibusAddressDescriptionRequest
+from fireblocks.client import Fireblocks
+from fireblocks.client_configuration import ClientConfiguration
+from fireblocks.exceptions import ApiException
+from fireblocks.base_path import BasePath
+from pprint import pprint
+
+# load the secret key content from a file
+with open('your_secret_key_file_path', 'r') as file:
+    secret_key_value = file.read()
+
+# build the configuration
+configuration = ClientConfiguration(
+        api_key="your_api_key",
+        secret_key=secret_key_value,
+        base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
+)
+
+
+# Enter a context with an instance of the API client
+with Fireblocks(configuration) as fireblocks:
+    vault_account_id = 'vault_account_id_example' # str | The ID of the omnibus vault account
+    protocol = 'protocol_example' # str | The omnibus protocol
+    asset_id = 'asset_id_example' # str | The ID of the asset
+    address_index = 56 # int | The index of the deposit address within the omnibus account
+    update_omnibus_address_description_request = fireblocks.UpdateOmnibusAddressDescriptionRequest() # UpdateOmnibusAddressDescriptionRequest | 
+
+    try:
+        # Update an omnibus deposit address description
+        api_response = fireblocks.vaults.update_omnibus_address_description(vault_account_id, protocol, asset_id, address_index, update_omnibus_address_description_request).result()
+        print("The response of VaultsApi->update_omnibus_address_description:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling VaultsApi->update_omnibus_address_description: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **vault_account_id** | **str**| The ID of the omnibus vault account | 
+ **protocol** | **str**| The omnibus protocol | 
+ **asset_id** | **str**| The ID of the asset | 
+ **address_index** | **int**| The index of the deposit address within the omnibus account | 
+ **update_omnibus_address_description_request** | [**UpdateOmnibusAddressDescriptionRequest**](UpdateOmnibusAddressDescriptionRequest.md)|  | 
+
+### Return type
+
+[**OmnibusAddress**](OmnibusAddress.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The updated deposit address |  * X-Request-ID -  <br>  |
 **0** | Error Response |  * X-Request-ID -  <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

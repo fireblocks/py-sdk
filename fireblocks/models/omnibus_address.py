@@ -30,7 +30,7 @@ class OmnibusAddress(BaseModel):
     index: StrictInt = Field(description="The index of the deposit address within the omnibus account")
     address: StrictStr = Field(description="The deposit address")
     description: Optional[StrictStr] = Field(default=None, description="The caller-supplied label of the address. Absent when no label was set.")
-    created_at: StrictStr = Field(description="The time the address was created, in epoch milliseconds", alias="createdAt")
+    created_at: StrictInt = Field(description="The time the address was created, in epoch milliseconds", alias="createdAt")
     __properties: ClassVar[List[str]] = ["index", "address", "description", "createdAt"]
 
     model_config = ConfigDict(

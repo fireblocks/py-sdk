@@ -18,8 +18,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing import Any, ClassVar, Dict, List
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
+from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.blockchain_metadata import BlockchainMetadata
 from fireblocks.models.blockchain_onchain import BlockchainOnchain
 from typing import Optional, Set
@@ -35,7 +35,18 @@ class BlockchainResponse(BaseModel):
     native_asset_id: StrictStr = Field(description="Native asset ID of this blockchain", alias="nativeAssetId")
     onchain: BlockchainOnchain
     metadata: BlockchainMetadata
-    __properties: ClassVar[List[str]] = ["id", "legacyId", "displayName", "nativeAssetId", "onchain", "metadata"]
+    sla_level: Optional[StrictStr] = Field(default=None, description="The blockchain's SLA level (Standard SLA / Basic SLA). Returned only for workspaces where the Blockchain SLA feature is enabled; otherwise the field is omitted. Testnet blockchains are always BASIC. See [Blockchain SLA](https://support.fireblocks.io/hc/en-us/articles/15948217169436-Blockchains-SLA).", alias="slaLevel")
+    __properties: ClassVar[List[str]] = ["id", "legacyId", "displayName", "nativeAssetId", "onchain", "metadata", "slaLevel"]
+
+    @field_validator('sla_level')
+    def sla_level_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['BASIC', 'STANDARD']):
+            raise ValueError("must be one of enum values ('BASIC', 'STANDARD')")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -99,7 +110,8 @@ class BlockchainResponse(BaseModel):
             "displayName": obj.get("displayName"),
             "nativeAssetId": obj.get("nativeAssetId"),
             "onchain": BlockchainOnchain.from_dict(obj["onchain"]) if obj.get("onchain") is not None else None,
-            "metadata": BlockchainMetadata.from_dict(obj["metadata"]) if obj.get("metadata") is not None else None
+            "metadata": BlockchainMetadata.from_dict(obj["metadata"]) if obj.get("metadata") is not None else None,
+            "slaLevel": obj.get("slaLevel")
         })
         return _obj
 

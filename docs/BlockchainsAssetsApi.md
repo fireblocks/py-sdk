@@ -346,7 +346,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_blockchains**
-> ListBlockchainsResponse list_blockchains(protocol=protocol, deprecated=deprecated, test=test, ids=ids, page_cursor=page_cursor, page_size=page_size)
+> ListBlockchainsResponse list_blockchains(protocol=protocol, deprecated=deprecated, test=test, ids=ids, sla_level=sla_level, page_cursor=page_cursor, page_size=page_size)
 
 List blockchains
 
@@ -382,12 +382,13 @@ with Fireblocks(configuration) as fireblocks:
     deprecated = false # bool | Is blockchain deprecated (optional)
     test = false # bool | Is test blockchain (optional)
     ids = ['[\"3ed32525-70df-45c8-bae3-e69ab56dc095\",\"3a3b5f06-61e7-44f0-9962-4425b55795ff\",\"MANTRA\"]'] # List[str] | A list of blockchain IDs (max 100) (optional)
+    sla_level = 'STANDARD' # str | Only blockchains with this SLA level. Applied only for workspaces with the Blockchain SLA feature enabled; otherwise ignored.  (optional)
     page_cursor = 'MjAyMy0xMi0xMyAyMDozNjowOC4zMDI=:MTEwMA==' # str | Page cursor to fetch (optional)
     page_size = 500 # float | Items per page (max 500) (optional) (default to 500)
 
     try:
         # List blockchains
-        api_response = fireblocks.blockchains_assets.list_blockchains(protocol=protocol, deprecated=deprecated, test=test, ids=ids, page_cursor=page_cursor, page_size=page_size).result()
+        api_response = fireblocks.blockchains_assets.list_blockchains(protocol=protocol, deprecated=deprecated, test=test, ids=ids, sla_level=sla_level, page_cursor=page_cursor, page_size=page_size).result()
         print("The response of BlockchainsAssetsApi->list_blockchains:\n")
         pprint(api_response)
     except Exception as e:
@@ -405,6 +406,7 @@ Name | Type | Description  | Notes
  **deprecated** | **bool**| Is blockchain deprecated | [optional] 
  **test** | **bool**| Is test blockchain | [optional] 
  **ids** | [**List[str]**](str.md)| A list of blockchain IDs (max 100) | [optional] 
+ **sla_level** | **str**| Only blockchains with this SLA level. Applied only for workspaces with the Blockchain SLA feature enabled; otherwise ignored.  | [optional] 
  **page_cursor** | **str**| Page cursor to fetch | [optional] 
  **page_size** | **float**| Items per page (max 500) | [optional] [default to 500]
 

@@ -38,11 +38,11 @@ class TestCreateOmnibusAddressesResponse(unittest.TestCase):
         model = CreateOmnibusAddressesResponse()
         if include_optional:
             return CreateOmnibusAddressesResponse(
-                data = [{"index":1,"address":"0x2f1a9b6e3c4d5e6f708192a3b4c5d6e7f8091a2b","description":"customer-1234","createdAt":"1759838400000"}]
+                data = [{"index":1,"address":"0x2f1a9b6e3c4d5e6f708192a3b4c5d6e7f8091a2b","description":"customer-1234","createdAt":1759838400000}]
             )
         else:
             return CreateOmnibusAddressesResponse(
-                data = [{"index":1,"address":"0x2f1a9b6e3c4d5e6f708192a3b4c5d6e7f8091a2b","description":"customer-1234","createdAt":"1759838400000"}],
+                data = [{"index":1,"address":"0x2f1a9b6e3c4d5e6f708192a3b4c5d6e7f8091a2b","description":"customer-1234","createdAt":1759838400000}],
         )
         """
 

@@ -11,13 +11,15 @@ Do not edit the class manually.
 """  # noqa: E501
 
 from pydantic import Field, BaseModel
-from typing import Optional, Union
+from typing import Callable, Optional, Union
 from fireblocks.base_path import BasePath
 from fireblocks.additional_options import AdditionalOptions
 
 """This class contains various settings of the Fireblocks API client.
 :param api_key: The API key to use for the client.
 :param secret_key: The secret key to use for the client.
+:param api_auth_jwt_signer: Callable that receives the JWT signing input (bytes) and returns the raw RS256
+    (RSASSA-PKCS1-v1_5 SHA-256) signature bytes, e.g. when the key lives in AWS KMS. Mutually exclusive with secret_key.
 :param base_path: The base path to use for the client.
 :param additional_options: The additional options to use for the client.
 """
@@ -26,6 +28,10 @@ from fireblocks.additional_options import AdditionalOptions
 class ClientConfiguration(BaseModel):
     api_key: Optional[str] = Field(None, description="API key")
     secret_key: Optional[str] = Field(None, description="Secret key")
+    api_auth_jwt_signer: Optional[Callable[[bytes], bytes]] = Field(
+        None,
+        description="Callable returning the raw RS256 signature of the JWT signing input. Mutually exclusive with secret_key",
+    )
     base_path: Optional[Union[BasePath, str]] = Field(
         None, description="The server base url"
     )

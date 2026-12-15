@@ -11,9 +11,14 @@
 """  # noqa: E501
 
 
+import json
+from hashlib import sha256
 import pytest
-from unittest.mock import patch
+from unittest.mock import patch, MagicMock
 import jwt
+from cryptography.hazmat.backends import default_backend
+from cryptography.hazmat.primitives import hashes, serialization
+from cryptography.hazmat.primitives.asymmetric import padding
 from uuid import UUID
 from fireblocks.bearer_token_provider import BearerTokenProvider
 
@@ -94,3 +99,60 @@ def test_get_token_when_get_method_and_query_params(mock_time, mock_uuid, secret
         "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     }
     assert decoded_token == expected_token
+
+
+@pytest.fixture
+def private_key(secret_key):
+    # The dummy test key is RSA-4096.
+    key = serialization.load_pem_private_key(secret_key.encode(), password=None, backend=default_backend())
+    assert key.key_size == 4096
+    return key
+
+def make_signer(private_key):
+    return MagicMock(side_effect=lambda message: private_key.sign(message, padding.PKCS1v15(), hashes.SHA256()))
+
+def test_pem_token_expires_after_55_seconds(secret_key):
+    token = BearerTokenProvider(api_key="dummy_api_key", secret_key=secret_key).get_token("GET", "/test/path", None)
+    claims = jwt.decode(token, options={"verify_signature": False})
+    assert claims["exp"] - claims["iat"] == 55
+
+def test_signer_token_verifies_with_public_key(private_key):
+    signer = make_signer(private_key)
+    provider = BearerTokenProvider(api_key="dummy_api_key", signer=signer)
+    token = provider.get_token("GET", "/test/path?a=1", None)
+
+    claims = jwt.decode(token, private_key.public_key(), algorithms=["RS256"])
+    assert claims["uri"] == "/test/path?a=1"
+    assert claims["sub"] == "dummy_api_key"
+    assert claims["exp"] - claims["iat"] == 55
+    assert claims["bodyHash"] == sha256(b"").hexdigest()
+    header_part, payload_part, _ = token.split(".")
+    signer.assert_called_once_with(f"{header_part}.{payload_part}".encode())
+    assert "=" not in token
+    assert jwt.get_unverified_header(token) == {"alg": "RS256", "typ": "JWT"}
+
+def test_signer_token_body_hash_for_post(private_key):
+    provider = BearerTokenProvider(api_key="dummy_api_key", signer=make_signer(private_key))
+    token = provider.get_token("POST", "/test/path", {"key": "value"})
+    claims = jwt.decode(token, private_key.public_key(), algorithms=["RS256"])
+    assert claims["bodyHash"] == sha256(json.dumps({"key": "value"}).encode("utf-8")).hexdigest()
+
+def test_signer_error_propagates_unchanged():
+    original = ConnectionError("kms down")
+    provider = BearerTokenProvider(api_key="dummy_api_key", signer=MagicMock(side_effect=original))
+    with pytest.raises(ConnectionError) as exec_info:
+        provider.get_token("GET", "/test/path", None)
+    assert exec_info.value is original
+
+@pytest.mark.parametrize("signature", [b"", b"\x00" * 256, b"\x00" * 513])
+def test_signer_wrong_signature_length_is_rejected(signature):
+    provider = BearerTokenProvider(api_key="dummy_api_key", signer=lambda message: signature)
+    expected = rf"api_auth_jwt_signer must return a raw RSA-4096 signature \(512 bytes\), got {len(signature)} bytes"
+    with pytest.raises(ValueError, match=expected):
+        provider.get_token("GET", "/test/path", None)
+
+@pytest.mark.parametrize("signature, type_name", [(None, "NoneType"), ("x" * 512, "str")])
+def test_signer_wrong_signature_type_is_rejected(signature, type_name):
+    provider = BearerTokenProvider(api_key="dummy_api_key", signer=lambda message: signature)
+    with pytest.raises(TypeError, match=f"api_auth_jwt_signer must return bytes, got {type_name}"):
+        provider.get_token("GET", "/test/path", None)

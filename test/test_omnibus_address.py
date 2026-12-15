@@ -39,13 +39,13 @@ class TestOmnibusAddress(unittest.TestCase):
                 index = 1,
                 address = '0x2f1a9b6e3c4d5e6f708192a3b4c5d6e7f8091a2b',
                 description = 'customer-1234',
-                created_at = '1759838400000'
+                created_at = 1759838400000
             )
         else:
             return OmnibusAddress(
                 index = 1,
                 address = '0x2f1a9b6e3c4d5e6f708192a3b4c5d6e7f8091a2b',
-                created_at = '1759838400000',
+                created_at = 1759838400000,
         )
         """
 

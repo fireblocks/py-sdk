@@ -32,6 +32,7 @@ class WebhookEvent(str, Enum):
     TRANSACTION_DOT_APPROVAL_STATUS_DOT_UPDATED = 'transaction.approval_status.updated'
     TRANSACTION_DOT_NETWORK_RECORDS_DOT_PROCESSING_COMPLETED = 'transaction.network_records.processing_completed'
     TRANSACTION_DOT_ALERT_DOT_STUCK = 'transaction.alert.stuck'
+    TRANSACTION_DOT_DELETED = 'transaction.deleted'
     EXTERNAL_WALLET_DOT_ASSET_DOT_ADDED = 'external_wallet.asset.added'
     EXTERNAL_WALLET_DOT_ASSET_DOT_REMOVED = 'external_wallet.asset.removed'
     INTERNAL_WALLET_DOT_ASSET_DOT_ADDED = 'internal_wallet.asset.added'
@@ -84,6 +85,7 @@ class WebhookEvent(str, Enum):
     SETTLEMENT_DOT_CREATED = 'settlement.created'
     ORDER_DOT_UPDATED = 'order.updated'
     AUTOMATION_EXECUTION_DOT_UPDATE = 'automation_execution.update'
+    LEDGER_DOT_CANTON_DOT_DEVELOPMENT_FUND_COUPON_RECEIVED = 'ledger.canton.development_fund_coupon_received'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

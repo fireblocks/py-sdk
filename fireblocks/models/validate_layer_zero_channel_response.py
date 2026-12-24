@@ -22,17 +22,19 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ValidateLayerZeroChannelResponse(BaseModel):
     """
     ValidateLayerZeroChannelResponse
     """ # noqa: E501
-    correct: StrictBool = Field(description="Indicates whether the LayerZero channel configuration is valid.")
-    errors: List[StrictStr] = Field(description="List of errors found during validation. An empty array indicates no errors.")
+    correct: StrictBool = Field(description="Indicates whether the LayerZero channel configuration is valid.", json_schema_extra={"examples": [True]})
+    errors: List[StrictStr] = Field(description="List of errors found during validation. An empty array indicates no errors.", json_schema_extra={"examples": [["Adapter not found", "Adapter missing role", "Adapter is not a peer"]]})
     __properties: ClassVar[List[str]] = ["correct", "errors"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -44,8 +46,7 @@ class ValidateLayerZeroChannelResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

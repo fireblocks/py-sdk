@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **vault_account_id** | **str** | The ID of the vault account | 
-**tag_id** | **str** | Tag ID | 
+**tag_id** | **UUID** | Tag ID | 
 **action** | [**TagAttachmentOperationAction**](TagAttachmentOperationAction.md) |  | 
 **approval_request_id** | **str** | Pending approval request ID | 
 

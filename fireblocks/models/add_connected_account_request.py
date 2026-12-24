@@ -22,22 +22,24 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBytes, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class AddConnectedAccountRequest(BaseModel):
     """
     AddConnectedAccountRequest
     """ # noqa: E501
-    provider_id: StrictStr = Field(description="Integration key identifying the provider (e.g. BINANCE, KINGDOM_BANK, GEMINI_NLV2).", alias="providerId")
-    display_name: Optional[StrictStr] = Field(default=None, description="Human-readable account name. Required for non-NLV2 providers.", alias="displayName")
-    creds: Union[StrictBytes, StrictStr] = Field(description="Base64-encoded RSA-encrypted credential blob. Encrypt using the public key from GET /connected_accounts/credentials/public_key.")
-    api_key: StrictStr = Field(description="Account-level API key.", alias="apiKey")
-    main_account_id: Optional[StrictStr] = Field(default=None, description="Parent main account ID for sub-account creation. Not allowed for NLV2 providers.", alias="mainAccountId")
-    account_id: Optional[StrictStr] = Field(default=None, description="Optional provider-side account ID to associate with the created account.", alias="accountId")
-    on_premise_server_id: Optional[StrictStr] = Field(default=None, description="On-premise server ID for self-hosted integrations.", alias="onPremiseServerId")
+    provider_id: StrictStr = Field(description="Integration key identifying the provider (e.g. BINANCE, KINGDOM_BANK, GEMINI_NLV2).", alias="providerId", json_schema_extra={"examples": ["BINANCE"]})
+    display_name: Optional[StrictStr] = Field(default=None, description="Human-readable account name. Required for non-NLV2 providers.", alias="displayName", json_schema_extra={"examples": ["My Binance Account"]})
+    creds: Union[StrictBytes, StrictStr] = Field(description="Base64-encoded RSA-encrypted credential blob. Encrypt using the public key from GET /connected_accounts/credentials/public_key.", json_schema_extra={"examples": ["YmFzZTY0ZW5jb2RlZGVuY3J5cHRlZGNyZWRlbnRpYWxzPT0="]})
+    api_key: StrictStr = Field(description="Account-level API key.", alias="apiKey", json_schema_extra={"examples": ["api_key_abc123"]})
+    main_account_id: Optional[StrictStr] = Field(default=None, description="Parent main account ID for sub-account creation. Not allowed for NLV2 providers.", alias="mainAccountId", json_schema_extra={"examples": ["acc-parent-001"]})
+    account_id: Optional[StrictStr] = Field(default=None, description="Optional provider-side account ID to associate with the created account.", alias="accountId", json_schema_extra={"examples": ["provider-acc-001"]})
+    on_premise_server_id: Optional[StrictStr] = Field(default=None, description="On-premise server ID for self-hosted integrations.", alias="onPremiseServerId", json_schema_extra={"examples": ["on-prem-server-001"]})
     __properties: ClassVar[List[str]] = ["providerId", "displayName", "creds", "apiKey", "mainAccountId", "accountId", "onPremiseServerId"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -49,8 +51,7 @@ class AddConnectedAccountRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

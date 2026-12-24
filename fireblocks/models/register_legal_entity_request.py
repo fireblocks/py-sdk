@@ -23,18 +23,20 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.travel_rule_provider import TravelRuleProvider
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class RegisterLegalEntityRequest(BaseModel):
     """
     Request body to register a new legal entity
     """ # noqa: E501
-    lei: StrictStr = Field(description="Legal Entity Identifier (LEI) code to register. Must be a valid 20-character LEI present in the GLEIF registry.")
-    travel_rule_providers: Optional[List[TravelRuleProvider]] = Field(default=None, description="Travel rule providers to associate with this registration", alias="travelRuleProviders")
-    travel_rule_contact_email: Optional[StrictStr] = Field(default=None, description="Contact email for travel rule communications", alias="travelRuleContactEmail")
+    lei: StrictStr = Field(description="Legal Entity Identifier (LEI) code to register. Must be a valid 20-character LEI present in the GLEIF registry.", json_schema_extra={"examples": ["529900HNOAA1KXQJUQ27"]})
+    travel_rule_providers: Optional[List[TravelRuleProvider]] = Field(default=None, description="Travel rule providers to associate with this registration", alias="travelRuleProviders", json_schema_extra={"examples": [["MY_OWN"]]})
+    travel_rule_contact_email: Optional[StrictStr] = Field(default=None, description="Contact email for travel rule communications", alias="travelRuleContactEmail", json_schema_extra={"examples": ["compliance@example.com"]})
     __properties: ClassVar[List[str]] = ["lei", "travelRuleProviders", "travelRuleContactEmail"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class RegisterLegalEntityRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

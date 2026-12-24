@@ -23,16 +23,18 @@ from typing import Any, ClassVar, Dict, List
 from fireblocks.models.role_details import RoleDetails
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ActiveRolesResponse(BaseModel):
     """
     ActiveRolesResponse
     """ # noqa: E501
-    active_roles: Dict[str, RoleDetails] = Field(description="Active RBAC roles on the contract, keyed by role name (e.g. DEFAULT_ADMIN_ROLE, MINTER_ROLE). Each entry contains the on-chain role hash, a human-readable description, and the list of accounts currently granted that role.", alias="activeRoles")
+    active_roles: Dict[str, RoleDetails] = Field(description="Active RBAC roles on the contract, keyed by role name (e.g. DEFAULT_ADMIN_ROLE, MINTER_ROLE). Each entry contains the on-chain role hash, a human-readable description, and the list of accounts currently granted that role.", alias="activeRoles", json_schema_extra={"examples": [{"DEFAULT_ADMIN_ROLE": {"roleHash": "0x0000000000000000000000000000000000000000000000000000000000000000", "description": "DEFAULT_ADMIN_ROLE", "accounts": [{"accountAddress": "0xC2c4e1Db41F0bB97996D0eD0542D2170d146FB66", "dateOfGrant": "2024-07-01T00:00:00.000Z"}]}}]})
     __properties: ClassVar[List[str]] = ["activeRoles"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -44,8 +46,7 @@ class ActiveRolesResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -74,8 +75,7 @@ class ActiveRolesResponse(BaseModel):
         _field_dict = {}
         if self.active_roles:
             for _key_active_roles in self.active_roles:
-                if self.active_roles[_key_active_roles]:
-                    _field_dict[_key_active_roles] = self.active_roles[_key_active_roles].to_dict()
+                _field_dict[_key_active_roles] = self.active_roles[_key_active_roles].to_dict() if self.active_roles[_key_active_roles] is not None else None
             _dict['activeRoles'] = _field_dict
         return _dict
 

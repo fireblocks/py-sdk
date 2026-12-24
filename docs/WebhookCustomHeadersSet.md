@@ -6,7 +6,7 @@ A stored set of custom HTTP headers, referenced by webhooks and by OAuth credent
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** | The id of the custom headers set. Pass this as a webhook&#39;s, or OAuth credentials&#39;, &#x60;webhookCustomHeadersId&#x60; to attach it. | 
+**id** | **UUID** | The id of the custom headers set. Pass this as a webhook&#39;s, or OAuth credentials&#39;, &#x60;webhookCustomHeadersId&#x60; to attach it. | 
 **name** | **str** | The label given to this set. | 
 **header_names** | **List[str]** | Names of the headers in the set, lowercased. Header values are never returned. | 
 **created_at** | **int** | The date and time the set was created, in milliseconds. | 

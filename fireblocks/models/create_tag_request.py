@@ -24,21 +24,23 @@ from typing_extensions import Annotated
 from fireblocks.models.tag_type import TagType
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CreateTagRequest(BaseModel):
     """
     CreateTagRequest
     """ # noqa: E501
-    label: Annotated[str, Field(min_length=2, strict=True, max_length=30)] = Field(description="The tag label")
-    description: Optional[Annotated[str, Field(strict=True, max_length=250)]] = Field(default=None, description="Description for the tag")
-    color: Optional[StrictStr] = Field(default=None, description="The tag color in hex format")
+    label: Annotated[str, Field(min_length=2, strict=True, max_length=30)] = Field(description="The tag label", json_schema_extra={"examples": ["VIP"]})
+    description: Optional[Annotated[str, Field(strict=True, max_length=250)]] = Field(default=None, description="Description for the tag", json_schema_extra={"examples": ["Tag for VIP customers"]})
+    color: Optional[StrictStr] = Field(default=None, description="The tag color in hex format", json_schema_extra={"examples": ["#FF5733"]})
     is_protected: Optional[StrictBool] = Field(default=False, description="Indication if the tag is protected tag", alias="isProtected")
     type: Optional[TagType] = None
-    allowed_entity_types: Optional[Annotated[List[StrictStr], Field(min_length=1)]] = Field(default=None, description="Allow-list of entity types this tag may be attached to. Soft-defaults to ['vault_account'] when omitted, and is immutable after creation. Known values: vault_account (default), contact.", alias="allowedEntityTypes")
+    allowed_entity_types: Optional[Annotated[List[StrictStr], Field(min_length=1)]] = Field(default=None, description="Allow-list of entity types this tag may be attached to. Soft-defaults to ['vault_account'] when omitted, and is immutable after creation. Known values: vault_account (default), contact.", alias="allowedEntityTypes", json_schema_extra={"examples": [["vault_account"]]})
     __properties: ClassVar[List[str]] = ["label", "description", "color", "isProtected", "type", "allowedEntityTypes"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -50,8 +52,7 @@ class CreateTagRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

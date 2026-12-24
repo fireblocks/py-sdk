@@ -43,7 +43,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     request_id = '18055' # str | The approval request ID.
@@ -126,7 +125,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     user_id = '8f3c1a2e-4b7d-4c91-a0e5-2d6f8b1c3a94' # str | The ID of the API user to register the approval key for.
@@ -206,7 +204,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -292,12 +289,11 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     request_id = 'request_id_example' # str | The approval request ID.
     user_id = '8f3c1a2e-4b7d-4c91-a0e5-2d6f8b1c3a94' # str | Report `userStatus` for this user instead of the authenticated user. This selects whose approval state is returned; it does not change which requests can be fetched. Requires an Admin, Non-Signing Admin, Security Admin or Security Auditor role; other roles are rejected with 403. (optional)
-    quorum_status_mode = NONE # str | How much quorum detail to include in `quorumStatus`. `NONE` (the default) returns it as `null`. `SUMMARY` returns the approval thresholds, current counts and status. `FULL` adds `users` and the per-group `members` indexes identifying who may approve and who already has. Any other value is rejected with 400; the parameter is case-sensitive. (optional) (default to NONE)
+    quorum_status_mode = 'NONE' # str | How much quorum detail to include in `quorumStatus`. `NONE` (the default) returns it as `null`. `SUMMARY` returns the approval thresholds, current counts and status. `FULL` adds `users` and the per-group `members` indexes identifying who may approve and who already has. Any other value is rejected with 400; the parameter is case-sensitive. (optional) (default to 'NONE')
 
     try:
         # Get a single approval request
@@ -317,7 +313,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **request_id** | **str**| The approval request ID. | 
  **user_id** | **str**| Report &#x60;userStatus&#x60; for this user instead of the authenticated user. This selects whose approval state is returned; it does not change which requests can be fetched. Requires an Admin, Non-Signing Admin, Security Admin or Security Auditor role; other roles are rejected with 403. | [optional] 
- **quorum_status_mode** | **str**| How much quorum detail to include in &#x60;quorumStatus&#x60;. &#x60;NONE&#x60; (the default) returns it as &#x60;null&#x60;. &#x60;SUMMARY&#x60; returns the approval thresholds, current counts and status. &#x60;FULL&#x60; adds &#x60;users&#x60; and the per-group &#x60;members&#x60; indexes identifying who may approve and who already has. Any other value is rejected with 400; the parameter is case-sensitive. | [optional] [default to NONE]
+ **quorum_status_mode** | **str**| How much quorum detail to include in &#x60;quorumStatus&#x60;. &#x60;NONE&#x60; (the default) returns it as &#x60;null&#x60;. &#x60;SUMMARY&#x60; returns the approval thresholds, current counts and status. &#x60;FULL&#x60; adds &#x60;users&#x60; and the per-group &#x60;members&#x60; indexes identifying who may approve and who already has. Any other value is rejected with 400; the parameter is case-sensitive. | [optional] [default to &#39;NONE&#39;]
 
 ### Return type
 
@@ -371,7 +367,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -456,13 +451,12 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     include_user_approved = True # bool | When true, also include requests the authenticated user has already approved that are still pending overall. Defaults to false (only requests the user has not yet acted on). (optional)
     user_id = '8f3c1a2e-4b7d-4c91-a0e5-2d6f8b1c3a94' # str | Return the pending requests for this user instead of the authenticated user. Requires an Admin, Non-Signing Admin, Security Admin or Security Auditor role; other roles are rejected with 403. Cannot be combined with `includeAllUsers=true` — sending both is rejected with 400. (optional)
     include_all_users = False # bool | When true, return every pending request in the workspace instead of a single user's queue. Defaults to false. Requires an Admin, Non-Signing Admin, Security Admin or Security Auditor role; other roles are rejected with 403. In this mode `userStatus` is always `USER_STATUS_NOT_APPLICABLE`, because the response is not scoped to one user, and `includeUserApproved` has no effect. Cannot be combined with `userId`. (optional) (default to False)
-    quorum_status_mode = NONE # str | How much quorum detail to include in each request's `quorumStatus`. `NONE` (the default) returns it as `null`. `SUMMARY` returns the approval thresholds, current counts and status. `FULL` is rejected with 400 on this endpoint because the per-approver breakdown requires a single request — use `GET /approvals/{requestId}` for it. Any other value is rejected with 400; the parameter is case-sensitive. (optional) (default to NONE)
+    quorum_status_mode = 'NONE' # str | How much quorum detail to include in each request's `quorumStatus`. `NONE` (the default) returns it as `null`. `SUMMARY` returns the approval thresholds, current counts and status. `FULL` is rejected with 400 on this endpoint because the per-approver breakdown requires a single request — use `GET /approvals/{requestId}` for it. Any other value is rejected with 400; the parameter is case-sensitive. (optional) (default to 'NONE')
     page_size = 20 # int | Number of results per page. Maximum 30. Defaults to 20. (optional) (default to 20)
     page_cursor = 'page_cursor_example' # str | Cursor from a previous response. Pass the `next` value to fetch the next page, or the `prev` value to fetch the previous page. Omit it for the first page. (optional)
 
@@ -485,7 +479,7 @@ Name | Type | Description  | Notes
  **include_user_approved** | **bool**| When true, also include requests the authenticated user has already approved that are still pending overall. Defaults to false (only requests the user has not yet acted on). | [optional] 
  **user_id** | **str**| Return the pending requests for this user instead of the authenticated user. Requires an Admin, Non-Signing Admin, Security Admin or Security Auditor role; other roles are rejected with 403. Cannot be combined with &#x60;includeAllUsers&#x3D;true&#x60; — sending both is rejected with 400. | [optional] 
  **include_all_users** | **bool**| When true, return every pending request in the workspace instead of a single user&#39;s queue. Defaults to false. Requires an Admin, Non-Signing Admin, Security Admin or Security Auditor role; other roles are rejected with 403. In this mode &#x60;userStatus&#x60; is always &#x60;USER_STATUS_NOT_APPLICABLE&#x60;, because the response is not scoped to one user, and &#x60;includeUserApproved&#x60; has no effect. Cannot be combined with &#x60;userId&#x60;. | [optional] [default to False]
- **quorum_status_mode** | **str**| How much quorum detail to include in each request&#39;s &#x60;quorumStatus&#x60;. &#x60;NONE&#x60; (the default) returns it as &#x60;null&#x60;. &#x60;SUMMARY&#x60; returns the approval thresholds, current counts and status. &#x60;FULL&#x60; is rejected with 400 on this endpoint because the per-approver breakdown requires a single request — use &#x60;GET /approvals/{requestId}&#x60; for it. Any other value is rejected with 400; the parameter is case-sensitive. | [optional] [default to NONE]
+ **quorum_status_mode** | **str**| How much quorum detail to include in each request&#39;s &#x60;quorumStatus&#x60;. &#x60;NONE&#x60; (the default) returns it as &#x60;null&#x60;. &#x60;SUMMARY&#x60; returns the approval thresholds, current counts and status. &#x60;FULL&#x60; is rejected with 400 on this endpoint because the per-approver breakdown requires a single request — use &#x60;GET /approvals/{requestId}&#x60; for it. Any other value is rejected with 400; the parameter is case-sensitive. | [optional] [default to &#39;NONE&#39;]
  **page_size** | **int**| Number of results per page. Maximum 30. Defaults to 20. | [optional] [default to 20]
  **page_cursor** | **str**| Cursor from a previous response. Pass the &#x60;next&#x60; value to fetch the next page, or the &#x60;prev&#x60; value to fetch the previous page. Omit it for the first page. | [optional] 
 
@@ -539,7 +533,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:

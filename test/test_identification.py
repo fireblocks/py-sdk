@@ -39,7 +39,7 @@ class TestIdentification(unittest.TestCase):
                 external_reference_id = '',
                 entity_type = 'BUSINESS',
                 participant_relationship_type = 'FirstParty',
-                full_name = fireblocks.models.personal_identification_full_name.PersonalIdentification_fullName(
+                full_name = fireblocks.models.personal_identification_full_name.PersonalIdentificationFullName(
                     first_name = '', 
                     last_name = '', ),
                 date_of_birth = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
@@ -47,9 +47,9 @@ class TestIdentification(unittest.TestCase):
                 email = '',
                 phone = '+14155551234',
                 id_number = '',
-                id_type = 'NIN_SLIP_CARD',
+                id_type = PASSPORT,
                 additional_id_number = '',
-                additional_id_type = 'NIN_SLIP_CARD',
+                additional_id_type = BVN,
                 nationality = 'US',
                 identification_documents = [{id=12345678901, type=PASSPORT, expirationDate=2030-03-15}],
                 business_name = '',
@@ -62,7 +62,7 @@ class TestIdentification(unittest.TestCase):
                 external_reference_id = '',
                 entity_type = 'BUSINESS',
                 participant_relationship_type = 'FirstParty',
-                full_name = fireblocks.models.personal_identification_full_name.PersonalIdentification_fullName(
+                full_name = fireblocks.models.personal_identification_full_name.PersonalIdentificationFullName(
                     first_name = '', 
                     last_name = '', ),
                 date_of_birth = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),

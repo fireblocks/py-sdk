@@ -29,9 +29,9 @@ class TransactionRequestAmount(BaseModel):
     For `TRANSFER` operations, the requested amount to transfer, in the asset’s unit. Fireblocks recommends using a numeric string for accurate precision. Although a number input exists, it is deprecated.
     """
     # data type: str
-    oneof_schema_1_validator: Optional[StrictStr] = Field(default=None, description="Numeric string (recommended)")
+    oneof_schema_1_validator: Optional[StrictStr] = Field(default=None, description="Numeric string (recommended)", json_schema_extra={"examples": ["0.02"]})
     # data type: float
-    oneof_schema_2_validator: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Number (deprecated)")
+    oneof_schema_2_validator: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Number (deprecated)", json_schema_extra={"examples": [0.02]})
     actual_instance: Optional[Union[float, str]] = None
     one_of_schemas: Set[str] = { "float", "str" }
 

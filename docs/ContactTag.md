@@ -6,7 +6,7 @@ A tag attached to the contact, with the display details resolved from the taggin
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** | The unique identifier of the tag | 
+**id** | **UUID** | The unique identifier of the tag | 
 **label** | **str** | The tag label | 
 **color** | **str** | The tag color in hex format. Absent when the tag has none. | [optional] 
 **description** | **str** | Description for the tag. Absent when the tag has none. | [optional] 

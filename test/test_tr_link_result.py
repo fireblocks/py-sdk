@@ -48,7 +48,7 @@ class TestTRLinkResult(unittest.TestCase):
                 customer_short_name = 'ACME Corp',
                 travel_rule_message_id = '3fa85f64-5717-4562-b3fc-2c963f66afa6',
                 result = fireblocks.models.tr_link_provider_result_with_rule.TRLinkProviderResultWithRule(
-                    provider_response = fireblocks.models.provider_response.providerResponse(), 
+                    provider_response = { }, 
                     matched_rule = fireblocks.models.tr_link_post_screening_rule.TRLinkPostScreeningRule(), ),
                 matched_prescreening_rule = fireblocks.models.tr_link_pre_screening_rule.TRLinkPreScreeningRule(),
                 matched_no_trm_screening_rule = fireblocks.models.tr_link_missing_trm_decision.TRLinkMissingTrmDecision()

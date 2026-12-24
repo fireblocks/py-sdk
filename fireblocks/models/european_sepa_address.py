@@ -24,13 +24,14 @@ from typing_extensions import Annotated
 from fireblocks.models.account_holder_details import AccountHolderDetails
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class EuropeanSEPAAddress(BaseModel):
     """
     EuropeanSEPAAddress
     """ # noqa: E501
     account_holder: AccountHolderDetails = Field(alias="accountHolder")
-    iban: Annotated[str, Field(strict=True)]
+    iban: Annotated[str, Field(strict=True)] = Field(json_schema_extra={"examples": ["GB82WEST12345698765432"]})
     bic: Optional[StrictStr] = None
     bank_name: Optional[StrictStr] = Field(default=None, alias="bankName")
     bank_branch: Optional[StrictStr] = Field(default=None, alias="bankBranch")
@@ -39,15 +40,16 @@ class EuropeanSEPAAddress(BaseModel):
     tax_id: Optional[StrictStr] = Field(default=None, alias="taxId")
     __properties: ClassVar[List[str]] = ["accountHolder", "iban", "bic", "bankName", "bankBranch", "bankAddress", "purposeCode", "taxId"]
 
-    @field_validator('iban')
+    @field_validator('iban', mode="before")
     def iban_validate_regular_expression(cls, value):
         """Validates the regular expression"""
-        if not re.match(r"^[A-Z]{2}\d{2}[a-zA-Z0-9]{1,30}$", value):
+        if isinstance(value, str) and not re.match(r"^[A-Z]{2}\d{2}[a-zA-Z0-9]{1,30}$", value):
             raise ValueError(r"must validate the regular expression /^[A-Z]{2}\d{2}[a-zA-Z0-9]{1,30}$/")
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -59,8 +61,7 @@ class EuropeanSEPAAddress(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

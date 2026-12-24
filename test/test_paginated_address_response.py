@@ -50,7 +50,7 @@ class TestPaginatedAddressResponse(unittest.TestCase):
                         bip44_address_index = 56, 
                         user_defined = True, )
                     ],
-                paging = fireblocks.models.paginated_address_response_paging.PaginatedAddressResponse_paging(
+                paging = fireblocks.models.paginated_address_response_paging.PaginatedAddressResponsePaging(
                     before = '', 
                     after = '', )
             )

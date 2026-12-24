@@ -23,27 +23,28 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class SmartTransferTicketTerm(BaseModel):
     """
     Data object with result data
     """ # noqa: E501
-    id: StrictStr = Field(description="Unique id of Smart Transfer ticket term")
-    ticket_id: StrictStr = Field(description="Unique id of Smart Transfer ticket", alias="ticketId")
-    asset: StrictStr = Field(description="Asset name")
-    amount: StrictStr = Field(description="Amount")
-    dvp_src_dst_vault_id: Optional[StrictStr] = Field(default=None, description="Identifier of the source and destination vault for DVP execution", alias="dvpSrcDstVaultId")
-    amount_usd: Optional[StrictStr] = Field(default=None, description="Amount USD", alias="amountUsd")
-    from_network_id: StrictStr = Field(description="Identifier of the origination Network Profile", alias="fromNetworkId")
-    from_network_id_name: StrictStr = Field(description="Source network name", alias="fromNetworkIdName")
-    to_network_id: StrictStr = Field(description="Identifier of the destination Network Profile", alias="toNetworkId")
-    to_network_id_name: StrictStr = Field(description="Destination network name", alias="toNetworkIdName")
-    tx_hash: Optional[StrictStr] = Field(description="Blockchain TX hash", alias="txHash")
-    fb_tx_id: Optional[StrictStr] = Field(description="Fireblocks transaction ID. It is set when the funding transaction is created.", alias="fbTxId")
-    tx_status: Optional[StrictStr] = Field(description="Ticket term transaction status", alias="txStatus")
-    status: StrictStr = Field(description="Ticket term status")
-    created_at: datetime = Field(description="Date and time when the term is created.", alias="createdAt")
-    updated_at: datetime = Field(description="Date and time of last term update.", alias="updatedAt")
+    id: StrictStr = Field(description="Unique id of Smart Transfer ticket term", json_schema_extra={"examples": ["84601ee2-b10f-4aa8-be9c-dba259a3533a"]})
+    ticket_id: StrictStr = Field(description="Unique id of Smart Transfer ticket", alias="ticketId", json_schema_extra={"examples": ["900f04c3-83bc-428d-b681-aef682059637"]})
+    asset: StrictStr = Field(description="Asset name", json_schema_extra={"examples": ["BTC"]})
+    amount: StrictStr = Field(description="Amount", json_schema_extra={"examples": ["133.789161216184"]})
+    dvp_src_dst_vault_id: Optional[StrictStr] = Field(default=None, description="Identifier of the source and destination vault for DVP execution", alias="dvpSrcDstVaultId", json_schema_extra={"examples": ["1"]})
+    amount_usd: Optional[StrictStr] = Field(default=None, description="Amount USD", alias="amountUsd", json_schema_extra={"examples": ["1333.789161216184"]})
+    from_network_id: StrictStr = Field(description="Identifier of the origination Network Profile", alias="fromNetworkId", json_schema_extra={"examples": ["947c6115-1f5f-4fb4-9fd6-a1f9dee14670"]})
+    from_network_id_name: StrictStr = Field(description="Source network name", alias="fromNetworkIdName", json_schema_extra={"examples": ["Source network profile name"]})
+    to_network_id: StrictStr = Field(description="Identifier of the destination Network Profile", alias="toNetworkId", json_schema_extra={"examples": ["5d009697-c29b-48e0-aff8-1f4305d19dc2"]})
+    to_network_id_name: StrictStr = Field(description="Destination network name", alias="toNetworkIdName", json_schema_extra={"examples": ["Destination network profile name"]})
+    tx_hash: Optional[StrictStr] = Field(description="Blockchain TX hash", alias="txHash", json_schema_extra={"examples": ["0x2446f1fd773fbb9f080e674b60c6a033c7ed7427b8b9413cf28a2a4a6da9b56c"]})
+    fb_tx_id: Optional[StrictStr] = Field(description="Fireblocks transaction ID. It is set when the funding transaction is created.", alias="fbTxId", json_schema_extra={"examples": ["79075e8c-1fd9-4c97-9575-3bd9229e5c0d"]})
+    tx_status: Optional[StrictStr] = Field(description="Ticket term transaction status", alias="txStatus", json_schema_extra={"examples": ["COMPLETED"]})
+    status: StrictStr = Field(description="Ticket term status", json_schema_extra={"examples": ["CREATED"]})
+    created_at: datetime = Field(description="Date and time when the term is created.", alias="createdAt", json_schema_extra={"examples": ["2023-03-01T11:23:00Z"]})
+    updated_at: datetime = Field(description="Date and time of last term update.", alias="updatedAt", json_schema_extra={"examples": ["2023-03-01T11:23:00Z"]})
     __properties: ClassVar[List[str]] = ["id", "ticketId", "asset", "amount", "dvpSrcDstVaultId", "amountUsd", "fromNetworkId", "fromNetworkIdName", "toNetworkId", "toNetworkIdName", "txHash", "fbTxId", "txStatus", "status", "createdAt", "updatedAt"]
 
     @field_validator('tx_status')
@@ -64,7 +65,8 @@ class SmartTransferTicketTerm(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -76,8 +78,7 @@ class SmartTransferTicketTerm(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

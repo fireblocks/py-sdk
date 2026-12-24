@@ -23,20 +23,22 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class SolanaRewardsBreakdown(BaseModel):
     """
     A breakdown of the staking rewards earned by the position.
     """ # noqa: E501
-    inflation: StrictStr = Field(description="The inflation reward amount earned by the position, measured in the staked asset unit.")
-    mev: StrictStr = Field(description="The MEV reward amount earned by the position, measured in the staked asset unit.")
-    last_reward_synced_at: datetime = Field(description="The time (UTC) of the last sync that fetched this position's rewards from the rewards provider. It is updated on every sync, including when nothing new was found, so it is not the date of the newest reward (see latestInflationRewardDate and latestMevRewardDate).", alias="lastRewardSyncedAt")
-    latest_inflation_reward_date: Optional[date] = Field(default=None, description="The date (UTC, YYYY-MM-DD) of the newest inflation reward the rewards provider has returned for this stake account. Null until the provider returns one.", alias="latestInflationRewardDate")
-    latest_mev_reward_date: Optional[date] = Field(default=None, description="The date (UTC, YYYY-MM-DD) of the newest MEV reward the rewards provider has returned for this stake account. Null until the provider returns one, and for validators without MEV rewards.", alias="latestMevRewardDate")
+    inflation: StrictStr = Field(description="The inflation reward amount earned by the position, measured in the staked asset unit.", json_schema_extra={"examples": ["0.000856038"]})
+    mev: StrictStr = Field(description="The MEV reward amount earned by the position, measured in the staked asset unit.", json_schema_extra={"examples": ["0.000123456"]})
+    last_reward_synced_at: datetime = Field(description="The time (UTC) of the last sync that fetched this position's rewards from the rewards provider. It is updated on every sync, including when nothing new was found, so it is not the date of the newest reward (see latestInflationRewardDate and latestMevRewardDate).", alias="lastRewardSyncedAt", json_schema_extra={"examples": ["2026-11-12T08:30:00Z"]})
+    latest_inflation_reward_date: Optional[date] = Field(default=None, description="The date (UTC, YYYY-MM-DD) of the newest inflation reward the rewards provider has returned for this stake account. Null until the provider returns one.", alias="latestInflationRewardDate", json_schema_extra={"examples": ["2026-11-10"]})
+    latest_mev_reward_date: Optional[date] = Field(default=None, description="The date (UTC, YYYY-MM-DD) of the newest MEV reward the rewards provider has returned for this stake account. Null until the provider returns one, and for validators without MEV rewards.", alias="latestMevRewardDate", json_schema_extra={"examples": ["2026-11-10"]})
     __properties: ClassVar[List[str]] = ["inflation", "mev", "lastRewardSyncedAt", "latestInflationRewardDate", "latestMevRewardDate"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -48,8 +50,7 @@ class SolanaRewardsBreakdown(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

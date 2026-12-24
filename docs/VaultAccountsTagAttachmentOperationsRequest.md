@@ -6,8 +6,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **vault_account_ids** | **List[str]** | The IDs of the vault accounts to attach tags to | 
-**tag_ids_to_attach** | **List[str]** | The IDs of the tags to attach | [optional] 
-**tag_ids_to_detach** | **List[str]** | The IDs of the tags to detach | [optional] 
+**tag_ids_to_attach** | **List[UUID]** | The IDs of the tags to attach | [optional] 
+**tag_ids_to_detach** | **List[UUID]** | The IDs of the tags to detach | [optional] 
 
 ## Example
 

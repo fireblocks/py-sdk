@@ -22,16 +22,18 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class RevokeWebhookOauthKeyResponse(BaseModel):
     """
     The key that was revoked. It is no longer published at the `jwksUri` of the credentials. Fetch the JWKS from there for the current public keys.
     """ # noqa: E501
-    kid: StrictStr = Field(description="The `kid` of the key revoked. When the request carried no `kid`, this is the key Fireblocks was signing with. It is the SHA-256 fingerprint of the public key's DER (SPKI) encoding, in lowercase hex.")
+    kid: StrictStr = Field(description="The `kid` of the key revoked. When the request carried no `kid`, this is the key Fireblocks was signing with. It is the SHA-256 fingerprint of the public key's DER (SPKI) encoding, in lowercase hex.", json_schema_extra={"examples": ["a1b2c3d4e5f60718..."]})
     __properties: ClassVar[List[str]] = ["kid"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -43,8 +45,7 @@ class RevokeWebhookOauthKeyResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

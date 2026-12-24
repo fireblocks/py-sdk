@@ -71,7 +71,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     id = 'fbfbfbfb-fbfb-fbfb-fbfb-fbfbfbfbfbfb' # str | The collection link id
@@ -151,7 +150,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     collection_deploy_request_dto = fireblocks.CollectionDeployRequestDto() # CollectionDeployRequestDto | 
@@ -227,7 +225,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -308,7 +305,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     deploy_layer_zero_adapters_request = fireblocks.DeployLayerZeroAdaptersRequest() # DeployLayerZeroAdaptersRequest | 
@@ -388,7 +384,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     id = 'fbfbfbfb-fbfb-fbfb-fbfb-fbfbfbfbfbfb' # str | The collection link id
@@ -464,7 +459,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     id = 'fbfbfbfb-fbfb-fbfb-fbfb-fbfbfbfbfbfb' # str | The token link id
@@ -538,7 +532,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -617,11 +610,10 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    adapter_token_link_id = 'b70701f4-d7b1-4795-a8ee-b09cdb5b850d' # str | The token link id of the adapter token link
-    peer_adapter_token_link_id = '6add4f2a-b206-4114-8f94-2882618ffbb4' # str | Optional peer adapter token link ID to filter results (optional)
+    adapter_token_link_id = UUID('b70701f4-d7b1-4795-a8ee-b09cdb5b850d') # UUID | The token link id of the adapter token link
+    peer_adapter_token_link_id = UUID('6add4f2a-b206-4114-8f94-2882618ffbb4') # UUID | Optional peer adapter token link ID to filter results (optional)
 
     try:
         # Get LayerZero DVN configuration
@@ -639,8 +631,8 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **adapter_token_link_id** | **str**| The token link id of the adapter token link | 
- **peer_adapter_token_link_id** | **str**| Optional peer adapter token link ID to filter results | [optional] 
+ **adapter_token_link_id** | **UUID**| The token link id of the adapter token link | 
+ **peer_adapter_token_link_id** | **UUID**| Optional peer adapter token link ID to filter results | [optional] 
 
 ### Return type
 
@@ -695,10 +687,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    adapter_token_link_id = 'b70701f4-d7b1-4795-a8ee-b09cdb5b850d' # str | The token link id of the adapter token link
+    adapter_token_link_id = UUID('b70701f4-d7b1-4795-a8ee-b09cdb5b850d') # UUID | The token link id of the adapter token link
 
     try:
         # Get LayerZero peers
@@ -716,7 +707,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **adapter_token_link_id** | **str**| The token link id of the adapter token link | 
+ **adapter_token_link_id** | **UUID**| The token link id of the adapter token link | 
 
 ### Return type
 
@@ -771,7 +762,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -849,7 +839,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -958,7 +947,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     page_cursor = 'MjAyMy0xMi0xMyAyMDozNjowOC4zMDI=:MTEwMA==' # str | Page cursor to get the next page (optional)
@@ -1040,7 +1028,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
 
@@ -1110,14 +1097,13 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     id = 'fbfbfbfb-fbfb-fbfb-fbfb-fbfbfbfbfbfb' # str | The token link id
     page_cursor = 'MjAyMy0xMi0xMyAyMDozNjowOC4zMDI=:MTEwMA==' # str | Page cursor to get the next page (optional)
     page_size = 10 # int | Number of items per page (max 100), requesting more than 100 will return 100 items (optional)
-    sort_by = dateAdded # str | Sorting field (enum). (optional) (default to dateAdded)
-    order = DESC # str | ASC / DESC ordering (default DESC) (optional) (default to DESC)
+    sort_by = 'dateAdded' # str | Sorting field (enum). (optional) (default to 'dateAdded')
+    order = 'DESC' # str | ASC / DESC ordering (default DESC) (optional) (default to 'DESC')
 
     try:
         # Get current state of addresses in an access registry
@@ -1138,8 +1124,8 @@ Name | Type | Description  | Notes
  **id** | **str**| The token link id | 
  **page_cursor** | **str**| Page cursor to get the next page | [optional] 
  **page_size** | **int**| Number of items per page (max 100), requesting more than 100 will return 100 items | [optional] 
- **sort_by** | **str**| Sorting field (enum). | [optional] [default to dateAdded]
- **order** | **str**| ASC / DESC ordering (default DESC) | [optional] [default to DESC]
+ **sort_by** | **str**| Sorting field (enum). | [optional] [default to &#39;dateAdded&#39;]
+ **order** | **str**| ASC / DESC ordering (default DESC) | [optional] [default to &#39;DESC&#39;]
 
 ### Return type
 
@@ -1191,7 +1177,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -1265,7 +1250,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -1343,18 +1327,17 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     id = 'fbfbfbfb-fbfb-fbfb-fbfb-fbfbfbfbfbfb' # str | The token link id
     account_address = '0x1234567890abcdef1234567890abcdef12345678' # str | The account address to get balance history for
     start_date = '2025-01-16T15:45:00Z' # datetime | Start date of the time range in ISO 8601 format (optional)
     end_date = '2025-01-16T15:45:00Z' # datetime | End date of the time range in ISO 8601 format (optional)
-    interval = DAY # str | Time interval for grouping data (optional) (default to DAY)
+    interval = 'DAY' # str | Time interval for grouping data (optional) (default to 'DAY')
     page_cursor = 'MjAyMy0xMi0xMyAyMDozNjowOC4zMDI=:MTEwMA==' # str | Page cursor to get the next page (optional)
     page_size = 10 # int | Number of items per page (max 100), requesting more than 100 will return 100 items (optional)
-    sort_by = blockTimestamp # str | Sorting field (enum). Sorting only supported by 'blockTimestamp' (optional) (default to blockTimestamp)
-    order = DESC # str | ASC / DESC ordering (default DESC) (optional) (default to DESC)
+    sort_by = 'blockTimestamp' # str | Sorting field (enum). Sorting only supported by 'blockTimestamp' (optional) (default to 'blockTimestamp')
+    order = 'DESC' # str | ASC / DESC ordering (default DESC) (optional) (default to 'DESC')
 
     try:
         # Get balance history for a specific account
@@ -1376,11 +1359,11 @@ Name | Type | Description  | Notes
  **account_address** | **str**| The account address to get balance history for | 
  **start_date** | **datetime**| Start date of the time range in ISO 8601 format | [optional] 
  **end_date** | **datetime**| End date of the time range in ISO 8601 format | [optional] 
- **interval** | **str**| Time interval for grouping data | [optional] [default to DAY]
+ **interval** | **str**| Time interval for grouping data | [optional] [default to &#39;DAY&#39;]
  **page_cursor** | **str**| Page cursor to get the next page | [optional] 
  **page_size** | **int**| Number of items per page (max 100), requesting more than 100 will return 100 items | [optional] 
- **sort_by** | **str**| Sorting field (enum). Sorting only supported by &#39;blockTimestamp&#39; | [optional] [default to blockTimestamp]
- **order** | **str**| ASC / DESC ordering (default DESC) | [optional] [default to DESC]
+ **sort_by** | **str**| Sorting field (enum). Sorting only supported by &#39;blockTimestamp&#39; | [optional] [default to &#39;blockTimestamp&#39;]
+ **order** | **str**| ASC / DESC ordering (default DESC) | [optional] [default to &#39;DESC&#39;]
 
 ### Return type
 
@@ -1434,14 +1417,13 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     id = 'fbfbfbfb-fbfb-fbfb-fbfb-fbfbfbfbfbfb' # str | The token link id
     page_cursor = 'MjAyMy0xMi0xMyAyMDozNjowOC4zMDI=:MTEwMA==' # str | Page cursor to get the next page (optional)
     page_size = 10 # int | Number of items per page (max 100), requesting more than 100 will return 100 items (optional)
-    sort_by = blockTimestamp # str | Sorting field for balances (optional) (default to blockTimestamp)
-    order = DESC # str | ASC / DESC ordering (default DESC) (optional) (default to DESC)
+    sort_by = 'blockTimestamp' # str | Sorting field for balances (optional) (default to 'blockTimestamp')
+    order = 'DESC' # str | ASC / DESC ordering (default DESC) (optional) (default to 'DESC')
 
     try:
         # Get latest balances for all holders of a token
@@ -1462,8 +1444,8 @@ Name | Type | Description  | Notes
  **id** | **str**| The token link id | 
  **page_cursor** | **str**| Page cursor to get the next page | [optional] 
  **page_size** | **int**| Number of items per page (max 100), requesting more than 100 will return 100 items | [optional] 
- **sort_by** | **str**| Sorting field for balances | [optional] [default to blockTimestamp]
- **order** | **str**| ASC / DESC ordering (default DESC) | [optional] [default to DESC]
+ **sort_by** | **str**| Sorting field for balances | [optional] [default to &#39;blockTimestamp&#39;]
+ **order** | **str**| ASC / DESC ordering (default DESC) | [optional] [default to &#39;DESC&#39;]
 
 ### Return type
 
@@ -1516,7 +1498,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -1596,7 +1577,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     id = 'fbfbfbfb-fbfb-fbfb-fbfb-fbfbfbfbfbfb' # str | The token link id
@@ -1604,8 +1584,8 @@ with Fireblocks(configuration) as fireblocks:
     end_date = '2025-01-16T15:45:00Z' # datetime | End date of the time range in ISO 8601 format (optional)
     page_cursor = 'MjAyMy0xMi0xMyAyMDozNjowOC4zMDI=:MTEwMA==' # str | Page cursor to get the next page (optional)
     page_size = 10 # int | Number of items per page (max 100), requesting more than 100 will return 100 items (optional)
-    sort_by = blockTimestamp # str | Sorting field for events (optional) (default to blockTimestamp)
-    order = DESC # str | ASC / DESC ordering (default DESC) (optional) (default to DESC)
+    sort_by = 'blockTimestamp' # str | Sorting field for events (optional) (default to 'blockTimestamp')
+    order = 'DESC' # str | ASC / DESC ordering (default DESC) (optional) (default to 'DESC')
 
     try:
         # Get onchain events for a token
@@ -1628,8 +1608,8 @@ Name | Type | Description  | Notes
  **end_date** | **datetime**| End date of the time range in ISO 8601 format | [optional] 
  **page_cursor** | **str**| Page cursor to get the next page | [optional] 
  **page_size** | **int**| Number of items per page (max 100), requesting more than 100 will return 100 items | [optional] 
- **sort_by** | **str**| Sorting field for events | [optional] [default to blockTimestamp]
- **order** | **str**| ASC / DESC ordering (default DESC) | [optional] [default to DESC]
+ **sort_by** | **str**| Sorting field for events | [optional] [default to &#39;blockTimestamp&#39;]
+ **order** | **str**| ASC / DESC ordering (default DESC) | [optional] [default to &#39;DESC&#39;]
 
 ### Return type
 
@@ -1682,7 +1662,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -1758,17 +1737,16 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     id = 'fbfbfbfb-fbfb-fbfb-fbfb-fbfbfbfbfbfb' # str | The token link id
     start_date = '2025-01-16T15:45:00Z' # datetime | Start date of the time range in ISO 8601 format (optional)
     end_date = '2025-01-16T15:45:00Z' # datetime | End date of the time range in ISO 8601 format (optional)
-    interval = DAY # str | Time interval for grouping data (optional) (default to DAY)
+    interval = 'DAY' # str | Time interval for grouping data (optional) (default to 'DAY')
     page_cursor = 'MjAyMy0xMi0xMyAyMDozNjowOC4zMDI=:MTEwMA==' # str | Page cursor to get the next page (optional)
     page_size = 10 # int | Number of items per page (max 100), requesting more than 100 will return 100 items (optional)
-    sort_by = blockTimestamp # str | Sorting field (enum). Sorting only supported by 'blockTimestamp' (optional) (default to blockTimestamp)
-    order = DESC # str | ASC / DESC ordering (default DESC) (optional) (default to DESC)
+    sort_by = 'blockTimestamp' # str | Sorting field (enum). Sorting only supported by 'blockTimestamp' (optional) (default to 'blockTimestamp')
+    order = 'DESC' # str | ASC / DESC ordering (default DESC) (optional) (default to 'DESC')
 
     try:
         # Get historical total supply for a token
@@ -1789,11 +1767,11 @@ Name | Type | Description  | Notes
  **id** | **str**| The token link id | 
  **start_date** | **datetime**| Start date of the time range in ISO 8601 format | [optional] 
  **end_date** | **datetime**| End date of the time range in ISO 8601 format | [optional] 
- **interval** | **str**| Time interval for grouping data | [optional] [default to DAY]
+ **interval** | **str**| Time interval for grouping data | [optional] [default to &#39;DAY&#39;]
  **page_cursor** | **str**| Page cursor to get the next page | [optional] 
  **page_size** | **int**| Number of items per page (max 100), requesting more than 100 will return 100 items | [optional] 
- **sort_by** | **str**| Sorting field (enum). Sorting only supported by &#39;blockTimestamp&#39; | [optional] [default to blockTimestamp]
- **order** | **str**| ASC / DESC ordering (default DESC) | [optional] [default to DESC]
+ **sort_by** | **str**| Sorting field (enum). Sorting only supported by &#39;blockTimestamp&#39; | [optional] [default to &#39;blockTimestamp&#39;]
+ **order** | **str**| ASC / DESC ordering (default DESC) | [optional] [default to &#39;DESC&#39;]
 
 ### Return type
 
@@ -1847,7 +1825,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     id = 'fbfbfbfb-fbfb-fbfb-fbfb-fbfbfbfbfbfb' # str | The token link id
@@ -1855,8 +1832,8 @@ with Fireblocks(configuration) as fireblocks:
     end_date = '2025-01-16T15:45:00Z' # datetime | End date of the time range in ISO 8601 format (optional)
     page_cursor = 'MjAyMy0xMi0xMyAyMDozNjowOC4zMDI=:MTEwMA==' # str | Page cursor to get the next page (optional)
     page_size = 10 # int | Number of items per page (max 100), requesting more than 100 will return 100 items (optional)
-    sort_by = blockTimestamp # str | Sorting field (enum). (optional) (default to blockTimestamp)
-    order = DESC # str | ASC / DESC ordering (default DESC) (optional) (default to DESC)
+    sort_by = 'blockTimestamp' # str | Sorting field (enum). (optional) (default to 'blockTimestamp')
+    order = 'DESC' # str | ASC / DESC ordering (default DESC) (optional) (default to 'DESC')
 
     try:
         # Get onchain transactions for a token
@@ -1879,8 +1856,8 @@ Name | Type | Description  | Notes
  **end_date** | **datetime**| End date of the time range in ISO 8601 format | [optional] 
  **page_cursor** | **str**| Page cursor to get the next page | [optional] 
  **page_size** | **int**| Number of items per page (max 100), requesting more than 100 will return 100 items | [optional] 
- **sort_by** | **str**| Sorting field (enum). | [optional] [default to blockTimestamp]
- **order** | **str**| ASC / DESC ordering (default DESC) | [optional] [default to DESC]
+ **sort_by** | **str**| Sorting field (enum). | [optional] [default to &#39;blockTimestamp&#39;]
+ **order** | **str**| ASC / DESC ordering (default DESC) | [optional] [default to &#39;DESC&#39;]
 
 ### Return type
 
@@ -1934,7 +1911,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     id = 'fbfbfbfb-fbfb-fbfb-fbfb-fbfbfbfbfbfb' # str | The token link id
@@ -1942,8 +1918,8 @@ with Fireblocks(configuration) as fireblocks:
     end_date = '2025-01-16T15:45:00Z' # datetime | End date of the time range in ISO 8601 format (optional)
     page_cursor = 'MjAyMy0xMi0xMyAyMDozNjowOC4zMDI=:MTEwMA==' # str | Page cursor to get the next page (optional)
     page_size = 10 # int | Number of items per page (max 100), requesting more than 100 will return 100 items (optional)
-    sort_by = blockTimeStamp # str | Sorting field for transfers (optional) (default to blockTimeStamp)
-    order = DESC # str | ASC / DESC ordering (default DESC) (optional) (default to DESC)
+    sort_by = 'blockTimeStamp' # str | Sorting field for transfers (optional) (default to 'blockTimeStamp')
+    order = 'DESC' # str | ASC / DESC ordering (default DESC) (optional) (default to 'DESC')
     sender = '0xabcdef1234567890abcdef1234567890abcdef12' # str | Filter transfers by sender address (optional)
     receiver = '0x1234567890abcdef1234567890abcdef12345678' # str | Filter transfers by receiver address (optional)
 
@@ -1968,8 +1944,8 @@ Name | Type | Description  | Notes
  **end_date** | **datetime**| End date of the time range in ISO 8601 format | [optional] 
  **page_cursor** | **str**| Page cursor to get the next page | [optional] 
  **page_size** | **int**| Number of items per page (max 100), requesting more than 100 will return 100 items | [optional] 
- **sort_by** | **str**| Sorting field for transfers | [optional] [default to blockTimeStamp]
- **order** | **str**| ASC / DESC ordering (default DESC) | [optional] [default to DESC]
+ **sort_by** | **str**| Sorting field for transfers | [optional] [default to &#39;blockTimeStamp&#39;]
+ **order** | **str**| ASC / DESC ordering (default DESC) | [optional] [default to &#39;DESC&#39;]
  **sender** | **str**| Filter transfers by sender address | [optional] 
  **receiver** | **str**| Filter transfers by receiver address | [optional] 
 
@@ -2026,7 +2002,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -2104,7 +2079,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     create_multichain_token_request = fireblocks.CreateMultichainTokenRequest() # CreateMultichainTokenRequest | 
@@ -2181,7 +2155,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -2262,7 +2235,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     id = 'fbfbfbfb-fbfb-fbfb-fbfb-fbfbfbfbfbfb' # str | The collection link id
@@ -2340,7 +2312,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -2423,7 +2394,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     remove_layer_zero_peers_request = fireblocks.RemoveLayerZeroPeersRequest() # RemoveLayerZeroPeersRequest | 
@@ -2502,7 +2472,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -2584,7 +2553,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     set_layer_zero_peers_request = fireblocks.SetLayerZeroPeersRequest() # SetLayerZeroPeersRequest | 
@@ -2662,7 +2630,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     id = 'fbfbfbfb-fbfb-fbfb-fbfb-fbfbfbfbfbfb' # str | The token link id
@@ -2733,7 +2700,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -2807,11 +2773,10 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    adapter_token_link_id = 'b70701f4-d7b1-4795-a8ee-b09cdb5b850d' # str | The token link ID of the adapter
-    peer_adapter_token_link_id = '6add4f2a-b206-4114-8f94-2882618ffbb4' # str | Peer adapter token link ID to validate against
+    adapter_token_link_id = UUID('b70701f4-d7b1-4795-a8ee-b09cdb5b850d') # UUID | The token link ID of the adapter
+    peer_adapter_token_link_id = UUID('6add4f2a-b206-4114-8f94-2882618ffbb4') # UUID | Peer adapter token link ID to validate against
 
     try:
         # Validate LayerZero channel configuration
@@ -2829,8 +2794,8 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **adapter_token_link_id** | **str**| The token link ID of the adapter | 
- **peer_adapter_token_link_id** | **str**| Peer adapter token link ID to validate against | 
+ **adapter_token_link_id** | **UUID**| The token link ID of the adapter | 
+ **peer_adapter_token_link_id** | **UUID**| Peer adapter token link ID to validate against | 
 
 ### Return type
 

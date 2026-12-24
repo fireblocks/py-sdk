@@ -23,17 +23,19 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.parameter_with_value import ParameterWithValue
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class EVMTokenCreateParamsDto(BaseModel):
     """
     EVMTokenCreateParamsDto
     """ # noqa: E501
-    contract_id: StrictStr = Field(description="The id of the contract template that will be used to create the token", alias="contractId")
-    deploy_function_params: Optional[List[ParameterWithValue]] = Field(default=None, description="The deploy function parameters and values of the contract template", alias="deployFunctionParams")
+    contract_id: StrictStr = Field(description="The id of the contract template that will be used to create the token", alias="contractId", json_schema_extra={"examples": ["b70701f4-d7b1-4795-a8ee-b09cdb5b850d"]})
+    deploy_function_params: Optional[List[ParameterWithValue]] = Field(default=None, description="The deploy function parameters and values of the contract template", alias="deployFunctionParams", json_schema_extra={"examples": [[{"internalType": "string", "name": "name", "type": "string", "value": "name"}, {"internalType": "string", "name": "symbol", "type": "string", "value": "symbol"}, {"components": [{"internalType": "bool", "name": "_isMintable", "type": "bool"}], "internalType": "struct MyStruct", "name": "customConfigProps", "type": "tuple", "value": [{"internalType": "bool", "name": "_isMintable", "type": "bool", "value": False}]}]]})
     __properties: ClassVar[List[str]] = ["contractId", "deployFunctionParams"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +47,7 @@ class EVMTokenCreateParamsDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -75,8 +76,7 @@ class EVMTokenCreateParamsDto(BaseModel):
         _items = []
         if self.deploy_function_params:
             for _item_deploy_function_params in self.deploy_function_params:
-                if _item_deploy_function_params:
-                    _items.append(_item_deploy_function_params.to_dict())
+                _items.append(_item_deploy_function_params.to_dict() if _item_deploy_function_params is not None else None)
             _dict['deployFunctionParams'] = _items
         return _dict
 

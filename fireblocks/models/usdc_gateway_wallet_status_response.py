@@ -22,13 +22,14 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class UsdcGatewayWalletStatusResponse(BaseModel):
     """
     UsdcGatewayWalletStatusResponse
     """ # noqa: E501
-    wallet_id: StrictStr = Field(description="The USDC Gateway wallet identifier", alias="walletId")
-    status: StrictStr = Field(description="Current activation status of the USDC Gateway wallet")
+    wallet_id: StrictStr = Field(description="The USDC Gateway wallet identifier", alias="walletId", json_schema_extra={"examples": ["b68a9e08-b59c-4ff9-893f-52d4f78c21e6"]})
+    status: StrictStr = Field(description="Current activation status of the USDC Gateway wallet", json_schema_extra={"examples": ["ACTIVATED"]})
     __properties: ClassVar[List[str]] = ["walletId", "status"]
 
     @field_validator('status')
@@ -39,7 +40,8 @@ class UsdcGatewayWalletStatusResponse(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -51,8 +53,7 @@ class UsdcGatewayWalletStatusResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

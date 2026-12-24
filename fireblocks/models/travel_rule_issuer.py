@@ -22,18 +22,20 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TravelRuleIssuer(BaseModel):
     """
     An attestation of a single VASP attribute by an issuing party.
     """ # noqa: E501
-    issuer_did: StrictStr = Field(description="The Decentralized Identifier (DID) of the party that issued the attestation.", alias="issuerDid")
-    issued_date: Optional[StrictStr] = Field(default=None, description="Timestamp when the attestation was issued. Present on every attestation observed to date, but not guaranteed, so treat it as optional.", alias="issuedDate")
-    issuer_name: Optional[StrictStr] = Field(default=None, description="The human-readable name of the issuing party. Returned only for issuers that publish a name, such as GLEIF; absent for others, including in the same response.", alias="issuerName")
+    issuer_did: StrictStr = Field(description="The Decentralized Identifier (DID) of the party that issued the attestation.", alias="issuerDid", json_schema_extra={"examples": ["did:ethr:0x7947578140ed0fa32cb025d9ad9a6c6e72c52686"]})
+    issued_date: Optional[StrictStr] = Field(default=None, description="Timestamp when the attestation was issued. Present on every attestation observed to date, but not guaranteed, so treat it as optional.", alias="issuedDate", json_schema_extra={"examples": ["2024-07-20T13:27:30.958Z"]})
+    issuer_name: Optional[StrictStr] = Field(default=None, description="The human-readable name of the issuing party. Returned only for issuers that publish a name, such as GLEIF; absent for others, including in the same response.", alias="issuerName", json_schema_extra={"examples": ["GLEIF"]})
     __properties: ClassVar[List[str]] = ["issuerDid", "issuedDate", "issuerName"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +47,7 @@ class TravelRuleIssuer(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

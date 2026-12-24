@@ -44,7 +44,7 @@ class TestOnchainTransaction2(unittest.TestCase):
                 chain_id = 1,
                 contract_address = '0x1234567890123456789012345678901234567890',
                 cumulative_gas_used = '21000',
-                decoded_logs = fireblocks.models.decoded_log_2.DecodedLog-2(
+                decoded_logs = fireblocks.models.decoded_log2.DecodedLog2(
                     address = '0x1234567890123456789012345678901234567890', 
                     block_hash = '0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef', 
                     block_number = '12345678', 

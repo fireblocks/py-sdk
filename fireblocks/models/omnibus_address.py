@@ -22,19 +22,21 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class OmnibusAddress(BaseModel):
     """
     OmnibusAddress
     """ # noqa: E501
-    index: StrictInt = Field(description="The index of the deposit address within the omnibus account")
-    address: StrictStr = Field(description="The deposit address")
-    description: Optional[StrictStr] = Field(default=None, description="The caller-supplied label of the address. Absent when no label was set.")
-    created_at: StrictInt = Field(description="The time the address was created, in epoch milliseconds", alias="createdAt")
+    index: StrictInt = Field(description="The index of the deposit address within the omnibus account", json_schema_extra={"examples": [1]})
+    address: StrictStr = Field(description="The deposit address", json_schema_extra={"examples": ["0x2f1a9b6e3c4d5e6f708192a3b4c5d6e7f8091a2b"]})
+    description: Optional[StrictStr] = Field(default=None, description="The caller-supplied label of the address. Absent when no label was set.", json_schema_extra={"examples": ["customer-1234"]})
+    created_at: StrictInt = Field(description="The time the address was created, in epoch milliseconds", alias="createdAt", json_schema_extra={"examples": [1759838400000]})
     __properties: ClassVar[List[str]] = ["index", "address", "description", "createdAt"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class OmnibusAddress(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

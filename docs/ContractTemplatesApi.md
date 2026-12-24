@@ -41,7 +41,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     contract_template_id = 'b70701f4-d7b1-4795-a8ee-b09cdb5b850d' # str | The Contract Template identifier
@@ -114,7 +113,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -194,7 +192,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     contract_template_id = 'b70701f4-d7b1-4795-a8ee-b09cdb5b850d' # str | The Contract Template identifier
@@ -271,7 +268,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     contract_template_id = 'b70701f4-d7b1-4795-a8ee-b09cdb5b850d' # str | The Contract Template identifier
@@ -346,7 +342,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -431,7 +426,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     contract_template_id = 'b70701f4-d7b1-4795-a8ee-b09cdb5b850d' # str | The Contract Template identifier
@@ -508,7 +502,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     contract_template_id = 'b70701f4-d7b1-4795-a8ee-b09cdb5b850d' # str | The Contract Template identifier
@@ -583,7 +576,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:

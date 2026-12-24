@@ -57,7 +57,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     add_connected_account_request = fireblocks.AddConnectedAccountRequest() # AddConnectedAccountRequest | 
@@ -137,7 +136,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     account_id = 'account_id_example' # str | The ID of the account to disconnect.
@@ -209,7 +207,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -288,7 +285,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     account_id = 'account_id_example' # str | The connected account identifier
@@ -298,7 +294,7 @@ with Fireblocks(configuration) as fireblocks:
     address = 'address_example' # str | Filter by specific address (optional)
     page_cursor = 'page_cursor_example' # str | Pagination cursor for next page (optional)
     page_size = 56 # int | Maximum number of entries to return (optional)
-    order = DESC # str | Sort order (ASC or DESC). (optional) (default to DESC)
+    order = 'DESC' # str | Sort order (ASC or DESC). (optional) (default to 'DESC')
 
     try:
         # Get allowlist for connected account
@@ -323,7 +319,7 @@ Name | Type | Description  | Notes
  **address** | **str**| Filter by specific address | [optional] 
  **page_cursor** | **str**| Pagination cursor for next page | [optional] 
  **page_size** | **int**| Maximum number of entries to return | [optional] 
- **order** | **str**| Sort order (ASC or DESC). | [optional] [default to DESC]
+ **order** | **str**| Sort order (ASC or DESC). | [optional] [default to &#39;DESC&#39;]
 
 ### Return type
 
@@ -379,7 +375,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -457,7 +452,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -537,7 +531,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     account_id = 'account_id_example' # str | The ID of the account to fetch rates for.
@@ -616,7 +609,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     account_id = 'account_id_example' # str | The ID of the account to fetch supported pairs for.
@@ -694,7 +686,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -776,7 +767,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
 
@@ -847,7 +837,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -933,7 +922,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -1022,7 +1010,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:

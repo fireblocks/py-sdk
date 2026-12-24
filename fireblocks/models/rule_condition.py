@@ -23,18 +23,20 @@ from typing import Any, ClassVar, Dict, List
 from fireblocks.models.rule_condition_operator_enum import RuleConditionOperatorEnum
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class RuleCondition(BaseModel):
     """
     A single condition within a rule. Conditions within a rule are AND-ed together.
     """ # noqa: E501
-    var_field: StrictStr = Field(description="The input context field this condition tests. Allowed values depend on the rule set type (trigger vs. outcome) and the step's connector/operation.", alias="field")
+    var_field: StrictStr = Field(description="The input context field this condition tests. Allowed values depend on the rule set type (trigger vs. outcome) and the step's connector/operation.", alias="field", json_schema_extra={"examples": ["blockchain"]})
     operator: RuleConditionOperatorEnum
-    value: StrictStr = Field(description="The value `field` is compared against, using `operator`.")
+    value: StrictStr = Field(description="The value `field` is compared against, using `operator`.", json_schema_extra={"examples": ["ETH"]})
     __properties: ClassVar[List[str]] = ["field", "operator", "value"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class RuleCondition(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

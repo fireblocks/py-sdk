@@ -25,6 +25,7 @@ from fireblocks.models.vault_account_tag_attachment_pending_operation import Vau
 from fireblocks.models.vault_account_tag_attachment_rejected_operation import VaultAccountTagAttachmentRejectedOperation
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class VaultAccountsTagAttachmentOperationsResponse(BaseModel):
     """
@@ -36,7 +37,8 @@ class VaultAccountsTagAttachmentOperationsResponse(BaseModel):
     __properties: ClassVar[List[str]] = ["appliedOperations", "pendingOperations", "rejectedOperations"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -48,8 +50,7 @@ class VaultAccountsTagAttachmentOperationsResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -78,22 +79,19 @@ class VaultAccountsTagAttachmentOperationsResponse(BaseModel):
         _items = []
         if self.applied_operations:
             for _item_applied_operations in self.applied_operations:
-                if _item_applied_operations:
-                    _items.append(_item_applied_operations.to_dict())
+                _items.append(_item_applied_operations.to_dict() if _item_applied_operations is not None else None)
             _dict['appliedOperations'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in pending_operations (list)
         _items = []
         if self.pending_operations:
             for _item_pending_operations in self.pending_operations:
-                if _item_pending_operations:
-                    _items.append(_item_pending_operations.to_dict())
+                _items.append(_item_pending_operations.to_dict() if _item_pending_operations is not None else None)
             _dict['pendingOperations'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in rejected_operations (list)
         _items = []
         if self.rejected_operations:
             for _item_rejected_operations in self.rejected_operations:
-                if _item_rejected_operations:
-                    _items.append(_item_rejected_operations.to_dict())
+                _items.append(_item_rejected_operations.to_dict() if _item_rejected_operations is not None else None)
             _dict['rejectedOperations'] = _items
         return _dict
 

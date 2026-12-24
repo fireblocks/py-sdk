@@ -23,16 +23,18 @@ from typing import Any, ClassVar, Dict, List, Union
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class SorobanCallData(BaseModel):
     """
     The Soroban contract invocation to execute, for `SOROBAN_CALL` operations.  Fireblocks decodes the submitted envelope, determines the footprint, resource fee, sequence number and authorization entries from its own simulation, and signs a transaction it rebuilt from the invocation. Only the contract invocation itself is carried through unchanged.
     """ # noqa: E501
-    envelope_xdr: Union[Annotated[bytes, Field(min_length=1, strict=True, max_length=176128)], Annotated[str, Field(min_length=1, strict=True, max_length=176128)]] = Field(description="A base64 encoded, unsigned Stellar `TransactionEnvelope` carrying exactly one `invokeHostFunction` operation that invokes a contract.  The API only checks that the value is present. The envelope is decoded and validated after the transaction is created, and a transaction whose envelope fails validation is not signed and ends as `FAILED`. An envelope is rejected if it carries signatures or authorization entries, a memo or a fee-bump wrapper, if its source account is not the Stellar address of the vault account, or if it has no bounded time window.  A Stellar transaction cannot exceed 132096 bytes, about 176128 base64 characters.", alias="envelopeXdr")
+    envelope_xdr: Union[Annotated[bytes, Field(min_length=1, strict=True, max_length=176128)], Annotated[str, Field(min_length=1, strict=True, max_length=176128)]] = Field(description="A base64 encoded, unsigned Stellar `TransactionEnvelope` carrying exactly one `invokeHostFunction` operation that invokes a contract.  The API only checks that the value is present. The envelope is decoded and validated after the transaction is created, and a transaction whose envelope fails validation is not signed and ends as `FAILED`. An envelope is rejected if it carries signatures or authorization entries, a memo or a fee-bump wrapper, if its source account is not the Stellar address of the vault account, or if it has no bounded time window.  A Stellar transaction cannot exceed 132096 bytes, about 176128 base64 characters.", alias="envelopeXdr", json_schema_extra={"examples": ["QUFBQUFnQUFBQURZOURzbTBsM2pHQVRFWHJQZUMwaFArRzkvNDBwK1NQamVDaThXcHhQaE5nQUFBR1FBQUFBQUFBQUFBZ0FBQUFFQUFBQUFBQUFBQUFBQUFBQnFuZGxRQUFBQUFBQUFBQUVBQUFBQUFBQUFHQUFBQUFBQUFBQUJDUWtKQ1FrSkNRa0pDUWtKQ1FrSkNRa0pDUWtKQ1FrSkNRa0pDUWtKQ1FrQUFBQUhaR1Z3YjNOcGRBQUFBQUFCQUFBQUNnQUFBQUFBQUFBQUFBQUFBQUMrdkNBQUFBQUFBQUFBQUFBQUFBQT0="]})
     __properties: ClassVar[List[str]] = ["envelopeXdr"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -44,8 +46,7 @@ class SorobanCallData(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -24,16 +24,18 @@ from typing_extensions import Annotated
 from fireblocks.models.omnibus_address_amount import OmnibusAddressAmount
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TriggerOmnibusSweepRequest(BaseModel):
     """
     TriggerOmnibusSweepRequest
     """ # noqa: E501
-    addresses_amounts: Optional[Annotated[List[OmnibusAddressAmount], Field(max_length=250)]] = Field(default=None, description="The amount to sweep from each address, for a partial sweep. Omit to sweep the available balance of every deposit address. Addresses must be unique.", alias="addressesAmounts")
+    addresses_amounts: Optional[Annotated[List[OmnibusAddressAmount], Field(max_length=250)]] = Field(default=None, description="The amount to sweep from each address, for a partial sweep. Omit to sweep the available balance of every deposit address. Addresses must be unique.", alias="addressesAmounts", json_schema_extra={"examples": [[{"address": "0x2f1a9b6e3c4d5e6f708192a3b4c5d6e7f8091a2b", "amount": "1.5"}]]})
     __properties: ClassVar[List[str]] = ["addressesAmounts"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +47,7 @@ class TriggerOmnibusSweepRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -75,8 +76,7 @@ class TriggerOmnibusSweepRequest(BaseModel):
         _items = []
         if self.addresses_amounts:
             for _item_addresses_amounts in self.addresses_amounts:
-                if _item_addresses_amounts:
-                    _items.append(_item_addresses_amounts.to_dict())
+                _items.append(_item_addresses_amounts.to_dict() if _item_addresses_amounts is not None else None)
             _dict['addressesAmounts'] = _items
         return _dict
 

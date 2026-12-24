@@ -23,20 +23,22 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.fee_level import FeeLevel
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class SplitRequest(BaseModel):
     """
     SplitRequest
     """ # noqa: E501
-    id: StrictStr = Field(description="id of position to split")
-    amount: StrictStr = Field(description="Amount of tokens to be transferred to the new stake account.")
-    fee: Optional[StrictStr] = Field(default=None, description="Represents the fee for a transaction, which can be specified as a percentage value. Only one of fee/feeLevel is required.")
+    id: StrictStr = Field(description="id of position to split", json_schema_extra={"examples": ["b70701f4-d7b1-4795-a8ee-b09cdb5b850d"]})
+    amount: StrictStr = Field(description="Amount of tokens to be transferred to the new stake account.", json_schema_extra={"examples": ["20"]})
+    fee: Optional[StrictStr] = Field(default=None, description="Represents the fee for a transaction, which can be specified as a percentage value. Only one of fee/feeLevel is required.", json_schema_extra={"examples": ["7"]})
     fee_level: Optional[FeeLevel] = Field(default=None, alias="feeLevel")
-    tx_note: Optional[StrictStr] = Field(default=None, description="The note to associate with the split transactions.", alias="txNote")
+    tx_note: Optional[StrictStr] = Field(default=None, description="The note to associate with the split transactions.", alias="txNote", json_schema_extra={"examples": ["split 20 SOL out of 100 SOL, created on 02.04.23"]})
     __properties: ClassVar[List[str]] = ["id", "amount", "fee", "feeLevel", "txNote"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -48,8 +50,7 @@ class SplitRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

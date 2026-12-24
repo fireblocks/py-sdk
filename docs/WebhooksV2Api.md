@@ -72,7 +72,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     create_webhook_request = fireblocks.CreateWebhookRequest() # CreateWebhookRequest | 
@@ -153,7 +152,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -238,7 +236,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     create_webhook_mtls_config_request = fireblocks.CreateWebhookMtlsConfigRequest() # CreateWebhookMtlsConfigRequest | 
@@ -320,7 +317,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     create_webhook_oauth_request = fireblocks.CreateWebhookOauthRequest() # CreateWebhookOauthRequest | 
@@ -399,10 +395,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    webhook_id = '44fcead0-7053-4831-a53a-df7fb90d440f' # str | The unique identifier of the webhook
+    webhook_id = UUID('44fcead0-7053-4831-a53a-df7fb90d440f') # UUID | The unique identifier of the webhook
 
     try:
         # Delete webhook
@@ -420,7 +415,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **webhook_id** | **str**| The unique identifier of the webhook | 
+ **webhook_id** | **UUID**| The unique identifier of the webhook | 
 
 ### Return type
 
@@ -480,10 +475,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    webhook_custom_headers_id = '44fcead0-7053-4831-a53a-df7fb90d440f' # str | The unique identifier of the custom headers set
+    webhook_custom_headers_id = UUID('44fcead0-7053-4831-a53a-df7fb90d440f') # UUID | The unique identifier of the custom headers set
     force_delete = False # bool | Delete the set even while webhooks or OAuth credentials still use it, detaching them instead of refusing. Leave it unset, or `false`, to get a `409 Conflict` whenever anything still uses the set. (optional) (default to False)
 
     try:
@@ -502,7 +496,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **webhook_custom_headers_id** | **str**| The unique identifier of the custom headers set | 
+ **webhook_custom_headers_id** | **UUID**| The unique identifier of the custom headers set | 
  **force_delete** | **bool**| Delete the set even while webhooks or OAuth credentials still use it, detaching them instead of refusing. Leave it unset, or &#x60;false&#x60;, to get a &#x60;409 Conflict&#x60; whenever anything still uses the set. | [optional] [default to False]
 
 ### Return type
@@ -564,10 +558,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    webhook_mtls_id = '44fcead0-7053-4831-a53a-df7fb90d440f' # str | The unique identifier of the mTLS configuration
+    webhook_mtls_id = UUID('44fcead0-7053-4831-a53a-df7fb90d440f') # UUID | The unique identifier of the mTLS configuration
     force_delete = False # bool | Delete the configuration even while webhooks or OAuth credentials still reference it, detaching them instead of refusing; their ids are returned in `detachedWebhookIds` and `detachedWebhookOauthIds`. Leave it unset, or `false`, to get a `409 Conflict` whenever anything still references the configuration. (optional) (default to False)
 
     try:
@@ -586,7 +579,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **webhook_mtls_id** | **str**| The unique identifier of the mTLS configuration | 
+ **webhook_mtls_id** | **UUID**| The unique identifier of the mTLS configuration | 
  **force_delete** | **bool**| Delete the configuration even while webhooks or OAuth credentials still reference it, detaching them instead of refusing; their ids are returned in &#x60;detachedWebhookIds&#x60; and &#x60;detachedWebhookOauthIds&#x60;. Leave it unset, or &#x60;false&#x60;, to get a &#x60;409 Conflict&#x60; whenever anything still references the configuration. | [optional] [default to False]
 
 ### Return type
@@ -648,10 +641,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    webhook_oauth_id = '44fcead0-7053-4831-a53a-df7fb90d440f' # str | The unique identifier of the OAuth credentials
+    webhook_oauth_id = UUID('44fcead0-7053-4831-a53a-df7fb90d440f') # UUID | The unique identifier of the OAuth credentials
     force_delete = False # bool | Delete the credentials even while webhooks still reference them, detaching those webhooks instead of refusing. Leave it unset, or `false`, to get a `409 Conflict` whenever anything still references the credentials. (optional) (default to False)
 
     try:
@@ -670,7 +662,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **webhook_oauth_id** | **str**| The unique identifier of the OAuth credentials | 
+ **webhook_oauth_id** | **UUID**| The unique identifier of the OAuth credentials | 
  **force_delete** | **bool**| Delete the credentials even while webhooks still reference them, detaching those webhooks instead of refusing. Leave it unset, or &#x60;false&#x60;, to get a &#x60;409 Conflict&#x60; whenever anything still references the credentials. | [optional] [default to False]
 
 ### Return type
@@ -726,10 +718,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    webhook_id = '44fcead0-7053-4831-a53a-df7fb90d440f' # str | 
+    webhook_id = UUID('44fcead0-7053-4831-a53a-df7fb90d440f') # UUID | 
     metric_name = 'LAST_ACTIVE_HOUR_ERROR_RATE' # str | Name of the metric to retrieve
 
     try:
@@ -748,7 +739,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **webhook_id** | **str**|  | 
+ **webhook_id** | **UUID**|  | 
  **metric_name** | **str**| Name of the metric to retrieve | 
 
 ### Return type
@@ -809,10 +800,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    key_algorithm = RSA # str | Algorithm of the private key the CSR is generated for. ECDSA keys are smaller and quicker to issue, but the certificate authority signing the request has to accept an EC subject key, which some do not by default. (optional) (default to RSA)
+    key_algorithm = 'RSA' # str | Algorithm of the private key the CSR is generated for. ECDSA keys are smaller and quicker to issue, but the certificate authority signing the request has to accept an EC subject key, which some do not by default. (optional) (default to 'RSA')
 
     try:
         # Get mTLS CSR
@@ -830,7 +820,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **key_algorithm** | **str**| Algorithm of the private key the CSR is generated for. ECDSA keys are smaller and quicker to issue, but the certificate authority signing the request has to accept an EC subject key, which some do not by default. | [optional] [default to RSA]
+ **key_algorithm** | **str**| Algorithm of the private key the CSR is generated for. ECDSA keys are smaller and quicker to issue, but the certificate authority signing the request has to accept an EC subject key, which some do not by default. | [optional] [default to &#39;RSA&#39;]
 
 ### Return type
 
@@ -883,7 +873,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -962,7 +951,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -1046,12 +1034,11 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    webhook_id = '44fcead0-7053-4831-a53a-df7fb90d440f' # str | 
-    order = DESC # str | ASC / DESC ordering (default DESC) (optional) (default to DESC)
-    sort_by = updatedAt # str | Sort by field (optional) (default to updatedAt)
+    webhook_id = UUID('44fcead0-7053-4831-a53a-df7fb90d440f') # UUID | 
+    order = 'DESC' # str | ASC / DESC ordering (default DESC) (optional) (default to 'DESC')
+    sort_by = 'updatedAt' # str | Sort by field (optional) (default to 'updatedAt')
     page_cursor = 'page_cursor_example' # str | Cursor of the required page (optional)
     page_size = 100 # float | Maximum number of items in the page (optional) (default to 100)
     start_time = 1625097600000 # float | Start time in milliseconds since epoch to filter by notifications created after this time (default 31 days ago) (optional)
@@ -1076,9 +1063,9 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **webhook_id** | **str**|  | 
- **order** | **str**| ASC / DESC ordering (default DESC) | [optional] [default to DESC]
- **sort_by** | **str**| Sort by field | [optional] [default to updatedAt]
+ **webhook_id** | **UUID**|  | 
+ **order** | **str**| ASC / DESC ordering (default DESC) | [optional] [default to &#39;DESC&#39;]
+ **sort_by** | **str**| Sort by field | [optional] [default to &#39;updatedAt&#39;]
  **page_cursor** | **str**| Cursor of the required page | [optional] 
  **page_size** | **float**| Maximum number of items in the page | [optional] [default to 100]
  **start_time** | **float**| Start time in milliseconds since epoch to filter by notifications created after this time (default 31 days ago) | [optional] 
@@ -1138,7 +1125,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -1216,7 +1202,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     webhook_id = 'webhook_id_example' # str | The ID of the webhook
@@ -1293,10 +1278,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    webhook_id = '44fcead0-7053-4831-a53a-df7fb90d440f' # str | The unique identifier of the webhook
+    webhook_id = UUID('44fcead0-7053-4831-a53a-df7fb90d440f') # UUID | The unique identifier of the webhook
 
     try:
         # Get webhook by id
@@ -1314,7 +1298,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **webhook_id** | **str**| The unique identifier of the webhook | 
+ **webhook_id** | **UUID**| The unique identifier of the webhook | 
 
 ### Return type
 
@@ -1368,10 +1352,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    webhook_custom_headers_id = '44fcead0-7053-4831-a53a-df7fb90d440f' # str | The unique identifier of the custom headers set
+    webhook_custom_headers_id = UUID('44fcead0-7053-4831-a53a-df7fb90d440f') # UUID | The unique identifier of the custom headers set
 
     try:
         # Get a custom headers set by id
@@ -1389,7 +1372,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **webhook_custom_headers_id** | **str**| The unique identifier of the custom headers set | 
+ **webhook_custom_headers_id** | **UUID**| The unique identifier of the custom headers set | 
 
 ### Return type
 
@@ -1442,7 +1425,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -1514,10 +1496,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    webhook_mtls_id = '44fcead0-7053-4831-a53a-df7fb90d440f' # str | The unique identifier of the mTLS configuration
+    webhook_mtls_id = UUID('44fcead0-7053-4831-a53a-df7fb90d440f') # UUID | The unique identifier of the mTLS configuration
 
     try:
         # Get an mTLS configuration by id
@@ -1535,7 +1516,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **webhook_mtls_id** | **str**| The unique identifier of the mTLS configuration | 
+ **webhook_mtls_id** | **UUID**| The unique identifier of the mTLS configuration | 
 
 ### Return type
 
@@ -1591,10 +1572,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    ids = ['[\"6f1b7c62-0f2e-4f1a-9a5e-9f2b1c3d4e5f\"]'] # List[str] | Return only the configurations with these ids, instead of all of them. Repeat the parameter for each id. An id belonging to another workspace, or to nothing, is left out of the response rather than failing the request. (optional)
+    ids = [["6f1b7c62-0f2e-4f1a-9a5e-9f2b1c3d4e5f"]] # List[UUID] | Return only the configurations with these ids, instead of all of them. Repeat the parameter for each id. An id belonging to another workspace, or to nothing, is left out of the response rather than failing the request. (optional)
 
     try:
         # List the uploaded mTLS configurations
@@ -1612,7 +1592,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **ids** | [**List[str]**](str.md)| Return only the configurations with these ids, instead of all of them. Repeat the parameter for each id. An id belonging to another workspace, or to nothing, is left out of the response rather than failing the request. | [optional] 
+ **ids** | [**List[UUID]**](UUID.md)| Return only the configurations with these ids, instead of all of them. Repeat the parameter for each id. An id belonging to another workspace, or to nothing, is left out of the response rather than failing the request. | [optional] 
 
 ### Return type
 
@@ -1666,10 +1646,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    webhook_oauth_id = '44fcead0-7053-4831-a53a-df7fb90d440f' # str | The unique identifier of the OAuth credentials
+    webhook_oauth_id = UUID('44fcead0-7053-4831-a53a-df7fb90d440f') # UUID | The unique identifier of the OAuth credentials
 
     try:
         # Get OAuth credentials by id
@@ -1687,7 +1666,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **webhook_oauth_id** | **str**| The unique identifier of the OAuth credentials | 
+ **webhook_oauth_id** | **UUID**| The unique identifier of the OAuth credentials | 
 
 ### Return type
 
@@ -1740,7 +1719,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -1812,10 +1790,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    order = DESC # str | ASC / DESC ordering (default DESC) (optional) (default to DESC)
+    order = 'DESC' # str | ASC / DESC ordering (default DESC) (optional) (default to 'DESC')
     page_cursor = 'page_cursor_example' # str | Cursor of the required page (optional)
     page_size = 10 # float | Maximum number of items in the page (optional) (default to 10)
 
@@ -1835,7 +1812,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **order** | **str**| ASC / DESC ordering (default DESC) | [optional] [default to DESC]
+ **order** | **str**| ASC / DESC ordering (default DESC) | [optional] [default to &#39;DESC&#39;]
  **page_cursor** | **str**| Cursor of the required page | [optional] 
  **page_size** | **float**| Maximum number of items in the page | [optional] [default to 10]
 
@@ -1893,7 +1870,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -1974,7 +1950,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     webhook_id = 'webhook_id_example' # str | The ID of the webhook
@@ -2053,7 +2028,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -2134,7 +2108,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -2221,10 +2194,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    webhook_oauth_id = '44fcead0-7053-4831-a53a-df7fb90d440f' # str | The unique identifier of the OAuth credentials
+    webhook_oauth_id = UUID('44fcead0-7053-4831-a53a-df7fb90d440f') # UUID | The unique identifier of the OAuth credentials
     idempotency_key = 'idempotency_key_example' # str | A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. (optional)
     revoke_webhook_oauth_key_request = fireblocks.RevokeWebhookOauthKeyRequest() # RevokeWebhookOauthKeyRequest |  (optional)
 
@@ -2244,7 +2216,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **webhook_oauth_id** | **str**| The unique identifier of the OAuth credentials | 
+ **webhook_oauth_id** | **UUID**| The unique identifier of the OAuth credentials | 
  **idempotency_key** | **str**| A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. | [optional] 
  **revoke_webhook_oauth_key_request** | [**RevokeWebhookOauthKeyRequest**](RevokeWebhookOauthKeyRequest.md)|  | [optional] 
 
@@ -2308,10 +2280,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    webhook_oauth_id = '44fcead0-7053-4831-a53a-df7fb90d440f' # str | The unique identifier of the OAuth credentials
+    webhook_oauth_id = UUID('44fcead0-7053-4831-a53a-df7fb90d440f') # UUID | The unique identifier of the OAuth credentials
     idempotency_key = 'idempotency_key_example' # str | A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. (optional)
 
     try:
@@ -2330,7 +2301,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **webhook_oauth_id** | **str**| The unique identifier of the OAuth credentials | 
+ **webhook_oauth_id** | **UUID**| The unique identifier of the OAuth credentials | 
  **idempotency_key** | **str**| A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. | [optional] 
 
 ### Return type
@@ -2390,10 +2361,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    webhook_id = '44fcead0-7053-4831-a53a-df7fb90d440f' # str | The unique identifier of the webhook
+    webhook_id = UUID('44fcead0-7053-4831-a53a-df7fb90d440f') # UUID | The unique identifier of the webhook
     update_webhook_request = fireblocks.UpdateWebhookRequest() # UpdateWebhookRequest | 
 
     try:
@@ -2412,7 +2382,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **webhook_id** | **str**| The unique identifier of the webhook | 
+ **webhook_id** | **UUID**| The unique identifier of the webhook | 
  **update_webhook_request** | [**UpdateWebhookRequest**](UpdateWebhookRequest.md)|  | 
 
 ### Return type
@@ -2472,10 +2442,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    webhook_custom_headers_id = '44fcead0-7053-4831-a53a-df7fb90d440f' # str | The unique identifier of the custom headers set
+    webhook_custom_headers_id = UUID('44fcead0-7053-4831-a53a-df7fb90d440f') # UUID | The unique identifier of the custom headers set
     update_webhook_custom_headers_request = fireblocks.UpdateWebhookCustomHeadersRequest() # UpdateWebhookCustomHeadersRequest | 
 
     try:
@@ -2494,7 +2463,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **webhook_custom_headers_id** | **str**| The unique identifier of the custom headers set | 
+ **webhook_custom_headers_id** | **UUID**| The unique identifier of the custom headers set | 
  **update_webhook_custom_headers_request** | [**UpdateWebhookCustomHeadersRequest**](UpdateWebhookCustomHeadersRequest.md)|  | 
 
 ### Return type
@@ -2557,10 +2526,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    webhook_mtls_id = '44fcead0-7053-4831-a53a-df7fb90d440f' # str | The unique identifier of the mTLS configuration
+    webhook_mtls_id = UUID('44fcead0-7053-4831-a53a-df7fb90d440f') # UUID | The unique identifier of the mTLS configuration
     update_webhook_mtls_config_request = fireblocks.UpdateWebhookMtlsConfigRequest() # UpdateWebhookMtlsConfigRequest | 
 
     try:
@@ -2579,7 +2547,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **webhook_mtls_id** | **str**| The unique identifier of the mTLS configuration | 
+ **webhook_mtls_id** | **UUID**| The unique identifier of the mTLS configuration | 
  **update_webhook_mtls_config_request** | [**UpdateWebhookMtlsConfigRequest**](UpdateWebhookMtlsConfigRequest.md)|  | 
 
 ### Return type
@@ -2640,10 +2608,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    webhook_oauth_id = '44fcead0-7053-4831-a53a-df7fb90d440f' # str | The unique identifier of the OAuth credentials
+    webhook_oauth_id = UUID('44fcead0-7053-4831-a53a-df7fb90d440f') # UUID | The unique identifier of the OAuth credentials
     update_webhook_oauth_request = fireblocks.UpdateWebhookOauthRequest() # UpdateWebhookOauthRequest | 
 
     try:
@@ -2662,7 +2629,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **webhook_oauth_id** | **str**| The unique identifier of the OAuth credentials | 
+ **webhook_oauth_id** | **UUID**| The unique identifier of the OAuth credentials | 
  **update_webhook_oauth_request** | [**UpdateWebhookOauthRequest**](UpdateWebhookOauthRequest.md)|  | 
 
 ### Return type

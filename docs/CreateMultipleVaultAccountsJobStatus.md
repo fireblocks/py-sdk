@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **status** | **str** | Status of the job. Possible values - Success, In Progress, Error, Pending Approval, Canceled | 
 **vault_accounts** | **Dict[str, Dict[str, str]]** | Mapping between VaultAccountId to a mapping of asset to address, and the vault account name | [optional] 
-**tag_ids** | **List[str]** | List of tag IDs successfully attached to each of the created vault accounts | [optional] 
+**tag_ids** | **List[UUID]** | List of tag IDs successfully attached to each of the created vault accounts | [optional] 
 **error_message** | **str** |  | [optional] 
 **approval_request_id** | **str** | Approval request ID if the job has protected tags to attach to the vault accounts | [optional] 
 

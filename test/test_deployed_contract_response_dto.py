@@ -44,7 +44,7 @@ class TestDeployedContractResponseDto(unittest.TestCase):
                 base_asset_id = 'ETH_TEST5',
                 gasless_config = fireblocks.models.gassless_standard_configurations.GasslessStandardConfigurations(
                     gasless_standard_configurations = {
-                        'key' : fireblocks.models.gassless_standard_configurations_gasless_standard_configurations_value.GasslessStandardConfigurations_gaslessStandardConfigurations_value(
+                        'key' : fireblocks.models.gassless_standard_configurations_gasless_standard_configurations_value.GasslessStandardConfigurationsGaslessStandardConfigurationsValue(
                             last_on_chain_check = '2024-09-09T04:17:46.918Z', 
                             forwarder_addresses = [
                                 '0x2E7B54631e18E9eEcc2eb5219249cc8388586f66'

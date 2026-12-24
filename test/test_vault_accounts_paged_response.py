@@ -80,7 +80,7 @@ class TestVaultAccountsPagedResponse(unittest.TestCase):
                                     state = 'PENDING', ), )
                             ], )
                     ],
-                paging = fireblocks.models.vault_accounts_paged_response_paging.VaultAccountsPagedResponse_paging(
+                paging = fireblocks.models.vault_accounts_paged_response_paging.VaultAccountsPagedResponsePaging(
                     before = '', 
                     after = '', ),
                 previous_url = '',

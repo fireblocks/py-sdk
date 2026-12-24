@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **destination** | [**TRLinkDestinationTransferPeerPath**](TRLinkDestinationTransferPeerPath.md) |  | [optional] 
 **dest_address** | **str** | Destination address (optional) | [optional] 
 **dest_tag** | **str** | Destination tag (optional) | [optional] 
-**tx_id** | **str** | Fireblocks transaction ID (optional) - RECOMMENDED for inbound transactions | [optional] 
+**tx_id** | **UUID** | Fireblocks transaction ID (optional) - RECOMMENDED for inbound transactions | [optional] 
 **tx_hash** | **str** | Transaction hash (optional) | [optional] 
 **direction** | [**TRLinkTransactionDirection**](TRLinkTransactionDirection.md) |  | [optional] 
 **originator_vasp_id** | **str** | Originator VASP identifier - required for inbound transactions | [optional] 

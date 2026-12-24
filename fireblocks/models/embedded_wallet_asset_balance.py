@@ -23,24 +23,26 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.embedded_wallet_asset_reward_info import EmbeddedWalletAssetRewardInfo
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class EmbeddedWalletAssetBalance(BaseModel):
     """
     EmbeddedWalletAssetBalance
     """ # noqa: E501
-    id: StrictStr = Field(description="Unique identifier of the asset balance entry")
-    total: StrictStr = Field(description="Total balance amount for the asset in the account (including pending, locked, and available)")
-    available: StrictStr = Field(description="The balance available for use or withdrawal")
-    pending: StrictStr = Field(description="Amount pending confirmation from blockchain (e.g., unconfirmed deposits)")
-    frozen: StrictStr = Field(description="Balance that is frozen due to policy or regulatory lock")
-    locked_amount: StrictStr = Field(description="Funds locked for operations such as staking or delegation", alias="lockedAmount")
-    block_height: Optional[StrictStr] = Field(default=None, description="Latest known blockchain height when balance was fetched", alias="blockHeight")
-    block_hash: Optional[StrictStr] = Field(default=None, description="Hash of the blockchain block associated with the current balance state", alias="blockHash")
+    id: StrictStr = Field(description="Unique identifier of the asset balance entry", json_schema_extra={"examples": ["BTC-mainnet-acc-01"]})
+    total: StrictStr = Field(description="Total balance amount for the asset in the account (including pending, locked, and available)", json_schema_extra={"examples": ["0.87500000"]})
+    available: StrictStr = Field(description="The balance available for use or withdrawal", json_schema_extra={"examples": ["0.84500000"]})
+    pending: StrictStr = Field(description="Amount pending confirmation from blockchain (e.g., unconfirmed deposits)", json_schema_extra={"examples": ["0.01500000"]})
+    frozen: StrictStr = Field(description="Balance that is frozen due to policy or regulatory lock", json_schema_extra={"examples": ["0.00500000"]})
+    locked_amount: StrictStr = Field(description="Funds locked for operations such as staking or delegation", alias="lockedAmount", json_schema_extra={"examples": ["0.01000000"]})
+    block_height: Optional[StrictStr] = Field(default=None, description="Latest known blockchain height when balance was fetched", alias="blockHeight", json_schema_extra={"examples": ["8459341"]})
+    block_hash: Optional[StrictStr] = Field(default=None, description="Hash of the blockchain block associated with the current balance state", alias="blockHash", json_schema_extra={"examples": ["0000000000000000000769e73a0b8f32a6c5d55e0d64f9ec20c6c3d4e5a9a3f1"]})
     reward_info: Optional[EmbeddedWalletAssetRewardInfo] = Field(default=None, alias="rewardInfo")
     __properties: ClassVar[List[str]] = ["id", "total", "available", "pending", "frozen", "lockedAmount", "blockHeight", "blockHash", "rewardInfo"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -52,8 +54,7 @@ class EmbeddedWalletAssetBalance(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

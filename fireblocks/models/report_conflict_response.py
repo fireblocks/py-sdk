@@ -22,18 +22,20 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ReportConflictResponse(BaseModel):
     """
     Returned when a report with the same type and filters is already being processed for your workspace
     """ # noqa: E501
-    error_code: StrictInt = Field(description="Fireblocks error code for this conflict", alias="errorCode")
-    name: StrictStr = Field(description="Error name")
-    id: StrictStr = Field(description="The ID of the report currently being processed. Use this ID to poll for status.")
+    error_code: StrictInt = Field(description="Fireblocks error code for this conflict", alias="errorCode", json_schema_extra={"examples": [12005]})
+    name: StrictStr = Field(description="Error name", json_schema_extra={"examples": ["REPORT_ALREADY_IN_FLIGHT"]})
+    id: StrictStr = Field(description="The ID of the report currently being processed. Use this ID to poll for status.", json_schema_extra={"examples": ["0190b3c2-7e4a-7c31-9f2a-1b6d8e5a0c11"]})
     __properties: ClassVar[List[str]] = ["errorCode", "name", "id"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +47,7 @@ class ReportConflictResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

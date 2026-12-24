@@ -51,7 +51,10 @@ class TestTravelRuleNaturalPerson(unittest.TestCase):
                                 name_identifier_type = 'QmP6wx8bx3SVNG3hd3SZKnS5pDjUan4y9H1VtyRqu7tsAv', )
                             ], 
                         phonetic_name_identifier = [
-                            
+                            fireblocks.models.travel_rule_natural_name_identifier.TravelRuleNaturalNameIdentifier(
+                                primary_identifier = 'QmP6wx8bx3SVNG3hd3SZKnS5pDjUan4y9H1VtyRqu7tsAv', 
+                                secondary_identifier = 'QmP6wx8bx3SVNG3hd3SZKnS5pDjUan4y9H1VtyRqu7tsAv', 
+                                name_identifier_type = 'QmP6wx8bx3SVNG3hd3SZKnS5pDjUan4y9H1VtyRqu7tsAv', )
                             ], )
                     ],
                 geographic_address = [

@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**resource_id** | **str** | The resource id to resend notifications for | 
+**resource_id** | **UUID** | The resource id to resend notifications for | 
 **exclude_statuses** | [**List[NotificationStatus]**](NotificationStatus.md) | (optional) List of notification statuses to exclude from the resend operation     - Empty array means all statuses will be included     - If you want to exclude some statuses, you can use the following example: [ IN_PROGRESS, FAILED ]     - Default if missing, means all statuses other than \&quot;COMPLETED\&quot; will be included  | [optional] 
 
 ## Example

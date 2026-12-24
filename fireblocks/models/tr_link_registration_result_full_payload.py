@@ -25,25 +25,27 @@ from fireblocks.models.tr_link_provider_result import TRLinkProviderResult
 from fireblocks.models.tr_link_registration_status_enum import TRLinkRegistrationStatusEnum
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TRLinkRegistrationResultFullPayload(BaseModel):
     """
     TRLink registration result containing status and metadata
     """ # noqa: E501
     status: TRLinkRegistrationStatusEnum
-    provider: Optional[StrictStr] = Field(default=None, description="The TRLink provider name")
-    success: Optional[StrictBool] = Field(default=None, description="Whether the registration was successful")
-    timestamp: Union[StrictFloat, StrictInt] = Field(description="Unix timestamp of the registration")
-    dest_record_id: Optional[StrictStr] = Field(default=None, description="Destination record identifier", alias="destRecordId")
-    travel_rule_message_id: Optional[StrictStr] = Field(default=None, description="Travel rule message identifier for linking", alias="travelRuleMessageId")
-    customer_integration_id: Optional[StrictStr] = Field(default=None, description="Customer integration identifier", alias="customerIntegrationId")
-    customer_short_name: Optional[StrictStr] = Field(default=None, description="Customer short name", alias="customerShortName")
+    provider: Optional[StrictStr] = Field(default=None, description="The TRLink provider name", json_schema_extra={"examples": ["SUMSUB"]})
+    success: Optional[StrictBool] = Field(default=None, description="Whether the registration was successful", json_schema_extra={"examples": [True]})
+    timestamp: Union[StrictFloat, StrictInt] = Field(description="Unix timestamp of the registration", json_schema_extra={"examples": [1640995200000]})
+    dest_record_id: Optional[StrictStr] = Field(default=None, description="Destination record identifier", alias="destRecordId", json_schema_extra={"examples": ["3fa85f64-5717-4562-b3fc-2c963f66afa6"]})
+    travel_rule_message_id: Optional[StrictStr] = Field(default=None, description="Travel rule message identifier for linking", alias="travelRuleMessageId", json_schema_extra={"examples": ["3fa85f64-5717-4562-b3fc-2c963f66afa6"]})
+    customer_integration_id: Optional[StrictStr] = Field(default=None, description="Customer integration identifier", alias="customerIntegrationId", json_schema_extra={"examples": ["3fa85f64-5717-4562-b3fc-2c963f66afa6"]})
+    customer_short_name: Optional[StrictStr] = Field(default=None, description="Customer short name", alias="customerShortName", json_schema_extra={"examples": ["ACME Corp"]})
     result: Optional[TRLinkProviderResult] = None
     matched_prescreening_rule: Optional[ScreeningTRLinkPrescreeningRule] = Field(default=None, alias="matchedPrescreeningRule")
     __properties: ClassVar[List[str]] = ["status", "provider", "success", "timestamp", "destRecordId", "travelRuleMessageId", "customerIntegrationId", "customerShortName", "result", "matchedPrescreeningRule"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -55,8 +57,7 @@ class TRLinkRegistrationResultFullPayload(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

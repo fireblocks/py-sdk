@@ -24,20 +24,22 @@ from fireblocks.models.notification_status import NotificationStatus
 from fireblocks.models.webhook_event import WebhookEvent
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ResendByQueryRequest(BaseModel):
     """
     ResendByQueryRequest
     """ # noqa: E501
-    statuses: Optional[List[NotificationStatus]] = Field(default=None, description="(optional) List of notification statuses to resend     - Default if missing: `[\"FAILED\", \"ON_HOLD\"]` ")
-    start_time: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="(optional) Start time for the resend window in milliseconds since epoch, within the last 72 hours - Default if missing means 24 hours before the current time in milliseconds since epoch - Maximum value is current time in milliseconds since epoch - Minimum value is 72 hours before the current time in milliseconds since epoch ", alias="startTime")
-    end_time: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="(optional) End time for the resend window in milliseconds since epoch, within the last 72 hours - Default if missing means current time in milliseconds since epoch - Requires startTime to be provided - Must be after startTime - Time window between startTime and endTime must not exceed 24 hours ", alias="endTime")
-    events: Optional[List[WebhookEvent]] = Field(default=None, description="(optional) Event types to resend, default is all event types     - Default if missing means all events will be included     - Empty array means all events will be included ")
-    resource_id: Optional[StrictStr] = Field(default=None, description="(optional) Resource ID to filter notifications by ", alias="resourceId")
+    statuses: Optional[List[NotificationStatus]] = Field(default=None, description="(optional) List of notification statuses to resend     - Default if missing: `[\"FAILED\", \"ON_HOLD\"]` ", json_schema_extra={"examples": [["ON_HOLD", "IN_PROGRESS"]]})
+    start_time: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="(optional) Start time for the resend window in milliseconds since epoch, within the last 72 hours - Default if missing means 24 hours before the current time in milliseconds since epoch - Maximum value is current time in milliseconds since epoch - Minimum value is 72 hours before the current time in milliseconds since epoch ", alias="startTime", json_schema_extra={"examples": [1625097600000]})
+    end_time: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="(optional) End time for the resend window in milliseconds since epoch, within the last 72 hours - Default if missing means current time in milliseconds since epoch - Requires startTime to be provided - Must be after startTime - Time window between startTime and endTime must not exceed 24 hours ", alias="endTime", json_schema_extra={"examples": [1625184000000]})
+    events: Optional[List[WebhookEvent]] = Field(default=None, description="(optional) Event types to resend, default is all event types     - Default if missing means all events will be included     - Empty array means all events will be included ", json_schema_extra={"examples": [["transaction.created", "transaction.status.updated"]]})
+    resource_id: Optional[StrictStr] = Field(default=None, description="(optional) Resource ID to filter notifications by ", alias="resourceId", json_schema_extra={"examples": ["123e4567-e89b-12d3-a456-426614174000"]})
     __properties: ClassVar[List[str]] = ["statuses", "startTime", "endTime", "events", "resourceId"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -49,8 +51,7 @@ class ResendByQueryRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

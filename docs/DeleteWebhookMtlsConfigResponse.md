@@ -6,14 +6,14 @@ The deleted mTLS configuration, plus the ids of any webhooks and OAuth credentia
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** | The unique identifier of the mTLS configuration, to be set as &#x60;webhookMtlsId&#x60; on a webhook or on OAuth credentials. | 
+**id** | **UUID** | The unique identifier of the mTLS configuration, to be set as &#x60;webhookMtlsId&#x60; on a webhook or on OAuth credentials. | 
 **name** | **str** | The label given to this mTLS configuration. | [optional] 
 **signed_cert** | **str** | The signed client certificate PEM. | 
 **expires_at** | **int** | When the certificate itself expires, in milliseconds since the epoch. | 
 **created_at** | **int** | When the certificate was uploaded, in milliseconds since the epoch. | 
 **updated_at** | **int** | When this configuration was last changed, in milliseconds since the epoch. Differs from createdAt once the certificate has been replaced or the configuration renamed. | 
-**detached_webhook_ids** | **List[str]** | Webhooks whose &#x60;webhookMtlsId&#x60; was cleared. The webhooks themselves are not deleted and keep delivering, just without a client certificate. Empty unless &#x60;forceDelete&#x3D;true&#x60; detached something. | 
-**detached_webhook_oauth_ids** | **List[str]** | OAuth credentials whose &#x60;webhookMtlsId&#x60; was cleared. Their token requests continue without a client certificate. Empty unless &#x60;forceDelete&#x3D;true&#x60; detached something. | 
+**detached_webhook_ids** | **List[UUID]** | Webhooks whose &#x60;webhookMtlsId&#x60; was cleared. The webhooks themselves are not deleted and keep delivering, just without a client certificate. Empty unless &#x60;forceDelete&#x3D;true&#x60; detached something. | 
+**detached_webhook_oauth_ids** | **List[UUID]** | OAuth credentials whose &#x60;webhookMtlsId&#x60; was cleared. Their token requests continue without a client certificate. Empty unless &#x60;forceDelete&#x3D;true&#x60; detached something. | 
 
 ## Example
 

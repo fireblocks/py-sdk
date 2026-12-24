@@ -20,8 +20,11 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
+from uuid import UUID
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CreateVaultAccountRequest(BaseModel):
     """
@@ -33,7 +36,8 @@ class CreateVaultAccountRequest(BaseModel):
     auto_fuel: Optional[StrictBool] = Field(default=None, description="Optional - Sets the autoFuel property of the vault account", alias="autoFuel")
     vault_type: Optional[StrictStr] = Field(default='MPC', description="Type of vault account. The default type will be set to MPC. If the workspace does not support the selected type, it will return an error. ", alias="vaultType")
     auto_assign: Optional[StrictBool] = Field(default=False, description="Applicable only when the vault account type is KEY_LINK. For MPC, this parameter will be ignored. If set to true and there are available keys, random keys will be assigned to the newly created vault account. If set to true and there are no available keys to be assigned, it will return an error. If set to false, the vault account will be created without any keys. ", alias="autoAssign")
-    __properties: ClassVar[List[str]] = ["name", "hiddenOnUI", "customerRefId", "autoFuel", "vaultType", "autoAssign"]
+    tag_ids: Optional[Annotated[List[UUID], Field(min_length=1, max_length=20)]] = Field(default=None, description="Optional - IDs of the tags to attach to the new vault account. The vault account and its tags are created together; if the tags cannot be attached, the vault account is not created.", alias="tagIds", json_schema_extra={"examples": [["df4c0987-30da-4976-8dcf-bc2dd41ae331"]]})
+    __properties: ClassVar[List[str]] = ["name", "hiddenOnUI", "customerRefId", "autoFuel", "vaultType", "autoAssign", "tagIds"]
 
     @field_validator('vault_type')
     def vault_type_validate_enum(cls, value):
@@ -46,7 +50,8 @@ class CreateVaultAccountRequest(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -58,8 +63,7 @@ class CreateVaultAccountRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -84,6 +88,11 @@ class CreateVaultAccountRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if tag_ids (nullable) is None
+        # and model_fields_set contains the field
+        if self.tag_ids is None and "tag_ids" in self.model_fields_set:
+            _dict['tagIds'] = None
+
         return _dict
 
     @classmethod
@@ -101,7 +110,8 @@ class CreateVaultAccountRequest(BaseModel):
             "customerRefId": obj.get("customerRefId"),
             "autoFuel": obj.get("autoFuel"),
             "vaultType": obj.get("vaultType") if obj.get("vaultType") is not None else 'MPC',
-            "autoAssign": obj.get("autoAssign") if obj.get("autoAssign") is not None else False
+            "autoAssign": obj.get("autoAssign") if obj.get("autoAssign") is not None else False,
+            "tagIds": obj.get("tagIds")
         })
         return _obj
 

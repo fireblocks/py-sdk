@@ -1,5 +1,3 @@
-# coding: utf-8
-
 """
     Fireblocks API
 
@@ -11,6 +9,7 @@
 
     Do not edit the class manually.
 """  # noqa: E501
+
 
 import warnings
 from concurrent.futures import Future
@@ -131,6 +130,8 @@ class ContractInteractionsApi:
             _operation_id="decode_contract_data",
         )
 
+
+
     def _decode_contract_data_serialize(
         self,
         contract_address,
@@ -150,7 +151,7 @@ class ContractInteractionsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -165,7 +166,7 @@ class ContractInteractionsApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if contract_data_decode_request is not None:
@@ -173,7 +174,7 @@ class ContractInteractionsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -182,7 +183,7 @@ class ContractInteractionsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -192,7 +193,7 @@ class ContractInteractionsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -292,6 +293,8 @@ class ContractInteractionsApi:
             _operation_id="get_contract_address",
         )
 
+
+
     def _get_contract_address_serialize(
         self,
         base_asset_id,
@@ -310,7 +313,7 @@ class ContractInteractionsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -325,13 +328,13 @@ class ContractInteractionsApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -437,6 +440,8 @@ class ContractInteractionsApi:
             _operation_id="get_deployed_contract_abi",
         )
 
+
+
     def _get_deployed_contract_abi_serialize(
         self,
         contract_address,
@@ -455,7 +460,7 @@ class ContractInteractionsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -470,13 +475,13 @@ class ContractInteractionsApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -578,6 +583,8 @@ class ContractInteractionsApi:
             _operation_id="get_transaction_receipt",
         )
 
+
+
     def _get_transaction_receipt_serialize(
         self,
         base_asset_id,
@@ -595,7 +602,7 @@ class ContractInteractionsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -614,7 +621,7 @@ class ContractInteractionsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -724,6 +731,8 @@ class ContractInteractionsApi:
             _operation_id="read_call_function",
         )
 
+
+
     def _read_call_function_serialize(
         self,
         contract_address,
@@ -743,7 +752,7 @@ class ContractInteractionsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -758,7 +767,7 @@ class ContractInteractionsApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if read_call_function_dto is not None:
@@ -766,7 +775,7 @@ class ContractInteractionsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -775,7 +784,7 @@ class ContractInteractionsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -785,7 +794,7 @@ class ContractInteractionsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -889,6 +898,8 @@ class ContractInteractionsApi:
             _operation_id="write_call_function",
         )
 
+
+
     def _write_call_function_serialize(
         self,
         contract_address,
@@ -908,7 +919,7 @@ class ContractInteractionsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -923,7 +934,7 @@ class ContractInteractionsApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if write_call_function_dto is not None:
@@ -931,7 +942,7 @@ class ContractInteractionsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -940,7 +951,7 @@ class ContractInteractionsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -950,7 +961,7 @@ class ContractInteractionsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [

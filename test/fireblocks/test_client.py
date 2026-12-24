@@ -41,6 +41,7 @@ from fireblocks.api.fiat_accounts_api import FiatAccountsApi
 from fireblocks.api.gas_stations_api import GasStationsApi
 from fireblocks.api.genie_api import GenieApi
 from fireblocks.api.internal_wallets_api import InternalWalletsApi
+from fireblocks.api.invest_api import InvestApi
 from fireblocks.api.key_link_api import KeyLinkApi
 from fireblocks.api.keys_api import KeysApi
 from fireblocks.api.nfts_api import NFTsApi
@@ -160,6 +161,9 @@ def test_get_genie(fireblocks_instance):
 
 def test_get_internal_wallets(fireblocks_instance):
     assert isinstance(fireblocks_instance.internal_wallets, InternalWalletsApi)
+
+def test_get_invest(fireblocks_instance):
+    assert isinstance(fireblocks_instance.invest, InvestApi)
 
 def test_get_key_link(fireblocks_instance):
     assert isinstance(fireblocks_instance.key_link, KeyLinkApi)

@@ -22,18 +22,20 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, Stri
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class Validator(BaseModel):
     """
     Validator
     """ # noqa: E501
-    chain_descriptor: StrictStr = Field(description="The protocol identifier (e.g. \"ETH\"/\"SOL\") of the validator", alias="chainDescriptor")
-    fee_percent: Union[StrictFloat, StrictInt] = Field(description="The service fee as a percentage out of the earned rewards", alias="feePercent")
-    is_private: Optional[StrictBool] = Field(default=None, description="Is the validator private, i.e created by the user", alias="isPrivate")
+    chain_descriptor: StrictStr = Field(description="The protocol identifier (e.g. \"ETH\"/\"SOL\") of the validator", alias="chainDescriptor", json_schema_extra={"examples": ["SOL"]})
+    fee_percent: Union[StrictFloat, StrictInt] = Field(description="The service fee as a percentage out of the earned rewards", alias="feePercent", json_schema_extra={"examples": [5]})
+    is_private: Optional[StrictBool] = Field(default=None, description="Is the validator private, i.e created by the user", alias="isPrivate", json_schema_extra={"examples": [True]})
     __properties: ClassVar[List[str]] = ["chainDescriptor", "feePercent", "isPrivate"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +47,7 @@ class Validator(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

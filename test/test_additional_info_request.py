@@ -36,11 +36,11 @@ class TestAdditionalInfoRequest(unittest.TestCase):
         model = AdditionalInfoRequest()
         if include_optional:
             return AdditionalInfoRequest(
-                additional_info = fireblocks.models.additional_info_request_additional_info.AdditionalInfoRequest_additionalInfo()
+                additional_info = fireblocks.models.additional_info_request_additional_info.AdditionalInfoRequestAdditionalInfo()
             )
         else:
             return AdditionalInfoRequest(
-                additional_info = fireblocks.models.additional_info_request_additional_info.AdditionalInfoRequest_additionalInfo(),
+                additional_info = fireblocks.models.additional_info_request_additional_info.AdditionalInfoRequestAdditionalInfo(),
         )
         """
 

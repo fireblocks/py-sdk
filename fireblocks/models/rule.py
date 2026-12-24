@@ -24,20 +24,22 @@ from fireblocks.models.rule_action_enum import RuleActionEnum
 from fireblocks.models.rule_condition import RuleCondition
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class Rule(BaseModel):
     """
     A single rule within a rule set. The first rule whose conditions match wins, and its `ruleAction` is applied.
     """ # noqa: E501
-    rule_id: Optional[StrictStr] = Field(default=None, description="UUID, unique within the rule set.", alias="ruleId")
-    conditions: Optional[List[RuleCondition]] = Field(default=None, description="Conditions AND-ed together within this rule.")
+    rule_id: Optional[StrictStr] = Field(default=None, description="UUID, unique within the rule set.", alias="ruleId", json_schema_extra={"examples": ["f47ac10b-58cc-4372-a567-0e02b2c3d479"]})
+    conditions: Optional[List[RuleCondition]] = Field(default=None, description="Conditions AND-ed together within this rule.", json_schema_extra={"examples": [[]]})
     rule_action: Optional[RuleActionEnum] = Field(default=None, alias="ruleAction")
-    order: Optional[StrictInt] = Field(default=None, description="Zero-based evaluation order among the rule set's rules, lowest first.")
-    title: Optional[StrictStr] = Field(default=None, description="User-facing label for the rule. Cosmetic only — not read by rule evaluation.")
+    order: Optional[StrictInt] = Field(default=None, description="Zero-based evaluation order among the rule set's rules, lowest first.", json_schema_extra={"examples": [0]})
+    title: Optional[StrictStr] = Field(default=None, description="User-facing label for the rule. Cosmetic only — not read by rule evaluation.", json_schema_extra={"examples": ["High risk score"]})
     __properties: ClassVar[List[str]] = ["ruleId", "conditions", "ruleAction", "order", "title"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -49,8 +51,7 @@ class Rule(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -79,8 +80,7 @@ class Rule(BaseModel):
         _items = []
         if self.conditions:
             for _item_conditions in self.conditions:
-                if _item_conditions:
-                    _items.append(_item_conditions.to_dict())
+                _items.append(_item_conditions.to_dict() if _item_conditions is not None else None)
             _dict['conditions'] = _items
         # set to None if title (nullable) is None
         # and model_fields_set contains the field

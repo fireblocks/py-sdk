@@ -22,16 +22,17 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ReissueMultichainTokenRequest(BaseModel):
     """
     ReissueMultichainTokenRequest
     """ # noqa: E501
-    vault_account_id: StrictStr = Field(description="The id of the vault account that initiated the request to issue the token", alias="vaultAccountId")
-    chains: List[StrictStr] = Field(description="The base asset identifiers of the blockchains you want to deploy to")
-    use_gasless: Optional[StrictBool] = Field(default=None, description="Whether to use gasless deployment or not", alias="useGasless")
-    fee: Optional[StrictStr] = Field(default=None, description="Max fee amount for the deploy request. Interchangeable with the 'feeLevel' field")
-    fee_level: Optional[StrictStr] = Field(default=None, description="Fee level for the deploy request. Interchangeable with the 'fee' field", alias="feeLevel")
+    vault_account_id: StrictStr = Field(description="The id of the vault account that initiated the request to issue the token", alias="vaultAccountId", json_schema_extra={"examples": ["0"]})
+    chains: List[StrictStr] = Field(description="The base asset identifiers of the blockchains you want to deploy to", json_schema_extra={"examples": [["ETH", "POLYGON"]]})
+    use_gasless: Optional[StrictBool] = Field(default=None, description="Whether to use gasless deployment or not", alias="useGasless", json_schema_extra={"examples": [True]})
+    fee: Optional[StrictStr] = Field(default=None, description="Max fee amount for the deploy request. Interchangeable with the 'feeLevel' field", json_schema_extra={"examples": ["2000"]})
+    fee_level: Optional[StrictStr] = Field(default=None, description="Fee level for the deploy request. Interchangeable with the 'fee' field", alias="feeLevel", json_schema_extra={"examples": ["MEDIUM"]})
     __properties: ClassVar[List[str]] = ["vaultAccountId", "chains", "useGasless", "fee", "feeLevel"]
 
     @field_validator('fee_level')
@@ -45,7 +46,8 @@ class ReissueMultichainTokenRequest(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -57,8 +59,7 @@ class ReissueMultichainTokenRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

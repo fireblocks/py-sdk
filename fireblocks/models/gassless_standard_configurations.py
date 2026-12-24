@@ -23,6 +23,7 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.gassless_standard_configurations_gasless_standard_configurations_value import GasslessStandardConfigurationsGaslessStandardConfigurationsValue
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class GasslessStandardConfigurations(BaseModel):
     """
@@ -32,7 +33,8 @@ class GasslessStandardConfigurations(BaseModel):
     __properties: ClassVar[List[str]] = ["gaslessStandardConfigurations"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -44,8 +46,7 @@ class GasslessStandardConfigurations(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -74,8 +75,7 @@ class GasslessStandardConfigurations(BaseModel):
         _field_dict = {}
         if self.gasless_standard_configurations:
             for _key_gasless_standard_configurations in self.gasless_standard_configurations:
-                if self.gasless_standard_configurations[_key_gasless_standard_configurations]:
-                    _field_dict[_key_gasless_standard_configurations] = self.gasless_standard_configurations[_key_gasless_standard_configurations].to_dict()
+                _field_dict[_key_gasless_standard_configurations] = self.gasless_standard_configurations[_key_gasless_standard_configurations].to_dict() if self.gasless_standard_configurations[_key_gasless_standard_configurations] is not None else None
             _dict['gaslessStandardConfigurations'] = _field_dict
         return _dict
 

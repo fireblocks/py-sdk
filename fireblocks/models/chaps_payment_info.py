@@ -23,24 +23,25 @@ from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ChapsPaymentInfo(BaseModel):
     """
     CHAPS payment information for UK pound sterling same-day transfers
     """ # noqa: E501
-    rail: StrictStr = Field(description="The payment rail type for CHAPS transfers")
-    addressing_system: StrictStr = Field(description="The addressing system used for CHAPS transfers", alias="addressingSystem")
-    account_holder_given_name: StrictStr = Field(description="The given name (first name) of the account holder", alias="accountHolderGivenName")
-    account_holder_surname: StrictStr = Field(description="The surname (last name) of the account holder", alias="accountHolderSurname")
-    account_holder_city: Optional[StrictStr] = Field(default=None, description="The city where the account holder resides", alias="accountHolderCity")
-    account_holder_country: Optional[StrictStr] = Field(default=None, description="The country where the account holder resides (ISO 3166-1 alpha-2 code)", alias="accountHolderCountry")
-    account_holder_postal_code: Optional[StrictStr] = Field(default=None, description="The postal code of the account holder's address", alias="accountHolderPostalCode")
-    country: StrictStr = Field(description="The country for the transfer (ISO 3166-1 alpha-2 code)")
-    sort_code: Annotated[str, Field(strict=True)] = Field(description="UK bank sort code (format XX-XX-XX)", alias="sortCode")
-    account_number: Annotated[str, Field(strict=True)] = Field(description="UK bank account number", alias="accountNumber")
-    bank_name: Optional[StrictStr] = Field(default=None, description="The name of the bank", alias="bankName")
-    bank_account_country: Annotated[str, Field(strict=True)] = Field(description="CHAPS bank account holder name", alias="bankAccountCountry")
-    bank_account_holder_name: Annotated[str, Field(strict=True)] = Field(description="CHAPS bank account holder name", alias="bankAccountHolderName")
+    rail: StrictStr = Field(description="The payment rail type for CHAPS transfers", json_schema_extra={"examples": ["CHAPS"]})
+    addressing_system: StrictStr = Field(description="The addressing system used for CHAPS transfers", alias="addressingSystem", json_schema_extra={"examples": ["CHAPS"]})
+    account_holder_given_name: StrictStr = Field(description="The given name (first name) of the account holder", alias="accountHolderGivenName", json_schema_extra={"examples": ["John"]})
+    account_holder_surname: StrictStr = Field(description="The surname (last name) of the account holder", alias="accountHolderSurname", json_schema_extra={"examples": ["Smith"]})
+    account_holder_city: Optional[StrictStr] = Field(default=None, description="The city where the account holder resides", alias="accountHolderCity", json_schema_extra={"examples": ["London"]})
+    account_holder_country: Optional[StrictStr] = Field(default=None, description="The country where the account holder resides (ISO 3166-1 alpha-2 code)", alias="accountHolderCountry", json_schema_extra={"examples": ["GB"]})
+    account_holder_postal_code: Optional[StrictStr] = Field(default=None, description="The postal code of the account holder's address", alias="accountHolderPostalCode", json_schema_extra={"examples": ["SW1A 1AA"]})
+    country: StrictStr = Field(description="The country for the transfer (ISO 3166-1 alpha-2 code)", json_schema_extra={"examples": ["GB"]})
+    sort_code: Annotated[str, Field(strict=True)] = Field(description="UK bank sort code (format XX-XX-XX)", alias="sortCode", json_schema_extra={"examples": ["12-34-56"]})
+    account_number: Annotated[str, Field(strict=True)] = Field(description="UK bank account number", alias="accountNumber", json_schema_extra={"examples": ["12345678"]})
+    bank_name: Optional[StrictStr] = Field(default=None, description="The name of the bank", alias="bankName", json_schema_extra={"examples": ["Barclays Bank"]})
+    bank_account_country: Annotated[str, Field(strict=True)] = Field(description="CHAPS bank account holder name", alias="bankAccountCountry", json_schema_extra={"examples": ["GB"]})
+    bank_account_holder_name: Annotated[str, Field(strict=True)] = Field(description="CHAPS bank account holder name", alias="bankAccountHolderName", json_schema_extra={"examples": ["John Smith"]})
     __properties: ClassVar[List[str]] = ["rail", "addressingSystem", "accountHolderGivenName", "accountHolderSurname", "accountHolderCity", "accountHolderCountry", "accountHolderPostalCode", "country", "sortCode", "accountNumber", "bankName", "bankAccountCountry", "bankAccountHolderName"]
 
     @field_validator('rail')
@@ -57,36 +58,37 @@ class ChapsPaymentInfo(BaseModel):
             raise ValueError("must be one of enum values ('CHAPS')")
         return value
 
-    @field_validator('sort_code')
+    @field_validator('sort_code', mode="before")
     def sort_code_validate_regular_expression(cls, value):
         """Validates the regular expression"""
-        if not re.match(r"^\d{6}$", value):
+        if isinstance(value, str) and not re.match(r"^\d{6}$", value):
             raise ValueError(r"must validate the regular expression /^\d{6}$/")
         return value
 
-    @field_validator('account_number')
+    @field_validator('account_number', mode="before")
     def account_number_validate_regular_expression(cls, value):
         """Validates the regular expression"""
-        if not re.match(r"^\d{8}$", value):
+        if isinstance(value, str) and not re.match(r"^\d{8}$", value):
             raise ValueError(r"must validate the regular expression /^\d{8}$/")
         return value
 
-    @field_validator('bank_account_country')
+    @field_validator('bank_account_country', mode="before")
     def bank_account_country_validate_regular_expression(cls, value):
         """Validates the regular expression"""
-        if not re.match(r"^\d{2}$", value):
+        if isinstance(value, str) and not re.match(r"^\d{2}$", value):
             raise ValueError(r"must validate the regular expression /^\d{2}$/")
         return value
 
-    @field_validator('bank_account_holder_name')
+    @field_validator('bank_account_holder_name', mode="before")
     def bank_account_holder_name_validate_regular_expression(cls, value):
         """Validates the regular expression"""
-        if not re.match(r"^(?=.{1,140}$)[^\s]+(\s+[^\s]+)*$", value):
+        if isinstance(value, str) and not re.match(r"^(?=.{1,140}$)[^\s]+(\s+[^\s]+)*$", value):
             raise ValueError(r"must validate the regular expression /^(?=.{1,140}$)[^\s]+(\s+[^\s]+)*$/")
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -98,8 +100,7 @@ class ChapsPaymentInfo(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -23,14 +23,15 @@ from typing import Any, ClassVar, Dict, List
 from fireblocks.models.canton_call_generic_payload import CantonCallGenericPayload
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CantonCallGeneric(BaseModel):
     """
     A generic Canton call. `payload.commands` is a Canton JSON Ledger API `JsCommands` object that Fireblocks signs and submits from the vault account's Canton party. Fireblocks does not interpret the template arguments, so any template and choice can be used. Top-level fields other than the four listed here are accepted (the schema does not forbid them) and dropped.
     """ # noqa: E501
-    type: StrictStr = Field(description="Which call to make. `GENERIC_CANTON_CALL` takes a Canton `JsCommands` object in `payload.commands`.")
-    vault_account_id: StrictStr = Field(description="The vault account whose Canton wallet makes this call.", alias="vaultAccountId")
-    blockchain_id: StrictStr = Field(description="The blockchain the vault account's Canton party is connected to — `CANTON` or `CANTON_TEST`.", alias="blockchainId")
+    type: StrictStr = Field(description="Which call to make. `GENERIC_CANTON_CALL` takes a Canton `JsCommands` object in `payload.commands`.", json_schema_extra={"examples": ["GENERIC_CANTON_CALL"]})
+    vault_account_id: StrictStr = Field(description="The vault account whose Canton wallet makes this call.", alias="vaultAccountId", json_schema_extra={"examples": ["12"]})
+    blockchain_id: StrictStr = Field(description="The blockchain the vault account's Canton party is connected to — `CANTON` or `CANTON_TEST`.", alias="blockchainId", json_schema_extra={"examples": ["CANTON"]})
     payload: CantonCallGenericPayload
     __properties: ClassVar[List[str]] = ["type", "vaultAccountId", "blockchainId", "payload"]
 
@@ -49,7 +50,8 @@ class CantonCallGeneric(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -61,8 +63,7 @@ class CantonCallGeneric(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

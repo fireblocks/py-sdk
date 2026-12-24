@@ -25,18 +25,20 @@ from fireblocks.models.quorum_status_quorum import QuorumStatusQuorum
 from fireblocks.models.quorum_user import QuorumUser
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class QuorumStatus(BaseModel):
     """
     The approval quorum's structure and progress for this request.  `null` when `quorumStatusMode` is omitted or `NONE`. Also `null` on an otherwise successful response when the quorum cannot be reported faithfully — a multi-tier request in a workspace that does not maintain per-tier approval counts — so absence here does not imply the request has no quorum.  The object may carry additional backend-defined fields beyond those documented.
     """ # noqa: E501
     request_status: QuorumRequestState = Field(alias="requestStatus")
-    users: Optional[List[QuorumUser]] = Field(default=None, description="Every user participating in this request's quorum. Returned only for `quorumStatusMode=FULL`; omitted otherwise.")
+    users: Optional[List[QuorumUser]] = Field(default=None, description="Every user participating in this request's quorum. Returned only for `quorumStatusMode=FULL`; omitted otherwise.", json_schema_extra={"examples": [[{"index": 0, "userId": "6073c3d2-9f4b-4c1a-8f7d-2b1e5a9c4d80", "status": "APPROVED"}, {"index": 1, "userId": "a1b2c3d4-5e6f-4a7b-8c9d-0e1f2a3b4c5d", "status": "PENDING", "isMandatoryOwner": True}]]})
     quorum: QuorumStatusQuorum
     __properties: ClassVar[List[str]] = ["requestStatus", "users", "quorum"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -48,8 +50,7 @@ class QuorumStatus(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -78,8 +79,7 @@ class QuorumStatus(BaseModel):
         _items = []
         if self.users:
             for _item_users in self.users:
-                if _item_users:
-                    _items.append(_item_users.to_dict())
+                _items.append(_item_users.to_dict() if _item_users is not None else None)
             _dict['users'] = _items
         # override the default output from pydantic by calling `to_dict()` of quorum
         if self.quorum:

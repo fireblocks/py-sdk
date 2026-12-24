@@ -23,19 +23,21 @@ from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class UpdateCounterpartyGroupRequest(BaseModel):
     """
     Request body for updating an existing counterparty group
     """ # noqa: E501
-    name: Optional[Annotated[str, Field(min_length=1, strict=True)]] = Field(default=None, description="Updated human-readable name of the group")
-    description: Optional[StrictStr] = Field(default=None, description="Updated description of the group")
-    jurisdiction_codes: Optional[List[StrictStr]] = Field(default=None, description="Updated list of jurisdiction codes for the group", alias="jurisdictionCodes")
-    is_active: Optional[StrictBool] = Field(default=None, description="Whether the counterparty group should be active", alias="isActive")
+    name: Optional[Annotated[str, Field(min_length=1, strict=True)]] = Field(default=None, description="Updated human-readable name of the group", json_schema_extra={"examples": ["APAC Financial Partners"]})
+    description: Optional[StrictStr] = Field(default=None, description="Updated description of the group", json_schema_extra={"examples": ["Group for all APAC-based financial institution counterparties"]})
+    jurisdiction_codes: Optional[List[StrictStr]] = Field(default=None, description="Updated list of jurisdiction codes for the group", alias="jurisdictionCodes", json_schema_extra={"examples": [["US", "SG"]]})
+    is_active: Optional[StrictBool] = Field(default=None, description="Whether the counterparty group should be active", alias="isActive", json_schema_extra={"examples": [True]})
     __properties: ClassVar[List[str]] = ["name", "description", "jurisdictionCodes", "isActive"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +49,7 @@ class UpdateCounterpartyGroupRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

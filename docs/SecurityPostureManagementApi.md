@@ -42,10 +42,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    id = 'd7ca6101-a65e-4a9c-b6c1-b8bd697e0cd2' # str | Unique identifier of the finding
+    id = UUID('d7ca6101-a65e-4a9c-b6c1-b8bd697e0cd2') # UUID | Unique identifier of the finding
 
     try:
         # Get a FSPM security finding by ID
@@ -63,7 +62,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **str**| Unique identifier of the finding | 
+ **id** | **UUID**| Unique identifier of the finding | 
 
 ### Return type
 
@@ -119,7 +118,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -213,10 +211,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    id = 'd7ca6101-a65e-4a9c-b6c1-b8bd697e0cd2' # str | Unique identifier of the finding
+    id = UUID('d7ca6101-a65e-4a9c-b6c1-b8bd697e0cd2') # UUID | Unique identifier of the finding
     update_finding_external_request = fireblocks.UpdateFindingExternalRequest() # UpdateFindingExternalRequest | 
     idempotency_key = 'idempotency_key_example' # str | A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. (optional)
 
@@ -236,7 +233,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **str**| Unique identifier of the finding | 
+ **id** | **UUID**| Unique identifier of the finding | 
  **update_finding_external_request** | [**UpdateFindingExternalRequest**](UpdateFindingExternalRequest.md)|  | 
  **idempotency_key** | **str**| A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. | [optional] 
 

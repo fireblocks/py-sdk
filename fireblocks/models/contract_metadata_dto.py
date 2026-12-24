@@ -22,20 +22,22 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ContractMetadataDto(BaseModel):
     """
     ContractMetadataDto
     """ # noqa: E501
-    id: StrictStr = Field(description="The deployed contract ID")
-    blockchain_id: StrictStr = Field(description="The blockchain ID", alias="blockchainId")
-    contract_address: StrictStr = Field(description="The address of the token contract", alias="contractAddress")
-    contract_template_id: StrictStr = Field(description="The contract template ID", alias="contractTemplateId")
-    vault_account_id: Optional[StrictStr] = Field(default=None, description="The vault account ID that initiated the request to issue the token", alias="vaultAccountId")
+    id: StrictStr = Field(description="The deployed contract ID", json_schema_extra={"examples": ["fbfbfbfb-fbfb-fbfb-fbfb-fbfbfbfbfbfb"]})
+    blockchain_id: StrictStr = Field(description="The blockchain ID", alias="blockchainId", json_schema_extra={"examples": ["B7QG017M"]})
+    contract_address: StrictStr = Field(description="The address of the token contract", alias="contractAddress", json_schema_extra={"examples": ["0x1234567890abcdef1234567890abcdef12345678"]})
+    contract_template_id: StrictStr = Field(description="The contract template ID", alias="contractTemplateId", json_schema_extra={"examples": ["b70701f4-d7b1-4795-a8ee-b09cdb5b850d"]})
+    vault_account_id: Optional[StrictStr] = Field(default=None, description="The vault account ID that initiated the request to issue the token", alias="vaultAccountId", json_schema_extra={"examples": ["0"]})
     __properties: ClassVar[List[str]] = ["id", "blockchainId", "contractAddress", "contractTemplateId", "vaultAccountId"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +49,7 @@ class ContractMetadataDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

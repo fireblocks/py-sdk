@@ -23,17 +23,19 @@ from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class AddressesFilters(BaseModel):
     """
     Filter options for the `addresses` report type.
     """ # noqa: E501
-    vault_account_ids: Optional[Annotated[List[StrictStr], Field(max_length=1000)]] = Field(default=None, description="Restrict to the listed vault account IDs. Max 1000 items. Pass a single ID as a one-element array.", alias="vaultAccountIds")
-    assets: Optional[Annotated[List[StrictStr], Field(max_length=1000)]] = Field(default=None, description="Filter by asset symbol (e.g., BTC, ETH). Max 1000 items. Pass a single symbol as a one-element array.")
+    vault_account_ids: Optional[Annotated[List[StrictStr], Field(max_length=1000)]] = Field(default=None, description="Restrict to the listed vault account IDs. Max 1000 items. Pass a single ID as a one-element array.", alias="vaultAccountIds", json_schema_extra={"examples": [["1", "2"]]})
+    assets: Optional[Annotated[List[StrictStr], Field(max_length=1000)]] = Field(default=None, description="Filter by asset symbol (e.g., BTC, ETH). Max 1000 items. Pass a single symbol as a one-element array.", json_schema_extra={"examples": [["BTC", "ETH"]]})
     __properties: ClassVar[List[str]] = ["vaultAccountIds", "assets"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +47,7 @@ class AddressesFilters(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

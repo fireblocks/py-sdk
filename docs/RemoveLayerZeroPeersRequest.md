@@ -6,8 +6,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **vault_account_id** | **str** | The id of the vault account that will be used to inititate transactions ot set peers | 
-**source_adapter_token_link_id** | **str** | &#x60;token_link&#x60; ID of the source adapter contract | 
-**destination_adapter_token_link_ids** | **List[str]** | Array of &#x60;token_link&#x60; IDs for destination adapter contracts | 
+**source_adapter_token_link_id** | **UUID** | &#x60;token_link&#x60; ID of the source adapter contract | 
+**destination_adapter_token_link_ids** | **List[UUID]** | Array of &#x60;token_link&#x60; IDs for destination adapter contracts | 
 **bidirectional** | **bool** | If true, also sets peers from destination(s) back to source | 
 
 ## Example

@@ -24,12 +24,13 @@ from fireblocks.models.parameter import Parameter
 from fireblocks.models.parameter_with_value import ParameterWithValue
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ReadAbiFunction(BaseModel):
     """
     ReadAbiFunction
     """ # noqa: E501
-    state_mutability: StrictStr = Field(alias="stateMutability")
+    state_mutability: StrictStr = Field(alias="stateMutability", json_schema_extra={"examples": ["pure"]})
     outputs: Optional[List[Parameter]] = None
     name: Optional[StrictStr] = None
     type: StrictStr
@@ -45,7 +46,8 @@ class ReadAbiFunction(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -57,8 +59,7 @@ class ReadAbiFunction(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -87,15 +88,13 @@ class ReadAbiFunction(BaseModel):
         _items = []
         if self.outputs:
             for _item_outputs in self.outputs:
-                if _item_outputs:
-                    _items.append(_item_outputs.to_dict())
+                _items.append(_item_outputs.to_dict() if _item_outputs is not None else None)
             _dict['outputs'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in inputs (list)
         _items = []
         if self.inputs:
             for _item_inputs in self.inputs:
-                if _item_inputs:
-                    _items.append(_item_inputs.to_dict())
+                _items.append(_item_inputs.to_dict() if _item_inputs is not None else None)
             _dict['inputs'] = _items
         return _dict
 

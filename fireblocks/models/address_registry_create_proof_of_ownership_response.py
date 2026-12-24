@@ -20,21 +20,24 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBytes, StrictStr
 from typing import Any, ClassVar, Dict, List, Union
+from uuid import UUID
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class AddressRegistryCreateProofOfOwnershipResponse(BaseModel):
     """
     Address Registry Proof of Ownership PDF export, created successfully.
     """ # noqa: E501
-    pdf: Union[StrictBytes, StrictStr] = Field(description="Base64-encoded Proof of Ownership PDF bytes. Fireblocks does not store the PDF: save it immediately, there is no re-download route.")
-    export_id: StrictStr = Field(description="Stable id of the online-verifiable export record.", alias="exportId")
-    verification_hash: StrictStr = Field(description="Verification hash bound to the export (also printed on the PDF).", alias="verificationHash")
-    expires_at: StrictStr = Field(description="Inclusive last UTC calendar day online verification is available (`YYYY-MM-DD`).", alias="expiresAt")
+    pdf: Union[StrictBytes, StrictStr] = Field(description="Base64-encoded Proof of Ownership PDF bytes. Fireblocks does not store the PDF: save it immediately, there is no re-download route.", json_schema_extra={"examples": ["SlZCRVJpMHhMalFLLi4u"]})
+    export_id: UUID = Field(description="Stable id of the online-verifiable export record.", alias="exportId", json_schema_extra={"examples": ["3fa85f64-5717-4562-b3fc-2c963f66afa6"]})
+    verification_hash: StrictStr = Field(description="Verification hash bound to the export (also printed on the PDF).", alias="verificationHash", json_schema_extra={"examples": ["BHS2QaqGyYegvLBy5qrGhrES3A2n5JPD7ubpgJozRgeA"]})
+    expires_at: StrictStr = Field(description="Inclusive last UTC calendar day online verification is available (`YYYY-MM-DD`).", alias="expiresAt", json_schema_extra={"examples": ["2027-08-17"]})
     __properties: ClassVar[List[str]] = ["pdf", "exportId", "verificationHash", "expiresAt"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +49,7 @@ class AddressRegistryCreateProofOfOwnershipResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

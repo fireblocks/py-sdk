@@ -22,16 +22,18 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class AddressRegistryCreateProofOfOwnershipRequest(BaseModel):
     """
     Request body for creating an Address Registry Proof of Ownership PDF export.
     """ # noqa: E501
-    address: StrictStr = Field(description="Blockchain address to prove ownership for (must resolve to the caller's workspace). Same format expectations as the `address` path parameter on `GET /v1/address_registry/legal_entities/{address}`.")
+    address: StrictStr = Field(description="Blockchain address to prove ownership for (must resolve to the caller's workspace). Same format expectations as the `address` path parameter on `GET /v1/address_registry/legal_entities/{address}`.", json_schema_extra={"examples": ["0x742d35cc6634c0532925a3b844bc9e7595f0beb0"]})
     __properties: ClassVar[List[str]] = ["address"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -43,8 +45,7 @@ class AddressRegistryCreateProofOfOwnershipRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

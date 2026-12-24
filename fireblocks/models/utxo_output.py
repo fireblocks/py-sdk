@@ -24,27 +24,28 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.utxo_input2 import UtxoInput2
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class UtxoOutput(BaseModel):
     """
     UtxoOutput
     """ # noqa: E501
     input: UtxoInput2
-    utxo_id: StrictStr = Field(description="The unique UTXO identifier", alias="utxoId")
-    address: StrictStr = Field(description="The address holding this UTXO")
-    amount: StrictStr = Field(description="The UTXO amount in the asset's native unit")
-    confirmations: Optional[StrictInt] = Field(default=None, description="Number of confirmations")
-    status: StrictStr = Field(description="The UTXO status")
-    is_change: Optional[StrictBool] = Field(default=None, description="Whether this is a change output", alias="isChange")
-    is_coinbase: Optional[StrictBool] = Field(default=None, description="Whether this is a coinbase output", alias="isCoinbase")
-    fb_tx_id: Optional[StrictStr] = Field(default=None, description="The Fireblocks transaction ID that created this UTXO", alias="fbTxId")
-    created_by_hash: Optional[StrictStr] = Field(default=None, description="The on-chain block hash where this UTXO was created", alias="createdByHash")
-    spent_by_fb_tx_id: Optional[List[StrictStr]] = Field(default=None, description="Fireblocks transaction IDs that selected/spent this UTXO", alias="spentByFbTxId")
-    created_by_height: Optional[StrictInt] = Field(default=None, description="The block height at which this UTXO was created", alias="createdByHeight")
-    created_at: Optional[datetime] = Field(default=None, description="The timestamp when this UTXO was created", alias="createdAt")
-    updated_at: Optional[datetime] = Field(default=None, description="The timestamp when this UTXO was last updated", alias="updatedAt")
-    labels: Optional[List[StrictStr]] = Field(default=None, description="Labels attached to this UTXO")
-    has_native_assets: Optional[StrictBool] = Field(default=None, description="Whether this UTXO carries Cardano native assets (tokens)", alias="hasNativeAssets")
+    utxo_id: StrictStr = Field(description="The unique UTXO identifier", alias="utxoId", json_schema_extra={"examples": ["123456"]})
+    address: StrictStr = Field(description="The address holding this UTXO", json_schema_extra={"examples": ["1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa"]})
+    amount: StrictStr = Field(description="The UTXO amount in the asset's native unit", json_schema_extra={"examples": ["0.00150000"]})
+    confirmations: Optional[StrictInt] = Field(default=None, description="Number of confirmations", json_schema_extra={"examples": [6]})
+    status: StrictStr = Field(description="The UTXO status", json_schema_extra={"examples": ["AVAILABLE"]})
+    is_change: Optional[StrictBool] = Field(default=None, description="Whether this is a change output", alias="isChange", json_schema_extra={"examples": [False]})
+    is_coinbase: Optional[StrictBool] = Field(default=None, description="Whether this is a coinbase output", alias="isCoinbase", json_schema_extra={"examples": [False]})
+    fb_tx_id: Optional[StrictStr] = Field(default=None, description="The Fireblocks transaction ID that created this UTXO", alias="fbTxId", json_schema_extra={"examples": ["b70701f4-d7b1-4795-a8ee-b09cdb5b850e"]})
+    created_by_hash: Optional[StrictStr] = Field(default=None, description="The on-chain block hash where this UTXO was created", alias="createdByHash", json_schema_extra={"examples": ["000000000000000000024bead8df69990852c202db0e0097c1a12ea637d7e96d"]})
+    spent_by_fb_tx_id: Optional[List[StrictStr]] = Field(default=None, description="Fireblocks transaction IDs that selected/spent this UTXO", alias="spentByFbTxId", json_schema_extra={"examples": [["b70701f4-d7b1-4795-a8ee-b09cdb5b850e"]]})
+    created_by_height: Optional[StrictInt] = Field(default=None, description="The block height at which this UTXO was created", alias="createdByHeight", json_schema_extra={"examples": [800100]})
+    created_at: Optional[datetime] = Field(default=None, description="The timestamp when this UTXO was created", alias="createdAt", json_schema_extra={"examples": ["2025-01-16T15:45:00Z"]})
+    updated_at: Optional[datetime] = Field(default=None, description="The timestamp when this UTXO was last updated", alias="updatedAt", json_schema_extra={"examples": ["2025-01-16T15:45:00Z"]})
+    labels: Optional[List[StrictStr]] = Field(default=None, description="Labels attached to this UTXO", json_schema_extra={"examples": [["cold-storage", "vip"]]})
+    has_native_assets: Optional[StrictBool] = Field(default=None, description="Whether this UTXO carries Cardano native assets (tokens)", alias="hasNativeAssets", json_schema_extra={"examples": [True]})
     __properties: ClassVar[List[str]] = ["input", "utxoId", "address", "amount", "confirmations", "status", "isChange", "isCoinbase", "fbTxId", "createdByHash", "spentByFbTxId", "createdByHeight", "createdAt", "updatedAt", "labels", "hasNativeAssets"]
 
     @field_validator('status')
@@ -55,7 +56,8 @@ class UtxoOutput(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -67,8 +69,7 @@ class UtxoOutput(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

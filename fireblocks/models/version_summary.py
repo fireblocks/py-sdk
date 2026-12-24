@@ -22,17 +22,19 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class VersionSummary(BaseModel):
     """
     VersionSummary
     """ # noqa: E501
-    hash: StrictStr = Field(description="The version hash of the cosigner")
-    name: Optional[StrictStr] = Field(default=None, description="The name of the version")
+    hash: StrictStr = Field(description="The version hash of the cosigner", json_schema_extra={"examples": ["a1b2c3d4e5"]})
+    name: Optional[StrictStr] = Field(default=None, description="The name of the version", json_schema_extra={"examples": ["1.0.0 (December 2025)"]})
     __properties: ClassVar[List[str]] = ["hash", "name"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -44,8 +46,7 @@ class VersionSummary(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

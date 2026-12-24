@@ -22,17 +22,19 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class BlockchainAddress(BaseModel):
     """
     The blockchain address information.
     """ # noqa: E501
-    blockchain_address: StrictStr = Field(description="The blockchain address.", alias="blockchainAddress")
-    tag: Optional[StrictStr] = Field(default=None, description="The tag of the blockchain address. It is used to identify the address in the blockchain. It is optional.")
+    blockchain_address: StrictStr = Field(description="The blockchain address.", alias="blockchainAddress", json_schema_extra={"examples": ["0x1234567890123456789012345678901234567890"]})
+    tag: Optional[StrictStr] = Field(default=None, description="The tag of the blockchain address. It is used to identify the address in the blockchain. It is optional.", json_schema_extra={"examples": ["1234567890"]})
     __properties: ClassVar[List[str]] = ["blockchainAddress", "tag"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -44,8 +46,7 @@ class BlockchainAddress(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

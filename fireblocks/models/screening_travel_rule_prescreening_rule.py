@@ -26,32 +26,34 @@ from fireblocks.models.transfer_peer_type_enum2 import TransferPeerTypeEnum2
 from fireblocks.models.travel_rule_action_enum import TravelRuleActionEnum
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ScreeningTravelRulePrescreeningRule(BaseModel):
     """
     Matched prescreening rule details. Prescreening rules are evaluated before the main screening to determine if screening is necessary or should be bypassed. 
     """ # noqa: E501
-    bypass_reason: Optional[StrictStr] = Field(default=None, description="Reason for bypass if prescreening rule triggered a bypass", alias="bypassReason")
+    bypass_reason: Optional[StrictStr] = Field(default=None, description="Reason for bypass if prescreening rule triggered a bypass", alias="bypassReason", json_schema_extra={"examples": ["MANUAL"]})
     source_type: Optional[TransferPeerTypeEnum2] = Field(default=None, alias="sourceType")
     source_sub_type: Optional[TransferPeerSubTypeEnum] = Field(default=None, alias="sourceSubType")
     dest_type: Optional[TransferPeerTypeEnum2] = Field(default=None, alias="destType")
     dest_sub_type: Optional[TransferPeerSubTypeEnum] = Field(default=None, alias="destSubType")
     transfer_peer_type: Optional[TransferPeerTypeEnum2] = Field(default=None, alias="transferPeerType")
     transfer_peer_sub_type: Optional[TransferPeerSubTypeEnum] = Field(default=None, alias="transferPeerSubType")
-    dest_address: Optional[StrictStr] = Field(default=None, description="Destination address", alias="destAddress")
-    source_id: Optional[StrictStr] = Field(default=None, description="Source ID", alias="sourceId")
-    dest_id: Optional[StrictStr] = Field(default=None, description="Destination ID", alias="destId")
-    asset: Optional[StrictStr] = Field(default=None, description="Asset identifier")
-    base_asset: Optional[StrictStr] = Field(default=None, description="Base asset", alias="baseAsset")
-    amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Amount")
-    amount_usd: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Amount in USD", alias="amountUSD")
-    network_protocol: Optional[StrictStr] = Field(default=None, description="Network protocol", alias="networkProtocol")
+    dest_address: Optional[StrictStr] = Field(default=None, description="Destination address", alias="destAddress", json_schema_extra={"examples": ["0xA2dC2490ED1DcA2D21613508fdb0c82daEAb0715"]})
+    source_id: Optional[StrictStr] = Field(default=None, description="Source ID", alias="sourceId", json_schema_extra={"examples": ["0"]})
+    dest_id: Optional[StrictStr] = Field(default=None, description="Destination ID", alias="destId", json_schema_extra={"examples": ["2"]})
+    asset: Optional[StrictStr] = Field(default=None, description="Asset identifier", json_schema_extra={"examples": ["ETH"]})
+    base_asset: Optional[StrictStr] = Field(default=None, description="Base asset", alias="baseAsset", json_schema_extra={"examples": ["ETH"]})
+    amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Amount", json_schema_extra={"examples": [0.5]})
+    amount_usd: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Amount in USD", alias="amountUSD", json_schema_extra={"examples": [1000]})
+    network_protocol: Optional[StrictStr] = Field(default=None, description="Network protocol", alias="networkProtocol", json_schema_extra={"examples": ["ETH"]})
     operation: Optional[TransactionOperationEnum] = None
     action: Optional[TravelRuleActionEnum] = None
     __properties: ClassVar[List[str]] = ["bypassReason", "sourceType", "sourceSubType", "destType", "destSubType", "transferPeerType", "transferPeerSubType", "destAddress", "sourceId", "destId", "asset", "baseAsset", "amount", "amountUSD", "networkProtocol", "operation", "action"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -63,8 +65,7 @@ class ScreeningTravelRulePrescreeningRule(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

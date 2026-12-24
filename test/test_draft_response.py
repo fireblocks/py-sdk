@@ -50,10 +50,18 @@ class TestDraftResponse(unittest.TestCase):
                             asset_types = ["BTC","USDC_ETH"], 
                             operator = 'INCLUDES', ), 
                         source = fireblocks.models.source_config.SourceConfig(
+                            type = ["VAULT","UNMANAGED"], 
+                            sub_type = [
+                                fireblocks.models.account_identifier.AccountIdentifier(
+                                    type = 'VAULT', 
+                                    id = 'account123', 
+                                    address = '0x123...', )
+                                ], 
                             ids = [
                                 fireblocks.models.account_identifier.AccountIdentifier(
                                     type = 'VAULT', 
                                     id = 'account123', 
+                                    sub_type = 'INTERNAL', 
                                     address = '0x123...', )
                                 ], 
                             tags = [
@@ -64,13 +72,34 @@ class TestDraftResponse(unittest.TestCase):
                             match_from = 'ACCOUNT', ), 
                         destination = {"type":["EXTERNAL"],"operator":"INCLUDES","addressType":"WHITELISTED"}, 
                         account = fireblocks.models.account_config.AccountConfig(
-                            operator = , 
+                            type = [
+                                'VAULT'
+                                ], 
+                            sub_type = [
+                                fireblocks.models.account_identifier.AccountIdentifier(
+                                    type = 'VAULT', 
+                                    id = 'account123', 
+                                    address = '0x123...', )
+                                ], 
+                            ids = [
+                                fireblocks.models.account_identifier.AccountIdentifier(
+                                    type = 'VAULT', 
+                                    id = 'account123', 
+                                    sub_type = 'INTERNAL', 
+                                    address = '0x123...', )
+                                ], 
+                            tags = [
+                                fireblocks.models.policy_tag.PolicyTag(
+                                    id = 'tag_001', )
+                                ], 
+                            operator = 'INCLUDES', 
                             match_from = 'ACCOUNT', ), 
                         side = 'BUY', 
                         verdict = fireblocks.models.verdict_config.VerdictConfig(
                             action = 'ALLOW', 
                             approvers = fireblocks.models.approvers_config.ApproversConfig(
                                 can_initiator_approve = False, 
+                                operator = 'AND', 
                                 allow_operator_as_authorizer = False, 
                                 approval_groups = [{"threshold":2,"users":["user1","user2"]}], ), 
                             designated_signers = fireblocks.models.designated_signers_config.DesignatedSignersConfig(
@@ -111,15 +140,19 @@ class TestDraftResponse(unittest.TestCase):
                             dest_address = '0x456...', ), 
                         quote_asset = fireblocks.models.asset_config.AssetConfig(
                             nft_transfer = False, 
-                            asset_types = ["BTC","USDC_ETH"], ), 
-                        base_asset = , 
+                            asset_types = ["BTC","USDC_ETH"], 
+                            operator = 'INCLUDES', ), 
+                        base_asset = fireblocks.models.asset_config.AssetConfig(
+                            nft_transfer = False, 
+                            asset_types = ["BTC","USDC_ETH"], 
+                            operator = 'INCLUDES', ), 
                         quote_amount = {"range":{"min":"100","max":"10000"}}, 
                         base_amount = {"range":{"min":"100","max":"10000"}}, 
                         d_app_address = fireblocks.models.d_app_address_config.DAppAddressConfig(
                             global_whitelisted = ["rabby.io","jup.ag"], 
                             tenant_whitelisted = ["uniswap.com","opensea.io"], 
                             urls = ["*"], 
-                            operator = , ), 
+                            operator = 'INCLUDES', ), 
                         derivation_path = {"path":[44,0,0,0,0],"partial":false}, 
                         index = 1, )
                     ],
@@ -142,10 +175,18 @@ class TestDraftResponse(unittest.TestCase):
                             asset_types = ["BTC","USDC_ETH"], 
                             operator = 'INCLUDES', ), 
                         source = fireblocks.models.source_config.SourceConfig(
+                            type = ["VAULT","UNMANAGED"], 
+                            sub_type = [
+                                fireblocks.models.account_identifier.AccountIdentifier(
+                                    type = 'VAULT', 
+                                    id = 'account123', 
+                                    address = '0x123...', )
+                                ], 
                             ids = [
                                 fireblocks.models.account_identifier.AccountIdentifier(
                                     type = 'VAULT', 
                                     id = 'account123', 
+                                    sub_type = 'INTERNAL', 
                                     address = '0x123...', )
                                 ], 
                             tags = [
@@ -156,13 +197,34 @@ class TestDraftResponse(unittest.TestCase):
                             match_from = 'ACCOUNT', ), 
                         destination = {"type":["EXTERNAL"],"operator":"INCLUDES","addressType":"WHITELISTED"}, 
                         account = fireblocks.models.account_config.AccountConfig(
-                            operator = , 
+                            type = [
+                                'VAULT'
+                                ], 
+                            sub_type = [
+                                fireblocks.models.account_identifier.AccountIdentifier(
+                                    type = 'VAULT', 
+                                    id = 'account123', 
+                                    address = '0x123...', )
+                                ], 
+                            ids = [
+                                fireblocks.models.account_identifier.AccountIdentifier(
+                                    type = 'VAULT', 
+                                    id = 'account123', 
+                                    sub_type = 'INTERNAL', 
+                                    address = '0x123...', )
+                                ], 
+                            tags = [
+                                fireblocks.models.policy_tag.PolicyTag(
+                                    id = 'tag_001', )
+                                ], 
+                            operator = 'INCLUDES', 
                             match_from = 'ACCOUNT', ), 
                         side = 'BUY', 
                         verdict = fireblocks.models.verdict_config.VerdictConfig(
                             action = 'ALLOW', 
                             approvers = fireblocks.models.approvers_config.ApproversConfig(
                                 can_initiator_approve = False, 
+                                operator = 'AND', 
                                 allow_operator_as_authorizer = False, 
                                 approval_groups = [{"threshold":2,"users":["user1","user2"]}], ), 
                             designated_signers = fireblocks.models.designated_signers_config.DesignatedSignersConfig(
@@ -203,15 +265,19 @@ class TestDraftResponse(unittest.TestCase):
                             dest_address = '0x456...', ), 
                         quote_asset = fireblocks.models.asset_config.AssetConfig(
                             nft_transfer = False, 
-                            asset_types = ["BTC","USDC_ETH"], ), 
-                        base_asset = , 
+                            asset_types = ["BTC","USDC_ETH"], 
+                            operator = 'INCLUDES', ), 
+                        base_asset = fireblocks.models.asset_config.AssetConfig(
+                            nft_transfer = False, 
+                            asset_types = ["BTC","USDC_ETH"], 
+                            operator = 'INCLUDES', ), 
                         quote_amount = {"range":{"min":"100","max":"10000"}}, 
                         base_amount = {"range":{"min":"100","max":"10000"}}, 
                         d_app_address = fireblocks.models.d_app_address_config.DAppAddressConfig(
                             global_whitelisted = ["rabby.io","jup.ag"], 
                             tenant_whitelisted = ["uniswap.com","opensea.io"], 
                             urls = ["*"], 
-                            operator = , ), 
+                            operator = 'INCLUDES', ), 
                         derivation_path = {"path":[44,0,0,0,0],"partial":false}, 
                         index = 1, )
                     ],

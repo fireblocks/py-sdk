@@ -23,19 +23,21 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.position2 import Position2
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class GetPositionsResponse(BaseModel):
     """
     GetPositionsResponse
     """ # noqa: E501
-    data: List[Position2] = Field(description="Page of user lending positions for this query.")
-    next: Optional[StrictStr] = Field(default=None, description="Opaque cursor for the next page; empty when there is no next page.")
-    prev: Optional[StrictStr] = Field(default=None, description="Opaque cursor for the previous page; empty when there is no previous page.")
-    total: StrictInt = Field(description="Total number of items matching the query.")
+    data: List[Position2] = Field(description="Page of user lending positions for this query.", json_schema_extra={"examples": [[{"id": "660e8400-e29b-41d4-a716-446655440001", "status": "ACTIVE", "inFlight": False, "positionType": "LEND", "vaultAccountId": "12345", "opportunityId": "morpho-usdc-vault-1", "chainId": "1", "providerId": "MORPHO", "origin": "NATIVE", "principalAssetId": "USDC_ETH", "positionAssetId": "MORPHO_USDC_VAULT_ETH", "principalBalance": "10000.00", "positionBalance": "9950.5", "createdAt": "2025-01-15T10:00:00Z", "updatedAt": "2025-03-20T08:30:00Z", "lastSyncedAt": "2025-03-20T08:29:55Z", "availableActions": ["DEPOSIT", "WITHDRAW"]}]]})
+    next: Optional[StrictStr] = Field(default=None, description="Opaque cursor for the next page; empty when there is no next page.", json_schema_extra={"examples": [""]})
+    prev: Optional[StrictStr] = Field(default=None, description="Opaque cursor for the previous page; empty when there is no previous page.", json_schema_extra={"examples": [""]})
+    total: StrictInt = Field(description="Total number of items matching the query.", json_schema_extra={"examples": [1]})
     __properties: ClassVar[List[str]] = ["data", "next", "prev", "total"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +49,7 @@ class GetPositionsResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -77,8 +78,7 @@ class GetPositionsResponse(BaseModel):
         _items = []
         if self.data:
             for _item_data in self.data:
-                if _item_data:
-                    _items.append(_item_data.to_dict())
+                _items.append(_item_data.to_dict() if _item_data is not None else None)
             _dict['data'] = _items
         return _dict
 

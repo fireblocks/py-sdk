@@ -42,7 +42,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     start_time = 56 # int | Start of date range as epoch time in milliseconds. Takes precedence over timePeriod when provided. Must be no more than 1 year before the current time. (optional)
@@ -53,7 +52,7 @@ with Fireblocks(configuration) as fireblocks:
     event = ['event_example'] # List[str] | Filter by event type. Repeat the parameter for multiple values. (optional)
     user = ['user_example'] # List[str] | Filter by user name. Repeat the parameter for multiple values. (optional)
     user_id = ['user_id_example'] # List[str] | Filter by user ID. Repeat the parameter for multiple values. (optional)
-    order = DESC # str | Sort direction. Defaults to DESC. (optional) (default to DESC)
+    order = 'DESC' # str | Sort direction. Defaults to DESC. (optional) (default to 'DESC')
     page_size = 200 # int | Number of results per page. Maximum 500. Defaults to 200. (optional) (default to 200)
     page_cursor = 'page_cursor_example' # str | Cursor returned from the previous response to fetch the next page. (optional)
     cursor = 'cursor_example' # str | Deprecated. Use pageCursor instead. (optional)
@@ -82,7 +81,7 @@ Name | Type | Description  | Notes
  **event** | [**List[str]**](str.md)| Filter by event type. Repeat the parameter for multiple values. | [optional] 
  **user** | [**List[str]**](str.md)| Filter by user name. Repeat the parameter for multiple values. | [optional] 
  **user_id** | [**List[str]**](str.md)| Filter by user ID. Repeat the parameter for multiple values. | [optional] 
- **order** | **str**| Sort direction. Defaults to DESC. | [optional] [default to DESC]
+ **order** | **str**| Sort direction. Defaults to DESC. | [optional] [default to &#39;DESC&#39;]
  **page_size** | **int**| Number of results per page. Maximum 500. Defaults to 200. | [optional] [default to 200]
  **page_cursor** | **str**| Cursor returned from the previous response to fetch the next page. | [optional] 
  **cursor** | **str**| Deprecated. Use pageCursor instead. | [optional] 

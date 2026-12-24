@@ -26,6 +26,7 @@ from fireblocks.models.travel_rule_national_identification import TravelRuleNati
 from fireblocks.models.travel_rule_natural_person_name_identifier import TravelRuleNaturalPersonNameIdentifier
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TravelRuleNaturalPerson(BaseModel):
     """
@@ -35,13 +36,14 @@ class TravelRuleNaturalPerson(BaseModel):
     geographic_address: Optional[List[TravelRuleGeographicAddress]] = Field(default=None, description="An array of geographic addresses associated with the natural person, referencing the TravelRuleGeographicAddress schema.", alias="geographicAddress")
     national_identification: Optional[TravelRuleNationalIdentification] = Field(default=None, alias="nationalIdentification")
     date_and_place_of_birth: Optional[TravelRuleDateAndPlaceOfBirth] = Field(default=None, alias="dateAndPlaceOfBirth")
-    customer_identification: Optional[StrictStr] = Field(default=None, description="A unique identifier for the customer within the organization's context. The value must be encrypted.", alias="customerIdentification")
-    country_of_residence: Optional[StrictStr] = Field(default=None, description="The ISO-3166 Alpha-2 country code of the natural person's residence. The value must be encrypted.", alias="countryOfResidence")
-    customer_number: Optional[StrictStr] = Field(default=None, description="A distinct identifier that uniquely identifies the customer within the organization. The value must be encrypted.", alias="customerNumber")
+    customer_identification: Optional[StrictStr] = Field(default=None, description="A unique identifier for the customer within the organization's context. The value must be encrypted.", alias="customerIdentification", json_schema_extra={"examples": ["QmTJsK3sc3fPEVwvAp97UUiVoFhjzQhYX3sCda1JxuCnXj"]})
+    country_of_residence: Optional[StrictStr] = Field(default=None, description="The ISO-3166 Alpha-2 country code of the natural person's residence. The value must be encrypted.", alias="countryOfResidence", json_schema_extra={"examples": ["QmTJsK3sc3fPEVwvAp97UUiVoFhjzQhYX3sCda1JxuCnXj"]})
+    customer_number: Optional[StrictStr] = Field(default=None, description="A distinct identifier that uniquely identifies the customer within the organization. The value must be encrypted.", alias="customerNumber", json_schema_extra={"examples": ["QmTJsK3sc3fPEVwvAp97UUiVoFhjzQhYX3sCda1JxuCnXj"]})
     __properties: ClassVar[List[str]] = ["name", "geographicAddress", "nationalIdentification", "dateAndPlaceOfBirth", "customerIdentification", "countryOfResidence", "customerNumber"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -53,8 +55,7 @@ class TravelRuleNaturalPerson(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -83,15 +84,13 @@ class TravelRuleNaturalPerson(BaseModel):
         _items = []
         if self.name:
             for _item_name in self.name:
-                if _item_name:
-                    _items.append(_item_name.to_dict())
+                _items.append(_item_name.to_dict() if _item_name is not None else None)
             _dict['name'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in geographic_address (list)
         _items = []
         if self.geographic_address:
             for _item_geographic_address in self.geographic_address:
-                if _item_geographic_address:
-                    _items.append(_item_geographic_address.to_dict())
+                _items.append(_item_geographic_address.to_dict() if _item_geographic_address is not None else None)
             _dict['geographicAddress'] = _items
         # override the default output from pydantic by calling `to_dict()` of national_identification
         if self.national_identification:

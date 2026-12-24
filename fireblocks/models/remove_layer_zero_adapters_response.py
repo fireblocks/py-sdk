@@ -23,6 +23,7 @@ from typing import Any, ClassVar, Dict, List
 from fireblocks.models.remove_layer_zero_adapter_failed_result import RemoveLayerZeroAdapterFailedResult
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class RemoveLayerZeroAdaptersResponse(BaseModel):
     """
@@ -33,7 +34,8 @@ class RemoveLayerZeroAdaptersResponse(BaseModel):
     __properties: ClassVar[List[str]] = ["deactivated", "failed"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +47,7 @@ class RemoveLayerZeroAdaptersResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -75,8 +76,7 @@ class RemoveLayerZeroAdaptersResponse(BaseModel):
         _items = []
         if self.failed:
             for _item_failed in self.failed:
-                if _item_failed:
-                    _items.append(_item_failed.to_dict())
+                _items.append(_item_failed.to_dict() if _item_failed is not None else None)
             _dict['failed'] = _items
         return _dict
 

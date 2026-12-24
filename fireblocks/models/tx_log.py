@@ -22,24 +22,26 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, Strict
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TxLog(BaseModel):
     """
     TxLog
     """ # noqa: E501
-    address: StrictStr = Field(description="The log address")
-    topics: List[StrictStr] = Field(description="Array of log topics")
-    data: StrictStr = Field(description="The log data")
-    block_number: StrictInt = Field(description="Block number where the log occurred", alias="blockNumber")
-    transaction_hash: StrictStr = Field(description="Transaction hash associated with the log", alias="transactionHash")
-    transaction_index: StrictInt = Field(description="Transaction index in the block", alias="transactionIndex")
-    block_hash: StrictStr = Field(description="The hash of the block", alias="blockHash")
-    log_index: StrictInt = Field(description="Log index in the block", alias="logIndex")
-    removed: StrictBool = Field(description="Indicates if the log was removed")
+    address: StrictStr = Field(description="The log address", json_schema_extra={"examples": ["0xC2c4e1Db41F0bB97996D0eD0542D2170d146FB66"]})
+    topics: List[StrictStr] = Field(description="Array of log topics", json_schema_extra={"examples": [["0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef", "0x000000000000000000000000a7d9ddbe1f17865597fbd27ec712455208b6b76d", "0x000000000000000000000000c2c4e1db41f0bb97996d0ed0542d2170d146fb66"]]})
+    data: StrictStr = Field(description="The log data", json_schema_extra={"examples": ["0x000000000000000000000000000000000000000000000000000000000000000a"]})
+    block_number: StrictInt = Field(description="Block number where the log occurred", alias="blockNumber", json_schema_extra={"examples": [123456]})
+    transaction_hash: StrictStr = Field(description="Transaction hash associated with the log", alias="transactionHash", json_schema_extra={"examples": ["0x5a3b7f4b2c9e4a0b1f8a12c8e5f1d0e2a6b4c9d1f7e2b1a2b3c4d5e6f7a8b9c"]})
+    transaction_index: StrictInt = Field(description="Transaction index in the block", alias="transactionIndex", json_schema_extra={"examples": [2]})
+    block_hash: StrictStr = Field(description="The hash of the block", alias="blockHash", json_schema_extra={"examples": ["0x6e3c92a3d96f96e46b7f39c30244edb6e8e0f4b65d3846c9f8287f9dd5d1a3d2"]})
+    log_index: StrictInt = Field(description="Log index in the block", alias="logIndex", json_schema_extra={"examples": [1]})
+    removed: StrictBool = Field(description="Indicates if the log was removed", json_schema_extra={"examples": [False]})
     __properties: ClassVar[List[str]] = ["address", "topics", "data", "blockNumber", "transactionHash", "transactionIndex", "blockHash", "logIndex", "removed"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -51,8 +53,7 @@ class TxLog(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

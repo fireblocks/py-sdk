@@ -22,28 +22,30 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, Stri
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class AssetMetadataDto(BaseModel):
     """
     AssetMetadataDto
     """ # noqa: E501
-    asset_id: StrictStr = Field(description="The Fireblocks` asset id", alias="assetId")
-    name: Optional[StrictStr] = Field(default=None, description="The name of the token")
-    symbol: Optional[StrictStr] = Field(default=None, description="The symbol of the token")
-    network_protocol: Optional[StrictStr] = Field(default=None, description="The network protocol of the token", alias="networkProtocol")
-    total_supply: Optional[StrictStr] = Field(default=None, description="The total supply of the token", alias="totalSupply")
-    holders_count: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The number of holders of the token", alias="holdersCount")
-    type: Optional[StrictStr] = Field(default=None, description="The type of the token")
-    contract_address: Optional[StrictStr] = Field(default=None, description="The address of the token contract", alias="contractAddress")
-    issuer_address: Optional[StrictStr] = Field(default=None, description="In case of Stellar or Ripple, the address of the issuer of the token", alias="issuerAddress")
-    testnet: Optional[StrictBool] = Field(default=None, description="Is it deployed on testnet or to mainnet")
-    blockchain: Optional[StrictStr] = Field(default=None, description="The blockchain native asset id which the token is deployed on")
-    decimals: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The number of decimals of the token")
-    vault_account_id: Optional[StrictStr] = Field(default=None, description="The id of the vault account that initiated the request to issue the token. Will be empty if token was issued outside of Fireblocks.", alias="vaultAccountId")
+    asset_id: StrictStr = Field(description="The Fireblocks` asset id", alias="assetId", json_schema_extra={"examples": ["BQ5R_MY_TOKEN"]})
+    name: Optional[StrictStr] = Field(default=None, description="The name of the token", json_schema_extra={"examples": ["MyToken"]})
+    symbol: Optional[StrictStr] = Field(default=None, description="The symbol of the token", json_schema_extra={"examples": ["MYT"]})
+    network_protocol: Optional[StrictStr] = Field(default=None, description="The network protocol of the token", alias="networkProtocol", json_schema_extra={"examples": ["ETH"]})
+    total_supply: Optional[StrictStr] = Field(default=None, description="The total supply of the token", alias="totalSupply", json_schema_extra={"examples": ["1000000000000000"]})
+    holders_count: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The number of holders of the token", alias="holdersCount", json_schema_extra={"examples": [6]})
+    type: Optional[StrictStr] = Field(default=None, description="The type of the token", json_schema_extra={"examples": ["ERC20"]})
+    contract_address: Optional[StrictStr] = Field(default=None, description="The address of the token contract", alias="contractAddress", json_schema_extra={"examples": ["0x1234567890abcdef1234567890abcdef12345678"]})
+    issuer_address: Optional[StrictStr] = Field(default=None, description="In case of Stellar or Ripple, the address of the issuer of the token", alias="issuerAddress", json_schema_extra={"examples": ["rGyXjc5d7s17vvt3NtKKascvJrnSxV21kQ"]})
+    testnet: Optional[StrictBool] = Field(default=None, description="Is it deployed on testnet or to mainnet", json_schema_extra={"examples": [True]})
+    blockchain: Optional[StrictStr] = Field(default=None, description="The blockchain native asset id which the token is deployed on", json_schema_extra={"examples": ["ETH_TEST5"]})
+    decimals: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The number of decimals of the token", json_schema_extra={"examples": [18]})
+    vault_account_id: Optional[StrictStr] = Field(default=None, description="The id of the vault account that initiated the request to issue the token. Will be empty if token was issued outside of Fireblocks.", alias="vaultAccountId", json_schema_extra={"examples": ["0"]})
     __properties: ClassVar[List[str]] = ["assetId", "name", "symbol", "networkProtocol", "totalSupply", "holdersCount", "type", "contractAddress", "issuerAddress", "testnet", "blockchain", "decimals", "vaultAccountId"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -55,8 +57,7 @@ class AssetMetadataDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

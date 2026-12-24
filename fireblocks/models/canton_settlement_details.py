@@ -23,19 +23,21 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.canton_domain_enum import CantonDomainEnum
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CantonSettlementDetails(BaseModel):
     """
     The credit side of a delivery-versus-payment: a venue settled an allocation. Written once, at creation — the transaction is already complete when it appears.
     """ # noqa: E501
-    version: Optional[StrictInt] = Field(default=None, description="The shape of this block. Stamped at creation and never changed, so a reader always knows which version it is holding.")
+    version: Optional[StrictInt] = Field(default=None, description="The shape of this block. Stamped at creation and never changed, so a reader always knows which version it is holding.", json_schema_extra={"examples": [1]})
     domain: Optional[CantonDomainEnum] = None
-    type: Optional[StrictStr] = Field(default=None, description="The settlement type.")
-    original_transaction_id: Optional[StrictStr] = Field(default=None, description="The allocation this receipt settles.", alias="originalTransactionId")
+    type: Optional[StrictStr] = Field(default=None, description="The settlement type.", json_schema_extra={"examples": ["ALLOCATION_SETTLEMENT"]})
+    original_transaction_id: Optional[StrictStr] = Field(default=None, description="The allocation this receipt settles.", alias="originalTransactionId", json_schema_extra={"examples": ["9f2b7c14-8d55-4a02-b6e1-5c3f90a7d488"]})
     __properties: ClassVar[List[str]] = ["version", "domain", "type", "originalTransactionId"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +49,7 @@ class CantonSettlementDetails(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

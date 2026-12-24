@@ -24,19 +24,21 @@ from typing_extensions import Annotated
 from fireblocks.models.bulk_proof_of_ownership import BulkProofOfOwnership
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class BulkSigningKey(BaseModel):
     """
     BulkSigningKey
     """ # noqa: E501
-    signing_device_key_id: Annotated[str, Field(strict=True, max_length=256)] = Field(description="The ID, name or label of the key specified on the customer's signing device.", alias="signingDeviceKeyId")
-    signed_cert_pem: StrictStr = Field(description="The signed certificate that includes the public key PEM of the signing key, signed by the validation key declared for the request.", alias="signedCertPem")
-    agent_user_id: Annotated[str, Field(min_length=36, strict=True, max_length=36)] = Field(description="Id of user to which this key belongs", alias="agentUserId")
+    signing_device_key_id: Annotated[str, Field(strict=True, max_length=256)] = Field(description="The ID, name or label of the key specified on the customer's signing device.", alias="signingDeviceKeyId", json_schema_extra={"examples": ["MyKey1"]})
+    signed_cert_pem: StrictStr = Field(description="The signed certificate that includes the public key PEM of the signing key, signed by the validation key declared for the request.", alias="signedCertPem", json_schema_extra={"examples": ["-----BEGIN CERTIFICATE ... END CERTIFICATE-----"]})
+    agent_user_id: Annotated[str, Field(min_length=36, strict=True, max_length=36)] = Field(description="Id of user to which this key belongs", alias="agentUserId", json_schema_extra={"examples": ["d18847b5-1df6-4c46-8f99-5cce47284529"]})
     proof_of_ownership: BulkProofOfOwnership = Field(alias="proofOfOwnership")
     __properties: ClassVar[List[str]] = ["signingDeviceKeyId", "signedCertPem", "agentUserId", "proofOfOwnership"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -48,8 +50,7 @@ class BulkSigningKey(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

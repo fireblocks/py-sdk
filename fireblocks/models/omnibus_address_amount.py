@@ -23,24 +23,26 @@ from typing import Any, ClassVar, Dict, List
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class OmnibusAddressAmount(BaseModel):
     """
     OmnibusAddressAmount
     """ # noqa: E501
-    address: StrictStr = Field(description="A deposit address of the omnibus account")
-    amount: Annotated[str, Field(strict=True)] = Field(description="The amount to sweep, as a positive decimal string")
+    address: StrictStr = Field(description="A deposit address of the omnibus account", json_schema_extra={"examples": ["0x2f1a9b6e3c4d5e6f708192a3b4c5d6e7f8091a2b"]})
+    amount: Annotated[str, Field(strict=True)] = Field(description="The amount to sweep, as a positive decimal string", json_schema_extra={"examples": ["1.5"]})
     __properties: ClassVar[List[str]] = ["address", "amount"]
 
-    @field_validator('amount')
+    @field_validator('amount', mode="before")
     def amount_validate_regular_expression(cls, value):
         """Validates the regular expression"""
-        if not re.match(r"^(?=.*[1-9])\d+(\.\d+)?$", value):
+        if isinstance(value, str) and not re.match(r"^(?=.*[1-9])\d+(\.\d+)?$", value):
             raise ValueError(r"must validate the regular expression /^(?=.*[1-9])\d+(\.\d+)?$/")
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -52,8 +54,7 @@ class OmnibusAddressAmount(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

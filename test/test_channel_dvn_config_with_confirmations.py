@@ -38,8 +38,16 @@ class TestChannelDvnConfigWithConfirmations(unittest.TestCase):
         model = ChannelDvnConfigWithConfirmations()
         if include_optional:
             return ChannelDvnConfigWithConfirmations(
-                send_config = None,
-                receive_config = None
+                send_config = fireblocks.models.dvn_config_with_confirmations.DvnConfigWithConfirmations(
+                    dvn_addresses = [1.0284746938594775E54,2.5101940177441514E50], 
+                    optional_dvn_addresses = [1.334824162533763E54], 
+                    optional_threshold = 2, 
+                    confirmations = 12, ),
+                receive_config = fireblocks.models.dvn_config_with_confirmations.DvnConfigWithConfirmations(
+                    dvn_addresses = [1.0284746938594775E54,2.5101940177441514E50], 
+                    optional_dvn_addresses = [1.334824162533763E54], 
+                    optional_threshold = 2, 
+                    confirmations = 12, )
             )
         else:
             return ChannelDvnConfigWithConfirmations(

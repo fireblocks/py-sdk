@@ -30,7 +30,7 @@ class ContractDataDecodeRequestData(BaseModel):
     The data to decode, which can be a string or an object containing the data and its type.
     """
     # data type: str
-    oneof_schema_1_validator: Optional[StrictStr] = Field(default=None, description="The encoded data to decode")
+    oneof_schema_1_validator: Optional[StrictStr] = Field(default=None, description="The encoded data to decode", json_schema_extra={"examples": ["0x1234567890abcdef"]})
     # data type: ContractDataLogDataParam
     oneof_schema_2_validator: Optional[ContractDataLogDataParam] = None
     actual_instance: Optional[Union[ContractDataLogDataParam, str]] = None

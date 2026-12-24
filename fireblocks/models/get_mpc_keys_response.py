@@ -24,17 +24,19 @@ from typing_extensions import Annotated
 from fireblocks.models.mpc_key import MpcKey
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class GetMpcKeysResponse(BaseModel):
     """
     GetMpcKeysResponse
     """ # noqa: E501
-    tenant_id: Annotated[str, Field(min_length=36, strict=True, max_length=36)] = Field(description="The workspace id of the keys", alias="tenantId")
+    tenant_id: Annotated[str, Field(min_length=36, strict=True, max_length=36)] = Field(description="The workspace id of the keys", alias="tenantId", json_schema_extra={"examples": ["bdb57751-921d-45d5-99fd-344cffb364f6"]})
     keys: List[MpcKey] = Field(description="The keys that are associated with the workspace")
     __properties: ClassVar[List[str]] = ["tenantId", "keys"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class GetMpcKeysResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -76,8 +77,7 @@ class GetMpcKeysResponse(BaseModel):
         _items = []
         if self.keys:
             for _item_keys in self.keys:
-                if _item_keys:
-                    _items.append(_item_keys.to_dict())
+                _items.append(_item_keys.to_dict() if _item_keys is not None else None)
             _dict['keys'] = _items
         return _dict
 

@@ -22,20 +22,21 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class SpeiAdvancedPaymentInfo(BaseModel):
     """
     Advanced SPEI payment information for Mexican bank transfers with full details
     """ # noqa: E501
-    rail: StrictStr = Field(description="The payment rail type for SPEI transfers")
-    addressing_system: StrictStr = Field(description="The addressing system used for SPEI transfers", alias="addressingSystem")
-    account_holder_given_name: StrictStr = Field(description="The given name (first name) of the account holder", alias="accountHolderGivenName")
-    account_holder_surname: StrictStr = Field(description="The surname (last name) of the account holder", alias="accountHolderSurname")
-    country: StrictStr = Field(description="The country for the transfer (ISO 3166-1 alpha-2 code)")
-    bank_name: Optional[StrictStr] = Field(default=None, description="The name of the bank", alias="bankName")
-    beneficiary_rfc: Optional[StrictStr] = Field(default=None, description="The RFC (Registro Federal de Contribuyentes) of the beneficiary", alias="beneficiaryRfc")
-    sender_document_id: Optional[StrictStr] = Field(default=None, description="The document ID of the sender", alias="senderDocumentId")
-    clabe: StrictStr = Field(description="The CLABE (Clave Bancaria Estandarizada) number")
+    rail: StrictStr = Field(description="The payment rail type for SPEI transfers", json_schema_extra={"examples": ["SPEI"]})
+    addressing_system: StrictStr = Field(description="The addressing system used for SPEI transfers", alias="addressingSystem", json_schema_extra={"examples": ["CLABE"]})
+    account_holder_given_name: StrictStr = Field(description="The given name (first name) of the account holder", alias="accountHolderGivenName", json_schema_extra={"examples": ["Juan"]})
+    account_holder_surname: StrictStr = Field(description="The surname (last name) of the account holder", alias="accountHolderSurname", json_schema_extra={"examples": ["Pérez"]})
+    country: StrictStr = Field(description="The country for the transfer (ISO 3166-1 alpha-2 code)", json_schema_extra={"examples": ["MX"]})
+    bank_name: Optional[StrictStr] = Field(default=None, description="The name of the bank", alias="bankName", json_schema_extra={"examples": ["Banco Nacional de México"]})
+    beneficiary_rfc: Optional[StrictStr] = Field(default=None, description="The RFC (Registro Federal de Contribuyentes) of the beneficiary", alias="beneficiaryRfc", json_schema_extra={"examples": ["PERJ800101ABC"]})
+    sender_document_id: Optional[StrictStr] = Field(default=None, description="The document ID of the sender", alias="senderDocumentId", json_schema_extra={"examples": ["CURP123456789"]})
+    clabe: StrictStr = Field(description="The CLABE (Clave Bancaria Estandarizada) number", json_schema_extra={"examples": ["012180001234567890"]})
     __properties: ClassVar[List[str]] = ["rail", "addressingSystem", "accountHolderGivenName", "accountHolderSurname", "country", "bankName", "beneficiaryRfc", "senderDocumentId", "clabe"]
 
     @field_validator('rail')
@@ -53,7 +54,8 @@ class SpeiAdvancedPaymentInfo(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -65,8 +67,7 @@ class SpeiAdvancedPaymentInfo(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

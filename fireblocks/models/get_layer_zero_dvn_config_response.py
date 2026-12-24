@@ -18,23 +18,26 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List
 from typing_extensions import Annotated
+from uuid import UUID
 from fireblocks.models.channel_dvn_config_with_confirmations import ChannelDvnConfigWithConfirmations
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class GetLayerZeroDvnConfigResponse(BaseModel):
     """
     GetLayerZeroDvnConfigResponse
     """ # noqa: E501
-    source_adapter_token_link_id: StrictStr = Field(description="Token-link ID of the adapter for which DVN configuration was queried.", alias="sourceAdapterTokenLinkId")
+    source_adapter_token_link_id: UUID = Field(description="Token-link ID of the adapter for which DVN configuration was queried.", alias="sourceAdapterTokenLinkId", json_schema_extra={"examples": ["b70701f4-d7b1-4795-a8ee-b09cdb5b850d"]})
     channel_configs: Annotated[List[ChannelDvnConfigWithConfirmations], Field(min_length=1)] = Field(description="DVN configurations for each discovered (or explicitly requested) channel between the source adapter and its peers.", alias="channelConfigs")
     __properties: ClassVar[List[str]] = ["sourceAdapterTokenLinkId", "channelConfigs"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +49,7 @@ class GetLayerZeroDvnConfigResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -76,8 +78,7 @@ class GetLayerZeroDvnConfigResponse(BaseModel):
         _items = []
         if self.channel_configs:
             for _item_channel_configs in self.channel_configs:
-                if _item_channel_configs:
-                    _items.append(_item_channel_configs.to_dict())
+                _items.append(_item_channel_configs.to_dict() if _item_channel_configs is not None else None)
             _dict['channelConfigs'] = _items
         return _dict
 

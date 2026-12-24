@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**source_adapter_token_link_id** | **str** | Token-link ID of the adapter for which DVN configuration was queried. | 
+**source_adapter_token_link_id** | **UUID** | Token-link ID of the adapter for which DVN configuration was queried. | 
 **channel_configs** | [**List[ChannelDvnConfigWithConfirmations]**](ChannelDvnConfigWithConfirmations.md) | DVN configurations for each discovered (or explicitly requested) channel between the source adapter and its peers. | 
 
 ## Example

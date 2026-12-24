@@ -23,6 +23,7 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.network_connection_routing_policy_value import NetworkConnectionRoutingPolicyValue
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class NetworkConnection(BaseModel):
     """
@@ -34,7 +35,8 @@ class NetworkConnection(BaseModel):
     __properties: ClassVar[List[str]] = ["localNetworkId", "remoteNetworkId", "routingPolicy"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class NetworkConnection(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -76,8 +77,7 @@ class NetworkConnection(BaseModel):
         _field_dict = {}
         if self.routing_policy:
             for _key_routing_policy in self.routing_policy:
-                if self.routing_policy[_key_routing_policy]:
-                    _field_dict[_key_routing_policy] = self.routing_policy[_key_routing_policy].to_dict()
+                _field_dict[_key_routing_policy] = self.routing_policy[_key_routing_policy].to_dict() if self.routing_policy[_key_routing_policy] is not None else None
             _dict['routingPolicy'] = _field_dict
         return _dict
 

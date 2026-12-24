@@ -22,27 +22,28 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TravelRuleValidateGeographicAddress(BaseModel):
     """
     TravelRuleValidateGeographicAddress
     """ # noqa: E501
-    street_name: Optional[StrictStr] = Field(default=None, description="Name of a street or thoroughfare", alias="streetName")
-    town_name: Optional[StrictStr] = Field(default=None, description="Name of a built-up area, with defined boundaries, and a local government", alias="townName")
-    country: Optional[StrictStr] = Field(default=None, description="Nation with its own government (ISO-3166 Alpha-2 country code)")
-    building_number: Optional[StrictStr] = Field(default=None, description="Number that identifies the position of a building on a street", alias="buildingNumber")
-    post_code: Optional[StrictStr] = Field(default=None, description="Identifier consisting of a group of letters and/or numbers added to a postal address to assist the sorting of mail", alias="postCode")
-    address_type: Optional[StrictStr] = Field(default=None, description="Specifies the type of address. Acceptable values are: - 'HOME': Residential, the home address - 'BIZZ': Business, the business address - 'GEOG': Geographic, an unspecified physical (geographical) address", alias="addressType")
-    department: Optional[StrictStr] = Field(default=None, description="Identification of a division of a large organisation or building")
-    sub_department: Optional[StrictStr] = Field(default=None, description="Identification of a sub-division of a large organisation or building", alias="subDepartment")
-    building_name: Optional[StrictStr] = Field(default=None, description="Name of the building or house", alias="buildingName")
-    floor: Optional[StrictStr] = Field(default=None, description="Floor or storey within a building")
-    post_box: Optional[StrictStr] = Field(default=None, description="Numbered box in a post office", alias="postBox")
-    room: Optional[StrictStr] = Field(default=None, description="Building room number")
-    town_location_name: Optional[StrictStr] = Field(default=None, description="Specific location name within the town", alias="townLocationName")
-    district_name: Optional[StrictStr] = Field(default=None, description="Identifies a subdivision within a country subdivision", alias="districtName")
-    country_sub_division: Optional[StrictStr] = Field(default=None, description="Identifies a subdivision of a country such as state, region, or province", alias="countrySubDivision")
-    address_line: Optional[List[StrictStr]] = Field(default=None, description="Information that locates and identifies a specific address, presented in free format text", alias="addressLine")
+    street_name: Optional[StrictStr] = Field(default=None, description="Name of a street or thoroughfare", alias="streetName", json_schema_extra={"examples": ["123 Main St"]})
+    town_name: Optional[StrictStr] = Field(default=None, description="Name of a built-up area, with defined boundaries, and a local government", alias="townName", json_schema_extra={"examples": ["New York"]})
+    country: Optional[StrictStr] = Field(default=None, description="Nation with its own government (ISO-3166 Alpha-2 country code)", json_schema_extra={"examples": ["US"]})
+    building_number: Optional[StrictStr] = Field(default=None, description="Number that identifies the position of a building on a street", alias="buildingNumber", json_schema_extra={"examples": ["123"]})
+    post_code: Optional[StrictStr] = Field(default=None, description="Identifier consisting of a group of letters and/or numbers added to a postal address to assist the sorting of mail", alias="postCode", json_schema_extra={"examples": ["12345"]})
+    address_type: Optional[StrictStr] = Field(default=None, description="Specifies the type of address. Acceptable values are: - 'HOME': Residential, the home address - 'BIZZ': Business, the business address - 'GEOG': Geographic, an unspecified physical (geographical) address", alias="addressType", json_schema_extra={"examples": ["HOME"]})
+    department: Optional[StrictStr] = Field(default=None, description="Identification of a division of a large organisation or building", json_schema_extra={"examples": ["IT"]})
+    sub_department: Optional[StrictStr] = Field(default=None, description="Identification of a sub-division of a large organisation or building", alias="subDepartment", json_schema_extra={"examples": ["Security"]})
+    building_name: Optional[StrictStr] = Field(default=None, description="Name of the building or house", alias="buildingName", json_schema_extra={"examples": ["Acme Building"]})
+    floor: Optional[StrictStr] = Field(default=None, description="Floor or storey within a building", json_schema_extra={"examples": ["1"]})
+    post_box: Optional[StrictStr] = Field(default=None, description="Numbered box in a post office", alias="postBox", json_schema_extra={"examples": ["123"]})
+    room: Optional[StrictStr] = Field(default=None, description="Building room number", json_schema_extra={"examples": ["101"]})
+    town_location_name: Optional[StrictStr] = Field(default=None, description="Specific location name within the town", alias="townLocationName", json_schema_extra={"examples": ["Downtown"]})
+    district_name: Optional[StrictStr] = Field(default=None, description="Identifies a subdivision within a country subdivision", alias="districtName", json_schema_extra={"examples": ["Manhattan"]})
+    country_sub_division: Optional[StrictStr] = Field(default=None, description="Identifies a subdivision of a country such as state, region, or province", alias="countrySubDivision", json_schema_extra={"examples": ["New York"]})
+    address_line: Optional[List[StrictStr]] = Field(default=None, description="Information that locates and identifies a specific address, presented in free format text", alias="addressLine", json_schema_extra={"examples": [["123 Main St", "New York", "NY 12345"]]})
     __properties: ClassVar[List[str]] = ["streetName", "townName", "country", "buildingNumber", "postCode", "addressType", "department", "subDepartment", "buildingName", "floor", "postBox", "room", "townLocationName", "districtName", "countrySubDivision", "addressLine"]
 
     @field_validator('address_type')
@@ -56,7 +57,8 @@ class TravelRuleValidateGeographicAddress(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -68,8 +70,7 @@ class TravelRuleValidateGeographicAddress(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

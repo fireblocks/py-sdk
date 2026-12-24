@@ -22,22 +22,24 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class AddressRegistryLegalEntity(BaseModel):
     """
     Legal entity details for a blockchain address.
     """ # noqa: E501
-    lei_data: StrictBool = Field(description="Indicates whether LEI (Legal Entity Identifier) data is available for this address from a verified public registry. A value of `false` means no LEI record was found.", alias="leiData")
-    entity_name: StrictStr = Field(description="Legal entity display name.", alias="entityName")
-    jurisdiction: StrictStr = Field(description="Jurisdiction (e.g. ISO 3166-1 alpha-2 country code).")
-    lei: StrictStr = Field(description="Legal Entity Identifier when available. Empty when `leiData` is `false`.")
-    travel_rule_providers: List[StrictStr] = Field(alias="travelRuleProviders")
-    email: StrictStr = Field(description="Travel Rule contact email when available.")
-    proof_of_ownership_available: StrictBool = Field(description="Whether the caller can currently create a Proof of Ownership PDF for this address (`POST /v1/address_registry/proof_of_ownership_exports`).", alias="proofOfOwnershipAvailable")
+    lei_data: StrictBool = Field(description="Indicates whether LEI (Legal Entity Identifier) data is available for this address from a verified public registry. A value of `false` means no LEI record was found.", alias="leiData", json_schema_extra={"examples": [True]})
+    entity_name: StrictStr = Field(description="Legal entity display name.", alias="entityName", json_schema_extra={"examples": ["ACME Corporation"]})
+    jurisdiction: StrictStr = Field(description="Jurisdiction (e.g. ISO 3166-1 alpha-2 country code).", json_schema_extra={"examples": ["US"]})
+    lei: StrictStr = Field(description="Legal Entity Identifier when available. Empty when `leiData` is `false`.", json_schema_extra={"examples": ["254900GC33RBE6FQA817"]})
+    travel_rule_providers: List[StrictStr] = Field(alias="travelRuleProviders", json_schema_extra={"examples": [["NOTABENE", "SYGNA"]]})
+    email: StrictStr = Field(description="Travel Rule contact email when available.", json_schema_extra={"examples": ["compliance@example.com"]})
+    proof_of_ownership_available: StrictBool = Field(description="Whether the caller can currently create a Proof of Ownership PDF for this address (`POST /v1/address_registry/proof_of_ownership_exports`).", alias="proofOfOwnershipAvailable", json_schema_extra={"examples": [False]})
     __properties: ClassVar[List[str]] = ["leiData", "entityName", "jurisdiction", "lei", "travelRuleProviders", "email", "proofOfOwnershipAvailable"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -49,8 +51,7 @@ class AddressRegistryLegalEntity(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

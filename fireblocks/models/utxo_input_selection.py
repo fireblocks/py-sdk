@@ -23,6 +23,7 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.utxo_input import UtxoInput
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class UtxoInputSelection(BaseModel):
     """
@@ -30,11 +31,12 @@ class UtxoInputSelection(BaseModel):
     """ # noqa: E501
     inputs_to_spend: Optional[List[UtxoInput]] = Field(default=None, description="Force-include specific UTXOs by txHash and index.", alias="inputsToSpend")
     inputs_to_exclude: Optional[List[UtxoInput]] = Field(default=None, description="Exclude specific UTXOs from selection.", alias="inputsToExclude")
-    fill_fee_for_selected_inputs: Optional[StrictBool] = Field(default=None, description="When true and inputsToSpend is provided, automatically add more UTXOs to cover the transaction fee. Requires inputsToSpend. ", alias="fillFeeForSelectedInputs")
+    fill_fee_for_selected_inputs: Optional[StrictBool] = Field(default=None, description="When true and inputsToSpend is provided, automatically add more UTXOs to cover the transaction fee. Requires inputsToSpend. ", alias="fillFeeForSelectedInputs", json_schema_extra={"examples": [True]})
     __properties: ClassVar[List[str]] = ["inputsToSpend", "inputsToExclude", "fillFeeForSelectedInputs"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class UtxoInputSelection(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -76,15 +77,13 @@ class UtxoInputSelection(BaseModel):
         _items = []
         if self.inputs_to_spend:
             for _item_inputs_to_spend in self.inputs_to_spend:
-                if _item_inputs_to_spend:
-                    _items.append(_item_inputs_to_spend.to_dict())
+                _items.append(_item_inputs_to_spend.to_dict() if _item_inputs_to_spend is not None else None)
             _dict['inputsToSpend'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in inputs_to_exclude (list)
         _items = []
         if self.inputs_to_exclude:
             for _item_inputs_to_exclude in self.inputs_to_exclude:
-                if _item_inputs_to_exclude:
-                    _items.append(_item_inputs_to_exclude.to_dict())
+                _items.append(_item_inputs_to_exclude.to_dict() if _item_inputs_to_exclude is not None else None)
             _dict['inputsToExclude'] = _items
         return _dict
 

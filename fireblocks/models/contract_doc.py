@@ -23,20 +23,22 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from fireblocks.models.function_doc import FunctionDoc
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ContractDoc(BaseModel):
     """
     ContractDoc
     """ # noqa: E501
-    details: Optional[StrictStr] = Field(default=None, description="A description of the contract")
-    events: Optional[StrictStr] = Field(default=None, description="A description of the contract`s events")
-    kind: StrictStr = Field(description="Is it devdoc or userdoc")
-    methods: Dict[str, FunctionDoc] = Field(description="The description of the contract functions")
-    version: Union[StrictFloat, StrictInt] = Field(description="The version of the contract")
+    details: Optional[StrictStr] = Field(default=None, description="A description of the contract", json_schema_extra={"examples": ["A token that can be minted and burned"]})
+    events: Optional[StrictStr] = Field(default=None, description="A description of the contract`s events", json_schema_extra={"examples": ["Upgraded(address): {\"details\": \"Emitted when the implementation is upgraded.\"}"]})
+    kind: StrictStr = Field(description="Is it devdoc or userdoc", json_schema_extra={"examples": ["dev"]})
+    methods: Dict[str, FunctionDoc] = Field(description="The description of the contract functions", json_schema_extra={"examples": [{"constructor": {"details": "Initializes the contract"}}]})
+    version: Union[StrictFloat, StrictInt] = Field(description="The version of the contract", json_schema_extra={"examples": [1]})
     __properties: ClassVar[List[str]] = ["details", "events", "kind", "methods", "version"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -48,8 +50,7 @@ class ContractDoc(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -78,8 +79,7 @@ class ContractDoc(BaseModel):
         _field_dict = {}
         if self.methods:
             for _key_methods in self.methods:
-                if self.methods[_key_methods]:
-                    _field_dict[_key_methods] = self.methods[_key_methods].to_dict()
+                _field_dict[_key_methods] = self.methods[_key_methods].to_dict() if self.methods[_key_methods] is not None else None
             _dict['methods'] = _field_dict
         return _dict
 

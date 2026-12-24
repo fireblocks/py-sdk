@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** | Unique identifier for the allowlist entry | 
+**id** | **UUID** | Unique identifier for the allowlist entry | 
 **address** | **str** | The blockchain address | 
 **assets** | **List[str]** | Assets approved for this address.  Each value is either a Fireblocks asset ID (when the provider&#39;s asset maps to a Fireblocks-supported asset) or the raw provider asset symbol (when no mapping exists). Treat values as opaque strings.  Possible combinations:   - One or more specific asset values (e.g., &#x60;[\&quot;BTC\&quot;, \&quot;ETH\&quot;]&#x60;)  See [List assets](https://developers.fireblocks.com/reference/listassets) for the canonical list of Fireblocks asset IDs.  | 
 **networks** | **List[str]** | Networks approved for this address.  Each value is either a Fireblocks network ID (when the provider&#39;s network maps to a Fireblocks-supported blockchain) or the raw provider blockchain identifier (when no mapping exists). Treat values as opaque strings.  Possible combinations:   - One or more specific network values (e.g., &#x60;[\&quot;ETHEREUM\&quot;, \&quot;POLYGON\&quot;]&#x60;)  See [List blockchains](https://developers.fireblocks.com/reference/listblockchains) for the canonical list of Fireblocks blockchain identifiers.  | 

@@ -23,15 +23,16 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.one_time_address import OneTimeAddress
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TempoTransferDestination(BaseModel):
     """
     The transfer's destination. Mutually exclusive with `destinations`.
     """ # noqa: E501
-    type: StrictStr = Field(description="The kind of destination.")
-    id: Optional[StrictStr] = Field(default=None, description="Required when type is VAULT_ACCOUNT or UNMANAGED_WALLET.")
+    type: StrictStr = Field(description="The kind of destination.", json_schema_extra={"examples": ["VAULT_ACCOUNT"]})
+    id: Optional[StrictStr] = Field(default=None, description="Required when type is VAULT_ACCOUNT or UNMANAGED_WALLET.", json_schema_extra={"examples": ["1"]})
     one_time_address: Optional[OneTimeAddress] = Field(default=None, alias="oneTimeAddress")
-    memo: Optional[StrictStr] = Field(default=None, description="Tempo TIP-20 memo, sent on-chain with the transfer to this destination. Exactly 32 bytes once UTF-8 encoded.  NOTES:     - The memo is public and permanent on-chain, so do not put sensitive data in it.     - A memo is currently supported only for a transfer with a single destination")
+    memo: Optional[StrictStr] = Field(default=None, description="Tempo TIP-20 memo, sent on-chain with the transfer to this destination. Exactly 32 bytes once UTF-8 encoded.  NOTES:     - The memo is public and permanent on-chain, so do not put sensitive data in it.     - A memo is currently supported only for a transfer with a single destination", json_schema_extra={"examples": ["invoice-4968-reference-83b4-7adc"]})
     __properties: ClassVar[List[str]] = ["type", "id", "oneTimeAddress", "memo"]
 
     @field_validator('type')
@@ -42,7 +43,8 @@ class TempoTransferDestination(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -54,8 +56,7 @@ class TempoTransferDestination(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

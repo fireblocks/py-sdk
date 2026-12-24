@@ -22,17 +22,19 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class StEthBlockchainData(BaseModel):
     """
     Additional fields per blockchain for Staked Ethereum (STETH_ETH) - can be empty or missing if not initialized or no additional info exists.
     """ # noqa: E501
-    total_withdrawable_amount: StrictStr = Field(description="The total amount available for withdrawal.", alias="totalWithdrawableAmount")
-    total_inactive_amount: StrictStr = Field(description="The total inactive amount.", alias="totalInactiveAmount")
+    total_withdrawable_amount: StrictStr = Field(description="The total amount available for withdrawal.", alias="totalWithdrawableAmount", json_schema_extra={"examples": ["1.5"]})
+    total_inactive_amount: StrictStr = Field(description="The total inactive amount.", alias="totalInactiveAmount", json_schema_extra={"examples": ["2.0"]})
     __properties: ClassVar[List[str]] = ["totalWithdrawableAmount", "totalInactiveAmount"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -44,8 +46,7 @@ class StEthBlockchainData(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -22,6 +22,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CreateAPIUser(BaseModel):
     """
@@ -29,13 +30,14 @@ class CreateAPIUser(BaseModel):
     """ # noqa: E501
     role: StrictStr = Field(description="Users role")
     name: StrictStr = Field(description="Users name")
-    csr_pem: StrictStr = Field(description="CSR file that is used to verify API requests. read more https://developers.fireblocks.com/docs/quickstart", alias="csrPem")
-    co_signer_setup_type: Optional[StrictStr] = Field(default=None, description="Different environments allow for different setup options, field is required for management/signer role", alias="coSignerSetupType")
+    csr_pem: StrictStr = Field(description="CSR file that is used to verify API requests. read more https://developers.fireblocks.com/docs/quickstart", alias="csrPem", json_schema_extra={"examples": ["-----BEGIN CERTIFICATE REQUEST-----aaa-----END CERTIFICATE REQUEST-----"]})
+    co_signer_setup_type: Optional[StrictStr] = Field(default=None, description="Different environments allow for different setup options, field is required for management/signer role", alias="coSignerSetupType", json_schema_extra={"examples": ["SGX_MACHINE"]})
     co_signer_setup_is_first_user: Optional[StrictBool] = Field(default=None, description="pass as true if this is the first user on the coSigner machine", alias="coSignerSetupIsFirstUser")
     __properties: ClassVar[List[str]] = ["role", "name", "csrPem", "coSignerSetupType", "coSignerSetupIsFirstUser"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +49,7 @@ class CreateAPIUser(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

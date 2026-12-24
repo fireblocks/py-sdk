@@ -22,21 +22,23 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TRLinkVaspGeographicAddress(BaseModel):
     """
     TRLinkVaspGeographicAddress
     """ # noqa: E501
-    formatted_address: Optional[StrictStr] = Field(default=None, description="Complete formatted address", alias="formattedAddress")
-    country: Optional[StrictStr] = Field(default=None, description="Country code or name")
-    street_name: Optional[StrictStr] = Field(default=None, description="Street name", alias="streetName")
-    building_number: Optional[StrictStr] = Field(default=None, description="Building number", alias="buildingNumber")
-    city: Optional[StrictStr] = Field(default=None, description="City name")
-    postal_code: Optional[StrictStr] = Field(default=None, description="Postal/ZIP code", alias="postalCode")
+    formatted_address: Optional[StrictStr] = Field(default=None, description="Complete formatted address", alias="formattedAddress", json_schema_extra={"examples": ["123 Main Street, New York, NY 10001, USA"]})
+    country: Optional[StrictStr] = Field(default=None, description="Country code or name", json_schema_extra={"examples": ["USA"]})
+    street_name: Optional[StrictStr] = Field(default=None, description="Street name", alias="streetName", json_schema_extra={"examples": ["Main Street"]})
+    building_number: Optional[StrictStr] = Field(default=None, description="Building number", alias="buildingNumber", json_schema_extra={"examples": ["123"]})
+    city: Optional[StrictStr] = Field(default=None, description="City name", json_schema_extra={"examples": ["New York"]})
+    postal_code: Optional[StrictStr] = Field(default=None, description="Postal/ZIP code", alias="postalCode", json_schema_extra={"examples": ["10001"]})
     __properties: ClassVar[List[str]] = ["formattedAddress", "country", "streetName", "buildingNumber", "city", "postalCode"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -48,8 +50,7 @@ class TRLinkVaspGeographicAddress(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

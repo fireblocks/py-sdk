@@ -36,7 +36,6 @@ class TestTRLinkPartnerResponse(unittest.TestCase):
         model = TRLinkPartnerResponse()
         if include_optional:
             return TRLinkPartnerResponse(
-                id = '123e4567-e89b-12d3-a456-426614174000',
                 ident = 'notabene',
                 name = 'Notabene',
                 description = 'Travel Rule compliance provider',
@@ -46,7 +45,6 @@ class TestTRLinkPartnerResponse(unittest.TestCase):
             )
         else:
             return TRLinkPartnerResponse(
-                id = '123e4567-e89b-12d3-a456-426614174000',
                 ident = 'notabene',
                 name = 'Notabene',
                 base_url = 'https://api.notabene.id',

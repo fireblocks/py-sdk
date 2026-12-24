@@ -23,22 +23,25 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.collection_token_metadata_dto import CollectionTokenMetadataDto
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CollectionMintRequestDto(BaseModel):
     """
     CollectionMintRequestDto
     """ # noqa: E501
-    vault_account_id: StrictStr = Field(description="The id of the vault account that initiates the mint function.", alias="vaultAccountId")
-    to: StrictStr = Field(description="The EVM address to mint to ")
-    token_id: StrictStr = Field(description="The token id, recommended to have numerical format and in sequential order", alias="tokenId")
-    amount: Optional[StrictStr] = Field(default=None, description="For ERC721, amount is optional or should always be 1 and for ERC1155, amount should be 1 or greater")
-    metadata_uri: Optional[StrictStr] = Field(default=None, description="URL of metadata uploaded, skip uploading to IPFS if this field is provided with any value", alias="metadataURI")
+    vault_account_id: StrictStr = Field(description="The id of the vault account that initiates the mint function.", alias="vaultAccountId", json_schema_extra={"examples": ["0"]})
+    to: StrictStr = Field(description="The EVM address to mint to ", json_schema_extra={"examples": ["0x5503766D27d1ED4525f5053222E18b29C38eDdB2"]})
+    token_id: StrictStr = Field(description="The token id, recommended to have numerical format and in sequential order", alias="tokenId", json_schema_extra={"examples": ["1"]})
+    amount: Optional[StrictStr] = Field(default=None, description="For ERC721, amount is optional or should always be 1 and for ERC1155, amount should be 1 or greater", json_schema_extra={"examples": ["1"]})
+    metadata_uri: Optional[StrictStr] = Field(default=None, description="URL of metadata uploaded, skip uploading to IPFS if this field is provided with any value", alias="metadataURI", json_schema_extra={"examples": ["ipfs://QmP4P6f7mDHzikhdwLBVSCxCPEgmjwcWSVBHbtSyfBYzBC"]})
     metadata: Optional[CollectionTokenMetadataDto] = Field(default=None, description="Metadata to upload")
-    external_id: Optional[StrictStr] = Field(default=None, description="External id that can be used to identify the transaction in your system. The unique identifier of the transaction outside of Fireblocks with max length of 255 characters", alias="externalId")
-    __properties: ClassVar[List[str]] = ["vaultAccountId", "to", "tokenId", "amount", "metadataURI", "metadata", "externalId"]
+    external_tx_id: Optional[StrictStr] = Field(default=None, description="External id that can be used to identify the transaction in your system. The unique identifier of the transaction outside of Fireblocks with max length of 255 characters", alias="externalTxId", json_schema_extra={"examples": ["0192e4f5-924e-7bb9-8e5b-c748270feb38"]})
+    external_id: Optional[StrictStr] = Field(default=None, description="Deprecated - Replaced by `externalTxId`. If both are sent, `externalTxId` is used.", alias="externalId", json_schema_extra={"examples": ["0192e4f5-924e-7bb9-8e5b-c748270feb38"]})
+    __properties: ClassVar[List[str]] = ["vaultAccountId", "to", "tokenId", "amount", "metadataURI", "metadata", "externalTxId", "externalId"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -50,8 +53,7 @@ class CollectionMintRequestDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -97,6 +99,7 @@ class CollectionMintRequestDto(BaseModel):
             "amount": obj.get("amount"),
             "metadataURI": obj.get("metadataURI"),
             "metadata": CollectionTokenMetadataDto.from_dict(obj["metadata"]) if obj.get("metadata") is not None else None,
+            "externalTxId": obj.get("externalTxId"),
             "externalId": obj.get("externalId")
         })
         return _obj

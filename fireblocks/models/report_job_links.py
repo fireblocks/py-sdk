@@ -22,17 +22,19 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ReportJobLinks(BaseModel):
     """
     Download URL for the report. Present only when `status` is `COMPLETED`, and only on `GET /v1/reports/{reportId}` — not included in list responses.
     """ # noqa: E501
-    download_url: StrictStr = Field(description="URL to download the report file. A new URL is generated on each request to `GET /v1/reports/{reportId}` while `status` is `COMPLETED`. Re-poll to obtain a fresh URL after the previous one expires (approximately 1 hour).", alias="downloadUrl")
-    download_url_expires_at: StrictInt = Field(description="Epoch milliseconds (UTC) when the download URL expires", alias="downloadUrlExpiresAt")
+    download_url: StrictStr = Field(description="URL to download the report file. A new URL is generated on each request to `GET /v1/reports/{reportId}` while `status` is `COMPLETED`. Re-poll to obtain a fresh URL after the previous one expires (approximately 1 hour).", alias="downloadUrl", json_schema_extra={"examples": ["https://s3.amazonaws.com/fireblocks-reports/report-0190b3c2.csv.gz?X-Amz-Expires=3600&..."]})
+    download_url_expires_at: StrictInt = Field(description="Epoch milliseconds (UTC) when the download URL expires", alias="downloadUrlExpiresAt", json_schema_extra={"examples": [1717200000000]})
     __properties: ClassVar[List[str]] = ["downloadUrl", "downloadUrlExpiresAt"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -44,8 +46,7 @@ class ReportJobLinks(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

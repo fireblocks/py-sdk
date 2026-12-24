@@ -6,7 +6,7 @@ A counterparty group used to classify counterparties for compliance and routing 
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**group_id** | **str** | Unique identifier of the counterparty group | 
+**group_id** | **UUID** | Unique identifier of the counterparty group | 
 **name** | **str** | Human-readable name of the group | 
 **description** | **str** | Optional description of the group | [optional] 
 **jurisdiction_codes** | **List[str]** | List of jurisdiction codes associated with the group | [optional] 

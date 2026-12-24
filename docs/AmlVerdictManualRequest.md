@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **verdict** | **str** | The AML verdict to set for the transaction | 
-**tx_id** | **str** | The transaction ID to set the verdict for | 
+**tx_id** | **UUID** | The transaction ID to set the verdict for | 
 
 ## Example
 

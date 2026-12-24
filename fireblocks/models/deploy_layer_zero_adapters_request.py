@@ -24,18 +24,19 @@ from typing_extensions import Annotated
 from fireblocks.models.layer_zero_adapter_create_params import LayerZeroAdapterCreateParams
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class DeployLayerZeroAdaptersRequest(BaseModel):
     """
     DeployLayerZeroAdaptersRequest
     """ # noqa: E501
-    vault_account_id: StrictStr = Field(description="The id of the vault account that initiated the request to deploy adapter for the token", alias="vaultAccountId")
+    vault_account_id: StrictStr = Field(description="The id of the vault account that initiated the request to deploy adapter for the token", alias="vaultAccountId", json_schema_extra={"examples": ["0"]})
     create_params: Annotated[List[LayerZeroAdapterCreateParams], Field(min_length=1)] = Field(description="Array of creation parameters for LayerZero adapters, one per tokenLink.", alias="createParams")
-    display_name: Optional[StrictStr] = Field(default=None, description="The display name of the contract", alias="displayName")
-    use_gasless: Optional[StrictBool] = Field(default=None, description="Whether to use gasless deployment or not", alias="useGasless")
-    fee_level: Optional[StrictStr] = Field(default=None, description="Fee level for the write function transaction. interchangeable with the 'fee' field", alias="feeLevel")
-    fee: Optional[StrictStr] = Field(default=None, description="Max fee amount for the write function transaction. interchangeable with the 'feeLevel' field")
-    salt: Optional[StrictStr] = Field(default=None, description="The salt to calculate the deterministic address. Must be a number between 0 and 2^256 -1, for it to fit in the bytes32 parameter")
+    display_name: Optional[StrictStr] = Field(default=None, description="The display name of the contract", alias="displayName", json_schema_extra={"examples": ["LayerZero Adapter"]})
+    use_gasless: Optional[StrictBool] = Field(default=None, description="Whether to use gasless deployment or not", alias="useGasless", json_schema_extra={"examples": [False]})
+    fee_level: Optional[StrictStr] = Field(default=None, description="Fee level for the write function transaction. interchangeable with the 'fee' field", alias="feeLevel", json_schema_extra={"examples": ["MEDIUM"]})
+    fee: Optional[StrictStr] = Field(default=None, description="Max fee amount for the write function transaction. interchangeable with the 'feeLevel' field", json_schema_extra={"examples": ["2000"]})
+    salt: Optional[StrictStr] = Field(default=None, description="The salt to calculate the deterministic address. Must be a number between 0 and 2^256 -1, for it to fit in the bytes32 parameter", json_schema_extra={"examples": ["123456789"]})
     __properties: ClassVar[List[str]] = ["vaultAccountId", "createParams", "displayName", "useGasless", "feeLevel", "fee", "salt"]
 
     @field_validator('fee_level')
@@ -49,7 +50,8 @@ class DeployLayerZeroAdaptersRequest(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -61,8 +63,7 @@ class DeployLayerZeroAdaptersRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -91,8 +92,7 @@ class DeployLayerZeroAdaptersRequest(BaseModel):
         _items = []
         if self.create_params:
             for _item_create_params in self.create_params:
-                if _item_create_params:
-                    _items.append(_item_create_params.to_dict())
+                _items.append(_item_create_params.to_dict() if _item_create_params is not None else None)
             _dict['createParams'] = _items
         return _dict
 

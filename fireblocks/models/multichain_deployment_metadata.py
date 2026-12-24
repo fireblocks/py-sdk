@@ -20,24 +20,27 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from fireblocks.models.parameter_with_value import ParameterWithValue
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class MultichainDeploymentMetadata(BaseModel):
     """
     The multichain deployment metadata
     """ # noqa: E501
-    id: Optional[StrictStr] = Field(default=None, description="The unique identifier of the deployment metadata")
-    address: Optional[StrictStr] = Field(default=None, description="The address of the deployed contract")
-    template_id: Optional[StrictStr] = Field(default=None, description="The unique identifier of the contract template", alias="templateId")
-    deployment_salt: Optional[StrictStr] = Field(default=None, description="The salt used for the deployment", alias="deploymentSalt")
+    id: Optional[UUID] = Field(default=None, description="The unique identifier of the deployment metadata")
+    address: Optional[StrictStr] = Field(default=None, description="The address of the deployed contract", json_schema_extra={"examples": ["0x742d35Cc6634C0532925a3b844Bc454e4438f44e"]})
+    template_id: Optional[UUID] = Field(default=None, description="The unique identifier of the contract template", alias="templateId", json_schema_extra={"examples": ["0e4f5a3b-924e-7bb9-8e5b-c748270feb38"]})
+    deployment_salt: Optional[StrictStr] = Field(default=None, description="The salt used for the deployment", alias="deploymentSalt", json_schema_extra={"examples": ["0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef"]})
     init_params: Optional[List[ParameterWithValue]] = Field(default=None, alias="initParams")
-    encoded_init_params: Optional[StrictStr] = Field(default=None, description="The encoded init params", alias="encodedInitParams")
+    encoded_init_params: Optional[StrictStr] = Field(default=None, description="The encoded init params", alias="encodedInitParams", json_schema_extra={"examples": ["0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef"]})
     __properties: ClassVar[List[str]] = ["id", "address", "templateId", "deploymentSalt", "initParams", "encodedInitParams"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -49,8 +52,7 @@ class MultichainDeploymentMetadata(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -79,8 +81,7 @@ class MultichainDeploymentMetadata(BaseModel):
         _items = []
         if self.init_params:
             for _item_init_params in self.init_params:
-                if _item_init_params:
-                    _items.append(_item_init_params.to_dict())
+                _items.append(_item_init_params.to_dict() if _item_init_params is not None else None)
             _dict['initParams'] = _items
         return _dict
 

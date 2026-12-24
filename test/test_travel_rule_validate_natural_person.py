@@ -53,7 +53,10 @@ class TestTravelRuleValidateNaturalPerson(unittest.TestCase):
                                 name_identifier_type = 'LEGL', )
                             ], 
                         phonetic_name_identifier = [
-                            
+                            fireblocks.models.travel_rule_validate_natural_name_identifier.TravelRuleValidateNaturalNameIdentifier(
+                                primary_identifier = 'John', 
+                                secondary_identifier = 'Doe', 
+                                name_identifier_type = 'LEGL', )
                             ], )
                     ],
                 geographic_address = [

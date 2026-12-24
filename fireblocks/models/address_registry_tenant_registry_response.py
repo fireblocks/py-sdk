@@ -22,12 +22,13 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class AddressRegistryTenantRegistryResponse(BaseModel):
     """
     Whether this workspace uses the address registry. GET, POST (opt in), and DELETE (opt out) all return this object. On GET, if this workspace has no explicit choice, `status` follows the customer default when one is set, otherwise the workspace is opted in by default.
     """ # noqa: E501
-    status: StrictStr = Field(description="`OPTED_IN` or `OPTED_OUT`. On GET, uses the customer default when this workspace has no setting of its own and the customer has made an explicit choice; is `OPTED_IN` when neither is set. On POST or DELETE, reflects the choice you just made for this workspace.")
+    status: StrictStr = Field(description="`OPTED_IN` or `OPTED_OUT`. On GET, uses the customer default when this workspace has no setting of its own and the customer has made an explicit choice; is `OPTED_IN` when neither is set. On POST or DELETE, reflects the choice you just made for this workspace.", json_schema_extra={"examples": ["OPTED_IN"]})
     __properties: ClassVar[List[str]] = ["status"]
 
     @field_validator('status')
@@ -38,7 +39,8 @@ class AddressRegistryTenantRegistryResponse(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -50,8 +52,7 @@ class AddressRegistryTenantRegistryResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

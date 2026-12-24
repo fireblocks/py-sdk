@@ -22,20 +22,22 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class Parameter(BaseModel):
     """
     Parameter
     """ # noqa: E501
-    name: StrictStr = Field(description="The name of the parameter as it appears in the ABI")
-    description: Optional[StrictStr] = Field(default=None, description="A description of the parameter, fetched from the devdoc of this contract")
-    internal_type: Optional[StrictStr] = Field(default=None, description="The internal type of the parameter as it appears in the ABI", alias="internalType")
-    type: StrictStr = Field(description="The type of the parameter as it appears in the ABI")
+    name: StrictStr = Field(description="The name of the parameter as it appears in the ABI", json_schema_extra={"examples": ["_name"]})
+    description: Optional[StrictStr] = Field(default=None, description="A description of the parameter, fetched from the devdoc of this contract", json_schema_extra={"examples": ["The name of the token"]})
+    internal_type: Optional[StrictStr] = Field(default=None, description="The internal type of the parameter as it appears in the ABI", alias="internalType", json_schema_extra={"examples": ["string"]})
+    type: StrictStr = Field(description="The type of the parameter as it appears in the ABI", json_schema_extra={"examples": ["string"]})
     components: Optional[List[Parameter]] = None
     __properties: ClassVar[List[str]] = ["name", "description", "internalType", "type", "components"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +49,7 @@ class Parameter(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -77,8 +78,7 @@ class Parameter(BaseModel):
         _items = []
         if self.components:
             for _item_components in self.components:
-                if _item_components:
-                    _items.append(_item_components.to_dict())
+                _items.append(_item_components.to_dict() if _item_components is not None else None)
             _dict['components'] = _items
         return _dict
 

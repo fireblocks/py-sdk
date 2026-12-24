@@ -5,16 +5,16 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** | The id of the webhook | 
+**id** | **UUID** | The id of the webhook | 
 **url** | **str** | The url of the webhook where notifications will be sent. Must be a valid URL and https. | 
 **description** | **str** | description of the webhook of what it is used for | [optional] 
 **events** | [**List[WebhookEvent]**](WebhookEvent.md) | The events that the webhook will be subscribed to | 
 **status** | **str** | The status of the webhook | 
 **created_at** | **int** | The date and time the webhook was created in milliseconds | 
 **updated_at** | **int** | The date and time the webhook was last updated in milliseconds | 
-**webhook_mtls_id** | **str** | The id of the mTLS configuration this webhook presents when delivering, from &#x60;/v1/webhooks_settings/mtls&#x60;. Absent when the webhook does not use mTLS. | [optional] 
-**webhook_oauth_id** | **str** | The id of the OAuth credentials this webhook authenticates with. Absent when the webhook does not use OAuth. Read the credentials themselves from &#x60;/v1/webhooks_settings/oauth/{webhookOauthId}&#x60;. | [optional] 
-**webhook_custom_headers_id** | **str** | The id of the set of custom headers sent with this webhook&#39;s notifications. Absent when the webhook sends none. Read the set itself from &#x60;/v1/webhooks_settings/custom_headers/{webhookCustomHeadersId}&#x60;. | [optional] 
+**webhook_mtls_id** | **UUID** | The id of the mTLS configuration this webhook presents when delivering, from &#x60;/v1/webhooks_settings/mtls&#x60;. Absent when the webhook does not use mTLS. | [optional] 
+**webhook_oauth_id** | **UUID** | The id of the OAuth credentials this webhook authenticates with. Absent when the webhook does not use OAuth. Read the credentials themselves from &#x60;/v1/webhooks_settings/oauth/{webhookOauthId}&#x60;. | [optional] 
+**webhook_custom_headers_id** | **UUID** | The id of the set of custom headers sent with this webhook&#39;s notifications. Absent when the webhook sends none. Read the set itself from &#x60;/v1/webhooks_settings/custom_headers/{webhookCustomHeadersId}&#x60;. | [optional] 
 
 ## Example
 

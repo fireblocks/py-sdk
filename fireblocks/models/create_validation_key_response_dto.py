@@ -24,6 +24,7 @@ from typing_extensions import Annotated
 from fireblocks.models.validation_key_dto import ValidationKeyDto
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CreateValidationKeyResponseDto(BaseModel):
     """
@@ -31,12 +32,13 @@ class CreateValidationKeyResponseDto(BaseModel):
     """ # noqa: E501
     validation_key: ValidationKeyDto = Field(description="Created validation key", alias="validationKey")
     admins: List[StrictStr] = Field(description="Admins who have to approve the validation key addition")
-    approval_threshold: Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]] = Field(description="Minimal number of approvers required. 0 for all", alias="approvalThreshold")
-    request_id: Union[StrictFloat, StrictInt] = Field(description="Approval request id. Can be cancelled", alias="requestId")
+    approval_threshold: Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]] = Field(description="Minimal number of approvers required. 0 for all", alias="approvalThreshold", json_schema_extra={"examples": [0]})
+    request_id: Union[StrictFloat, StrictInt] = Field(description="Approval request id. Can be cancelled", alias="requestId", json_schema_extra={"examples": [1234]})
     __properties: ClassVar[List[str]] = ["validationKey", "admins", "approvalThreshold", "requestId"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -48,8 +50,7 @@ class CreateValidationKeyResponseDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

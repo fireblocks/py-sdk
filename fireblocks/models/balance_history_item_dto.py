@@ -23,17 +23,19 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class BalanceHistoryItemDto(BaseModel):
     """
     BalanceHistoryItemDto
     """ # noqa: E501
-    timestamp: datetime = Field(description="Timestamp of the data point")
-    balance: StrictStr = Field(description="Balance at the given timestamp")
+    timestamp: datetime = Field(description="Timestamp of the data point", json_schema_extra={"examples": ["2024-01-01T23:59:59.999Z"]})
+    balance: StrictStr = Field(description="Balance at the given timestamp", json_schema_extra={"examples": ["1000000000000000000000"]})
     __properties: ClassVar[List[str]] = ["timestamp", "balance"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +47,7 @@ class BalanceHistoryItemDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

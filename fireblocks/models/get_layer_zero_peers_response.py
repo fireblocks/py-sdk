@@ -20,21 +20,24 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List
+from uuid import UUID
 from fireblocks.models.peer_adapter_info import PeerAdapterInfo
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class GetLayerZeroPeersResponse(BaseModel):
     """
     GetLayerZeroPeersResponse
     """ # noqa: E501
-    adapter_token_link_id: StrictStr = Field(description="The token link id of the adapter", alias="adapterTokenLinkId")
-    adapter_address: StrictStr = Field(description="The adapter address", alias="adapterAddress")
-    peers: List[PeerAdapterInfo] = Field(description="The peers for the adapter")
+    adapter_token_link_id: UUID = Field(description="The token link id of the adapter", alias="adapterTokenLinkId", json_schema_extra={"examples": ["b70701f4-d7b1-4795-a8ee-b09cdb5b850d"]})
+    adapter_address: StrictStr = Field(description="The adapter address", alias="adapterAddress", json_schema_extra={"examples": ["0x1234567890abcdef1234567890abcdef12345678"]})
+    peers: List[PeerAdapterInfo] = Field(description="The peers for the adapter", json_schema_extra={"examples": [[{"adapterTokenLinkId": "b70701f4-d7b1-4795-a8ee-b09cdb5b850d", "adapterAddress": "0x1234567890abcdef1234567890abcdef12345678", "baseAssetId": "ETH_TEST6"}, {"adapterTokenLinkId": "b70701f4-d7b1-4795-a8ee-b09cdb5b850d", "adapterAddress": "0x1234567890abcdef1234567890abcdef12345678", "baseAssetId": "ETH_TEST5"}]]})
     __properties: ClassVar[List[str]] = ["adapterTokenLinkId", "adapterAddress", "peers"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +49,7 @@ class GetLayerZeroPeersResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -76,8 +78,7 @@ class GetLayerZeroPeersResponse(BaseModel):
         _items = []
         if self.peers:
             for _item_peers in self.peers:
-                if _item_peers:
-                    _items.append(_item_peers.to_dict())
+                _items.append(_item_peers.to_dict() if _item_peers is not None else None)
             _dict['peers'] = _items
         return _dict
 

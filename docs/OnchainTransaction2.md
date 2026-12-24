@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** | Unique identifier for the transaction | 
+**id** | **UUID** | Unique identifier for the transaction | 
 **base_asset_id** | **str** | The blockchain base asset identifier | 
 **block_hash** | **str** | Hash of the block containing this transaction | 
 **block_number** | **int** | Block number containing this transaction | 

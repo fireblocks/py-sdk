@@ -22,14 +22,15 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TravelRuleValidateNaturalNameIdentifier(BaseModel):
     """
     TravelRuleValidateNaturalNameIdentifier
     """ # noqa: E501
-    primary_identifier: Optional[StrictStr] = Field(default=None, description="The primary identifier of the name", alias="primaryIdentifier")
-    secondary_identifier: Optional[StrictStr] = Field(default=None, description="The secondary identifier of the name", alias="secondaryIdentifier")
-    name_identifier_type: Optional[StrictStr] = Field(default=None, description="Specifies the type of name for a natural person. Acceptable values are: - 'ALIA': Alias name, a name other than the legal name by which a natural person is also known. - 'BIRT': Name at birth, the name given to a natural person at birth. - 'MAID': Maiden name, the original name of a natural person who has changed their name after marriage. - 'LEGL': Legal name, the name that identifies a natural person for legal, official, or administrative purposes. - 'MISC': Unspecified, a name by which a natural person may be known but cannot otherwise be categorized.", alias="nameIdentifierType")
+    primary_identifier: Optional[StrictStr] = Field(default=None, description="The primary identifier of the name", alias="primaryIdentifier", json_schema_extra={"examples": ["John"]})
+    secondary_identifier: Optional[StrictStr] = Field(default=None, description="The secondary identifier of the name", alias="secondaryIdentifier", json_schema_extra={"examples": ["Doe"]})
+    name_identifier_type: Optional[StrictStr] = Field(default=None, description="Specifies the type of name for a natural person. Acceptable values are: - 'ALIA': Alias name, a name other than the legal name by which a natural person is also known. - 'BIRT': Name at birth, the name given to a natural person at birth. - 'MAID': Maiden name, the original name of a natural person who has changed their name after marriage. - 'LEGL': Legal name, the name that identifies a natural person for legal, official, or administrative purposes. - 'MISC': Unspecified, a name by which a natural person may be known but cannot otherwise be categorized.", alias="nameIdentifierType", json_schema_extra={"examples": ["LEGL"]})
     __properties: ClassVar[List[str]] = ["primaryIdentifier", "secondaryIdentifier", "nameIdentifierType"]
 
     @field_validator('name_identifier_type')
@@ -43,7 +44,8 @@ class TravelRuleValidateNaturalNameIdentifier(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -55,8 +57,7 @@ class TravelRuleValidateNaturalNameIdentifier(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

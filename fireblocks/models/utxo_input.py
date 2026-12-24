@@ -22,17 +22,19 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class UtxoInput(BaseModel):
     """
     UtxoInput
     """ # noqa: E501
-    tx_hash: StrictStr = Field(alias="txHash")
-    index: StrictInt = Field(description="The output index (vout)")
+    tx_hash: StrictStr = Field(alias="txHash", json_schema_extra={"examples": ["b34f0c3ce612f1e5a5c19d6b1e6b5e3e7f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c"]})
+    index: StrictInt = Field(description="The output index (vout)", json_schema_extra={"examples": [0]})
     __properties: ClassVar[List[str]] = ["txHash", "index"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -44,8 +46,7 @@ class UtxoInput(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

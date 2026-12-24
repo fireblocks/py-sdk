@@ -25,6 +25,7 @@ from fireblocks.models.authorization_info import AuthorizationInfo
 from fireblocks.models.destination_transfer_peer_path_response import DestinationTransferPeerPathResponse
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TransactionResponseDestination(BaseModel):
     """
@@ -32,14 +33,15 @@ class TransactionResponseDestination(BaseModel):
     """ # noqa: E501
     amount: Optional[StrictStr] = Field(default=None, description="The amount to be sent to this destination.")
     amount_usd: Optional[StrictStr] = Field(default=None, description="The USD value of the requested amount.", alias="amountUSD")
-    travel_rule_message_id: Optional[StrictStr] = Field(default=None, description="The ID of the travel rule message from any travel rule provider. Used for  travel rule supporting functionality to associate transactions with existing  travel rule messages.", alias="travelRuleMessageId")
+    travel_rule_message_id: Optional[StrictStr] = Field(default=None, description="The ID of the travel rule message from any travel rule provider. Used for  travel rule supporting functionality to associate transactions with existing  travel rule messages.", alias="travelRuleMessageId", json_schema_extra={"examples": ["trm_12345678-1234-1234-1234-123456789012"]})
     aml_screening_result: Optional[AmlScreeningResult] = Field(default=None, alias="amlScreeningResult")
     destination: Optional[DestinationTransferPeerPathResponse] = None
     authorization_info: Optional[AuthorizationInfo] = Field(default=None, alias="authorizationInfo")
     __properties: ClassVar[List[str]] = ["amount", "amountUSD", "travelRuleMessageId", "amlScreeningResult", "destination", "authorizationInfo"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -51,8 +53,7 @@ class TransactionResponseDestination(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

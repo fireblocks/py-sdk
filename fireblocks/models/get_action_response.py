@@ -24,22 +24,23 @@ from typing_extensions import Annotated
 from fireblocks.models.action_record import ActionRecord
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class GetActionResponse(BaseModel):
     """
     Single lending action (intent plus per-step execution rows).
     """ # noqa: E501
-    id: StrictStr = Field(description="Action sequence id (UUID).")
-    vault_account_id: StrictStr = Field(description="Fireblocks vault account that executed the action.", alias="vaultAccountId")
-    user_id: StrictStr = Field(description="User who initiated the action.", alias="userId")
-    status: StrictStr = Field(description="Intent status (e.g. CREATED, IN_PROGRESS, COMPLETED).")
-    provider_id: StrictStr = Field(description="Lending protocol identifier.", alias="providerId")
-    action_type: StrictStr = Field(description="Whether this action is a deposit or withdraw flow.", alias="actionType")
-    opportunity_id: StrictStr = Field(description="Target lending opportunity identifier.", alias="opportunityId")
-    position_id: Optional[StrictStr] = Field(default=None, description="Position id in the system when applicable.", alias="positionId")
-    amount: StrictStr = Field(description="Human-readable amount for the action.")
-    created_at: StrictStr = Field(description="Creation time (ISO-8601).", alias="createdAt")
-    updated_at: StrictStr = Field(description="Last update time (ISO-8601).", alias="updatedAt")
+    id: StrictStr = Field(description="Action sequence id (UUID).", json_schema_extra={"examples": ["660e8400-e29b-41d4-a716-446655440001"]})
+    vault_account_id: StrictStr = Field(description="Fireblocks vault account that executed the action.", alias="vaultAccountId", json_schema_extra={"examples": ["0"]})
+    user_id: StrictStr = Field(description="User who initiated the action.", alias="userId", json_schema_extra={"examples": ["550e8400-e29b-41d4-a716-446655440000"]})
+    status: StrictStr = Field(description="Intent status (e.g. CREATED, IN_PROGRESS, COMPLETED).", json_schema_extra={"examples": ["IN_PROGRESS"]})
+    provider_id: StrictStr = Field(description="Lending protocol identifier.", alias="providerId", json_schema_extra={"examples": ["MORPHO"]})
+    action_type: StrictStr = Field(description="Whether this action is a deposit or withdraw flow.", alias="actionType", json_schema_extra={"examples": ["DEPOSIT"]})
+    opportunity_id: StrictStr = Field(description="Target lending opportunity identifier.", alias="opportunityId", json_schema_extra={"examples": ["morpho-usdc-vault-1"]})
+    position_id: Optional[StrictStr] = Field(default=None, description="Position id in the system when applicable.", alias="positionId", json_schema_extra={"examples": ["770e8400-e29b-41d4-a716-446655440002"]})
+    amount: StrictStr = Field(description="Human-readable amount for the action.", json_schema_extra={"examples": ["1500.5"]})
+    created_at: StrictStr = Field(description="Creation time (ISO-8601).", alias="createdAt", json_schema_extra={"examples": ["2025-01-15T10:00:00Z"]})
+    updated_at: StrictStr = Field(description="Last update time (ISO-8601).", alias="updatedAt", json_schema_extra={"examples": ["2025-03-20T08:30:00Z"]})
     records: Annotated[List[ActionRecord], Field(min_length=1, max_length=4)] = Field(description="Ordered execution steps for this action.")
     __properties: ClassVar[List[str]] = ["id", "vaultAccountId", "userId", "status", "providerId", "actionType", "opportunityId", "positionId", "amount", "createdAt", "updatedAt", "records"]
 
@@ -58,7 +59,8 @@ class GetActionResponse(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -70,8 +72,7 @@ class GetActionResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -100,8 +101,7 @@ class GetActionResponse(BaseModel):
         _items = []
         if self.records:
             for _item_records in self.records:
-                if _item_records:
-                    _items.append(_item_records.to_dict())
+                _items.append(_item_records.to_dict() if _item_records is not None else None)
             _dict['records'] = _items
         return _dict
 

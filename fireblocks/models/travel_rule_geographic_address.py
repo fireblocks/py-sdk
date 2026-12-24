@@ -22,31 +22,33 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TravelRuleGeographicAddress(BaseModel):
     """
     TravelRuleGeographicAddress
     """ # noqa: E501
-    street_name: Optional[StrictStr] = Field(default=None, description="Name of a street or thoroughfare. The value must be encrypted.", alias="streetName")
-    town_name: Optional[StrictStr] = Field(default=None, description="Name of a built-up area, with defined boundaries, and a local government. The value must be encrypted.", alias="townName")
-    country: Optional[StrictStr] = Field(default=None, description="Nation with its own government (ISO-3166 Alpha-2 country code). The value must be encrypted.")
-    building_number: Optional[StrictStr] = Field(default=None, description="Number that identifies the position of a building on a street. The value must be encrypted.", alias="buildingNumber")
-    post_code: Optional[StrictStr] = Field(default=None, description="Identifier consisting of a group of letters and/or numbers added to a postal address to assist the sorting of mail. The value must be encrypted.", alias="postCode")
-    address_type: Optional[StrictStr] = Field(default=None, description="Specifies the type of address. Acceptable values are: - 'HOME': Residential, the home address - 'BIZZ': Business, the business address - 'GEOG': Geographic, an unspecified physical (geographical) address The value must be encrypted.", alias="addressType")
-    department: Optional[StrictStr] = Field(default=None, description="Identification of a division of a large organisation or building. The value must be encrypted.")
-    sub_department: Optional[StrictStr] = Field(default=None, description="Identification of a sub-division of a large organisation or building. The value must be encrypted.", alias="subDepartment")
-    building_name: Optional[StrictStr] = Field(default=None, description="Name of the building or house. The value must be encrypted.", alias="buildingName")
-    floor: Optional[StrictStr] = Field(default=None, description="Floor or storey within a building. The value must be encrypted.")
-    post_box: Optional[StrictStr] = Field(default=None, description="Numbered box in a post office. The value must be encrypted.", alias="postBox")
-    room: Optional[StrictStr] = Field(default=None, description="Building room number. The value must be encrypted.")
-    town_location_name: Optional[StrictStr] = Field(default=None, description="Specific location name within the town. The value must be encrypted.", alias="townLocationName")
-    district_name: Optional[StrictStr] = Field(default=None, description="Identifies a subdivision within a country subdivision. The value must be encrypted.", alias="districtName")
-    country_sub_division: Optional[StrictStr] = Field(default=None, description="Identifies a subdivision of a country such as state, region, or province. The value must be encrypted.", alias="countrySubDivision")
-    address_line: Optional[List[StrictStr]] = Field(default=None, description="Information that locates and identifies a specific address, presented in free format text. Each item must be encrypted.", alias="addressLine")
+    street_name: Optional[StrictStr] = Field(default=None, description="Name of a street or thoroughfare. The value must be encrypted.", alias="streetName", json_schema_extra={"examples": ["QmZGXXsKPk5iPS97LLjXB5e8Qs555ocdzcpbPMXvt84Ji9"]})
+    town_name: Optional[StrictStr] = Field(default=None, description="Name of a built-up area, with defined boundaries, and a local government. The value must be encrypted.", alias="townName", json_schema_extra={"examples": ["QmNkEt9VdnhjefQMXo3ZaZAs765ugoWiazaqcY9skHMjCt"]})
+    country: Optional[StrictStr] = Field(default=None, description="Nation with its own government (ISO-3166 Alpha-2 country code). The value must be encrypted.", json_schema_extra={"examples": ["QmRGHdoxQfSi6tevyvaYGzs8BVStfqJqEyrMYqUfzXxkmm"]})
+    building_number: Optional[StrictStr] = Field(default=None, description="Number that identifies the position of a building on a street. The value must be encrypted.", alias="buildingNumber", json_schema_extra={"examples": ["QmUFpNkxdsVtebDSUz5eP51kzoysXmqj2gBgeH11PD7SVP"]})
+    post_code: Optional[StrictStr] = Field(default=None, description="Identifier consisting of a group of letters and/or numbers added to a postal address to assist the sorting of mail. The value must be encrypted.", alias="postCode", json_schema_extra={"examples": ["QmTJsK3sc3fPEVwvAp97UUiVoFhjzQhYX3sCda1JxuCnXj"]})
+    address_type: Optional[StrictStr] = Field(default=None, description="Specifies the type of address. Acceptable values are: - 'HOME': Residential, the home address - 'BIZZ': Business, the business address - 'GEOG': Geographic, an unspecified physical (geographical) address The value must be encrypted.", alias="addressType", json_schema_extra={"examples": ["Qmdr9LcChZsoivS6uAhe7Qk7cGLDAx73wBZTVvq4WoU71H"]})
+    department: Optional[StrictStr] = Field(default=None, description="Identification of a division of a large organisation or building. The value must be encrypted.", json_schema_extra={"examples": ["QmN7fb65x5MyA7RKyhbXaUKvJ7U4Y9eqpEZTmJYpNyEG8"]})
+    sub_department: Optional[StrictStr] = Field(default=None, description="Identification of a sub-division of a large organisation or building. The value must be encrypted.", alias="subDepartment", json_schema_extra={"examples": ["QmTkfyGh54tXNqFxyEGK9NyTJZYpQ6RZ9zpNykxykME8s"]})
+    building_name: Optional[StrictStr] = Field(default=None, description="Name of the building or house. The value must be encrypted.", alias="buildingName", json_schema_extra={"examples": ["QmXJfGk85t6RKyhbXaEK9Nz4MEeMKypq6EY9zpJyC9nM9"]})
+    floor: Optional[StrictStr] = Field(default=None, description="Floor or storey within a building. The value must be encrypted.", json_schema_extra={"examples": ["QmZP5G7fhZpMyQxXnT9KyR6ybXaEM9zpJy4ME9MkTJGE1"]})
+    post_box: Optional[StrictStr] = Field(default=None, description="Numbered box in a post office. The value must be encrypted.", alias="postBox", json_schema_extra={"examples": ["QmTkfYRGK54xFqXyJYNZyE9kY9zpMKytJnXy5z9EME9sJ"]})
+    room: Optional[StrictStr] = Field(default=None, description="Building room number. The value must be encrypted.", json_schema_extra={"examples": ["QmRYXnT9KyhbXaEMZpMyxMkZ9zpYNYTJ4ME5kCGE7fhMJ"]})
+    town_location_name: Optional[StrictStr] = Field(default=None, description="Specific location name within the town. The value must be encrypted.", alias="townLocationName", json_schema_extra={"examples": ["QmNpZTyXJXnT9K6EYZpQxYNYMkC5p4kGEfhnkMJzpYT9Jm"]})
+    district_name: Optional[StrictStr] = Field(default=None, description="Identifies a subdivision within a country subdivision. The value must be encrypted.", alias="districtName", json_schema_extra={"examples": ["QmT9p6ERKyNYXnTyhbpMYJ4zpYT9kMJZT9QmEMGZ5kMhCy"]})
+    country_sub_division: Optional[StrictStr] = Field(default=None, description="Identifies a subdivision of a country such as state, region, or province. The value must be encrypted.", alias="countrySubDivision", json_schema_extra={"examples": ["QmK9yTbXaZpMYJYTYp6NT9QmEMGZT9p9kMJfhyGE4Z7k5C"]})
+    address_line: Optional[List[StrictStr]] = Field(default=None, description="Information that locates and identifies a specific address, presented in free format text. Each item must be encrypted.", alias="addressLine", json_schema_extra={"examples": [["QmNp9kMjfhGZ5kMJzpNYXZTy6NQmZYEMGZ4kZT9Y6pNYT"]]})
     __properties: ClassVar[List[str]] = ["streetName", "townName", "country", "buildingNumber", "postCode", "addressType", "department", "subDepartment", "buildingName", "floor", "postBox", "room", "townLocationName", "districtName", "countrySubDivision", "addressLine"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -58,8 +60,7 @@ class TravelRuleGeographicAddress(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

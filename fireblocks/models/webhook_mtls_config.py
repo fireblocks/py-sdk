@@ -20,23 +20,26 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class WebhookMtlsConfig(BaseModel):
     """
     A signed client certificate stored for the workspace, and the id a webhook or OAuth credentials set references to use it. Several of them may share one configuration, so replacing the certificate here switches all of them at once.
     """ # noqa: E501
-    id: StrictStr = Field(description="The unique identifier of the mTLS configuration, to be set as `webhookMtlsId` on a webhook or on OAuth credentials.")
-    name: Optional[StrictStr] = Field(default=None, description="The label given to this mTLS configuration.")
-    signed_cert: StrictStr = Field(description="The signed client certificate PEM.", alias="signedCert")
-    expires_at: StrictInt = Field(description="When the certificate itself expires, in milliseconds since the epoch.", alias="expiresAt")
-    created_at: StrictInt = Field(description="When the certificate was uploaded, in milliseconds since the epoch.", alias="createdAt")
-    updated_at: StrictInt = Field(description="When this configuration was last changed, in milliseconds since the epoch. Differs from createdAt once the certificate has been replaced or the configuration renamed.", alias="updatedAt")
+    id: UUID = Field(description="The unique identifier of the mTLS configuration, to be set as `webhookMtlsId` on a webhook or on OAuth credentials.", json_schema_extra={"examples": ["44fcead0-7053-4831-a53a-df7fb90d440f"]})
+    name: Optional[StrictStr] = Field(default=None, description="The label given to this mTLS configuration.", json_schema_extra={"examples": ["Production gateway 2026"]})
+    signed_cert: StrictStr = Field(description="The signed client certificate PEM.", alias="signedCert", json_schema_extra={"examples": ["-----BEGIN CERTIFICATE-----\n...\n-----END CERTIFICATE-----"]})
+    expires_at: StrictInt = Field(description="When the certificate itself expires, in milliseconds since the epoch.", alias="expiresAt", json_schema_extra={"examples": [1726108200000]})
+    created_at: StrictInt = Field(description="When the certificate was uploaded, in milliseconds since the epoch.", alias="createdAt", json_schema_extra={"examples": [1694572200000]})
+    updated_at: StrictInt = Field(description="When this configuration was last changed, in milliseconds since the epoch. Differs from createdAt once the certificate has been replaced or the configuration renamed.", alias="updatedAt", json_schema_extra={"examples": [1726108200000]})
     __properties: ClassVar[List[str]] = ["id", "name", "signedCert", "expiresAt", "createdAt", "updatedAt"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -48,8 +51,7 @@ class WebhookMtlsConfig(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

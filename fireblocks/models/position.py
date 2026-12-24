@@ -25,26 +25,27 @@ from fireblocks.models.delegation_blockchain_position_info import DelegationBloc
 from fireblocks.models.staking_provider import StakingProvider
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class Position(BaseModel):
     """
     Position
     """ # noqa: E501
-    id: StrictStr = Field(description="The unique identifier of the staking position")
-    vault_account_id: StrictStr = Field(description="The source vault account to stake from", alias="vaultAccountId")
-    validator_name: StrictStr = Field(description="The destination validator address name", alias="validatorName")
-    provider_name: StrictStr = Field(description="The destination validator provider name", alias="providerName")
-    chain_descriptor: StrictStr = Field(description="The protocol identifier (e.g. \"ETH\"/ \"SOL\") to use", alias="chainDescriptor")
-    amount: StrictStr = Field(description="Total value of the staking position. For Solana, Lido and Ethereum (compounding validator): includes the original stake plus accumulated rewards. For MATIC, Cosmos and Ethereum (legacy validator): refers to the amount currently staked.")
-    rewards_amount: Optional[StrictStr] = Field(description="The amount staked in the position, measured in the staked asset unit. Returned as null for chains where reward tracking is not supported (Cosmos-family chains), instead of a numeric value.", alias="rewardsAmount")
-    date_created: datetime = Field(description="When was the request made (ISO Date).", alias="dateCreated")
-    date_updated: datetime = Field(description="When has the position last changed (ISO Date).", alias="dateUpdated")
-    status: StrictStr = Field(description="The current status.")
-    validator_address: StrictStr = Field(description="The destination address of the staking transaction.", alias="validatorAddress")
+    id: StrictStr = Field(description="The unique identifier of the staking position", json_schema_extra={"examples": ["b70701f4-d7b1-4795-a8ee-b09cdb5b850a"]})
+    vault_account_id: StrictStr = Field(description="The source vault account to stake from", alias="vaultAccountId", json_schema_extra={"examples": ["2"]})
+    validator_name: StrictStr = Field(description="The destination validator address name", alias="validatorName", json_schema_extra={"examples": ["FwR3P......tT59f"]})
+    provider_name: StrictStr = Field(description="The destination validator provider name", alias="providerName", json_schema_extra={"examples": ["Kiln"]})
+    chain_descriptor: StrictStr = Field(description="The protocol identifier (e.g. \"ETH\"/ \"SOL\") to use", alias="chainDescriptor", json_schema_extra={"examples": ["SOL"]})
+    amount: StrictStr = Field(description="Total value of the staking position. For Solana, Lido and Ethereum (compounding validator): includes the original stake plus accumulated rewards. For MATIC, Cosmos and Ethereum (legacy validator): refers to the amount currently staked.", json_schema_extra={"examples": ["0.05"]})
+    rewards_amount: Optional[StrictStr] = Field(description="The amount staked in the position, measured in the staked asset unit. Returned as null for chains where reward tracking is not supported (Cosmos-family chains), instead of a numeric value.", alias="rewardsAmount", json_schema_extra={"examples": ["0.000856038"]})
+    date_created: datetime = Field(description="When was the request made (ISO Date).", alias="dateCreated", json_schema_extra={"examples": ["2023-07-13T15:55:34.256Z"]})
+    date_updated: datetime = Field(description="When has the position last changed (ISO Date).", alias="dateUpdated", json_schema_extra={"examples": ["2023-07-13T15:55:34.256Z"]})
+    status: StrictStr = Field(description="The current status.", json_schema_extra={"examples": ["ACTIVE"]})
+    validator_address: StrictStr = Field(description="The destination address of the staking transaction.", alias="validatorAddress", json_schema_extra={"examples": ["FwR3PbjS5iyqzLiLugrBqKSa5EKZ4vK9SKs7eQXtT59f"]})
     provider_id: StakingProvider = Field(alias="providerId")
-    available_actions: List[StrictStr] = Field(description="An array of available actions that can be performed. for example, actions like \"UNSTAKE\" or \"WITHDRAW\".", alias="availableActions")
-    in_progress: StrictBool = Field(description="Indicates whether there is an ongoing action for this position related to this request", alias="inProgress")
-    in_progress_tx_id: Optional[StrictStr] = Field(default=None, description="The transaction ID of the initial stake position request only. Only present when there is an active initial stake transaction.", alias="inProgressTxId")
+    available_actions: List[StrictStr] = Field(description="An array of available actions that can be performed. for example, actions like \"UNSTAKE\" or \"WITHDRAW\".", alias="availableActions", json_schema_extra={"examples": [["UNSTAKE"]]})
+    in_progress: StrictBool = Field(description="Indicates whether there is an ongoing action for this position related to this request", alias="inProgress", json_schema_extra={"examples": [True]})
+    in_progress_tx_id: Optional[StrictStr] = Field(default=None, description="The transaction ID of the initial stake position request only. Only present when there is an active initial stake transaction.", alias="inProgressTxId", json_schema_extra={"examples": ["c80601f4-d7b1-4795-a8ee-b09cdb5b450c"]})
     blockchain_position_info: DelegationBlockchainPositionInfo = Field(alias="blockchainPositionInfo")
     __properties: ClassVar[List[str]] = ["id", "vaultAccountId", "validatorName", "providerName", "chainDescriptor", "amount", "rewardsAmount", "dateCreated", "dateUpdated", "status", "validatorAddress", "providerId", "availableActions", "inProgress", "inProgressTxId", "blockchainPositionInfo"]
 
@@ -64,7 +65,8 @@ class Position(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -76,8 +78,7 @@ class Position(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

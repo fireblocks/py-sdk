@@ -20,10 +20,12 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from fireblocks.models.transfer_peer_path_sub_type import TransferPeerPathSubType
 from fireblocks.models.transfer_peer_path_type import TransferPeerPathType
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class SourceTransferPeerPath(BaseModel):
     """
@@ -33,12 +35,13 @@ class SourceTransferPeerPath(BaseModel):
     sub_type: Optional[TransferPeerPathSubType] = Field(default=None, alias="subType")
     id: Optional[StrictStr] = None
     name: Optional[StrictStr] = None
-    wallet_id: Optional[StrictStr] = Field(default=None, alias="walletId")
-    is_collateral: Optional[StrictBool] = Field(default=None, description="indicate if the source is collateral account", alias="isCollateral")
+    wallet_id: Optional[UUID] = Field(default=None, alias="walletId")
+    is_collateral: Optional[StrictBool] = Field(default=None, description="indicate if the source is collateral account", alias="isCollateral", json_schema_extra={"examples": [True]})
     __properties: ClassVar[List[str]] = ["type", "subType", "id", "name", "walletId", "isCollateral"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -50,8 +53,7 @@ class SourceTransferPeerPath(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -22,19 +22,21 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TravelRuleNationalIdentification(BaseModel):
     """
     Represents a national identifier for a person or entity
     """ # noqa: E501
-    country_of_issue: Optional[StrictStr] = Field(default=None, description="Country that issued the national identifier (ISO-3166 Alpha-2 country code). The value must be encrypted.", alias="countryOfIssue")
-    national_identifier: Optional[StrictStr] = Field(default=None, description="National identifier (max 35 characters). The value must be encrypted.", alias="nationalIdentifier")
-    national_identifier_type: Optional[StrictStr] = Field(default=None, description="Type of national identifier. Acceptable values include: - 'PASSPORT': Passport number - 'NATIONAL_ID': National identification number - 'TAX_ID': Tax identification number - 'SOCIAL_SECURITY': Social security number The value must be encrypted.", alias="nationalIdentifierType")
-    registration_authority: Optional[StrictStr] = Field(default=None, description="Registration authority (format -> RA followed by 6 digits). The value must be encrypted.", alias="registrationAuthority")
+    country_of_issue: Optional[StrictStr] = Field(default=None, description="Country that issued the national identifier (ISO-3166 Alpha-2 country code). The value must be encrypted.", alias="countryOfIssue", json_schema_extra={"examples": ["QmRGHdoxQfSi6tevyvaYGzs8BVStfqJqEyrMYqUfzXxkmm"]})
+    national_identifier: Optional[StrictStr] = Field(default=None, description="National identifier (max 35 characters). The value must be encrypted.", alias="nationalIdentifier", json_schema_extra={"examples": ["QmdR6qLnZ7Kwf5cBaXG8QFQenEvRg9JNZeoPranVuGd63z"]})
+    national_identifier_type: Optional[StrictStr] = Field(default=None, description="Type of national identifier. Acceptable values include: - 'PASSPORT': Passport number - 'NATIONAL_ID': National identification number - 'TAX_ID': Tax identification number - 'SOCIAL_SECURITY': Social security number The value must be encrypted.", alias="nationalIdentifierType", json_schema_extra={"examples": ["QmUKTg3aFJFhMz1o9gPqA3MgTRwd2LvDLwWTPHYUoMEYVi"]})
+    registration_authority: Optional[StrictStr] = Field(default=None, description="Registration authority (format -> RA followed by 6 digits). The value must be encrypted.", alias="registrationAuthority", json_schema_extra={"examples": ["QmV9KJMyT9RJzpYfhME5xNCZ4G67fEkzTpRMyJzp9kTNYk"]})
     __properties: ClassVar[List[str]] = ["countryOfIssue", "nationalIdentifier", "nationalIdentifierType", "registrationAuthority"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class TravelRuleNationalIdentification(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

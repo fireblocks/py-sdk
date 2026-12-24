@@ -23,21 +23,23 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.collection_token_metadata_attribute_dto import CollectionTokenMetadataAttributeDto
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CollectionTokenMetadataDto(BaseModel):
     """
     CollectionTokenMetadataDto
     """ # noqa: E501
-    name: StrictStr = Field(description="Token's name")
-    description: StrictStr = Field(description="Token's description")
-    image: Optional[StrictStr] = Field(default=None, description="Token's image URL")
-    animation_url: Optional[StrictStr] = Field(default=None, description="Token's animation URL")
-    external_url: Optional[StrictStr] = Field(default=None, description="Token's external URL")
+    name: StrictStr = Field(description="Token's name", json_schema_extra={"examples": ["DigitalArtTokens"]})
+    description: StrictStr = Field(description="Token's description", json_schema_extra={"examples": ["Digital representation of a piece of art"]})
+    image: Optional[StrictStr] = Field(default=None, description="Token's image URL", json_schema_extra={"examples": ["https://some_domain.com/image_filepath"]})
+    animation_url: Optional[StrictStr] = Field(default=None, description="Token's animation URL", json_schema_extra={"examples": ["https://some_domain.com/gif_filepath"]})
+    external_url: Optional[StrictStr] = Field(default=None, description="Token's external URL", json_schema_extra={"examples": ["https://some_domain.com/blob_filepath"]})
     attributes: Optional[List[CollectionTokenMetadataAttributeDto]] = Field(default=None, description="Token's metadata attributes")
     __properties: ClassVar[List[str]] = ["name", "description", "image", "animation_url", "external_url", "attributes"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -49,8 +51,7 @@ class CollectionTokenMetadataDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -79,8 +80,7 @@ class CollectionTokenMetadataDto(BaseModel):
         _items = []
         if self.attributes:
             for _item_attributes in self.attributes:
-                if _item_attributes:
-                    _items.append(_item_attributes.to_dict())
+                _items.append(_item_attributes.to_dict() if _item_attributes is not None else None)
             _dict['attributes'] = _items
         return _dict
 

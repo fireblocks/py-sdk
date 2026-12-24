@@ -22,17 +22,19 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class BasicAddressRequest(BaseModel):
     """
     Basic external wallet request with address information
     """ # noqa: E501
-    address: StrictStr = Field(description="The wallet's address (or xpub) of the external wallet")
-    tag: Optional[StrictStr] = Field(default=None, description="For XRP wallets, the destination tag; for EOS/XLM, the memo; for the fiat providers (BLINC by BCB Group), the Bank Transfer Description")
+    address: StrictStr = Field(description="The wallet's address (or xpub) of the external wallet", json_schema_extra={"examples": ["1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa"]})
+    tag: Optional[StrictStr] = Field(default=None, description="For XRP wallets, the destination tag; for EOS/XLM, the memo; for the fiat providers (BLINC by BCB Group), the Bank Transfer Description", json_schema_extra={"examples": ["12345"]})
     __properties: ClassVar[List[str]] = ["address", "tag"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -44,8 +46,7 @@ class BasicAddressRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

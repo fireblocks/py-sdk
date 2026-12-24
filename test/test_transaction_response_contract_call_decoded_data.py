@@ -42,7 +42,7 @@ class TestTransactionResponseContractCallDecodedData(unittest.TestCase):
             return TransactionResponseContractCallDecodedData(
                 contract_name = '',
                 function_calls = [
-                    None
+                    { }
                     ]
             )
         else:

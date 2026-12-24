@@ -22,13 +22,14 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ContactTagAttachmentPending(BaseModel):
     """
     An attach or detach of this tag to this contact awaiting a quorum decision. Null when the attachment is settled. Distinct from the tag's own `pendingApprovalRequest`, which covers a change to the tag itself rather than to this pairing. When both are open, this is the one to act on from a contact: cancelling a change to the tag's own definition belongs to the tag surface, and `pendingApprovalRequest.id` must not be used to cancel an attachment.
     """ # noqa: E501
-    action: StrictStr = Field(description="The operation awaiting approval. ATTACH means the tag is not yet attached; DETACH means it is still attached, pending removal.")
-    approval_request_id: Optional[StrictStr] = Field(default=None, description="The identifier of the approval request gating the operation", alias="approvalRequestId")
+    action: StrictStr = Field(description="The operation awaiting approval. ATTACH means the tag is not yet attached; DETACH means it is still attached, pending removal.", json_schema_extra={"examples": ["ATTACH"]})
+    approval_request_id: Optional[StrictStr] = Field(default=None, description="The identifier of the approval request gating the operation", alias="approvalRequestId", json_schema_extra={"examples": ["12345"]})
     __properties: ClassVar[List[str]] = ["action", "approvalRequestId"]
 
     @field_validator('action')
@@ -39,7 +40,8 @@ class ContactTagAttachmentPending(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -51,8 +53,7 @@ class ContactTagAttachmentPending(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

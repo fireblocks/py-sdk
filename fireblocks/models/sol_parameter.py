@@ -23,17 +23,19 @@ from typing import Any, ClassVar, Dict, List
 from fireblocks.models.idl_type import IdlType
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class SolParameter(BaseModel):
     """
     The arguments of the instruction
     """ # noqa: E501
-    name: StrictStr = Field(description="The name of the parameter")
+    name: StrictStr = Field(description="The name of the parameter", json_schema_extra={"examples": ["mint"]})
     type: IdlType
     __properties: ClassVar[List[str]] = ["name", "type"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +47,7 @@ class SolParameter(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

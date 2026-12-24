@@ -22,20 +22,22 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class DecodedLog(BaseModel):
     """
     Decoded event log from a blockchain transaction, or null when the event could not be decoded. Note - Additional dynamic properties may be present beyond the required ones.
     """ # noqa: E501
-    address: StrictStr = Field(description="Contract address that emitted the log")
-    block_hash: StrictStr = Field(description="Hash of the block containing this log", alias="blockHash")
-    block_number: StrictStr = Field(description="Block number containing this log", alias="blockNumber")
-    transaction_hash: StrictStr = Field(description="Hash of the transaction that generated this log", alias="transactionHash")
-    log_index: StrictStr = Field(description="Index of the log in the transaction", alias="logIndex")
+    address: StrictStr = Field(description="Contract address that emitted the log", json_schema_extra={"examples": ["0x1234567890123456789012345678901234567890"]})
+    block_hash: StrictStr = Field(description="Hash of the block containing this log", alias="blockHash", json_schema_extra={"examples": ["0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef"]})
+    block_number: StrictStr = Field(description="Block number containing this log", alias="blockNumber", json_schema_extra={"examples": ["12345678"]})
+    transaction_hash: StrictStr = Field(description="Hash of the transaction that generated this log", alias="transactionHash", json_schema_extra={"examples": ["0xabcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890"]})
+    log_index: StrictStr = Field(description="Index of the log in the transaction", alias="logIndex", json_schema_extra={"examples": ["0"]})
     __properties: ClassVar[List[str]] = ["address", "blockHash", "blockNumber", "transactionHash", "logIndex"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +49,7 @@ class DecodedLog(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -24,6 +24,7 @@ from fireblocks.models.to_collateral_transaction import ToCollateralTransaction
 from fireblocks.models.to_exchange_transaction import ToExchangeTransaction
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ExchangeSettlementTransactionsResponse(BaseModel):
     """
@@ -34,7 +35,8 @@ class ExchangeSettlementTransactionsResponse(BaseModel):
     __properties: ClassVar[List[str]] = ["toExchange", "toCollateral"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class ExchangeSettlementTransactionsResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -76,15 +77,13 @@ class ExchangeSettlementTransactionsResponse(BaseModel):
         _items = []
         if self.to_exchange:
             for _item_to_exchange in self.to_exchange:
-                if _item_to_exchange:
-                    _items.append(_item_to_exchange.to_dict())
+                _items.append(_item_to_exchange.to_dict() if _item_to_exchange is not None else None)
             _dict['toExchange'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in to_collateral (list)
         _items = []
         if self.to_collateral:
             for _item_to_collateral in self.to_collateral:
-                if _item_to_collateral:
-                    _items.append(_item_to_collateral.to_dict())
+                _items.append(_item_to_collateral.to_dict() if _item_to_collateral is not None else None)
             _dict['toCollateral'] = _items
         return _dict
 

@@ -24,23 +24,25 @@ from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class VaultAccountsFilters(BaseModel):
     """
     Filter options for the `VAULT_ACCOUNTS` report type. All filters are optional and combine with AND; an omitted filter leaves the report unfiltered on that dimension.
     """ # noqa: E501
-    vault_account_ids: Optional[Annotated[List[Annotated[str, Field(min_length=1, strict=True)]], Field(max_length=1000)]] = Field(default=None, description="Restrict to the listed vault account IDs. Max 1000 items. Pass a single ID as a one-element array.", alias="vaultAccountIds")
-    assets: Optional[Annotated[List[Annotated[str, Field(min_length=1, strict=True)]], Field(max_length=1000)]] = Field(default=None, description="Restrict to the listed asset IDs (exact match). Max 1000 items. Pass a single ID as a one-element array.")
-    account_name_prefix: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]] = Field(default=None, description="Restrict to vault accounts whose name starts with this value (case-insensitive). Leading whitespace is ignored.", alias="accountNamePrefix")
-    account_name_suffix: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]] = Field(default=None, description="Restrict to vault accounts whose name ends with this value (case-insensitive). Trailing whitespace is ignored.", alias="accountNameSuffix")
-    total_balance_gte: Optional[StrictStr] = Field(default=None, description="Minimum total balance, inclusive. A non-negative decimal string with up to 20 integer and 18 fractional digits. Rows with no balance are excluded when either balance bound is set.", alias="totalBalanceGte")
-    total_balance_lte: Optional[StrictStr] = Field(default=None, description="Maximum total balance, inclusive. A non-negative decimal string with up to 20 integer and 18 fractional digits. Rows with no balance are excluded when either balance bound is set.", alias="totalBalanceLte")
-    last_updated_after: Optional[datetime] = Field(default=None, description="Include rows whose balance was last updated at or after this instant (inclusive). ISO-8601 `YYYY-MM-DDTHH:mm:ss[.SSS]` with `Z` or a `±hh:mm` offset. Up to 9 fractional digits are accepted and truncated to milliseconds. Rows with no balance are excluded when either date bound is set.", alias="lastUpdatedAfter")
-    last_updated_before: Optional[datetime] = Field(default=None, description="Include rows whose balance was last updated strictly before this instant (exclusive). ISO-8601 `YYYY-MM-DDTHH:mm:ss[.SSS]` with `Z` or a `±hh:mm` offset. Up to 9 fractional digits are accepted and truncated to milliseconds. Rows with no balance are excluded when either date bound is set.", alias="lastUpdatedBefore")
+    vault_account_ids: Optional[Annotated[List[Annotated[str, Field(min_length=1, strict=True)]], Field(max_length=1000)]] = Field(default=None, description="Restrict to the listed vault account IDs. Max 1000 items. Pass a single ID as a one-element array.", alias="vaultAccountIds", json_schema_extra={"examples": [["1", "2"]]})
+    assets: Optional[Annotated[List[Annotated[str, Field(min_length=1, strict=True)]], Field(max_length=1000)]] = Field(default=None, description="Restrict to the listed asset IDs (exact match). Max 1000 items. Pass a single ID as a one-element array.", json_schema_extra={"examples": [["BTC", "ETH"]]})
+    account_name_prefix: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]] = Field(default=None, description="Restrict to vault accounts whose name starts with this value (case-insensitive). Leading whitespace is ignored.", alias="accountNamePrefix", json_schema_extra={"examples": ["Treasury"]})
+    account_name_suffix: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]] = Field(default=None, description="Restrict to vault accounts whose name ends with this value (case-insensitive). Trailing whitespace is ignored.", alias="accountNameSuffix", json_schema_extra={"examples": ["Ops"]})
+    total_balance_gte: Optional[StrictStr] = Field(default=None, description="Minimum total balance, inclusive. A non-negative decimal string with up to 20 integer and 18 fractional digits. Rows with no balance are excluded when either balance bound is set.", alias="totalBalanceGte", json_schema_extra={"examples": ["0.5"]})
+    total_balance_lte: Optional[StrictStr] = Field(default=None, description="Maximum total balance, inclusive. A non-negative decimal string with up to 20 integer and 18 fractional digits. Rows with no balance are excluded when either balance bound is set.", alias="totalBalanceLte", json_schema_extra={"examples": ["1000"]})
+    last_updated_after: Optional[datetime] = Field(default=None, description="Include rows whose balance was last updated at or after this instant (inclusive). ISO-8601 `YYYY-MM-DDTHH:mm:ss[.SSS]` with `Z` or a `±hh:mm` offset. Up to 9 fractional digits are accepted and truncated to milliseconds. Rows with no balance are excluded when either date bound is set.", alias="lastUpdatedAfter", json_schema_extra={"examples": ["2026-10-01T00:00:00Z"]})
+    last_updated_before: Optional[datetime] = Field(default=None, description="Include rows whose balance was last updated strictly before this instant (exclusive). ISO-8601 `YYYY-MM-DDTHH:mm:ss[.SSS]` with `Z` or a `±hh:mm` offset. Up to 9 fractional digits are accepted and truncated to milliseconds. Rows with no balance are excluded when either date bound is set.", alias="lastUpdatedBefore", json_schema_extra={"examples": ["2026-10-13T00:00:00Z"]})
     __properties: ClassVar[List[str]] = ["vaultAccountIds", "assets", "accountNamePrefix", "accountNameSuffix", "totalBalanceGte", "totalBalanceLte", "lastUpdatedAfter", "lastUpdatedBefore"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -52,8 +54,7 @@ class VaultAccountsFilters(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

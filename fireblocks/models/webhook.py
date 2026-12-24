@@ -21,24 +21,26 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from uuid import UUID
 from fireblocks.models.webhook_event import WebhookEvent
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class Webhook(BaseModel):
     """
     Webhook
     """ # noqa: E501
-    id: StrictStr = Field(description="The id of the webhook")
-    url: Annotated[str, Field(min_length=1, strict=True)] = Field(description="The url of the webhook where notifications will be sent. Must be a valid URL and https.")
-    description: Optional[Annotated[str, Field(min_length=1, strict=True)]] = Field(default=None, description="description of the webhook of what it is used for")
-    events: List[WebhookEvent] = Field(description="The events that the webhook will be subscribed to")
-    status: StrictStr = Field(description="The status of the webhook")
-    created_at: StrictInt = Field(description="The date and time the webhook was created in milliseconds", alias="createdAt")
-    updated_at: StrictInt = Field(description="The date and time the webhook was last updated in milliseconds", alias="updatedAt")
-    webhook_mtls_id: Optional[StrictStr] = Field(default=None, description="The id of the mTLS configuration this webhook presents when delivering, from `/v1/webhooks_settings/mtls`. Absent when the webhook does not use mTLS.", alias="webhookMtlsId")
-    webhook_oauth_id: Optional[StrictStr] = Field(default=None, description="The id of the OAuth credentials this webhook authenticates with. Absent when the webhook does not use OAuth. Read the credentials themselves from `/v1/webhooks_settings/oauth/{webhookOauthId}`.", alias="webhookOauthId")
-    webhook_custom_headers_id: Optional[StrictStr] = Field(default=None, description="The id of the set of custom headers sent with this webhook's notifications. Absent when the webhook sends none. Read the set itself from `/v1/webhooks_settings/custom_headers/{webhookCustomHeadersId}`.", alias="webhookCustomHeadersId")
+    id: UUID = Field(description="The id of the webhook", json_schema_extra={"examples": ["123e4567-e89b-12d3-a456-426614174000"]})
+    url: Annotated[str, Field(min_length=1, strict=True)] = Field(description="The url of the webhook where notifications will be sent. Must be a valid URL and https.", json_schema_extra={"examples": ["https://example.com/webhook"]})
+    description: Optional[Annotated[str, Field(min_length=1, strict=True)]] = Field(default=None, description="description of the webhook of what it is used for", json_schema_extra={"examples": ["This webhook is used for transactions notifications"]})
+    events: List[WebhookEvent] = Field(description="The events that the webhook will be subscribed to", json_schema_extra={"examples": [["transaction.created", "transaction.status.updated"]]})
+    status: StrictStr = Field(description="The status of the webhook", json_schema_extra={"examples": ["ENABLED"]})
+    created_at: StrictInt = Field(description="The date and time the webhook was created in milliseconds", alias="createdAt", json_schema_extra={"examples": [1625126400000]})
+    updated_at: StrictInt = Field(description="The date and time the webhook was last updated in milliseconds", alias="updatedAt", json_schema_extra={"examples": [1625126400000]})
+    webhook_mtls_id: Optional[UUID] = Field(default=None, description="The id of the mTLS configuration this webhook presents when delivering, from `/v1/webhooks_settings/mtls`. Absent when the webhook does not use mTLS.", alias="webhookMtlsId", json_schema_extra={"examples": ["6f1b7c62-0f2e-4f1a-9a5e-9f2b1c3d4e5f"]})
+    webhook_oauth_id: Optional[UUID] = Field(default=None, description="The id of the OAuth credentials this webhook authenticates with. Absent when the webhook does not use OAuth. Read the credentials themselves from `/v1/webhooks_settings/oauth/{webhookOauthId}`.", alias="webhookOauthId", json_schema_extra={"examples": ["123e4567-e89b-12d3-a456-426614174000"]})
+    webhook_custom_headers_id: Optional[UUID] = Field(default=None, description="The id of the set of custom headers sent with this webhook's notifications. Absent when the webhook sends none. Read the set itself from `/v1/webhooks_settings/custom_headers/{webhookCustomHeadersId}`.", alias="webhookCustomHeadersId", json_schema_extra={"examples": ["6f1b7c62-0f2e-4f1a-9a5e-9f2b1c3d4e5f"]})
     __properties: ClassVar[List[str]] = ["id", "url", "description", "events", "status", "createdAt", "updatedAt", "webhookMtlsId", "webhookOauthId", "webhookCustomHeadersId"]
 
     @field_validator('status')
@@ -49,7 +51,8 @@ class Webhook(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -61,8 +64,7 @@ class Webhook(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

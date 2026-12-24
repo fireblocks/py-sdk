@@ -22,17 +22,19 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class AddressRegistryVerifyProofOfOwnershipResponse(BaseModel):
     """
     Online verification result. Authenticated calls always return HTTP 200 with this body (`valid: true` or `valid: false`); unknown/expired exports do not use 404.
     """ # noqa: E501
-    valid: StrictBool = Field(description="Whether the stored export matches the supplied verification hash and address within retention.")
-    expires_at: StrictStr = Field(description="Inclusive last UTC calendar day (`YYYY-MM-DD`) when `valid` is true; empty string when `valid` is false.", alias="expiresAt")
+    valid: StrictBool = Field(description="Whether the stored export matches the supplied verification hash and address within retention.", json_schema_extra={"examples": [True]})
+    expires_at: StrictStr = Field(description="Inclusive last UTC calendar day (`YYYY-MM-DD`) when `valid` is true; empty string when `valid` is false.", alias="expiresAt", json_schema_extra={"examples": ["2027-08-17"]})
     __properties: ClassVar[List[str]] = ["valid", "expiresAt"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -44,8 +46,7 @@ class AddressRegistryVerifyProofOfOwnershipResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

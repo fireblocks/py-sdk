@@ -22,20 +22,22 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class OmnibusAssetBalance(BaseModel):
     """
     OmnibusAssetBalance
     """ # noqa: E501
-    id: StrictStr = Field(description="The ID of the asset")
-    total: StrictStr = Field(description="The total balance, as a decimal string")
-    pending: StrictStr = Field(description="The balance of incoming and outgoing transactions in progress, as a decimal string")
-    frozen: StrictStr = Field(description="The frozen balance, as a decimal string")
-    available: StrictStr = Field(description="The balance that can be swept (total minus pending and frozen), as a decimal string")
+    id: StrictStr = Field(description="The ID of the asset", json_schema_extra={"examples": ["ETH_TEST5"]})
+    total: StrictStr = Field(description="The total balance, as a decimal string", json_schema_extra={"examples": ["2.5"]})
+    pending: StrictStr = Field(description="The balance of incoming and outgoing transactions in progress, as a decimal string", json_schema_extra={"examples": ["0.5"]})
+    frozen: StrictStr = Field(description="The frozen balance, as a decimal string", json_schema_extra={"examples": ["0"]})
+    available: StrictStr = Field(description="The balance that can be swept (total minus pending and frozen), as a decimal string", json_schema_extra={"examples": ["2"]})
     __properties: ClassVar[List[str]] = ["id", "total", "pending", "frozen", "available"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +49,7 @@ class OmnibusAssetBalance(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

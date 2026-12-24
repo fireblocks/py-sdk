@@ -21,31 +21,34 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from uuid import UUID
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class AddressRegistryVerifyProofOfOwnershipRequest(BaseModel):
     """
     Request body for verifying an Address Registry Proof of Ownership export.
     """ # noqa: E501
-    export_id: Annotated[str, Field(min_length=1, strict=True)] = Field(description="Export id from create / the PDF.", alias="exportId")
-    verification_hash: Annotated[str, Field(min_length=1, strict=True)] = Field(description="Verification hash from create / the PDF (exact match required).", alias="verificationHash")
-    address: Annotated[str, Field(min_length=1, strict=True)] = Field(description="Address from the PDF (exact UTF-8 match to the stored export).")
-    expires_at: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Optional but recommended: the PDF's \"Online verification available until\" date (`YYYY-MM-DD`), which speeds up the lookup. A wrong value yields `valid: false` even if the export exists — copy it exactly from the PDF, or omit it.", alias="expiresAt")
+    export_id: UUID = Field(description="Export id from create / the PDF.", alias="exportId", json_schema_extra={"examples": ["3fa85f64-5717-4562-b3fc-2c963f66afa6"]})
+    verification_hash: Annotated[str, Field(min_length=1, strict=True)] = Field(description="Verification hash from create / the PDF (exact match required).", alias="verificationHash", json_schema_extra={"examples": ["BHS2QaqGyYegvLBy5qrGhrES3A2n5JPD7ubpgJozRgeA"]})
+    address: Annotated[str, Field(min_length=1, strict=True)] = Field(description="Address from the PDF (exact UTF-8 match to the stored export).", json_schema_extra={"examples": ["0x742d35cc6634c0532925a3b844bc9e7595f0beb0"]})
+    expires_at: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Optional but recommended: the PDF's \"Online verification available until\" date (`YYYY-MM-DD`), which speeds up the lookup. A wrong value yields `valid: false` even if the export exists — copy it exactly from the PDF, or omit it.", alias="expiresAt", json_schema_extra={"examples": ["2027-08-17"]})
     __properties: ClassVar[List[str]] = ["exportId", "verificationHash", "address", "expiresAt"]
 
-    @field_validator('expires_at')
+    @field_validator('expires_at', mode="before")
     def expires_at_validate_regular_expression(cls, value):
         """Validates the regular expression"""
         if value is None:
             return value
 
-        if not re.match(r"^$|^\d{4}-\d{2}-\d{2}$", value):
+        if isinstance(value, str) and not re.match(r"^$|^\d{4}-\d{2}-\d{2}$", value):
             raise ValueError(r"must validate the regular expression /^$|^\d{4}-\d{2}-\d{2}$/")
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -57,8 +60,7 @@ class AddressRegistryVerifyProofOfOwnershipRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

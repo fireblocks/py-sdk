@@ -22,19 +22,21 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class UsdcGatewayWalletAsset(BaseModel):
     """
     UsdcGatewayWalletAsset
     """ # noqa: E501
-    id: StrictStr = Field(description="Fireblocks asset ID")
-    balance: StrictStr = Field(description="Asset balance")
-    chain: StrictStr = Field(description="Blockchain name")
-    network: StrictStr = Field(description="Network name")
+    id: StrictStr = Field(description="Fireblocks asset ID", json_schema_extra={"examples": ["USDC"]})
+    balance: StrictStr = Field(description="Asset balance", json_schema_extra={"examples": ["100"]})
+    chain: StrictStr = Field(description="Blockchain name", json_schema_extra={"examples": ["Ethereum"]})
+    network: StrictStr = Field(description="Network name", json_schema_extra={"examples": ["Mainnet"]})
     __properties: ClassVar[List[str]] = ["id", "balance", "chain", "network"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class UsdcGatewayWalletAsset(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

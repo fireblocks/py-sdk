@@ -25,6 +25,7 @@ from fireblocks.models.exchange_trading_account import ExchangeTradingAccount
 from fireblocks.models.exchange_type import ExchangeType
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ExchangeAccount(BaseModel):
     """
@@ -42,7 +43,8 @@ class ExchangeAccount(BaseModel):
     __properties: ClassVar[List[str]] = ["id", "type", "name", "status", "assets", "success", "tradingAccounts", "isSubaccount", "mainAccountId"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -54,8 +56,7 @@ class ExchangeAccount(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -84,15 +85,13 @@ class ExchangeAccount(BaseModel):
         _items = []
         if self.assets:
             for _item_assets in self.assets:
-                if _item_assets:
-                    _items.append(_item_assets.to_dict())
+                _items.append(_item_assets.to_dict() if _item_assets is not None else None)
             _dict['assets'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in trading_accounts (list)
         _items = []
         if self.trading_accounts:
             for _item_trading_accounts in self.trading_accounts:
-                if _item_trading_accounts:
-                    _items.append(_item_trading_accounts.to_dict())
+                _items.append(_item_trading_accounts.to_dict() if _item_trading_accounts is not None else None)
             _dict['tradingAccounts'] = _items
         return _dict
 

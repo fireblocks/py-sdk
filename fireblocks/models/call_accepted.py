@@ -22,17 +22,19 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CallAccepted(BaseModel):
     """
     The outgoing transaction that carries the call.
     """ # noqa: E501
-    transaction_id: StrictStr = Field(description="The outgoing transaction that carries the call.", alias="transactionId")
-    status: StrictStr = Field(description="The transaction's status at the time of this response — `SUBMITTED`.")
+    transaction_id: StrictStr = Field(description="The outgoing transaction that carries the call.", alias="transactionId", json_schema_extra={"examples": ["5a1d8b0f-2c31-4c7e-9d0a-118e7b6c4a21"]})
+    status: StrictStr = Field(description="The transaction's status at the time of this response — `SUBMITTED`.", json_schema_extra={"examples": ["SUBMITTED"]})
     __properties: ClassVar[List[str]] = ["transactionId", "status"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -44,8 +46,7 @@ class CallAccepted(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

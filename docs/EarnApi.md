@@ -44,7 +44,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     idempotency_key = 'idempotency_key_example' # str | A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. (optional)
@@ -123,7 +122,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -206,7 +204,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     id = 'id_example' # str | Action sequence id (UUID).
@@ -285,13 +282,12 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     page_cursor = 'page_cursor_example' # str | Cursor for the next or previous page of results. (optional)
     page_size = 100 # int | Number of items per page (default 100, max 100). (optional) (default to 100)
     sort_by = 'sort_by_example' # str | Field to sort results by. (optional)
-    order = DESC # str | Sort order (ASC or DESC). (optional) (default to DESC)
+    order = 'DESC' # str | Sort order (ASC or DESC). (optional) (default to 'DESC')
 
     try:
         # List earn lending actions
@@ -312,7 +308,7 @@ Name | Type | Description  | Notes
  **page_cursor** | **str**| Cursor for the next or previous page of results. | [optional] 
  **page_size** | **int**| Number of items per page (default 100, max 100). | [optional] [default to 100]
  **sort_by** | **str**| Field to sort results by. | [optional] 
- **order** | **str**| Sort order (ASC or DESC). | [optional] [default to DESC]
+ **order** | **str**| Sort order (ASC or DESC). | [optional] [default to &#39;DESC&#39;]
 
 ### Return type
 
@@ -370,13 +366,12 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     page_cursor = 'page_cursor_example' # str | Cursor for the next or previous page of results. (optional)
     page_size = 100 # int | Number of items per page. (optional) (default to 100)
     sort_by = 'sort_by_example' # str | Field to sort results by. (optional)
-    order = DESC # str | Sort order (ASC or DESC). (optional) (default to DESC)
+    order = 'DESC' # str | Sort order (ASC or DESC). (optional) (default to 'DESC')
 
     try:
         # Get list of earn opportunities
@@ -397,7 +392,7 @@ Name | Type | Description  | Notes
  **page_cursor** | **str**| Cursor for the next or previous page of results. | [optional] 
  **page_size** | **int**| Number of items per page. | [optional] [default to 100]
  **sort_by** | **str**| Field to sort results by. | [optional] 
- **order** | **str**| Sort order (ASC or DESC). | [optional] [default to DESC]
+ **order** | **str**| Sort order (ASC or DESC). | [optional] [default to &#39;DESC&#39;]
 
 ### Return type
 
@@ -456,7 +451,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     chain_id = 56 # int |  (optional)
@@ -464,7 +458,7 @@ with Fireblocks(configuration) as fireblocks:
     page_cursor = 'page_cursor_example' # str | Cursor for the next or previous page of results. (optional)
     page_size = 100 # int | Number of items per page. (optional) (default to 100)
     sort_by = 'sort_by_example' # str | Field to sort results by. (optional)
-    order = DESC # str | Sort order (ASC or DESC). (optional) (default to DESC)
+    order = 'DESC' # str | Sort order (ASC or DESC). (optional) (default to 'DESC')
 
     try:
         # Get list of earn positions
@@ -487,7 +481,7 @@ Name | Type | Description  | Notes
  **page_cursor** | **str**| Cursor for the next or previous page of results. | [optional] 
  **page_size** | **int**| Number of items per page. | [optional] [default to 100]
  **sort_by** | **str**| Field to sort results by. | [optional] 
- **order** | **str**| Sort order (ASC or DESC). | [optional] [default to DESC]
+ **order** | **str**| Sort order (ASC or DESC). | [optional] [default to &#39;DESC&#39;]
 
 ### Return type
 
@@ -545,13 +539,12 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     page_cursor = 'page_cursor_example' # str | Cursor for the next or previous page of results. (optional)
     page_size = 100 # int | Number of items per page. (optional) (default to 100)
     sort_by = 'sort_by_example' # str | Field to sort results by. (optional)
-    order = DESC # str | Sort order (ASC or DESC). (optional) (default to DESC)
+    order = 'DESC' # str | Sort order (ASC or DESC). (optional) (default to 'DESC')
 
     try:
         # Get list of earn providers
@@ -572,7 +565,7 @@ Name | Type | Description  | Notes
  **page_cursor** | **str**| Cursor for the next or previous page of results. | [optional] 
  **page_size** | **int**| Number of items per page. | [optional] [default to 100]
  **sort_by** | **str**| Field to sort results by. | [optional] 
- **order** | **str**| Sort order (ASC or DESC). | [optional] [default to DESC]
+ **order** | **str**| Sort order (ASC or DESC). | [optional] [default to &#39;DESC&#39;]
 
 ### Return type
 

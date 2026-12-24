@@ -21,28 +21,31 @@ import json
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from fireblocks.models.allowlist_entry_status import AllowlistEntryStatus
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class AllowlistEntry(BaseModel):
     """
     AllowlistEntry
     """ # noqa: E501
-    id: StrictStr = Field(description="Unique identifier for the allowlist entry")
-    address: StrictStr = Field(description="The blockchain address")
-    assets: List[StrictStr] = Field(description="Assets approved for this address.  Each value is either a Fireblocks asset ID (when the provider's asset maps to a Fireblocks-supported asset) or the raw provider asset symbol (when no mapping exists). Treat values as opaque strings.  Possible combinations:   - One or more specific asset values (e.g., `[\"BTC\", \"ETH\"]`)  See [List assets](https://developers.fireblocks.com/reference/listassets) for the canonical list of Fireblocks asset IDs. ")
-    networks: List[StrictStr] = Field(description="Networks approved for this address.  Each value is either a Fireblocks network ID (when the provider's network maps to a Fireblocks-supported blockchain) or the raw provider blockchain identifier (when no mapping exists). Treat values as opaque strings.  Possible combinations:   - One or more specific network values (e.g., `[\"ETHEREUM\", \"POLYGON\"]`)  See [List blockchains](https://developers.fireblocks.com/reference/listblockchains) for the canonical list of Fireblocks blockchain identifiers. ")
-    label: Optional[StrictStr] = Field(default=None, description="Human-readable label for the address")
+    id: UUID = Field(description="Unique identifier for the allowlist entry", json_schema_extra={"examples": ["550e8400-e29b-41d4-a716-446655440000"]})
+    address: StrictStr = Field(description="The blockchain address", json_schema_extra={"examples": ["0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb"]})
+    assets: List[StrictStr] = Field(description="Assets approved for this address.  Each value is either a Fireblocks asset ID (when the provider's asset maps to a Fireblocks-supported asset) or the raw provider asset symbol (when no mapping exists). Treat values as opaque strings.  Possible combinations:   - One or more specific asset values (e.g., `[\"BTC\", \"ETH\"]`)  See [List assets](https://developers.fireblocks.com/reference/listassets) for the canonical list of Fireblocks asset IDs. ", json_schema_extra={"examples": [["BTC", "ETH"]]})
+    networks: List[StrictStr] = Field(description="Networks approved for this address.  Each value is either a Fireblocks network ID (when the provider's network maps to a Fireblocks-supported blockchain) or the raw provider blockchain identifier (when no mapping exists). Treat values as opaque strings.  Possible combinations:   - One or more specific network values (e.g., `[\"ETHEREUM\", \"POLYGON\"]`)  See [List blockchains](https://developers.fireblocks.com/reference/listblockchains) for the canonical list of Fireblocks blockchain identifiers. ", json_schema_extra={"examples": [["ETHEREUM", "POLYGON"]]})
+    label: Optional[StrictStr] = Field(default=None, description="Human-readable label for the address", json_schema_extra={"examples": ["Coinbase Hot Wallet"]})
     address_identifier: Optional[StrictStr] = Field(default=None, description="Additional identifier (e.g., memo, destination tag)", alias="addressIdentifier")
     status: AllowlistEntryStatus
-    added_at: datetime = Field(description="ISO 8601 timestamp when entry was added", alias="addedAt")
-    provider_reference_id: Optional[StrictStr] = Field(default=None, description="Provider's internal reference ID", alias="providerReferenceId")
-    provider_metadata: Optional[Dict[str, Any]] = Field(default=None, description="Provider-specific pass-through data for this address. Treat as an opaque blob: the shape, set of keys, and value types vary by provider, by entry, and over time. Keys may be added, renamed, or removed without notice as providers evolve their integrations or as new providers are added. The example below illustrates one possible shape and is not a contract — do not program against specific keys. ", alias="providerMetadata")
+    added_at: datetime = Field(description="ISO 8601 timestamp when entry was added", alias="addedAt", json_schema_extra={"examples": ["2024-01-15T10:30:00Z"]})
+    provider_reference_id: Optional[StrictStr] = Field(default=None, description="Provider's internal reference ID", alias="providerReferenceId", json_schema_extra={"examples": ["CB-SAMPLE-001"]})
+    provider_metadata: Optional[Dict[str, Any]] = Field(default=None, description="Provider-specific pass-through data for this address. Treat as an opaque blob: the shape, set of keys, and value types vary by provider, by entry, and over time. Keys may be added, renamed, or removed without notice as providers evolve their integrations or as new providers are added. The example below illustrates one possible shape and is not a contract — do not program against specific keys. ", alias="providerMetadata", json_schema_extra={"examples": [{"coinbase_exchange_id": "1234567890"}]})
     __properties: ClassVar[List[str]] = ["id", "address", "assets", "networks", "label", "addressIdentifier", "status", "addedAt", "providerReferenceId", "providerMetadata"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -54,8 +57,7 @@ class AllowlistEntry(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

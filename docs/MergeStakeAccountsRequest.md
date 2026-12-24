@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**source_id** | **str** | Id of the source position to merge from | 
-**destination_id** | **str** | Id of the destination position to merge into | 
+**source_id** | **UUID** | Id of the source position to merge from | 
+**destination_id** | **UUID** | Id of the destination position to merge into | 
 **fee** | **str** | Represents the fee for a transaction, which can be specified as a percentage value. Only one of fee/feeLevel is required. | [optional] 
 **fee_level** | [**FeeLevel**](FeeLevel.md) |  | [optional] 
 **tx_note** | **str** | The note to associate with the merge transaction. | [optional] 

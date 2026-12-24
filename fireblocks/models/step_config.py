@@ -23,19 +23,21 @@ from typing import Any, ClassVar, Dict, List
 from fireblocks.models.step_operation_config import StepOperationConfig
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class StepConfig(BaseModel):
     """
     One step in a workflow, backed by a single connector.  A connector is the compliance provider integration that does the work — `kyt_trmlabs` is TRM Labs. The step declares which operations that connector handles; a screening naming an operation no step is configured for is refused, and the error reports the supported set.
     """ # noqa: E501
-    step_id: StrictStr = Field(description="Unique within the workflow.", alias="stepId")
-    connector_id: StrictStr = Field(description="Identifies which connector this step invokes.", alias="connectorId")
-    operations: List[StepOperationConfig] = Field(description="One entry per operation the step's connector handles.")
-    order: StrictInt = Field(description="Execution order among the workflow's steps, lowest first.")
+    step_id: StrictStr = Field(description="Unique within the workflow.", alias="stepId", json_schema_extra={"examples": ["f47ac10b-58cc-4372-a567-0e02b2c3d479"]})
+    connector_id: StrictStr = Field(description="Identifies which connector this step invokes.", alias="connectorId", json_schema_extra={"examples": ["kyt_trmlabs"]})
+    operations: List[StepOperationConfig] = Field(description="One entry per operation the step's connector handles.", json_schema_extra={"examples": [[{"operation": "ADDRESS_SCREENING", "requiredParameters": ["address", "blockchain"], "optionalParameters": [], "triggerRuleParameters": [], "outcomeEvaluationParameters": [], "outcomeMetaParameters": []}]]})
+    order: StrictInt = Field(description="Execution order among the workflow's steps, lowest first.", json_schema_extra={"examples": [0]})
     __properties: ClassVar[List[str]] = ["stepId", "connectorId", "operations", "order"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +49,7 @@ class StepConfig(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -77,8 +78,7 @@ class StepConfig(BaseModel):
         _items = []
         if self.operations:
             for _item_operations in self.operations:
-                if _item_operations:
-                    _items.append(_item_operations.to_dict())
+                _items.append(_item_operations.to_dict() if _item_operations is not None else None)
             _dict['operations'] = _items
         return _dict
 

@@ -22,17 +22,19 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CantonCallCreateCommand(BaseModel):
     """
     Create a contract from a template.
     """ # noqa: E501
-    template_id: StrictStr = Field(description="The template to create, as `#package-name:Module:Entity` or `package-id:Module:Entity`.", alias="templateId")
-    create_arguments: Optional[Any] = Field(description="The template's create arguments, forwarded to the ledger as sent. Any JSON value.", alias="createArguments")
+    template_id: StrictStr = Field(description="The template to create, as `#package-name:Module:Entity` or `package-id:Module:Entity`.", alias="templateId", json_schema_extra={"examples": ["#my-package:MyModule:MyTemplate"]})
+    create_arguments: Optional[Any] = Field(description="The template's create arguments, forwarded to the ledger as sent. Any JSON value.", alias="createArguments", json_schema_extra={"examples": [{"owner": "placeholder-party", "amount": "100.5"}]})
     __properties: ClassVar[List[str]] = ["templateId", "createArguments"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -44,8 +46,7 @@ class CantonCallCreateCommand(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

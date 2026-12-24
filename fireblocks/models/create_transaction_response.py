@@ -23,6 +23,7 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.system_message_info import SystemMessageInfo
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CreateTransactionResponse(BaseModel):
     """
@@ -34,7 +35,8 @@ class CreateTransactionResponse(BaseModel):
     __properties: ClassVar[List[str]] = ["id", "status", "systemMessages"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class CreateTransactionResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -76,8 +77,7 @@ class CreateTransactionResponse(BaseModel):
         _items = []
         if self.system_messages:
             for _item_system_messages in self.system_messages:
-                if _item_system_messages:
-                    _items.append(_item_system_messages.to_dict())
+                _items.append(_item_system_messages.to_dict() if _item_system_messages is not None else None)
             _dict['systemMessages'] = _items
         return _dict
 

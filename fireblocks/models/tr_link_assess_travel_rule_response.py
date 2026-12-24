@@ -24,20 +24,22 @@ from fireblocks.models.tr_link_assessment_decision import TRLinkAssessmentDecisi
 from fireblocks.models.tr_link_thresholds import TRLinkThresholds
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TRLinkAssessTravelRuleResponse(BaseModel):
     """
     Response indicating whether Travel Rule compliance is required
     """ # noqa: E501
     decision: TRLinkAssessmentDecision
-    reason: StrictStr = Field(description="Explanation of the decision")
-    required_fields: Optional[List[StrictStr]] = Field(default=None, description="List of required fields if Travel Rule is required", alias="requiredFields")
-    missing_info: Optional[List[StrictStr]] = Field(default=None, description="List of missing fields if more information is needed", alias="missingInfo")
+    reason: StrictStr = Field(description="Explanation of the decision", json_schema_extra={"examples": ["Transaction amount exceeds Travel Rule threshold for this jurisdiction"]})
+    required_fields: Optional[List[StrictStr]] = Field(default=None, description="List of required fields if Travel Rule is required", alias="requiredFields", json_schema_extra={"examples": [["originator.name", "originator.address", "beneficiary.name", "beneficiary.address"]]})
+    missing_info: Optional[List[StrictStr]] = Field(default=None, description="List of missing fields if more information is needed", alias="missingInfo", json_schema_extra={"examples": [["beneficiary.nationalIdentification", "beneficiary.dateOfBirth"]]})
     thresholds: Optional[TRLinkThresholds] = None
     __properties: ClassVar[List[str]] = ["decision", "reason", "requiredFields", "missingInfo", "thresholds"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -49,8 +51,7 @@ class TRLinkAssessTravelRuleResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

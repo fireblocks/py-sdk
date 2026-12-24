@@ -40,12 +40,12 @@ class TestAddAssetToExternalWalletRequest(unittest.TestCase):
             return AddAssetToExternalWalletRequest(
                 address = '1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa',
                 tag = '12345',
-                additional_info = fireblocks.models.additional_info_request_additional_info.AdditionalInfoRequest_additionalInfo()
+                additional_info = fireblocks.models.additional_info_request_additional_info.AdditionalInfoRequestAdditionalInfo()
             )
         else:
             return AddAssetToExternalWalletRequest(
                 address = '1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa',
-                additional_info = fireblocks.models.additional_info_request_additional_info.AdditionalInfoRequest_additionalInfo(),
+                additional_info = fireblocks.models.additional_info_request_additional_info.AdditionalInfoRequestAdditionalInfo(),
         )
         """
 

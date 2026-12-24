@@ -76,7 +76,11 @@ class TestEstimatedTransactionFeeResponse(unittest.TestCase):
                         priority_fee = '', 
                         rent = '', 
                         total_fee = '', ), 
-                    high = , )
+                    high = fireblocks.models.fee_breakdown.FeeBreakdown(
+                        base_fee = '', 
+                        priority_fee = '', 
+                        rent = '', 
+                        total_fee = '', ), )
             )
         else:
             return EstimatedTransactionFeeResponse(

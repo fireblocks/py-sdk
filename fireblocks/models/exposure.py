@@ -22,21 +22,23 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class Exposure(BaseModel):
     """
     Vault allocation exposure item (Morpho MetaMorpho allocation slice).
     """ # noqa: E501
-    address: StrictStr = Field(description="Contract address of the exposure token on-chain.")
-    amount: StrictStr = Field(description="Human-readable token amount (raw on-chain value scaled by 10^decimals).")
-    symbol: Optional[StrictStr] = Field(default=None, description="Human-readable ticker (e.g. USDC).")
-    decimals: Optional[StrictInt] = Field(default=None, description="Token decimals used when interpreting on-chain amounts.")
-    asset_id: Optional[StrictStr] = Field(default=None, description="Fireblocks legacy asset identifier (e.g. USDC_ETH, PYUSD); only present when resolved via asset-service.", alias="assetId")
-    amount_usd: Optional[StrictStr] = Field(default=None, description="USD notional value of the exposure amount.", alias="amountUsd")
+    address: StrictStr = Field(description="Contract address of the exposure token on-chain.", json_schema_extra={"examples": ["0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"]})
+    amount: StrictStr = Field(description="Human-readable token amount (raw on-chain value scaled by 10^decimals).", json_schema_extra={"examples": ["10.0"]})
+    symbol: Optional[StrictStr] = Field(default=None, description="Human-readable ticker (e.g. USDC).", json_schema_extra={"examples": ["USDC"]})
+    decimals: Optional[StrictInt] = Field(default=None, description="Token decimals used when interpreting on-chain amounts.", json_schema_extra={"examples": [6]})
+    asset_id: Optional[StrictStr] = Field(default=None, description="Fireblocks legacy asset identifier (e.g. USDC_ETH, PYUSD); only present when resolved via asset-service.", alias="assetId", json_schema_extra={"examples": ["USDC_ETH"]})
+    amount_usd: Optional[StrictStr] = Field(default=None, description="USD notional value of the exposure amount.", alias="amountUsd", json_schema_extra={"examples": ["10.0"]})
     __properties: ClassVar[List[str]] = ["address", "amount", "symbol", "decimals", "assetId", "amountUsd"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -48,8 +50,7 @@ class Exposure(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -23,18 +23,20 @@ from typing import Any, ClassVar, Dict, List
 from fireblocks.models.parameter_with_value import ParameterWithValue
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ContractDataDecodeResponseParams(BaseModel):
     """
     ContractDataDecodeResponseParams
     """ # noqa: E501
-    name: StrictStr = Field(description="The name of the contract function.")
-    signature: StrictStr = Field(description="The signature of the contract function.")
+    name: StrictStr = Field(description="The name of the contract function.", json_schema_extra={"examples": ["transfer"]})
+    signature: StrictStr = Field(description="The signature of the contract function.", json_schema_extra={"examples": ["transfer(address,uint256)"]})
     args: List[ParameterWithValue]
     __properties: ClassVar[List[str]] = ["name", "signature", "args"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class ContractDataDecodeResponseParams(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -76,8 +77,7 @@ class ContractDataDecodeResponseParams(BaseModel):
         _items = []
         if self.args:
             for _item_args in self.args:
-                if _item_args:
-                    _items.append(_item_args.to_dict())
+                _items.append(_item_args.to_dict() if _item_args is not None else None)
             _dict['args'] = _items
         return _dict
 

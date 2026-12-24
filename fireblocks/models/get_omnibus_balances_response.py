@@ -23,18 +23,20 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.omnibus_address_balances import OmnibusAddressBalances
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class GetOmnibusBalancesResponse(BaseModel):
     """
     GetOmnibusBalancesResponse
     """ # noqa: E501
-    total: Optional[StrictInt] = Field(default=None, description="The total number of addresses matching the request (respecting `search` and `excludeZeroBalances`, ignoring pagination). With `excludeZeroBalances`, only addresses whose available balance is above 0 are counted. Returned only on the first page.")
-    data: List[OmnibusAddressBalances] = Field(description="A page of per-address balances")
-    next: Optional[StrictStr] = Field(default=None, description="The cursor for the next page. Absent on the last page.")
+    total: Optional[StrictInt] = Field(default=None, description="The total number of addresses matching the request (respecting `search` and `excludeZeroBalances`, ignoring pagination). With `excludeZeroBalances`, only addresses whose available balance is above 0 are counted. Returned only on the first page.", json_schema_extra={"examples": [250]})
+    data: List[OmnibusAddressBalances] = Field(description="A page of per-address balances", json_schema_extra={"examples": [[{"address": "0x2f1a9b6e3c4d5e6f708192a3b4c5d6e7f8091a2b", "index": 1, "description": "customer-1234", "assets": [{"id": "ETH_TEST5", "total": "2.5", "pending": "0.5", "frozen": "0", "available": "2"}]}]]})
+    next: Optional[StrictStr] = Field(default=None, description="The cursor for the next page. Absent on the last page.", json_schema_extra={"examples": ["MTAw"]})
     __properties: ClassVar[List[str]] = ["total", "data", "next"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class GetOmnibusBalancesResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -76,8 +77,7 @@ class GetOmnibusBalancesResponse(BaseModel):
         _items = []
         if self.data:
             for _item_data in self.data:
-                if _item_data:
-                    _items.append(_item_data.to_dict())
+                _items.append(_item_data.to_dict() if _item_data is not None else None)
             _dict['data'] = _items
         return _dict
 

@@ -54,7 +54,10 @@ class TestTravelRuleValidatePiiIVMS(unittest.TestCase):
                                             name_identifier_type = 'LEGL', )
                                         ], 
                                     phonetic_name_identifier = [
-                                        
+                                        fireblocks.models.travel_rule_validate_natural_name_identifier.TravelRuleValidateNaturalNameIdentifier(
+                                            primary_identifier = 'John', 
+                                            secondary_identifier = 'Doe', 
+                                            name_identifier_type = 'LEGL', )
                                         ], )
                                 ], 
                             geographic_address = [
@@ -89,7 +92,33 @@ class TestTravelRuleValidatePiiIVMS(unittest.TestCase):
                             customer_number = '123456789', ), 
                         legal_person = fireblocks.models.travel_rule_validate_legal_person.TravelRuleValidateLegalPerson(
                             name = fireblocks.models.travel_rule_validate_legal_person_name_identifier.TravelRuleValidateLegalPersonNameIdentifier(
-                                name_identifier = [{"legalPersonName":"Acme Corporation","legalPersonNameIdentifierType":"LEGL"}], ), 
+                                name_identifier = [{"legalPersonName":"Acme Corporation","legalPersonNameIdentifierType":"LEGL"}], 
+                                local_name_identifier = [{"legalPersonName":"アクメ株式会社","legalPersonNameIdentifierType":"LEGL"}], 
+                                phonetic_name_identifier = [{"legalPersonName":"Akume Kabushiki Gaisha","legalPersonNameIdentifierType":"LEGL"}], ), 
+                            geographic_address = [
+                                fireblocks.models.travel_rule_validate_geographic_address.TravelRuleValidateGeographicAddress(
+                                    street_name = '123 Main St', 
+                                    town_name = 'New York', 
+                                    country = 'US', 
+                                    building_number = '123', 
+                                    post_code = '12345', 
+                                    address_type = 'HOME', 
+                                    department = 'IT', 
+                                    sub_department = 'Security', 
+                                    building_name = 'Acme Building', 
+                                    floor = '1', 
+                                    post_box = '123', 
+                                    room = '101', 
+                                    town_location_name = 'Downtown', 
+                                    district_name = 'Manhattan', 
+                                    country_sub_division = 'New York', 
+                                    address_line = ["123 Main St","New York","NY 12345"], )
+                                ], 
+                            national_identification = fireblocks.models.travel_rule_validate_national_identification.TravelRuleValidateNationalIdentification(
+                                country_of_issue = 'US', 
+                                national_identifier = '123456789', 
+                                national_identifier_type = 'NATIONAL_ID', 
+                                registration_authority = 'RA123456', ), 
                             customer_identification = 'CUST987654', 
                             customer_number = '123456789', 
                             country_of_registration = 'US', ), )
@@ -112,7 +141,10 @@ class TestTravelRuleValidatePiiIVMS(unittest.TestCase):
                                             name_identifier_type = 'LEGL', )
                                         ], 
                                     phonetic_name_identifier = [
-                                        
+                                        fireblocks.models.travel_rule_validate_natural_name_identifier.TravelRuleValidateNaturalNameIdentifier(
+                                            primary_identifier = 'John', 
+                                            secondary_identifier = 'Doe', 
+                                            name_identifier_type = 'LEGL', )
                                         ], )
                                 ], 
                             geographic_address = [
@@ -147,7 +179,33 @@ class TestTravelRuleValidatePiiIVMS(unittest.TestCase):
                             customer_number = '123456789', ), 
                         legal_person = fireblocks.models.travel_rule_validate_legal_person.TravelRuleValidateLegalPerson(
                             name = fireblocks.models.travel_rule_validate_legal_person_name_identifier.TravelRuleValidateLegalPersonNameIdentifier(
-                                name_identifier = [{"legalPersonName":"Acme Corporation","legalPersonNameIdentifierType":"LEGL"}], ), 
+                                name_identifier = [{"legalPersonName":"Acme Corporation","legalPersonNameIdentifierType":"LEGL"}], 
+                                local_name_identifier = [{"legalPersonName":"アクメ株式会社","legalPersonNameIdentifierType":"LEGL"}], 
+                                phonetic_name_identifier = [{"legalPersonName":"Akume Kabushiki Gaisha","legalPersonNameIdentifierType":"LEGL"}], ), 
+                            geographic_address = [
+                                fireblocks.models.travel_rule_validate_geographic_address.TravelRuleValidateGeographicAddress(
+                                    street_name = '123 Main St', 
+                                    town_name = 'New York', 
+                                    country = 'US', 
+                                    building_number = '123', 
+                                    post_code = '12345', 
+                                    address_type = 'HOME', 
+                                    department = 'IT', 
+                                    sub_department = 'Security', 
+                                    building_name = 'Acme Building', 
+                                    floor = '1', 
+                                    post_box = '123', 
+                                    room = '101', 
+                                    town_location_name = 'Downtown', 
+                                    district_name = 'Manhattan', 
+                                    country_sub_division = 'New York', 
+                                    address_line = ["123 Main St","New York","NY 12345"], )
+                                ], 
+                            national_identification = fireblocks.models.travel_rule_validate_national_identification.TravelRuleValidateNationalIdentification(
+                                country_of_issue = 'US', 
+                                national_identifier = '123456789', 
+                                national_identifier_type = 'NATIONAL_ID', 
+                                registration_authority = 'RA123456', ), 
                             customer_identification = 'CUST987654', 
                             customer_number = '123456789', 
                             country_of_registration = 'US', ), )

@@ -5,14 +5,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** | Unique identifier of the finding | 
+**id** | **UUID** | Unique identifier of the finding | 
 **status** | **str** | Current status of the finding | 
 **severity** | **str** | Severity level of the finding | 
 **category** | **str** | Category of the finding | 
 **created_at** | **datetime** | When the finding was first detected | 
 **title** | **str** | Human-readable title of the finding | 
 **status_updated_at** | **datetime** | When the finding status was last updated, omitted if the status was never updated | [optional] 
-**status_updated_by_user_id** | **str** | The user who last updated the finding status, omitted if the status was never updated | [optional] 
+**status_updated_by_user_id** | **UUID** | The user who last updated the finding status, omitted if the status was never updated | [optional] 
 **status_updated_reason** | **str** | The reason provided for the last status update, omitted if none was provided | [optional] 
 **info** | **Dict[str, object]** | Additional structured context about the finding. Shape varies by finding type. | 
 **compliance_reqs** | [**List[ComplianceRequirement]**](ComplianceRequirement.md) | Compliance requirements this finding relates to | 

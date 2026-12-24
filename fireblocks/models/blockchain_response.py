@@ -24,18 +24,19 @@ from fireblocks.models.blockchain_metadata import BlockchainMetadata
 from fireblocks.models.blockchain_onchain import BlockchainOnchain
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class BlockchainResponse(BaseModel):
     """
     BlockchainResponse
     """ # noqa: E501
-    id: StrictStr = Field(description="The ID of the blockchain")
-    legacy_id: StrictStr = Field(description="The old blockchain ID representation of the blockchain", alias="legacyId")
-    display_name: StrictStr = Field(description="The name of the blockchain", alias="displayName")
-    native_asset_id: StrictStr = Field(description="Native asset ID of this blockchain", alias="nativeAssetId")
+    id: StrictStr = Field(description="The ID of the blockchain", json_schema_extra={"examples": ["9f9f7062-df90-4fc0-8697-96685184357b"]})
+    legacy_id: StrictStr = Field(description="The old blockchain ID representation of the blockchain", alias="legacyId", json_schema_extra={"examples": ["ETH"]})
+    display_name: StrictStr = Field(description="The name of the blockchain", alias="displayName", json_schema_extra={"examples": ["Ethereum"]})
+    native_asset_id: StrictStr = Field(description="Native asset ID of this blockchain", alias="nativeAssetId", json_schema_extra={"examples": ["9f9f7062-df90-4fc0-8697-96685184356a"]})
     onchain: BlockchainOnchain
     metadata: BlockchainMetadata
-    sla_level: Optional[StrictStr] = Field(default=None, description="The blockchain's SLA level (Standard SLA / Basic SLA). Returned only for workspaces where the Blockchain SLA feature is enabled; otherwise the field is omitted. Testnet blockchains are always BASIC. See [Blockchain SLA](https://support.fireblocks.io/hc/en-us/articles/15948217169436-Blockchains-SLA).", alias="slaLevel")
+    sla_level: Optional[StrictStr] = Field(default=None, description="The blockchain's SLA level (Standard SLA / Basic SLA). Returned only for workspaces where the Blockchain SLA feature is enabled; otherwise the field is omitted. Testnet blockchains are always BASIC. See [Blockchain SLA](https://support.fireblocks.io/hc/en-us/articles/15948217169436-Blockchains-SLA).", alias="slaLevel", json_schema_extra={"examples": ["STANDARD"]})
     __properties: ClassVar[List[str]] = ["id", "legacyId", "displayName", "nativeAssetId", "onchain", "metadata", "slaLevel"]
 
     @field_validator('sla_level')
@@ -49,7 +50,8 @@ class BlockchainResponse(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -61,8 +63,7 @@ class BlockchainResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

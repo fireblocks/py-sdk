@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**automation_id** | **str** | The ID of the newly created deposit automation. | 
+**automation_id** | **UUID** | The ID of the newly created deposit automation. | 
 
 ## Example
 

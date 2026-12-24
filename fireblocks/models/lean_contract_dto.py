@@ -24,18 +24,19 @@ from fireblocks.models.contract_attributes import ContractAttributes
 from fireblocks.models.vendor_dto import VendorDto
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class LeanContractDto(BaseModel):
     """
     LeanContractDto
     """ # noqa: E501
-    id: StrictStr = Field(description="The unique identifier of the contract template")
-    name: StrictStr = Field(description="The name of the contract template")
-    description: StrictStr = Field(description="A short description of the contract template")
+    id: StrictStr = Field(description="The unique identifier of the contract template", json_schema_extra={"examples": ["b70701f4-d7b1-4795-a8ee-b09cdb5b850d"]})
+    name: StrictStr = Field(description="The name of the contract template", json_schema_extra={"examples": ["My Contract"]})
+    description: StrictStr = Field(description="A short description of the contract template", json_schema_extra={"examples": ["an ERC20 implementation"]})
     attributes: Optional[ContractAttributes] = Field(default=None, description="The attributes related to this contract template. It will be displayed in the tokenization page")
-    is_public: StrictBool = Field(description="Is this a contract that is viewable by all fireblocks's users or is it visible only for this workspace", alias="isPublic")
-    can_deploy: Optional[StrictBool] = Field(default=None, description="True if the workspace allowed to deploy this contract, false otherwise", alias="canDeploy")
-    owner: Optional[StrictStr] = Field(default=None, description="The workspace id of the owner of this contract template. If it's a private contract, only this workspace will be allowed to deploy it")
+    is_public: StrictBool = Field(description="Is this a contract that is viewable by all fireblocks's users or is it visible only for this workspace", alias="isPublic", json_schema_extra={"examples": [True]})
+    can_deploy: Optional[StrictBool] = Field(default=None, description="True if the workspace allowed to deploy this contract, false otherwise", alias="canDeploy", json_schema_extra={"examples": [True]})
+    owner: Optional[StrictStr] = Field(default=None, description="The workspace id of the owner of this contract template. If it's a private contract, only this workspace will be allowed to deploy it", json_schema_extra={"examples": ["b70701f4-d7b1-4795-a8ee-b09cdb5b850d"]})
     vendor: Optional[VendorDto] = Field(default=None, description="The details of the vendor of this contract template. Applicable only for public contract templates")
     type: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = ["id", "name", "description", "attributes", "isPublic", "canDeploy", "owner", "vendor", "type"]
@@ -51,7 +52,8 @@ class LeanContractDto(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -63,8 +65,7 @@ class LeanContractDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

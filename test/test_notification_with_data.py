@@ -42,7 +42,7 @@ class TestNotificationWithData(unittest.TestCase):
                 status = 'COMPLETED',
                 event_type = 'transaction.created',
                 resource_id = '44fcead0-7053-4831-a53a-df7fb90d440f',
-                data = None
+                data = { }
             )
         else:
             return NotificationWithData(

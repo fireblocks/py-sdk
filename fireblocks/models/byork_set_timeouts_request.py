@@ -22,17 +22,19 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ByorkSetTimeoutsRequest(BaseModel):
     """
     Request body for setting BYORK timeout values. At least one of incomingTimeoutSeconds or outgoingTimeoutSeconds is required. Allowed range per direction is returned in GET config (timeoutRangeIncoming, timeoutRangeOutgoing).
     """ # noqa: E501
-    incoming_timeout_seconds: Optional[StrictInt] = Field(default=None, description="Timeout in seconds for incoming BYORK wait-for-response. Allowed range in GET config (timeoutRangeIncoming).", alias="incomingTimeoutSeconds")
-    outgoing_timeout_seconds: Optional[StrictInt] = Field(default=None, description="Timeout in seconds for outgoing BYORK wait-for-response. Allowed range in GET config (timeoutRangeOutgoing).", alias="outgoingTimeoutSeconds")
+    incoming_timeout_seconds: Optional[StrictInt] = Field(default=None, description="Timeout in seconds for incoming BYORK wait-for-response. Allowed range in GET config (timeoutRangeIncoming).", alias="incomingTimeoutSeconds", json_schema_extra={"examples": [86400]})
+    outgoing_timeout_seconds: Optional[StrictInt] = Field(default=None, description="Timeout in seconds for outgoing BYORK wait-for-response. Allowed range in GET config (timeoutRangeOutgoing).", alias="outgoingTimeoutSeconds", json_schema_extra={"examples": [3600]})
     __properties: ClassVar[List[str]] = ["incomingTimeoutSeconds", "outgoingTimeoutSeconds"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -44,8 +46,7 @@ class ByorkSetTimeoutsRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

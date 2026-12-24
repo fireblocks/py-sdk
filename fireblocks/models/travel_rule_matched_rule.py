@@ -25,6 +25,7 @@ from fireblocks.models.travel_rule_status_enum import TravelRuleStatusEnum
 from fireblocks.models.travel_rule_verdict_enum import TravelRuleVerdictEnum
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TravelRuleMatchedRule(BaseModel):
     """
@@ -32,14 +33,15 @@ class TravelRuleMatchedRule(BaseModel):
     """ # noqa: E501
     direction: Optional[TravelRuleDirectionEnum] = None
     status: Optional[TravelRuleStatusEnum] = None
-    amount_usd: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Amount in USD", alias="amountUSD")
-    amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Amount in base currency")
-    asset: Optional[StrictStr] = Field(default=None, description="Asset identifier")
+    amount_usd: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Amount in USD", alias="amountUSD", json_schema_extra={"examples": [1000.5]})
+    amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Amount in base currency", json_schema_extra={"examples": [0.025]})
+    asset: Optional[StrictStr] = Field(default=None, description="Asset identifier", json_schema_extra={"examples": ["BTC"]})
     action: Optional[TravelRuleVerdictEnum] = None
     __properties: ClassVar[List[str]] = ["direction", "status", "amountUSD", "amount", "asset", "action"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -51,8 +53,7 @@ class TravelRuleMatchedRule(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

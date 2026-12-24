@@ -44,15 +44,14 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     base_asset_id = 'ETH_TEST3' # str | The blockchain base assetId
     access_registry_address = '0xC2c4e1Db41F0bB97996D0eD0542D2170d146FB66' # str | The access registry address
     page_cursor = 'MjAyMy0xMi0xMyAyMDozNjowOC4zMDI=:MTEwMA==' # str | Page cursor to get the next page\" (optional)
     page_size = 10 # int | Number of items per page (max 100), requesting more then 100 will return 100 items (optional)
-    sort_by = dateAdded # str | Sorting field (enum). (optional) (default to dateAdded)
-    order = DESC # str | ASC / DESC ordering (default DESC) (optional) (default to DESC)
+    sort_by = 'dateAdded' # str | Sorting field (enum). (optional) (default to 'dateAdded')
+    order = 'DESC' # str | ASC / DESC ordering (default DESC) (optional) (default to 'DESC')
 
     try:
         # Get the current state of addresses in an access registry
@@ -74,8 +73,8 @@ Name | Type | Description  | Notes
  **access_registry_address** | **str**| The access registry address | 
  **page_cursor** | **str**| Page cursor to get the next page\&quot; | [optional] 
  **page_size** | **int**| Number of items per page (max 100), requesting more then 100 will return 100 items | [optional] 
- **sort_by** | **str**| Sorting field (enum). | [optional] [default to dateAdded]
- **order** | **str**| ASC / DESC ordering (default DESC) | [optional] [default to DESC]
+ **sort_by** | **str**| Sorting field (enum). | [optional] [default to &#39;dateAdded&#39;]
+ **order** | **str**| ASC / DESC ordering (default DESC) | [optional] [default to &#39;DESC&#39;]
 
 ### Return type
 
@@ -128,7 +127,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -206,7 +204,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     base_asset_id = 'ETH_TEST3' # str | The blockchain base assetId
@@ -283,7 +280,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     base_asset_id = 'ETH_TEST3' # str | The blockchain base assetId
@@ -291,11 +287,11 @@ with Fireblocks(configuration) as fireblocks:
     account_address = '0x1234567890abcdef1234567890abcdef12345678' # str | The account address to get balance history for
     start_date = '2025-01-16T15:45:00Z' # datetime | Start date of the time range in ISO 8601 format (optional)
     end_date = '2025-01-16T15:45:00Z' # datetime | End date of the time range in ISO 8601 format (optional)
-    interval = day # str | Time interval for grouping data (optional) (default to day)
+    interval = 'day' # str | Time interval for grouping data (optional) (default to 'day')
     page_cursor = 'MjAyMy0xMi0xMyAyMDozNjowOC4zMDI=:MTEwMA==' # str | Page cursor to get the next page\" (optional)
     page_size = 10 # int | Number of items per page (max 100), requesting more then 100 will return 100 items (optional)
-    sort_by = blockTimestamp # str | Sorting field (enum). Sorting only supported by 'blockTimestamp' (optional) (default to blockTimestamp)
-    order = DESC # str | ASC / DESC ordering (default DESC) (optional) (default to DESC)
+    sort_by = 'blockTimestamp' # str | Sorting field (enum). Sorting only supported by 'blockTimestamp' (optional) (default to 'blockTimestamp')
+    order = 'DESC' # str | ASC / DESC ordering (default DESC) (optional) (default to 'DESC')
 
     try:
         # Get historical balance data for a specific account in a contract
@@ -318,11 +314,11 @@ Name | Type | Description  | Notes
  **account_address** | **str**| The account address to get balance history for | 
  **start_date** | **datetime**| Start date of the time range in ISO 8601 format | [optional] 
  **end_date** | **datetime**| End date of the time range in ISO 8601 format | [optional] 
- **interval** | **str**| Time interval for grouping data | [optional] [default to day]
+ **interval** | **str**| Time interval for grouping data | [optional] [default to &#39;day&#39;]
  **page_cursor** | **str**| Page cursor to get the next page\&quot; | [optional] 
  **page_size** | **int**| Number of items per page (max 100), requesting more then 100 will return 100 items | [optional] 
- **sort_by** | **str**| Sorting field (enum). Sorting only supported by &#39;blockTimestamp&#39; | [optional] [default to blockTimestamp]
- **order** | **str**| ASC / DESC ordering (default DESC) | [optional] [default to DESC]
+ **sort_by** | **str**| Sorting field (enum). Sorting only supported by &#39;blockTimestamp&#39; | [optional] [default to &#39;blockTimestamp&#39;]
+ **order** | **str**| ASC / DESC ordering (default DESC) | [optional] [default to &#39;DESC&#39;]
 
 ### Return type
 
@@ -375,7 +371,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -453,18 +448,17 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     base_asset_id = 'ETH_TEST3' # str | The blockchain base assetId
     contract_address = '0xC2c4e1Db41F0bB97996D0eD0542D2170d146FB66' # str | The contract address
     start_date = '2025-01-16T15:45:00Z' # datetime | Start date of the time range in ISO 8601 format (optional)
     end_date = '2025-01-16T15:45:00Z' # datetime | End date of the time range in ISO 8601 format (optional)
-    interval = day # str | Time interval for grouping data (optional) (default to day)
+    interval = 'day' # str | Time interval for grouping data (optional) (default to 'day')
     page_cursor = 'MjAyMy0xMi0xMyAyMDozNjowOC4zMDI=:MTEwMA==' # str | Page cursor to get the next page\" (optional)
     page_size = 10 # int | Number of items per page (max 100), requesting more then 100 will return 100 items (optional)
-    sort_by = blockTimestamp # str | Sorting field (enum). Sorting only supported by 'blockTimestamp' (optional) (default to blockTimestamp)
-    order = DESC # str | ASC / DESC ordering (default DESC) (optional) (default to DESC)
+    sort_by = 'blockTimestamp' # str | Sorting field (enum). Sorting only supported by 'blockTimestamp' (optional) (default to 'blockTimestamp')
+    order = 'DESC' # str | ASC / DESC ordering (default DESC) (optional) (default to 'DESC')
 
     try:
         # Get historical total supply data for a contract
@@ -486,11 +480,11 @@ Name | Type | Description  | Notes
  **contract_address** | **str**| The contract address | 
  **start_date** | **datetime**| Start date of the time range in ISO 8601 format | [optional] 
  **end_date** | **datetime**| End date of the time range in ISO 8601 format | [optional] 
- **interval** | **str**| Time interval for grouping data | [optional] [default to day]
+ **interval** | **str**| Time interval for grouping data | [optional] [default to &#39;day&#39;]
  **page_cursor** | **str**| Page cursor to get the next page\&quot; | [optional] 
  **page_size** | **int**| Number of items per page (max 100), requesting more then 100 will return 100 items | [optional] 
- **sort_by** | **str**| Sorting field (enum). Sorting only supported by &#39;blockTimestamp&#39; | [optional] [default to blockTimestamp]
- **order** | **str**| ASC / DESC ordering (default DESC) | [optional] [default to DESC]
+ **sort_by** | **str**| Sorting field (enum). Sorting only supported by &#39;blockTimestamp&#39; | [optional] [default to &#39;blockTimestamp&#39;]
+ **order** | **str**| ASC / DESC ordering (default DESC) | [optional] [default to &#39;DESC&#39;]
 
 ### Return type
 
@@ -544,7 +538,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     base_asset_id = 'ETH_TEST3' # str | The blockchain base assetId
@@ -552,8 +545,8 @@ with Fireblocks(configuration) as fireblocks:
     account_address = '0x1234567890abcdef1234567890abcdef12345678' # str | Optional filter to get balance for a specific account address (optional)
     page_cursor = 'MjAyMy0xMi0xMyAyMDozNjowOC4zMDI=:MTEwMA==' # str | Page cursor to get the next page\" (optional)
     page_size = 10 # int | Number of items per page (max 100), requesting more then 100 will return 100 items (optional)
-    sort_by = blockTimestamp # str | Sorting field for balances (optional) (default to blockTimestamp)
-    order = DESC # str | ASC / DESC ordering (default DESC) (optional) (default to DESC)
+    sort_by = 'blockTimestamp' # str | Sorting field for balances (optional) (default to 'blockTimestamp')
+    order = 'DESC' # str | ASC / DESC ordering (default DESC) (optional) (default to 'DESC')
 
     try:
         # Get latest balances for all addresses holding tokens from a contract
@@ -576,8 +569,8 @@ Name | Type | Description  | Notes
  **account_address** | **str**| Optional filter to get balance for a specific account address | [optional] 
  **page_cursor** | **str**| Page cursor to get the next page\&quot; | [optional] 
  **page_size** | **int**| Number of items per page (max 100), requesting more then 100 will return 100 items | [optional] 
- **sort_by** | **str**| Sorting field for balances | [optional] [default to blockTimestamp]
- **order** | **str**| ASC / DESC ordering (default DESC) | [optional] [default to DESC]
+ **sort_by** | **str**| Sorting field for balances | [optional] [default to &#39;blockTimestamp&#39;]
+ **order** | **str**| ASC / DESC ordering (default DESC) | [optional] [default to &#39;DESC&#39;]
 
 ### Return type
 
@@ -631,7 +624,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     base_asset_id = 'ETH_TEST3' # str | The blockchain base assetId
@@ -640,8 +632,8 @@ with Fireblocks(configuration) as fireblocks:
     end_date = '2025-01-16T15:45:00Z' # datetime | End date of the time range in ISO 8601 format (optional)
     page_cursor = 'MjAyMy0xMi0xMyAyMDozNjowOC4zMDI=:MTEwMA==' # str | Page cursor to get the next page\" (optional)
     page_size = 10 # int | Number of items per page (max 100), requesting more then 100 will return 100 items (optional)
-    sort_by = blockTimestamp # str | Sorting field (enum). (optional) (default to blockTimestamp)
-    order = DESC # str | ASC / DESC ordering (default DESC) (optional) (default to DESC)
+    sort_by = 'blockTimestamp' # str | Sorting field (enum). (optional) (default to 'blockTimestamp')
+    order = 'DESC' # str | ASC / DESC ordering (default DESC) (optional) (default to 'DESC')
 
     try:
         # Fetch onchain transactions for a contract
@@ -665,8 +657,8 @@ Name | Type | Description  | Notes
  **end_date** | **datetime**| End date of the time range in ISO 8601 format | [optional] 
  **page_cursor** | **str**| Page cursor to get the next page\&quot; | [optional] 
  **page_size** | **int**| Number of items per page (max 100), requesting more then 100 will return 100 items | [optional] 
- **sort_by** | **str**| Sorting field (enum). | [optional] [default to blockTimestamp]
- **order** | **str**| ASC / DESC ordering (default DESC) | [optional] [default to DESC]
+ **sort_by** | **str**| Sorting field (enum). | [optional] [default to &#39;blockTimestamp&#39;]
+ **order** | **str**| ASC / DESC ordering (default DESC) | [optional] [default to &#39;DESC&#39;]
 
 ### Return type
 

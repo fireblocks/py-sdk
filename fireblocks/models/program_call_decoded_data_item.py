@@ -22,18 +22,20 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ProgramCallDecodedDataItem(BaseModel):
     """
     A single decoded Solana instruction from a PROGRAM_CALL transaction.
     """ # noqa: E501
-    program_id: StrictStr = Field(description="The on-chain program address that owns this instruction.", alias="programId")
-    program_name: StrictStr = Field(description="Human-readable program name (e.g. `SystemProgram`, `ComputeBudget`).", alias="programName")
-    instruction_data: Dict[str, Any] = Field(description="Decoded instruction arguments. Keys and values depend on the instruction type — values may be strings, numbers, or nested objects (e.g. `args`, `accounts`, `name`).", alias="instructionData")
+    program_id: StrictStr = Field(description="The on-chain program address that owns this instruction.", alias="programId", json_schema_extra={"examples": ["11111111111111111111111111111111"]})
+    program_name: StrictStr = Field(description="Human-readable program name (e.g. `SystemProgram`, `ComputeBudget`).", alias="programName", json_schema_extra={"examples": ["SystemProgram"]})
+    instruction_data: Dict[str, Any] = Field(description="Decoded instruction arguments. Keys and values depend on the instruction type — values may be strings, numbers, or nested objects (e.g. `args`, `accounts`, `name`).", alias="instructionData", json_schema_extra={"examples": [{"name": "transferSol", "args": {"lamports": 1000000}, "accounts": [{"pubkey": "11111111111111111111111111111111", "isSigner": False, "isWritable": True}]}]})
     __properties: ClassVar[List[str]] = ["programId", "programName", "instructionData"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +47,7 @@ class ProgramCallDecodedDataItem(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

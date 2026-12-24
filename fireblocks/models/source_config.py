@@ -26,17 +26,18 @@ from fireblocks.models.policy_operator import PolicyOperator
 from fireblocks.models.policy_tag import PolicyTag
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class SourceConfig(BaseModel):
     """
     Source account configuration for policy rules
     """ # noqa: E501
-    type: Optional[List[AccountType2]] = Field(default=None, description="Source account types")
+    type: Optional[List[AccountType2]] = Field(default=None, description="Source account types", json_schema_extra={"examples": [["VAULT", "UNMANAGED"]]})
     sub_type: Optional[List[AccountIdentifier]] = Field(default=None, description="Source account subtypes", alias="subType")
     ids: Optional[List[AccountIdentifier]] = Field(default=None, description="Source account identifiers")
     tags: Optional[List[PolicyTag]] = Field(default=None, description="Tags for source matching")
     operator: PolicyOperator
-    match_from: Optional[StrictStr] = Field(default=None, description="Whether to match from account (relevant only for ORDER policy type)", alias="matchFrom")
+    match_from: Optional[StrictStr] = Field(default=None, description="Whether to match from account (relevant only for ORDER policy type)", alias="matchFrom", json_schema_extra={"examples": ["ACCOUNT"]})
     __properties: ClassVar[List[str]] = ["type", "subType", "ids", "tags", "operator", "matchFrom"]
 
     @field_validator('match_from')
@@ -50,7 +51,8 @@ class SourceConfig(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -62,8 +64,7 @@ class SourceConfig(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -92,22 +93,19 @@ class SourceConfig(BaseModel):
         _items = []
         if self.sub_type:
             for _item_sub_type in self.sub_type:
-                if _item_sub_type:
-                    _items.append(_item_sub_type.to_dict())
+                _items.append(_item_sub_type.to_dict() if _item_sub_type is not None else None)
             _dict['subType'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in ids (list)
         _items = []
         if self.ids:
             for _item_ids in self.ids:
-                if _item_ids:
-                    _items.append(_item_ids.to_dict())
+                _items.append(_item_ids.to_dict() if _item_ids is not None else None)
             _dict['ids'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in tags (list)
         _items = []
         if self.tags:
             for _item_tags in self.tags:
-                if _item_tags:
-                    _items.append(_item_tags.to_dict())
+                _items.append(_item_tags.to_dict() if _item_tags is not None else None)
             _dict['tags'] = _items
         return _dict
 

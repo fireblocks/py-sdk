@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** | Unique identifier for the transfer event | 
+**id** | **UUID** | Unique identifier for the transfer event | 
 **transaction_hash** | **str** | Hash of the transaction containing this transfer | 
 **log_index** | **str** | Index of the log within the transaction | 
 **contract_address** | **str** | Address of the token contract | 

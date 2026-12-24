@@ -20,21 +20,22 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
-from fireblocks.models.channel_dvn_config_with_confirmations_receive_config import ChannelDvnConfigWithConfirmationsReceiveConfig
-from fireblocks.models.channel_dvn_config_with_confirmations_send_config import ChannelDvnConfigWithConfirmationsSendConfig
+from fireblocks.models.dvn_config_with_confirmations import DvnConfigWithConfirmations
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ChannelDvnConfigWithConfirmations(BaseModel):
     """
     ChannelDvnConfigWithConfirmations
     """ # noqa: E501
-    send_config: Optional[ChannelDvnConfigWithConfirmationsSendConfig] = Field(default=None, alias="sendConfig")
-    receive_config: Optional[ChannelDvnConfigWithConfirmationsReceiveConfig] = Field(default=None, alias="receiveConfig")
+    send_config: Optional[DvnConfigWithConfirmations] = Field(default=None, description="Outbound (source → peer) DVN config with confirmations.", alias="sendConfig")
+    receive_config: Optional[DvnConfigWithConfirmations] = Field(default=None, description="Inbound (peer → source) DVN config with confirmations.", alias="receiveConfig")
     __properties: ClassVar[List[str]] = ["sendConfig", "receiveConfig"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +47,7 @@ class ChannelDvnConfigWithConfirmations(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -90,8 +90,8 @@ class ChannelDvnConfigWithConfirmations(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "sendConfig": ChannelDvnConfigWithConfirmationsSendConfig.from_dict(obj["sendConfig"]) if obj.get("sendConfig") is not None else None,
-            "receiveConfig": ChannelDvnConfigWithConfirmationsReceiveConfig.from_dict(obj["receiveConfig"]) if obj.get("receiveConfig") is not None else None
+            "sendConfig": DvnConfigWithConfirmations.from_dict(obj["sendConfig"]) if obj.get("sendConfig") is not None else None,
+            "receiveConfig": DvnConfigWithConfirmations.from_dict(obj["receiveConfig"]) if obj.get("receiveConfig") is not None else None
         })
         return _obj
 

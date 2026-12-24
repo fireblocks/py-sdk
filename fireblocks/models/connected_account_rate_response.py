@@ -22,19 +22,21 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ConnectedAccountRateResponse(BaseModel):
     """
     ConnectedAccountRateResponse
     """ # noqa: E501
-    account_id: StrictStr = Field(description="The ID of the account that generated the quote.", alias="accountId")
-    base_asset_id: StrictStr = Field(description="The source asset identifier", alias="baseAssetId")
-    quote_asset_id: StrictStr = Field(description="The target asset identifier", alias="quoteAssetId")
-    rate: StrictStr = Field(description="The exchange rate value")
+    account_id: StrictStr = Field(description="The ID of the account that generated the quote.", alias="accountId", json_schema_extra={"examples": ["ea6c3cb7-355a-4ee3-82ff-267c69970210"]})
+    base_asset_id: StrictStr = Field(description="The source asset identifier", alias="baseAssetId", json_schema_extra={"examples": ["BTC"]})
+    quote_asset_id: StrictStr = Field(description="The target asset identifier", alias="quoteAssetId", json_schema_extra={"examples": ["USD"]})
+    rate: StrictStr = Field(description="The exchange rate value", json_schema_extra={"examples": ["1.2345"]})
     __properties: ClassVar[List[str]] = ["accountId", "baseAssetId", "quoteAssetId", "rate"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class ConnectedAccountRateResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

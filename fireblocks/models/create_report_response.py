@@ -22,16 +22,18 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CreateReportResponse(BaseModel):
     """
     Returned when a report job is successfully created. Use the `id` to poll for status via `GET /v1/reports/{reportId}`.
     """ # noqa: E501
-    id: StrictStr = Field(description="Unique identifier of the report job")
+    id: StrictStr = Field(description="Unique identifier of the report job", json_schema_extra={"examples": ["0190b3c2-7e4a-7c31-9f2a-1b6d8e5a0c11"]})
     __properties: ClassVar[List[str]] = ["id"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -43,8 +45,7 @@ class CreateReportResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -20,31 +20,34 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from fireblocks.models.webhook_oauth_signing_alg import WebhookOauthSigningAlg
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class WebhookOauthCredentials(BaseModel):
     """
     A stored OAuth 2.0 client credential set, referenced by webhooks through their `webhookOauthId`. Deliveries for a webhook that references one carry `Authorization: Bearer {token}`, using a token fetched from `url` and cached until it expires, so your authorization server sees far fewer token requests than deliveries. Secret material is never returned: `clientSecret` is absent from this schema entirely, and the `customJwtClaims` and `customBodyParams` fields are reduced to their names, without the configured values. Extra token request headers are a separate resource, referenced by `webhookCustomHeadersId`. The key pairs of `private_key_jwt` credentials are never returned here either; their public halves are published at the URL in `jwksUri`.
     """ # noqa: E501
-    id: StrictStr = Field(description="The id of the OAuth credentials. Pass this as a webhook's `webhookOauthId` to attach them.")
-    name: StrictStr = Field(description="The label given to this credential set.")
-    client_id: StrictStr = Field(description="OAuth client ID used to authenticate with the token endpoint.", alias="clientId")
-    url: StrictStr = Field(description="Token endpoint URL.")
-    auth_method: StrictStr = Field(description="How the client credentials are presented to the token endpoint: `client_secret_basic`, `client_secret_post`, `client_secret_jwt` or `private_key_jwt`. Credentials created without this field report `client_secret_basic`, which is what they use.", alias="authMethod")
+    id: UUID = Field(description="The id of the OAuth credentials. Pass this as a webhook's `webhookOauthId` to attach them.", json_schema_extra={"examples": ["123e4567-e89b-12d3-a456-426614174000"]})
+    name: StrictStr = Field(description="The label given to this credential set.", json_schema_extra={"examples": ["Production treasury gateway"]})
+    client_id: StrictStr = Field(description="OAuth client ID used to authenticate with the token endpoint.", alias="clientId", json_schema_extra={"examples": ["my-client-id"]})
+    url: StrictStr = Field(description="Token endpoint URL.", json_schema_extra={"examples": ["https://auth.example.com/oauth/token"]})
+    auth_method: StrictStr = Field(description="How the client credentials are presented to the token endpoint: `client_secret_basic`, `client_secret_post`, `client_secret_jwt` or `private_key_jwt`. Credentials created without this field report `client_secret_basic`, which is what they use.", alias="authMethod", json_schema_extra={"examples": ["client_secret_basic"]})
     signing_alg: Optional[WebhookOauthSigningAlg] = Field(default=None, description="Algorithm of the key pairs, and of the assertions signed with them. Present only when `authMethod` is `private_key_jwt`. Which key is signing is never returned; each assertion names it in its `kid` header. Defaults to `RS256` on create only.", alias="signingAlg")
-    custom_jwt_claims: Optional[List[StrictStr]] = Field(default=None, description="Names of the additional claims placed in the JWT assertion. Claim values are write-only and are never returned. Absent when no custom claims are configured.", alias="customJwtClaims")
-    custom_body_params: Optional[List[StrictStr]] = Field(default=None, description="Names of the additional parameters added to the token request body. Parameter values are write-only and are never returned. Absent when no custom parameters are configured.", alias="customBodyParams")
-    webhook_custom_headers_id: Optional[StrictStr] = Field(default=None, description="The id of the set of custom headers added to **the token request sent to the authorization server** — not to the webhook delivery. Absent when the token request adds none. Header values are write-only and are never returned; read the header names from `/v1/webhooks_settings/custom_headers/{webhookCustomHeadersId}`.", alias="webhookCustomHeadersId")
-    webhook_mtls_id: Optional[StrictStr] = Field(default=None, description="The id of the mTLS configuration presented to the token endpoint. Absent when the token request does not use mTLS. Read the certificate from `/v1/webhooks_settings/mtls/{id}`.", alias="webhookMtlsId")
-    created_at: StrictInt = Field(description="The date and time the OAuth credentials were created, in milliseconds.", alias="createdAt")
-    updated_at: StrictInt = Field(description="The date and time the OAuth credentials were last updated, in milliseconds.", alias="updatedAt")
-    jwks_uri: Optional[StrictStr] = Field(default=None, description="The public URL of these credentials' JWKS. Register it as the client's jwks_uri on your authorization server. Present for private_key_jwt only.", alias="jwksUri")
+    custom_jwt_claims: Optional[List[StrictStr]] = Field(default=None, description="Names of the additional claims placed in the JWT assertion. Claim values are write-only and are never returned. Absent when no custom claims are configured.", alias="customJwtClaims", json_schema_extra={"examples": [["aud", "resource"]]})
+    custom_body_params: Optional[List[StrictStr]] = Field(default=None, description="Names of the additional parameters added to the token request body. Parameter values are write-only and are never returned. Absent when no custom parameters are configured.", alias="customBodyParams", json_schema_extra={"examples": [["scope"]]})
+    webhook_custom_headers_id: Optional[UUID] = Field(default=None, description="The id of the set of custom headers added to **the token request sent to the authorization server** — not to the webhook delivery. Absent when the token request adds none. Header values are write-only and are never returned; read the header names from `/v1/webhooks_settings/custom_headers/{webhookCustomHeadersId}`.", alias="webhookCustomHeadersId", json_schema_extra={"examples": ["6f1b7c62-0f2e-4f1a-9a5e-9f2b1c3d4e5f"]})
+    webhook_mtls_id: Optional[UUID] = Field(default=None, description="The id of the mTLS configuration presented to the token endpoint. Absent when the token request does not use mTLS. Read the certificate from `/v1/webhooks_settings/mtls/{id}`.", alias="webhookMtlsId", json_schema_extra={"examples": ["6f1b7c62-0f2e-4f1a-9a5e-9f2b1c3d4e5f"]})
+    created_at: StrictInt = Field(description="The date and time the OAuth credentials were created, in milliseconds.", alias="createdAt", json_schema_extra={"examples": [1625097600000]})
+    updated_at: StrictInt = Field(description="The date and time the OAuth credentials were last updated, in milliseconds.", alias="updatedAt", json_schema_extra={"examples": [1625097600000]})
+    jwks_uri: Optional[StrictStr] = Field(default=None, description="The public URL of these credentials' JWKS. Register it as the client's jwks_uri on your authorization server. Present for private_key_jwt only.", alias="jwksUri", json_schema_extra={"examples": ["https://keys.fireblocks.io/webhooks-oauth/123e4567-e89b-12d3-a456-426614174000/.well-known/jwks.json"]})
     __properties: ClassVar[List[str]] = ["id", "name", "clientId", "url", "authMethod", "signingAlg", "customJwtClaims", "customBodyParams", "webhookCustomHeadersId", "webhookMtlsId", "createdAt", "updatedAt", "jwksUri"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -56,8 +59,7 @@ class WebhookOauthCredentials(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -20,16 +20,18 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List
+from uuid import UUID
 from fireblocks.models.tag_attachment_operation_action import TagAttachmentOperationAction
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class VaultAccountTagAttachmentRejectedOperation(BaseModel):
     """
     VaultAccountTagAttachmentRejectedOperation
     """ # noqa: E501
-    vault_account_id: StrictStr = Field(description="The ID of the vault account", alias="vaultAccountId")
-    tag_id: StrictStr = Field(description="Tag ID", alias="tagId")
+    vault_account_id: StrictStr = Field(description="The ID of the vault account", alias="vaultAccountId", json_schema_extra={"examples": ["1"]})
+    tag_id: UUID = Field(description="Tag ID", alias="tagId", json_schema_extra={"examples": ["f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11"]})
     action: TagAttachmentOperationAction
     reason: StrictStr = Field(description="Reason for rejection")
     __properties: ClassVar[List[str]] = ["vaultAccountId", "tagId", "action", "reason"]
@@ -42,7 +44,8 @@ class VaultAccountTagAttachmentRejectedOperation(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -54,8 +57,7 @@ class VaultAccountTagAttachmentRejectedOperation(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

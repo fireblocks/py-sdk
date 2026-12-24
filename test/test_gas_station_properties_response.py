@@ -38,7 +38,7 @@ class TestGasStationPropertiesResponse(unittest.TestCase):
         model = GasStationPropertiesResponse()
         if include_optional:
             return GasStationPropertiesResponse(
-                balance = None,
+                balance = { },
                 configuration = fireblocks.models.gas_station_configuration_response.GasStationConfigurationResponse(
                     gas_threshold = '', 
                     gas_cap = '', 

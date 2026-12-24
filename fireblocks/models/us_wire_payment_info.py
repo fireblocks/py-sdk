@@ -22,26 +22,27 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class UsWirePaymentInfo(BaseModel):
     """
     US Wire payment information for US domestic wire transfers
     """ # noqa: E501
-    rail: StrictStr = Field(description="The payment rail type for US wire transfers")
-    addressing_system: StrictStr = Field(description="The addressing system used for US wire transfers", alias="addressingSystem")
-    account_holder_given_name: StrictStr = Field(description="The given name (first name) of the account holder", alias="accountHolderGivenName")
-    account_holder_surname: StrictStr = Field(description="The surname (last name) of the account holder", alias="accountHolderSurname")
-    country: StrictStr = Field(description="The country for the transfer (ISO 3166-1 alpha-2 code)")
-    account_number: StrictStr = Field(description="The bank account number", alias="accountNumber")
-    routing_number: StrictStr = Field(description="The bank routing number (ABA routing number)", alias="routingNumber")
-    swift_code: StrictStr = Field(description="The SWIFT/BIC code of the bank", alias="swiftCode")
-    bank_name: StrictStr = Field(description="The name of the bank", alias="bankName")
-    bank_address_line: StrictStr = Field(description="The street address of the bank", alias="bankAddressLine")
-    bank_address_city: StrictStr = Field(description="The city where the bank is located", alias="bankAddressCity")
-    bank_address_state: Optional[StrictStr] = Field(default=None, description="The state where the bank is located", alias="bankAddressState")
-    bank_address_country: StrictStr = Field(description="The country where the bank is located (ISO 3166-1 alpha-2 code)", alias="bankAddressCountry")
-    bank_address_postal_code: StrictStr = Field(description="The postal code of the bank's address", alias="bankAddressPostalCode")
-    branch_number: Optional[StrictStr] = Field(default=None, description="The branch number of the bank", alias="branchNumber")
+    rail: StrictStr = Field(description="The payment rail type for US wire transfers", json_schema_extra={"examples": ["US_WIRE"]})
+    addressing_system: StrictStr = Field(description="The addressing system used for US wire transfers", alias="addressingSystem", json_schema_extra={"examples": ["ABA"]})
+    account_holder_given_name: StrictStr = Field(description="The given name (first name) of the account holder", alias="accountHolderGivenName", json_schema_extra={"examples": ["John"]})
+    account_holder_surname: StrictStr = Field(description="The surname (last name) of the account holder", alias="accountHolderSurname", json_schema_extra={"examples": ["Smith"]})
+    country: StrictStr = Field(description="The country for the transfer (ISO 3166-1 alpha-2 code)", json_schema_extra={"examples": ["US"]})
+    account_number: StrictStr = Field(description="The bank account number", alias="accountNumber", json_schema_extra={"examples": ["1234567890"]})
+    routing_number: StrictStr = Field(description="The bank routing number (ABA routing number)", alias="routingNumber", json_schema_extra={"examples": ["021000021"]})
+    swift_code: StrictStr = Field(description="The SWIFT/BIC code of the bank", alias="swiftCode", json_schema_extra={"examples": ["CHASUS33"]})
+    bank_name: StrictStr = Field(description="The name of the bank", alias="bankName", json_schema_extra={"examples": ["JPMorgan Chase Bank"]})
+    bank_address_line: StrictStr = Field(description="The street address of the bank", alias="bankAddressLine", json_schema_extra={"examples": ["270 Park Avenue"]})
+    bank_address_city: StrictStr = Field(description="The city where the bank is located", alias="bankAddressCity", json_schema_extra={"examples": ["New York"]})
+    bank_address_state: Optional[StrictStr] = Field(default=None, description="The state where the bank is located", alias="bankAddressState", json_schema_extra={"examples": ["NY"]})
+    bank_address_country: StrictStr = Field(description="The country where the bank is located (ISO 3166-1 alpha-2 code)", alias="bankAddressCountry", json_schema_extra={"examples": ["US"]})
+    bank_address_postal_code: StrictStr = Field(description="The postal code of the bank's address", alias="bankAddressPostalCode", json_schema_extra={"examples": ["10017"]})
+    branch_number: Optional[StrictStr] = Field(default=None, description="The branch number of the bank", alias="branchNumber", json_schema_extra={"examples": ["001"]})
     __properties: ClassVar[List[str]] = ["rail", "addressingSystem", "accountHolderGivenName", "accountHolderSurname", "country", "accountNumber", "routingNumber", "swiftCode", "bankName", "bankAddressLine", "bankAddressCity", "bankAddressState", "bankAddressCountry", "bankAddressPostalCode", "branchNumber"]
 
     @field_validator('rail')
@@ -59,7 +60,8 @@ class UsWirePaymentInfo(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -71,8 +73,7 @@ class UsWirePaymentInfo(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

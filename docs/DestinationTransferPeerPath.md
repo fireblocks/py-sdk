@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **sub_type** | [**TransferPeerPathSubType**](TransferPeerPathSubType.md) |  | [optional] 
 **id** | **str** |  | [optional] 
 **name** | **str** |  | [optional] 
-**wallet_id** | **str** |  | [optional] 
+**wallet_id** | **UUID** |  | [optional] 
 **one_time_address** | [**OneTimeAddress**](OneTimeAddress.md) |  | [optional] 
 **is_collateral** | **bool** | indicate if the destination is collateral account | [optional] 
 

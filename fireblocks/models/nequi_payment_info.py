@@ -22,14 +22,15 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class NequiPaymentInfo(BaseModel):
     """
     NEQUI payment information for Colombian mobile payment transfers (COP)
     """ # noqa: E501
-    rail: StrictStr = Field(description="The payment rail type for NEQUI transfers")
-    addressing_system: StrictStr = Field(description="The addressing system used for NEQUI transfers", alias="addressingSystem")
-    phone: StrictStr = Field(description="Recipient phone number in E.164 format")
+    rail: StrictStr = Field(description="The payment rail type for NEQUI transfers", json_schema_extra={"examples": ["NEQUI"]})
+    addressing_system: StrictStr = Field(description="The addressing system used for NEQUI transfers", alias="addressingSystem", json_schema_extra={"examples": ["NEQUI"]})
+    phone: StrictStr = Field(description="Recipient phone number in E.164 format", json_schema_extra={"examples": ["+573001234567"]})
     __properties: ClassVar[List[str]] = ["rail", "addressingSystem", "phone"]
 
     @field_validator('rail')
@@ -47,7 +48,8 @@ class NequiPaymentInfo(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -59,8 +61,7 @@ class NequiPaymentInfo(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

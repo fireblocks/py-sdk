@@ -23,17 +23,19 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.smart_transfer_coin_statistic import SmartTransferCoinStatistic
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class SmartTransferStatisticInflow(BaseModel):
     """
     Inflow tickets data
     """ # noqa: E501
     coins: Optional[List[SmartTransferCoinStatistic]] = None
-    ticket_count: Optional[StrictInt] = Field(default=None, alias="ticketCount")
+    ticket_count: Optional[StrictInt] = Field(default=None, alias="ticketCount", json_schema_extra={"examples": [4]})
     __properties: ClassVar[List[str]] = ["coins", "ticketCount"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +47,7 @@ class SmartTransferStatisticInflow(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -75,8 +76,7 @@ class SmartTransferStatisticInflow(BaseModel):
         _items = []
         if self.coins:
             for _item_coins in self.coins:
-                if _item_coins:
-                    _items.append(_item_coins.to_dict())
+                _items.append(_item_coins.to_dict() if _item_coins is not None else None)
             _dict['coins'] = _items
         return _dict
 

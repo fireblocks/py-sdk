@@ -22,20 +22,22 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class GenieChatMessage(BaseModel):
     """
     GenieChatMessage
     """ # noqa: E501
-    id: StrictStr = Field(description="The unique identifier of the message.")
-    session_id: StrictStr = Field(description="The Genie session this message belongs to.", alias="sessionId")
-    role: StrictStr = Field(description="Who produced the message — `USER` for the customer-supplied query, `ASSISTANT` for the Genie response.")
-    content: StrictStr = Field(description="The natural-language body of the message.")
-    created_at: Optional[StrictInt] = Field(default=None, description="Message creation timestamp in epoch milliseconds.", alias="createdAt")
+    id: StrictStr = Field(description="The unique identifier of the message.", json_schema_extra={"examples": ["0a237534-399f-4487-a869-72567b71511a"]})
+    session_id: StrictStr = Field(description="The Genie session this message belongs to.", alias="sessionId", json_schema_extra={"examples": ["7c1b2e1c-1c2a-4f3a-9c2d-2e0a8a1f8e1a"]})
+    role: StrictStr = Field(description="Who produced the message — `USER` for the customer-supplied query, `ASSISTANT` for the Genie response.", json_schema_extra={"examples": ["ASSISTANT"]})
+    content: StrictStr = Field(description="The natural-language body of the message.", json_schema_extra={"examples": ["The latest balance on the BTC vault is 0.4231 BTC."]})
+    created_at: Optional[StrictInt] = Field(default=None, description="Message creation timestamp in epoch milliseconds.", alias="createdAt", json_schema_extra={"examples": [1735603200000]})
     __properties: ClassVar[List[str]] = ["id", "sessionId", "role", "content", "createdAt"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +49,7 @@ class GenieChatMessage(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

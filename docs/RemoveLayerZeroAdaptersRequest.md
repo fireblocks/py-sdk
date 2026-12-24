@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **vault_account_id** | **str** | The vault account ID to use for signing the role revocation transactions. | 
-**adapter_token_link_ids** | **List[str]** | A list of adapter token link IDs to be deactivated and unlinked. | 
+**adapter_token_link_ids** | **List[UUID]** | A list of adapter token link IDs to be deactivated and unlinked. | 
 
 ## Example
 

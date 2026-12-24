@@ -23,18 +23,20 @@ from typing import Any, ClassVar, Dict, List, Union
 from fireblocks.models.audit_event_type_enum import AuditEventTypeEnum
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class AuditLogEntry(BaseModel):
     """
     One entry in a screening's append-only audit trail.
     """ # noqa: E501
-    timestamp: StrictStr = Field(description="Unix timestamp in seconds when the event occurred, encoded as a string.")
+    timestamp: StrictStr = Field(description="Unix timestamp in seconds when the event occurred, encoded as a string.", json_schema_extra={"examples": ["1700000000"]})
     event_type: AuditEventTypeEnum = Field(alias="eventType")
-    data: Union[StrictBytes, StrictStr] = Field(description="The event payload, JSON serialised and then base64 encoded. Its shape depends on `eventType` — decode it to read the event.")
+    data: Union[StrictBytes, StrictStr] = Field(description="The event payload, JSON serialised and then base64 encoded. Its shape depends on `eventType` — decode it to read the event.", json_schema_extra={"examples": ["ZXlKMGJ5STZJbEJGVGtSSlRrY2lmUT09"]})
     __properties: ClassVar[List[str]] = ["timestamp", "eventType", "data"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class AuditLogEntry(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

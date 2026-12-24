@@ -21,29 +21,32 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from uuid import UUID
 from fireblocks.models.gleif_data import GleifData
 from fireblocks.models.lei_status import LeiStatus
 from fireblocks.models.travel_rule_provider import TravelRuleProvider
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class LegalEntityRegistration(BaseModel):
     """
     Legal entity registration record
     """ # noqa: E501
-    id: StrictStr = Field(description="Unique registration identifier")
-    lei: StrictStr = Field(description="Legal Entity Identifier (LEI) code")
+    id: UUID = Field(description="Unique registration identifier", json_schema_extra={"examples": ["550e8400-e29b-41d4-a716-446655440000"]})
+    lei: StrictStr = Field(description="Legal Entity Identifier (LEI) code", json_schema_extra={"examples": ["529900HNOAA1KXQJUQ27"]})
     status: LeiStatus
-    is_default: StrictBool = Field(description="Whether this is the default legal entity for the workspace", alias="isDefault")
-    travel_rule_providers: Annotated[List[TravelRuleProvider], Field(min_length=0, max_length=20)] = Field(description="Travel rule providers configured for this registration", alias="travelRuleProviders")
-    travel_rule_contact_email: Optional[StrictStr] = Field(default=None, description="Contact email for travel rule communications", alias="travelRuleContactEmail")
+    is_default: StrictBool = Field(description="Whether this is the default legal entity for the workspace", alias="isDefault", json_schema_extra={"examples": [False]})
+    travel_rule_providers: Annotated[List[TravelRuleProvider], Field(min_length=0, max_length=20)] = Field(description="Travel rule providers configured for this registration", alias="travelRuleProviders", json_schema_extra={"examples": [["MY_OWN"]]})
+    travel_rule_contact_email: Optional[StrictStr] = Field(default=None, description="Contact email for travel rule communications", alias="travelRuleContactEmail", json_schema_extra={"examples": ["compliance@example.com"]})
     gleif_data: Optional[GleifData] = Field(default=None, alias="gleifData")
-    created_at: StrictStr = Field(description="Creation timestamp in milliseconds since epoch", alias="createdAt")
-    updated_at: StrictStr = Field(description="Last update timestamp in milliseconds since epoch", alias="updatedAt")
+    created_at: StrictStr = Field(description="Creation timestamp in milliseconds since epoch", alias="createdAt", json_schema_extra={"examples": ["1700000000000"]})
+    updated_at: StrictStr = Field(description="Last update timestamp in milliseconds since epoch", alias="updatedAt", json_schema_extra={"examples": ["1700000000000"]})
     __properties: ClassVar[List[str]] = ["id", "lei", "status", "isDefault", "travelRuleProviders", "travelRuleContactEmail", "gleifData", "createdAt", "updatedAt"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -55,8 +58,7 @@ class LegalEntityRegistration(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

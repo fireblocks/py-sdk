@@ -23,17 +23,19 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.tr_link_resolve_action_data import TRLinkResolveActionData
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TRLinkResolveActionRequest(BaseModel):
     """
     Request to resolve a pending TRM action
     """ # noqa: E501
-    type: StrictStr = Field(description="The action type identifier as defined by the Travel Rule provider. Must match one of the types returned by the get required actions endpoint. Values are provider-specific and may vary across different TRP implementations.")
+    type: StrictStr = Field(description="The action type identifier as defined by the Travel Rule provider. Must match one of the types returned by the get required actions endpoint. Values are provider-specific and may vary across different TRP implementations.", json_schema_extra={"examples": ["UPLOAD_BENEFICIARY_PII"]})
     data: Optional[TRLinkResolveActionData] = None
     __properties: ClassVar[List[str]] = ["type", "data"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +47,7 @@ class TRLinkResolveActionRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

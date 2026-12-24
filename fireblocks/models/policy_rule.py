@@ -38,14 +38,15 @@ from fireblocks.models.source_config import SourceConfig
 from fireblocks.models.verdict_config import VerdictConfig
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class PolicyRule(BaseModel):
     """
     V2 Policy rule which is enforced on transactions
     """ # noqa: E501
-    name: StrictStr = Field(description="Name of the policy rule")
-    id: StrictStr = Field(description="Unique identifier for the policy rule")
-    policy_engine_version: StrictStr = Field(description="Policy engine version", alias="policyEngineVersion")
+    name: StrictStr = Field(description="Name of the policy rule", json_schema_extra={"examples": ["High Value Transfer Policy"]})
+    id: StrictStr = Field(description="Unique identifier for the policy rule", json_schema_extra={"examples": ["policy_rule_001"]})
+    policy_engine_version: StrictStr = Field(description="Policy engine version", alias="policyEngineVersion", json_schema_extra={"examples": ["v2"]})
     type: PolicyType
     sub_type: Optional[PolicyType] = Field(default=None, alias="subType")
     initiator: InitiatorConfigPattern
@@ -57,9 +58,9 @@ class PolicyRule(BaseModel):
     verdict: VerdictConfig
     amount_over_time: Optional[AmountOverTimeConfig] = Field(default=None, alias="amountOverTime")
     amount: Optional[AmountConfig] = None
-    external_descriptor: Optional[StrictStr] = Field(default=None, description="External descriptor for the rule", alias="externalDescriptor")
+    external_descriptor: Optional[StrictStr] = Field(default=None, description="External descriptor for the rule", alias="externalDescriptor", json_schema_extra={"examples": ["High value transfer policy for institutional clients"]})
     method: Optional[ContractMethodPattern] = None
-    is_global_policy: Optional[StrictBool] = Field(default=None, description="Whether this is a global policy", alias="isGlobalPolicy")
+    is_global_policy: Optional[StrictBool] = Field(default=None, description="Whether this is a global policy", alias="isGlobalPolicy", json_schema_extra={"examples": [False]})
     program_call: Optional[ProgramCallConfig] = Field(default=None, alias="programCall")
     screening_metadata: Optional[ScreeningMetadataConfig] = Field(default=None, alias="screeningMetadata")
     quote_asset: Optional[AssetConfig] = Field(default=None, alias="quoteAsset")
@@ -68,7 +69,7 @@ class PolicyRule(BaseModel):
     base_amount: Optional[AmountRange] = Field(default=None, alias="baseAmount")
     d_app_address: Optional[DAppAddressConfig] = Field(default=None, alias="dAppAddress")
     derivation_path: Optional[DerivationPathConfig] = Field(default=None, alias="derivationPath")
-    index: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Index for the policy rule")
+    index: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Index for the policy rule", json_schema_extra={"examples": [1]})
     __properties: ClassVar[List[str]] = ["name", "id", "policyEngineVersion", "type", "subType", "initiator", "asset", "source", "destination", "account", "side", "verdict", "amountOverTime", "amount", "externalDescriptor", "method", "isGlobalPolicy", "programCall", "screeningMetadata", "quoteAsset", "baseAsset", "quoteAmount", "baseAmount", "dAppAddress", "derivationPath", "index"]
 
     @field_validator('policy_engine_version')
@@ -79,7 +80,8 @@ class PolicyRule(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -91,8 +93,7 @@ class PolicyRule(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

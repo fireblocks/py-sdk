@@ -22,19 +22,21 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class LeanDeployedContractResponseDto(BaseModel):
     """
     LeanDeployedContractResponseDto
     """ # noqa: E501
-    id: StrictStr = Field(description="The deployed contract data identifier")
-    contract_address: StrictStr = Field(description="The contract's onchain address", alias="contractAddress")
-    contract_template_id: StrictStr = Field(description="The contract template identifier", alias="contractTemplateId")
+    id: StrictStr = Field(description="The deployed contract data identifier", json_schema_extra={"examples": ["b70701f4-d7b1-4795-a8ee-b09cdb5b850d"]})
+    contract_address: StrictStr = Field(description="The contract's onchain address", alias="contractAddress", json_schema_extra={"examples": ["0xC2c4e1Db41F0bB97996D0eD0542D2170d146FB66"]})
+    contract_template_id: StrictStr = Field(description="The contract template identifier", alias="contractTemplateId", json_schema_extra={"examples": ["b70701f4-d7b1-4795-a8ee-b09cdb5b850d"]})
     blockchain_id: StrictStr = Field(alias="blockchainId")
     __properties: ClassVar[List[str]] = ["id", "contractAddress", "contractTemplateId", "blockchainId"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class LeanDeployedContractResponseDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

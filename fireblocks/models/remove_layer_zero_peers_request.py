@@ -21,21 +21,24 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing_extensions import Annotated
+from uuid import UUID
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class RemoveLayerZeroPeersRequest(BaseModel):
     """
     RemoveLayerZeroPeersRequest
     """ # noqa: E501
-    vault_account_id: StrictStr = Field(description="The id of the vault account that will be used to inititate transactions ot set peers", alias="vaultAccountId")
-    source_adapter_token_link_id: StrictStr = Field(description="`token_link` ID of the source adapter contract", alias="sourceAdapterTokenLinkId")
-    destination_adapter_token_link_ids: Annotated[List[StrictStr], Field(min_length=1)] = Field(description="Array of `token_link` IDs for destination adapter contracts", alias="destinationAdapterTokenLinkIds")
-    bidirectional: StrictBool = Field(description="If true, also sets peers from destination(s) back to source")
+    vault_account_id: StrictStr = Field(description="The id of the vault account that will be used to inititate transactions ot set peers", alias="vaultAccountId", json_schema_extra={"examples": ["0"]})
+    source_adapter_token_link_id: UUID = Field(description="`token_link` ID of the source adapter contract", alias="sourceAdapterTokenLinkId", json_schema_extra={"examples": ["00000123-0432-1234-1234-123456789012"]})
+    destination_adapter_token_link_ids: Annotated[List[UUID], Field(min_length=1)] = Field(description="Array of `token_link` IDs for destination adapter contracts", alias="destinationAdapterTokenLinkIds", json_schema_extra={"examples": [["123-432-1234-1234-123456789012", "123-432-1234-1234-123456789012"]]})
+    bidirectional: StrictBool = Field(description="If true, also sets peers from destination(s) back to source", json_schema_extra={"examples": [True]})
     __properties: ClassVar[List[str]] = ["vaultAccountId", "sourceAdapterTokenLinkId", "destinationAdapterTokenLinkIds", "bidirectional"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +50,7 @@ class RemoveLayerZeroPeersRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

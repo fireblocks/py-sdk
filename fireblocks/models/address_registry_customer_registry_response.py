@@ -22,12 +22,13 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class AddressRegistryCustomerRegistryResponse(BaseModel):
     """
     Your customer's organization-wide address registry default. Workspaces without their own setting use this value. GET, POST (opt in), and DELETE (opt out) all return this object.
     """ # noqa: E501
-    status: StrictStr = Field(description="`NOT_SET`, `OPTED_IN`, or `OPTED_OUT`. On GET, `NOT_SET` means no default has been chosen yet. On POST or DELETE, returns `OPTED_IN` or `OPTED_OUT` after a successful change.")
+    status: StrictStr = Field(description="`NOT_SET`, `OPTED_IN`, or `OPTED_OUT`. On GET, `NOT_SET` means no default has been chosen yet. On POST or DELETE, returns `OPTED_IN` or `OPTED_OUT` after a successful change.", json_schema_extra={"examples": ["NOT_SET"]})
     __properties: ClassVar[List[str]] = ["status"]
 
     @field_validator('status')
@@ -38,7 +39,8 @@ class AddressRegistryCustomerRegistryResponse(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -50,8 +52,7 @@ class AddressRegistryCustomerRegistryResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

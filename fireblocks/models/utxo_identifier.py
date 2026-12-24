@@ -23,28 +23,30 @@ from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class UtxoIdentifier(BaseModel):
     """
     Identifies a UTXO by either a Fireblocks transaction ID (targets all outputs of that transaction) or a specific on-chain UTXO (txHash + index). Exactly one of these two forms must be provided.
     """ # noqa: E501
-    tx_id: Optional[StrictStr] = Field(default=None, description="Fireblocks transaction ID", alias="txId")
-    tx_hash: Optional[Annotated[str, Field(strict=True, max_length=64)]] = Field(default=None, description="On-chain transaction hash, in lowercase hex as the chain reports it. Matched case-sensitively, so an uppercase hash is never found.", alias="txHash")
-    index: Optional[StrictInt] = Field(default=None, description="Output index (vout)")
+    tx_id: Optional[StrictStr] = Field(default=None, description="Fireblocks transaction ID", alias="txId", json_schema_extra={"examples": ["b70701f4-d7b1-4795-a8ee-b09cdb5b850e"]})
+    tx_hash: Optional[Annotated[str, Field(strict=True, max_length=64)]] = Field(default=None, description="On-chain transaction hash, in lowercase hex as the chain reports it. Matched case-sensitively, so an uppercase hash is never found.", alias="txHash", json_schema_extra={"examples": ["b34f0c3ce612f1e5a5c19d6b1e6b5e3e7f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c"]})
+    index: Optional[StrictInt] = Field(default=None, description="Output index (vout)", json_schema_extra={"examples": [0]})
     __properties: ClassVar[List[str]] = ["txId", "txHash", "index"]
 
-    @field_validator('tx_hash')
+    @field_validator('tx_hash', mode="before")
     def tx_hash_validate_regular_expression(cls, value):
         """Validates the regular expression"""
         if value is None:
             return value
 
-        if not re.match(r"^[0-9a-fA-F]{1,64}$", value):
+        if isinstance(value, str) and not re.match(r"^[0-9a-fA-F]{1,64}$", value):
             raise ValueError(r"must validate the regular expression /^[0-9a-fA-F]{1,64}$/")
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -56,8 +58,7 @@ class UtxoIdentifier(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

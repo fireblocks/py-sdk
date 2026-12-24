@@ -24,19 +24,21 @@ from fireblocks.models.embedded_wallet_device_key_setup_response_setup_status_in
 from fireblocks.models.embedded_wallet_set_up_status import EmbeddedWalletSetUpStatus
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class EmbeddedWalletDeviceKeySetupResponse(BaseModel):
     """
     EmbeddedWalletDeviceKeySetupResponse
     """ # noqa: E501
     status: EmbeddedWalletSetUpStatus
-    device_id: StrictStr = Field(description="deviceId", alias="deviceId")
-    enabled: StrictBool = Field(description="enabled")
-    setup_status: List[EmbeddedWalletDeviceKeySetupResponseSetupStatusInner] = Field(description="setupStatus", alias="setupStatus")
+    device_id: StrictStr = Field(description="deviceId", alias="deviceId", json_schema_extra={"examples": ["deviceIdValue"]})
+    enabled: StrictBool = Field(description="enabled", json_schema_extra={"examples": [True]})
+    setup_status: List[EmbeddedWalletDeviceKeySetupResponseSetupStatusInner] = Field(description="setupStatus", alias="setupStatus", json_schema_extra={"examples": [[{"setupStatus": "setupStatusValue", "confirmed": True, "backedUp": True}]]})
     __properties: ClassVar[List[str]] = ["status", "deviceId", "enabled", "setupStatus"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -48,8 +50,7 @@ class EmbeddedWalletDeviceKeySetupResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -81,8 +82,7 @@ class EmbeddedWalletDeviceKeySetupResponse(BaseModel):
         _items = []
         if self.setup_status:
             for _item_setup_status in self.setup_status:
-                if _item_setup_status:
-                    _items.append(_item_setup_status.to_dict())
+                _items.append(_item_setup_status.to_dict() if _item_setup_status is not None else None)
             _dict['setupStatus'] = _items
         return _dict
 

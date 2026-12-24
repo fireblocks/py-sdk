@@ -23,14 +23,15 @@ from typing import Any, ClassVar, Dict, List
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TimeBasedTrigger(BaseModel):
     """
     The schedule for this deposit automation.
     """ # noqa: E501
-    interval_value: Annotated[int, Field(strict=True, ge=1)] = Field(description="How often the deposit runs, in units of intervalUnit.", alias="intervalValue")
-    interval_unit: StrictStr = Field(description="The unit for intervalValue.", alias="intervalUnit")
-    balance_threshold: Annotated[str, Field(strict=True)] = Field(description="Minimum USDC balance required before a deposit runs. Set to \"0\" to sweep the full available balance every time, with no minimum.", alias="balanceThreshold")
+    interval_value: Annotated[int, Field(strict=True, ge=1)] = Field(description="How often the deposit runs, in units of intervalUnit.", alias="intervalValue", json_schema_extra={"examples": [60]})
+    interval_unit: StrictStr = Field(description="The unit for intervalValue.", alias="intervalUnit", json_schema_extra={"examples": ["MINUTES"]})
+    balance_threshold: Annotated[str, Field(strict=True)] = Field(description="Minimum USDC balance required before a deposit runs. Set to \"0\" to sweep the full available balance every time, with no minimum.", alias="balanceThreshold", json_schema_extra={"examples": ["1000"]})
     __properties: ClassVar[List[str]] = ["intervalValue", "intervalUnit", "balanceThreshold"]
 
     @field_validator('interval_unit')
@@ -40,15 +41,16 @@ class TimeBasedTrigger(BaseModel):
             raise ValueError("must be one of enum values ('MINUTES', 'HOURS', 'DAYS')")
         return value
 
-    @field_validator('balance_threshold')
+    @field_validator('balance_threshold', mode="before")
     def balance_threshold_validate_regular_expression(cls, value):
         """Validates the regular expression"""
-        if not re.match(r"^\d+(\.\d+)?$", value):
+        if isinstance(value, str) and not re.match(r"^\d+(\.\d+)?$", value):
             raise ValueError(r"must validate the regular expression /^\d+(\.\d+)?$/")
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -60,8 +62,7 @@ class TimeBasedTrigger(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

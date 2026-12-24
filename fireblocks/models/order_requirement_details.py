@@ -24,19 +24,21 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.order_requirement_file import OrderRequirementFile
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class OrderRequirementDetails(BaseModel):
     """
     Order requirement details for an order that is awaiting compliance requirements. Returned by GET /trading/orders/{orderId}/requirement.
     """ # noqa: E501
-    requirement_id: StrictStr = Field(description="Unique identifier of the order requirement request as issued by the provider.", alias="requirementId")
-    due_by: Optional[datetime] = Field(default=None, description="ISO-8601 timestamp indicating when the order requirement submission is due.", alias="dueBy")
-    required_data: StrictStr = Field(description="A JSON Schema (Draft-7) in string format describing the shape of the `data` object expected on the corresponding POST /trading/orders/{orderId}/requirement/data request. The schema is the contract: the client builds the `data` payload to match it, and SDKs can validate before sending. The string content is expected to be valid JSON (application/json). ", alias="requiredData")
-    required_files: List[OrderRequirementFile] = Field(description="Descriptors for files the provider requires as part of the order requirement response. Empty when no files are required. Each entry's `fileKey` is used to correlate uploads on the corresponding upload request.", alias="requiredFiles")
+    requirement_id: StrictStr = Field(description="Unique identifier of the order requirement request as issued by the provider.", alias="requirementId", json_schema_extra={"examples": ["info_7c1f9b2e4a6d"]})
+    due_by: Optional[datetime] = Field(default=None, description="ISO-8601 timestamp indicating when the order requirement submission is due.", alias="dueBy", json_schema_extra={"examples": ["2024-01-15T10:35:00Z"]})
+    required_data: StrictStr = Field(description="A JSON Schema (Draft-7) in string format describing the shape of the `data` object expected on the corresponding POST /trading/orders/{orderId}/requirement/data request. The schema is the contract: the client builds the `data` payload to match it, and SDKs can validate before sending. The string content is expected to be valid JSON (application/json). ", alias="requiredData", json_schema_extra={"examples": ["{\n  \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n  \"type\": \"object\",\n  \"required\": [\"sourceOfFunds\", \"purposeOfPayment\"],\n  \"properties\": {\n    \"sourceOfFunds\": {\n      \"type\": \"string\",\n      \"enum\": [\"SALARY\", \"SAVINGS\", \"INVESTMENT_RETURNS\", \"BUSINESS_INCOME\", \"OTHER\"]\n    },\n    \"purposeOfPayment\": {\n      \"type\": \"string\",\n      \"enum\": [\"BUSINESS_EXPENSES\", \"PERSONAL_EXPENSES\", \"INVESTMENT\", \"OTHER\"]\n    }\n  }\n}\n"]})
+    required_files: List[OrderRequirementFile] = Field(description="Descriptors for files the provider requires as part of the order requirement response. Empty when no files are required. Each entry's `fileKey` is used to correlate uploads on the corresponding upload request.", alias="requiredFiles", json_schema_extra={"examples": [[{"fileKey": "identity_document", "description": "A clear photo or scan of the account holder's government-issued ID.", "allowedFileTypes": ["PDF", "JPEG", "PNG"]}]]})
     __properties: ClassVar[List[str]] = ["requirementId", "dueBy", "requiredData", "requiredFiles"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -48,8 +50,7 @@ class OrderRequirementDetails(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -78,8 +79,7 @@ class OrderRequirementDetails(BaseModel):
         _items = []
         if self.required_files:
             for _item_required_files in self.required_files:
-                if _item_required_files:
-                    _items.append(_item_required_files.to_dict())
+                _items.append(_item_required_files.to_dict() if _item_required_files is not None else None)
             _dict['requiredFiles'] = _items
         return _dict
 

@@ -6,7 +6,7 @@ Legal entity registration record
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** | Unique registration identifier | 
+**id** | **UUID** | Unique registration identifier | 
 **lei** | **str** | Legal Entity Identifier (LEI) code | 
 **status** | [**LeiStatus**](LeiStatus.md) |  | 
 **is_default** | **bool** | Whether this is the default legal entity for the workspace | 

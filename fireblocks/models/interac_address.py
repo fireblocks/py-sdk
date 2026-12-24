@@ -24,6 +24,7 @@ from fireblocks.models.account_holder_details import AccountHolderDetails
 from fireblocks.models.recipient_handle import RecipientHandle
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class InteracAddress(BaseModel):
     """
@@ -31,14 +32,15 @@ class InteracAddress(BaseModel):
     """ # noqa: E501
     account_holder: AccountHolderDetails = Field(alias="accountHolder")
     recipient_handle: RecipientHandle = Field(alias="recipientHandle")
-    message: Optional[StrictStr] = Field(default=None, description="The message to be sent to the recipient")
-    auto_deposit: StrictBool = Field(description="Whether to automatically deposit the funds into the account", alias="autoDeposit")
-    security_question: Optional[StrictStr] = Field(default=None, description="The security question to be used for the security answer", alias="securityQuestion")
-    security_answer: Optional[StrictStr] = Field(default=None, description="The security answer to be used for the security question", alias="securityAnswer")
+    message: Optional[StrictStr] = Field(default=None, description="The message to be sent to the recipient", json_schema_extra={"examples": ["Please deposit the funds into the account"]})
+    auto_deposit: StrictBool = Field(description="Whether to automatically deposit the funds into the account", alias="autoDeposit", json_schema_extra={"examples": [True]})
+    security_question: Optional[StrictStr] = Field(default=None, description="The security question to be used for the security answer", alias="securityQuestion", json_schema_extra={"examples": ["What is your mother's maiden name?"]})
+    security_answer: Optional[StrictStr] = Field(default=None, description="The security answer to be used for the security question", alias="securityAnswer", json_schema_extra={"examples": ["Jane Smith"]})
     __properties: ClassVar[List[str]] = ["accountHolder", "recipientHandle", "message", "autoDeposit", "securityQuestion", "securityAnswer"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -50,8 +52,7 @@ class InteracAddress(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

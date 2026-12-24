@@ -23,21 +23,23 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from fireblocks.models.amount_over_time_config import AmountOverTimeConfig
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class PolicyRuleQuotaResponse(BaseModel):
     """
     PolicyRuleQuotaResponse
     """ # noqa: E501
-    amount: Optional[StrictStr] = Field(default=None, description="The calculated Amount Over Time (AOT) quota for the rule")
+    amount: Optional[StrictStr] = Field(default=None, description="The calculated Amount Over Time (AOT) quota for the rule", json_schema_extra={"examples": ["10000"]})
     quota_config: Optional[AmountOverTimeConfig] = Field(default=None, alias="quotaConfig")
-    currency: Optional[StrictStr] = Field(default=None, description="The currency of the AOT amount")
-    window_start: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Unix timestamp (seconds) of the start of the current AOT time window", alias="windowStart")
-    window_end: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Unix timestamp (seconds) of the end of the current AOT time window (when the AOT was calculated)", alias="windowEnd")
-    transaction_count: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Number of transactions in the current AOT time window", alias="transactionCount")
+    currency: Optional[StrictStr] = Field(default=None, description="The currency of the AOT amount", json_schema_extra={"examples": ["USD"]})
+    window_start: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Unix timestamp (seconds) of the start of the current AOT time window", alias="windowStart", json_schema_extra={"examples": [1699913600]})
+    window_end: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Unix timestamp (seconds) of the end of the current AOT time window (when the AOT was calculated)", alias="windowEnd", json_schema_extra={"examples": [1700000000]})
+    transaction_count: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Number of transactions in the current AOT time window", alias="transactionCount", json_schema_extra={"examples": [5]})
     __properties: ClassVar[List[str]] = ["amount", "quotaConfig", "currency", "windowStart", "windowEnd", "transactionCount"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -49,8 +51,7 @@ class PolicyRuleQuotaResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

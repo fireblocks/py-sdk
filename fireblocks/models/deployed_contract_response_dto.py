@@ -25,24 +25,26 @@ from fireblocks.models.multichain_deployment_metadata import MultichainDeploymen
 from fireblocks.models.solana_config import SolanaConfig
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class DeployedContractResponseDto(BaseModel):
     """
     DeployedContractResponseDto
     """ # noqa: E501
-    id: StrictStr = Field(description="The deployed contract data identifier")
-    contract_address: StrictStr = Field(description="The contract's onchain address", alias="contractAddress")
-    contract_template_id: StrictStr = Field(description="The contract template identifier", alias="contractTemplateId")
-    vault_account_id: Optional[StrictStr] = Field(default=None, description="The vault account id this contract was deploy from", alias="vaultAccountId")
+    id: StrictStr = Field(description="The deployed contract data identifier", json_schema_extra={"examples": ["b70701f4-d7b1-4795-a8ee-b09cdb5b850d"]})
+    contract_address: StrictStr = Field(description="The contract's onchain address", alias="contractAddress", json_schema_extra={"examples": ["0xC2c4e1Db41F0bB97996D0eD0542D2170d146FB66"]})
+    contract_template_id: StrictStr = Field(description="The contract template identifier", alias="contractTemplateId", json_schema_extra={"examples": ["b70701f4-d7b1-4795-a8ee-b09cdb5b850d"]})
+    vault_account_id: Optional[StrictStr] = Field(default=None, description="The vault account id this contract was deploy from", alias="vaultAccountId", json_schema_extra={"examples": ["0"]})
     blockchain_id: StrictStr = Field(alias="blockchainId")
-    base_asset_id: Optional[StrictStr] = Field(default=None, description="The blockchain base assetId", alias="baseAssetId")
+    base_asset_id: Optional[StrictStr] = Field(default=None, description="The blockchain base assetId", alias="baseAssetId", json_schema_extra={"examples": ["ETH_TEST5"]})
     gasless_config: Optional[GasslessStandardConfigurations] = Field(default=None, alias="gaslessConfig")
     multichain_deployment_metadata: Optional[MultichainDeploymentMetadata] = Field(default=None, alias="multichainDeploymentMetadata")
     solana_config: Optional[SolanaConfig] = Field(default=None, alias="solanaConfig")
     __properties: ClassVar[List[str]] = ["id", "contractAddress", "contractTemplateId", "vaultAccountId", "blockchainId", "baseAssetId", "gaslessConfig", "multichainDeploymentMetadata", "solanaConfig"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -54,8 +56,7 @@ class DeployedContractResponseDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

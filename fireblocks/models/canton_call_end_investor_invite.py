@@ -23,14 +23,15 @@ from typing import Any, ClassVar, Dict, List
 from fireblocks.models.end_investor_payload import EndInvestorPayload
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CantonCallEndInvestorInvite(BaseModel):
     """
     CantonCallEndInvestorInvite
     """ # noqa: E501
-    type: StrictStr = Field(description="Which call to make. Selects the shape of `payload`.")
-    vault_account_id: StrictStr = Field(description="The vault account whose Canton wallet makes this call.", alias="vaultAccountId")
-    blockchain_id: StrictStr = Field(description="The blockchain the vault account's Canton party is connected to — `CANTON` or `CANTON_TEST`.", alias="blockchainId")
+    type: StrictStr = Field(description="Which call to make. Selects the shape of `payload`.", json_schema_extra={"examples": ["DTCC_END_INVESTOR_INVITE"]})
+    vault_account_id: StrictStr = Field(description="The vault account whose Canton wallet makes this call.", alias="vaultAccountId", json_schema_extra={"examples": ["12"]})
+    blockchain_id: StrictStr = Field(description="The blockchain the vault account's Canton party is connected to — `CANTON` or `CANTON_TEST`.", alias="blockchainId", json_schema_extra={"examples": ["CANTON"]})
     payload: EndInvestorPayload
     __properties: ClassVar[List[str]] = ["type", "vaultAccountId", "blockchainId", "payload"]
 
@@ -49,7 +50,8 @@ class CantonCallEndInvestorInvite(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -61,8 +63,7 @@ class CantonCallEndInvestorInvite(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

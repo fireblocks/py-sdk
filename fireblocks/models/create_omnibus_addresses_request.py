@@ -23,17 +23,19 @@ from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CreateOmnibusAddressesRequest(BaseModel):
     """
     CreateOmnibusAddressesRequest
     """ # noqa: E501
-    count: Annotated[int, Field(le=10000, strict=True, ge=1)] = Field(description="The number of deposit addresses to create")
-    descriptions: Optional[Annotated[List[Annotated[str, Field(strict=True, max_length=255)]], Field(max_length=10000)]] = Field(default=None, description="Descriptions of the newly created addresses, in order. Must match `count` when provided. Each entry is trimmed; an empty string leaves that address without a description.")
+    count: Annotated[int, Field(le=10000, strict=True, ge=1)] = Field(description="The number of deposit addresses to create", json_schema_extra={"examples": [10]})
+    descriptions: Optional[Annotated[List[Annotated[str, Field(strict=True, max_length=255)]], Field(max_length=10000)]] = Field(default=None, description="Descriptions of the newly created addresses, in order. Must match `count` when provided. Each entry is trimmed; an empty string leaves that address without a description.", json_schema_extra={"examples": [["customer-1234", "customer-1235"]]})
     __properties: ClassVar[List[str]] = ["count", "descriptions"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +47,7 @@ class CreateOmnibusAddressesRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

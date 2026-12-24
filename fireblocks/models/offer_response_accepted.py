@@ -22,18 +22,20 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class OfferResponseAccepted(BaseModel):
     """
     The outgoing transaction that carries the response. Its on-chain outcome arrives by webhook as a status update on this transaction.
     """ # noqa: E501
-    transaction_id: StrictStr = Field(description="The outgoing response transaction.", alias="transactionId")
-    status: StrictStr = Field(description="The transaction's status at the time of this response — `SUBMITTED`.")
-    response_type: StrictStr = Field(description="The response type you sent, echoed back so you can correlate without re-reading.", alias="responseType")
+    transaction_id: StrictStr = Field(description="The outgoing response transaction.", alias="transactionId", json_schema_extra={"examples": ["5a1d8b0f-2c31-4c7e-9d0a-118e7b6c4a21"]})
+    status: StrictStr = Field(description="The transaction's status at the time of this response — `SUBMITTED`.", json_schema_extra={"examples": ["SUBMITTED"]})
+    response_type: StrictStr = Field(description="The response type you sent, echoed back so you can correlate without re-reading.", alias="responseType", json_schema_extra={"examples": ["DTCC_END_INVESTOR_ONBOARDING_REJECT"]})
     __properties: ClassVar[List[str]] = ["transactionId", "status", "responseType"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +47,7 @@ class OfferResponseAccepted(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

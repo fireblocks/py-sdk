@@ -22,23 +22,25 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class SmartTransferFundTerm(BaseModel):
     """
     SmartTransferFundTerm
     """ # noqa: E501
-    asset: StrictStr = Field(description="Asset name")
-    amount: StrictStr = Field(description="Amount")
-    network_connection_id: StrictStr = Field(description="Id of the network connection used.", alias="networkConnectionId")
-    src_id: StrictStr = Field(description="Id of the vault that is used as the source of the asset.", alias="srcId")
-    src_type: StrictStr = Field(description="Source of the asset.", alias="srcType")
-    fee: Optional[StrictStr] = Field(default=None, description="Transaction fee")
-    fee_level: Optional[StrictStr] = Field(default=None, description="Transaction fee level.", alias="feeLevel")
-    note: Optional[StrictStr] = Field(default=None, description="Transaction note")
+    asset: StrictStr = Field(description="Asset name", json_schema_extra={"examples": ["BTC"]})
+    amount: StrictStr = Field(description="Amount", json_schema_extra={"examples": ["133.789161216184"]})
+    network_connection_id: StrictStr = Field(description="Id of the network connection used.", alias="networkConnectionId", json_schema_extra={"examples": ["0805153d-e77d-4f9b-8818-e507eeb2d122"]})
+    src_id: StrictStr = Field(description="Id of the vault that is used as the source of the asset.", alias="srcId", json_schema_extra={"examples": ["2"]})
+    src_type: StrictStr = Field(description="Source of the asset.", alias="srcType", json_schema_extra={"examples": ["VAULT_ACCOUNT"]})
+    fee: Optional[StrictStr] = Field(default=None, description="Transaction fee", json_schema_extra={"examples": ["0.001"]})
+    fee_level: Optional[StrictStr] = Field(default=None, description="Transaction fee level.", alias="feeLevel", json_schema_extra={"examples": ["MEDIUM"]})
+    note: Optional[StrictStr] = Field(default=None, description="Transaction note", json_schema_extra={"examples": ["Transaction note"]})
     __properties: ClassVar[List[str]] = ["asset", "amount", "networkConnectionId", "srcId", "srcType", "fee", "feeLevel", "note"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -50,8 +52,7 @@ class SmartTransferFundTerm(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -36,20 +36,22 @@ class TestPaymentInstructionsOneOf(unittest.TestCase):
         model = PaymentInstructionsOneOf()
         if include_optional:
             return PaymentInstructionsOneOf(
-                type = 'PESONET',
-                address = fireblocks.models.pesonet_address.PesonetAddress(
+                type = 'FEDWIRE',
+                address = fireblocks.models.fedwire_address.FedwireAddress(
                     account_holder = {"name":"John Smith","city":"New York","country":"US","subdivision":"NY","address":"123 Wall Street, Apt 4B","postalCode":"10005"}, 
-                    bank_name = 'BPI', 
-                    account_number = '001234567890', ),
+                    bank_name = 'Chase Bank', 
+                    bank_account_number = '1234567890', 
+                    routing_number = '021000021', ),
                 reference_id = ''
             )
         else:
             return PaymentInstructionsOneOf(
-                type = 'PESONET',
-                address = fireblocks.models.pesonet_address.PesonetAddress(
+                type = 'FEDWIRE',
+                address = fireblocks.models.fedwire_address.FedwireAddress(
                     account_holder = {"name":"John Smith","city":"New York","country":"US","subdivision":"NY","address":"123 Wall Street, Apt 4B","postalCode":"10005"}, 
-                    bank_name = 'BPI', 
-                    account_number = '001234567890', ),
+                    bank_name = 'Chase Bank', 
+                    bank_account_number = '1234567890', 
+                    routing_number = '021000021', ),
         )
         """
 

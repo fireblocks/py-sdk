@@ -18,22 +18,25 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from fireblocks.models.notification_status import NotificationStatus
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ResendNotificationsByResourceIdRequest(BaseModel):
     """
     ResendNotificationsByResourceIdRequest
     """ # noqa: E501
-    resource_id: StrictStr = Field(description="The resource id to resend notifications for", alias="resourceId")
-    exclude_statuses: Optional[List[NotificationStatus]] = Field(default=None, description="(optional) List of notification statuses to exclude from the resend operation     - Empty array means all statuses will be included     - If you want to exclude some statuses, you can use the following example: [ IN_PROGRESS, FAILED ]     - Default if missing, means all statuses other than \"COMPLETED\" will be included ", alias="excludeStatuses")
+    resource_id: UUID = Field(description="The resource id to resend notifications for", alias="resourceId", json_schema_extra={"examples": ["44fcead0-7053-4831-a53a-df7fb90d440f"]})
+    exclude_statuses: Optional[List[NotificationStatus]] = Field(default=None, description="(optional) List of notification statuses to exclude from the resend operation     - Empty array means all statuses will be included     - If you want to exclude some statuses, you can use the following example: [ IN_PROGRESS, FAILED ]     - Default if missing, means all statuses other than \"COMPLETED\" will be included ", alias="excludeStatuses", json_schema_extra={"examples": [["IN_PROGRESS", "FAILED"]]})
     __properties: ClassVar[List[str]] = ["resourceId", "excludeStatuses"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +48,7 @@ class ResendNotificationsByResourceIdRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

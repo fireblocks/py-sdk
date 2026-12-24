@@ -24,17 +24,19 @@ from typing_extensions import Annotated
 from fireblocks.models.tr_link_manual_decision_action import TRLinkManualDecisionAction
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TRLinkManualDecisionRequest(BaseModel):
     """
     Request to manually accept or reject destinations waiting for a Travel Rule message (missing TRM)
     """ # noqa: E501
     action: TRLinkManualDecisionAction
-    reason: Optional[Annotated[str, Field(strict=True, max_length=500)]] = Field(default=None, description="Optional reason for the manual decision (e.g. 'Internal KYC approved'). Do not include PII.")
+    reason: Optional[Annotated[str, Field(strict=True, max_length=500)]] = Field(default=None, description="Optional reason for the manual decision (e.g. 'Internal KYC approved'). Do not include PII.", json_schema_extra={"examples": ["Internal KYC approved"]})
     __properties: ClassVar[List[str]] = ["action", "reason"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class TRLinkManualDecisionRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

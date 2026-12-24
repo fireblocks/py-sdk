@@ -66,12 +66,8 @@ class TestOpportunity(unittest.TestCase):
                 management_fee = '0.01',
                 exposure_type = 'VAULT_ALLOCATION',
                 exposure = [],
-                curator = fireblocks.models.earn_curator.EarnCurator(
-                    name = 'Sentora', 
-                    icon_url = 'https://example.com/sentora-icon.png', ),
-                metadata = fireblocks.models.earn_metadata.EarnMetadata(
-                    name = 'Aave', 
-                    icon_url = 'https://example.com/aave-icon.png', )
+                curator = {"name":"Sentora","iconUrl":"https://example.com/sentora-icon.png"},
+                metadata = {"name":"Aave","iconUrl":"https://example.com/aave-icon.png"}
             )
         else:
             return Opportunity(

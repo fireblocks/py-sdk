@@ -22,18 +22,20 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class SolanaSimpleCreateParams(BaseModel):
     """
     SolanaSimpleCreateParams
     """ # noqa: E501
-    name: StrictStr = Field(description="The name of the token or asset being created.")
-    symbol: StrictStr = Field(description="The symbol for the token, typically an abbreviated representation.")
-    decimals: StrictInt = Field(description="The number of decimal places the token supports (e.g., 9 for typical Solana tokens).")
+    name: StrictStr = Field(description="The name of the token or asset being created.", json_schema_extra={"examples": ["SolanaToken"]})
+    symbol: StrictStr = Field(description="The symbol for the token, typically an abbreviated representation.", json_schema_extra={"examples": ["SOL"]})
+    decimals: StrictInt = Field(description="The number of decimal places the token supports (e.g., 9 for typical Solana tokens).", json_schema_extra={"examples": [9]})
     __properties: ClassVar[List[str]] = ["name", "symbol", "decimals"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +47,7 @@ class SolanaSimpleCreateParams(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

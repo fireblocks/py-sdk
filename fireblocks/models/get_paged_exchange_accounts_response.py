@@ -24,6 +24,7 @@ from fireblocks.models.exchange_account import ExchangeAccount
 from fireblocks.models.get_paged_exchange_accounts_response_paging import GetPagedExchangeAccountsResponsePaging
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class GetPagedExchangeAccountsResponse(BaseModel):
     """
@@ -36,7 +37,8 @@ class GetPagedExchangeAccountsResponse(BaseModel):
     __properties: ClassVar[List[str]] = ["exchanges", "paging", "prevUrl", "nextUrl"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -48,8 +50,7 @@ class GetPagedExchangeAccountsResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -78,8 +79,7 @@ class GetPagedExchangeAccountsResponse(BaseModel):
         _items = []
         if self.exchanges:
             for _item_exchanges in self.exchanges:
-                if _item_exchanges:
-                    _items.append(_item_exchanges.to_dict())
+                _items.append(_item_exchanges.to_dict() if _item_exchanges is not None else None)
             _dict['exchanges'] = _items
         # override the default output from pydantic by calling `to_dict()` of paging
         if self.paging:

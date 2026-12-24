@@ -24,6 +24,7 @@ from fireblocks.models.policy_metadata_entry import PolicyMetadataEntry
 from fireblocks.models.policy_rule import PolicyRule
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class DraftResponse(BaseModel):
     """
@@ -32,11 +33,12 @@ class DraftResponse(BaseModel):
     status: StrictStr = Field(description="Operation status")
     rules: List[PolicyRule] = Field(description="Draft rules")
     draft_id: StrictStr = Field(description="Draft unique id", alias="draftId")
-    metadata: Dict[str, PolicyMetadataEntry] = Field(description="Policy metadata keyed by policy type")
+    metadata: Dict[str, PolicyMetadataEntry] = Field(description="Policy metadata keyed by policy type", json_schema_extra={"examples": [{"TRANSFER": {"editedBy": "user123", "editedAt": "2024-01-15T10:30:00Z", "publishedBy": "user456", "publishedAt": "2024-01-15T11:00:00Z"}}]})
     __properties: ClassVar[List[str]] = ["status", "rules", "draftId", "metadata"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -48,8 +50,7 @@ class DraftResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -78,15 +79,13 @@ class DraftResponse(BaseModel):
         _items = []
         if self.rules:
             for _item_rules in self.rules:
-                if _item_rules:
-                    _items.append(_item_rules.to_dict())
+                _items.append(_item_rules.to_dict() if _item_rules is not None else None)
             _dict['rules'] = _items
         # override the default output from pydantic by calling `to_dict()` of each value in metadata (dict)
         _field_dict = {}
         if self.metadata:
             for _key_metadata in self.metadata:
-                if self.metadata[_key_metadata]:
-                    _field_dict[_key_metadata] = self.metadata[_key_metadata].to_dict()
+                _field_dict[_key_metadata] = self.metadata[_key_metadata].to_dict() if self.metadata[_key_metadata] is not None else None
             _dict['metadata'] = _field_dict
         return _dict
 

@@ -22,19 +22,20 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class AchPaymentInfo(BaseModel):
     """
     ACH payment information for US Automated Clearing House transfers
     """ # noqa: E501
-    rail: StrictStr = Field(description="The payment rail type for ACH transfers")
-    addressing_system: StrictStr = Field(description="The addressing system used for ACH transfers", alias="addressingSystem")
-    account_holder_given_name: StrictStr = Field(description="The given name (first name) of the account holder", alias="accountHolderGivenName")
-    account_holder_surname: StrictStr = Field(description="The surname (last name) of the account holder", alias="accountHolderSurname")
-    country: StrictStr = Field(description="The country for the transfer (ISO 3166-1 alpha-2 code)")
-    account_number: StrictStr = Field(description="The bank account number", alias="accountNumber")
-    routing_number: StrictStr = Field(description="The bank routing number (ABA routing number)", alias="routingNumber")
-    account_type: StrictStr = Field(description="The type of bank account", alias="accountType")
+    rail: StrictStr = Field(description="The payment rail type for ACH transfers", json_schema_extra={"examples": ["ACH"]})
+    addressing_system: StrictStr = Field(description="The addressing system used for ACH transfers", alias="addressingSystem", json_schema_extra={"examples": ["ACH"]})
+    account_holder_given_name: StrictStr = Field(description="The given name (first name) of the account holder", alias="accountHolderGivenName", json_schema_extra={"examples": ["John"]})
+    account_holder_surname: StrictStr = Field(description="The surname (last name) of the account holder", alias="accountHolderSurname", json_schema_extra={"examples": ["Smith"]})
+    country: StrictStr = Field(description="The country for the transfer (ISO 3166-1 alpha-2 code)", json_schema_extra={"examples": ["US"]})
+    account_number: StrictStr = Field(description="The bank account number", alias="accountNumber", json_schema_extra={"examples": ["1234567890"]})
+    routing_number: StrictStr = Field(description="The bank routing number (ABA routing number)", alias="routingNumber", json_schema_extra={"examples": ["021000021"]})
+    account_type: StrictStr = Field(description="The type of bank account", alias="accountType", json_schema_extra={"examples": ["CHECKING"]})
     __properties: ClassVar[List[str]] = ["rail", "addressingSystem", "accountHolderGivenName", "accountHolderSurname", "country", "accountNumber", "routingNumber", "accountType"]
 
     @field_validator('rail')
@@ -59,7 +60,8 @@ class AchPaymentInfo(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -71,8 +73,7 @@ class AchPaymentInfo(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

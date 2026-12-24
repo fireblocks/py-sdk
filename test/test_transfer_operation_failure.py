@@ -37,7 +37,7 @@ class TestTransferOperationFailure(unittest.TestCase):
         if include_optional:
             return TransferOperationFailure(
                 reason = 'INVALID_AMOUNT',
-                data = fireblocks.models.transfer_operation_failure_data.TransferOperationFailure_data(
+                data = fireblocks.models.transfer_operation_failure_data.TransferOperationFailureData(
                     tx_id = '', 
                     tx_status = '', 
                     tx_sub_status = '', )

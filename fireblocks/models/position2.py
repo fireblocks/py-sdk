@@ -22,30 +22,31 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class Position2(BaseModel):
     """
     Position2
     """ # noqa: E501
-    id: StrictStr = Field(description="Position UUID.")
-    status: StrictStr = Field(description="Lifecycle status of the position.")
-    in_flight: StrictBool = Field(description="True while an action is in progress for this position.", alias="inFlight")
-    position_type: StrictStr = Field(description="Whether the position is lend- or borrow-side.", alias="positionType")
-    vault_account_id: StrictStr = Field(description="Fireblocks vault account holding the position.", alias="vaultAccountId")
-    opportunity_id: StrictStr = Field(description="Opportunity / vault or market identifier.", alias="opportunityId")
-    chain_id: StrictStr = Field(description="Chain identifier as a string (e.g. \"1\").", alias="chainId")
-    provider_id: StrictStr = Field(description="Lending protocol.", alias="providerId")
-    origin: StrictStr = Field(description="Whether the position was opened natively in Fireblocks or imported externally.")
-    principal_asset_id: StrictStr = Field(description="Fireblocks asset id for the principal (underlying) asset.", alias="principalAssetId")
-    position_asset_id: StrictStr = Field(description="Fireblocks asset id for the position / share token.", alias="positionAssetId")
-    principal_balance: StrictStr = Field(description="Human-readable principal balance.", alias="principalBalance")
-    position_balance: StrictStr = Field(description="Human-readable position token balance.", alias="positionBalance")
-    created_at: StrictStr = Field(description="Creation time (ISO-8601).", alias="createdAt")
-    updated_at: StrictStr = Field(description="Last update time (ISO-8601).", alias="updatedAt")
-    last_synced_at: Optional[StrictStr] = Field(default=None, description="Last successful on-chain sync time (ISO-8601).", alias="lastSyncedAt")
-    last_modified_at: Optional[StrictStr] = Field(default=None, description="Timestamp of the last user-triggered action on this position (ISO-8601). Empty if the user has never interacted with it.", alias="lastModifiedAt")
-    available_actions: List[StrictStr] = Field(description="Actions the API allows next for this position.", alias="availableActions")
-    var_yield: Optional[StrictStr] = Field(default=None, description="Accrued yield in principal token units (decimal string). Only present for Morpho positions.", alias="yield")
+    id: StrictStr = Field(description="Position UUID.", json_schema_extra={"examples": ["660e8400-e29b-41d4-a716-446655440001"]})
+    status: StrictStr = Field(description="Lifecycle status of the position.", json_schema_extra={"examples": ["ACTIVE"]})
+    in_flight: StrictBool = Field(description="True while an action is in progress for this position.", alias="inFlight", json_schema_extra={"examples": [False]})
+    position_type: StrictStr = Field(description="Whether the position is lend- or borrow-side.", alias="positionType", json_schema_extra={"examples": ["LEND"]})
+    vault_account_id: StrictStr = Field(description="Fireblocks vault account holding the position.", alias="vaultAccountId", json_schema_extra={"examples": ["12345"]})
+    opportunity_id: StrictStr = Field(description="Opportunity / vault or market identifier.", alias="opportunityId", json_schema_extra={"examples": ["morpho-usdc-vault-1"]})
+    chain_id: StrictStr = Field(description="Chain identifier as a string (e.g. \"1\").", alias="chainId", json_schema_extra={"examples": ["1"]})
+    provider_id: StrictStr = Field(description="Lending protocol.", alias="providerId", json_schema_extra={"examples": ["MORPHO"]})
+    origin: StrictStr = Field(description="Whether the position was opened natively in Fireblocks or imported externally.", json_schema_extra={"examples": ["NATIVE"]})
+    principal_asset_id: StrictStr = Field(description="Fireblocks asset id for the principal (underlying) asset.", alias="principalAssetId", json_schema_extra={"examples": ["USDC_ETH"]})
+    position_asset_id: StrictStr = Field(description="Fireblocks asset id for the position / share token.", alias="positionAssetId", json_schema_extra={"examples": ["MORPHO_USDC_VAULT_ETH"]})
+    principal_balance: StrictStr = Field(description="Human-readable principal balance.", alias="principalBalance", json_schema_extra={"examples": ["10000.00"]})
+    position_balance: StrictStr = Field(description="Human-readable position token balance.", alias="positionBalance", json_schema_extra={"examples": ["9950.5"]})
+    created_at: StrictStr = Field(description="Creation time (ISO-8601).", alias="createdAt", json_schema_extra={"examples": ["2025-01-15T10:00:00Z"]})
+    updated_at: StrictStr = Field(description="Last update time (ISO-8601).", alias="updatedAt", json_schema_extra={"examples": ["2025-03-20T08:30:00Z"]})
+    last_synced_at: Optional[StrictStr] = Field(default=None, description="Last successful on-chain sync time (ISO-8601).", alias="lastSyncedAt", json_schema_extra={"examples": ["2025-03-20T08:29:55Z"]})
+    last_modified_at: Optional[StrictStr] = Field(default=None, description="Timestamp of the last user-triggered action on this position (ISO-8601). Empty if the user has never interacted with it.", alias="lastModifiedAt", json_schema_extra={"examples": ["2025-03-19T14:00:00Z"]})
+    available_actions: List[StrictStr] = Field(description="Actions the API allows next for this position.", alias="availableActions", json_schema_extra={"examples": [["DEPOSIT", "WITHDRAW"]]})
+    var_yield: Optional[StrictStr] = Field(default=None, description="Accrued yield in principal token units (decimal string). Only present for Morpho positions.", alias="yield", json_schema_extra={"examples": ["1.23"]})
     __properties: ClassVar[List[str]] = ["id", "status", "inFlight", "positionType", "vaultAccountId", "opportunityId", "chainId", "providerId", "origin", "principalAssetId", "positionAssetId", "principalBalance", "positionBalance", "createdAt", "updatedAt", "lastSyncedAt", "lastModifiedAt", "availableActions", "yield"]
 
     @field_validator('status')
@@ -85,7 +86,8 @@ class Position2(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -97,8 +99,7 @@ class Position2(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

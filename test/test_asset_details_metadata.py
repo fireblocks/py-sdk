@@ -45,7 +45,7 @@ class TestAssetDetailsMetadata(unittest.TestCase):
                     fireblocks.models.asset_media.AssetMedia(
                         url = 'https://example.com/image.png', 
                         type = 'image/svg+xml', 
-                        attributes = fireblocks.models.asset_media_attributes.AssetMedia_attributes(
+                        attributes = fireblocks.models.asset_media_attributes.AssetMediaAttributes(
                             monochrome = True, ), )
                     ],
                 note = fireblocks.models.asset_note.AssetNote(

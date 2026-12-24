@@ -38,7 +38,7 @@ class TestListUtxosResponse(unittest.TestCase):
             return ListUtxosResponse(
                 data = [
                     fireblocks.models.utxo_output.UtxoOutput(
-                        input = fireblocks.models.utxo_input_2.UtxoInput-2(
+                        input = fireblocks.models.utxo_input2.UtxoInput2(
                             tx_hash = 'b34f0c3ce612f1e5a5c19d6b1e6b5e3e7f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c', 
                             index = 0, ), 
                         utxo_id = '123456', 
@@ -63,7 +63,7 @@ class TestListUtxosResponse(unittest.TestCase):
             return ListUtxosResponse(
                 data = [
                     fireblocks.models.utxo_output.UtxoOutput(
-                        input = fireblocks.models.utxo_input_2.UtxoInput-2(
+                        input = fireblocks.models.utxo_input2.UtxoInput2(
                             tx_hash = 'b34f0c3ce612f1e5a5c19d6b1e6b5e3e7f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c', 
                             index = 0, ), 
                         utxo_id = '123456', 

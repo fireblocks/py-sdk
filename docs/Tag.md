@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** | The unique identifier of the tag | 
+**id** | **UUID** | The unique identifier of the tag | 
 **label** | **str** | The tag label | 
 **description** | **str** | Description for the tag | [optional] 
 **color** | **str** | The tag color in hex format | [optional] 

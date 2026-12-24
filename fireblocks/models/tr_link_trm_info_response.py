@@ -29,29 +29,31 @@ from fireblocks.models.tr_link_trm_status import TRLinkTrmStatus
 from fireblocks.models.tr_link_txn_info import TRLinkTxnInfo
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TRLinkTrmInfoResponse(BaseModel):
     """
     Travel Rule Message information
     """ # noqa: E501
-    id: StrictStr = Field(description="TRM message ID")
-    version: Optional[StrictStr] = Field(default=None, description="TRM version")
+    id: StrictStr = Field(description="TRM message ID", json_schema_extra={"examples": ["trm_1234567890abcdef"]})
+    version: Optional[StrictStr] = Field(default=None, description="TRM version", json_schema_extra={"examples": ["1.0"]})
     status: Optional[TRLinkTrmStatus] = None
-    reason: Optional[StrictStr] = Field(default=None, description="Human readable reason for the current status")
-    external_id: StrictStr = Field(description="External ID (e.g., Fireblocks ID)", alias="externalId")
+    reason: Optional[StrictStr] = Field(default=None, description="Human readable reason for the current status", json_schema_extra={"examples": ["Travel Rule compliance required for this transaction"]})
+    external_id: StrictStr = Field(description="External ID (e.g., Fireblocks ID)", alias="externalId", json_schema_extra={"examples": ["550e8400-e29b-41d4-a716-446655440000"]})
     asset: TRLinkAsset
-    amount: StrictStr = Field(description="Transaction amount in asset units")
+    amount: StrictStr = Field(description="Transaction amount in asset units", json_schema_extra={"examples": ["1000"]})
     fiat_value: Optional[TRLinkFiatValue] = Field(default=None, alias="fiatValue")
     direction: TRLinkTrmDirection
-    originator_vasp_id: Optional[StrictStr] = Field(default=None, description="ID of the originator VASP", alias="originatorVaspId")
-    beneficiary_vasp_id: Optional[StrictStr] = Field(default=None, description="ID of the beneficiary VASP", alias="beneficiaryVaspId")
+    originator_vasp_id: Optional[StrictStr] = Field(default=None, description="ID of the originator VASP", alias="originatorVaspId", json_schema_extra={"examples": ["did:ethr:0x1234567890abcdef"]})
+    beneficiary_vasp_id: Optional[StrictStr] = Field(default=None, description="ID of the beneficiary VASP", alias="beneficiaryVaspId", json_schema_extra={"examples": ["did:ethr:0xfedcba0987654321"]})
     txn_info: TRLinkTxnInfo = Field(alias="txnInfo")
     ivms101: TRLinkIvmsResponse
     provider_data: Optional[TRLinkProviderData] = Field(default=None, alias="providerData")
     __properties: ClassVar[List[str]] = ["id", "version", "status", "reason", "externalId", "asset", "amount", "fiatValue", "direction", "originatorVaspId", "beneficiaryVaspId", "txnInfo", "ivms101", "providerData"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -63,8 +65,7 @@ class TRLinkTrmInfoResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

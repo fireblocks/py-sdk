@@ -24,15 +24,16 @@ from fireblocks.models.collection_metadata_dto import CollectionMetadataDto
 from fireblocks.models.collection_type import CollectionType
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CollectionLinkDto(BaseModel):
     """
     CollectionLinkDto
     """ # noqa: E501
-    id: StrictStr = Field(description="The collection id")
-    status: StrictStr = Field(description="The collection status")
+    id: StrictStr = Field(description="The collection id", json_schema_extra={"examples": ["fbfbfbfb-fbfb-fbfb-fbfb-fbfbfbfbfbfb"]})
+    status: StrictStr = Field(description="The collection status", json_schema_extra={"examples": ["COMPLETED"]})
     type: CollectionType
-    display_name: Optional[StrictStr] = Field(default=None, description="The display name of the collection. If was not provided, would be taken from the contract template", alias="displayName")
+    display_name: Optional[StrictStr] = Field(default=None, description="The display name of the collection. If was not provided, would be taken from the contract template", alias="displayName", json_schema_extra={"examples": ["My Simple ERC721 Collection"]})
     collection_metadata: Optional[CollectionMetadataDto] = Field(default=None, description="The collection's metadata", alias="collectionMetadata")
     __properties: ClassVar[List[str]] = ["id", "status", "type", "displayName", "collectionMetadata"]
 
@@ -44,7 +45,8 @@ class CollectionLinkDto(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -56,8 +58,7 @@ class CollectionLinkDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

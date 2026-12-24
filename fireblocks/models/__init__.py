@@ -13,7 +13,6 @@
     Do not edit the class manually.
 """  # noqa: E501
 
-
 # import models into model package
 from fireblocks.models.api_user import APIUser
 from fireblocks.models.aba_payment_info import AbaPaymentInfo
@@ -242,8 +241,6 @@ from fireblocks.models.canton_vendor_enum import CantonVendorEnum
 from fireblocks.models.chain_descriptor import ChainDescriptor
 from fireblocks.models.chain_info_response import ChainInfoResponse
 from fireblocks.models.channel_dvn_config_with_confirmations import ChannelDvnConfigWithConfirmations
-from fireblocks.models.channel_dvn_config_with_confirmations_receive_config import ChannelDvnConfigWithConfirmationsReceiveConfig
-from fireblocks.models.channel_dvn_config_with_confirmations_send_config import ChannelDvnConfigWithConfirmationsSendConfig
 from fireblocks.models.chaps_address import ChapsAddress
 from fireblocks.models.chaps_destination import ChapsDestination
 from fireblocks.models.chaps_payment_info import ChapsPaymentInfo
@@ -362,7 +359,6 @@ from fireblocks.models.create_earn_action_response import CreateEarnActionRespon
 from fireblocks.models.create_internal_transfer_request import CreateInternalTransferRequest
 from fireblocks.models.create_internal_wallet_asset_request import CreateInternalWalletAssetRequest
 from fireblocks.models.create_multichain_token_request import CreateMultichainTokenRequest
-from fireblocks.models.create_multichain_token_request_create_params import CreateMultichainTokenRequestCreateParams
 from fireblocks.models.create_multiple_accounts_request import CreateMultipleAccountsRequest
 from fireblocks.models.create_multiple_deposit_addresses_job_status import CreateMultipleDepositAddressesJobStatus
 from fireblocks.models.create_multiple_deposit_addresses_request import CreateMultipleDepositAddressesRequest
@@ -525,6 +521,9 @@ from fireblocks.models.external_wallet_asset import ExternalWalletAsset
 from fireblocks.models.extra_parameters import ExtraParameters
 from fireblocks.models.failure import Failure
 from fireblocks.models.failure_reason import FailureReason
+from fireblocks.models.fedwire_address import FedwireAddress
+from fireblocks.models.fedwire_destination import FedwireDestination
+from fireblocks.models.fedwire_payment_info import FedwirePaymentInfo
 from fireblocks.models.fee import Fee
 from fireblocks.models.fee_breakdown import FeeBreakdown
 from fireblocks.models.fee_info import FeeInfo
@@ -624,6 +623,40 @@ from fireblocks.models.internal_transfer_address import InternalTransferAddress
 from fireblocks.models.internal_transfer_destination import InternalTransferDestination
 from fireblocks.models.internal_transfer_response import InternalTransferResponse
 from fireblocks.models.invalid_paramater_value_error import InvalidParamaterValueError
+from fireblocks.models.invest_asset_class import InvestAssetClass
+from fireblocks.models.invest_average_annual_total_returns import InvestAverageAnnualTotalReturns
+from fireblocks.models.invest_bps_fee import InvestBpsFee
+from fireblocks.models.invest_cost_basis_method import InvestCostBasisMethod
+from fireblocks.models.invest_eligibility import InvestEligibility
+from fireblocks.models.invest_eligibility_granularity import InvestEligibilityGranularity
+from fireblocks.models.invest_eligibility_source import InvestEligibilitySource
+from fireblocks.models.invest_eligibility_state import InvestEligibilityState
+from fireblocks.models.invest_expense_ratio import InvestExpenseRatio
+from fireblocks.models.invest_fee import InvestFee
+from fireblocks.models.invest_fee_type import InvestFeeType
+from fireblocks.models.invest_fixed_fee import InvestFixedFee
+from fireblocks.models.invest_get_eligibility_response import InvestGetEligibilityResponse
+from fireblocks.models.invest_get_positions_response import InvestGetPositionsResponse
+from fireblocks.models.invest_get_products_response import InvestGetProductsResponse
+from fireblocks.models.invest_get_providers_response import InvestGetProvidersResponse
+from fireblocks.models.invest_minimum_amount_range import InvestMinimumAmountRange
+from fireblocks.models.invest_order_execution_step import InvestOrderExecutionStep
+from fireblocks.models.invest_order_side import InvestOrderSide
+from fireblocks.models.invest_order_ticket_disclosures import InvestOrderTicketDisclosures
+from fireblocks.models.invest_position import InvestPosition
+from fireblocks.models.invest_position_latest_order import InvestPositionLatestOrder
+from fireblocks.models.invest_position_order_summary import InvestPositionOrderSummary
+from fireblocks.models.invest_position_status import InvestPositionStatus
+from fireblocks.models.invest_product import InvestProduct
+from fireblocks.models.invest_product_disclosures import InvestProductDisclosures
+from fireblocks.models.invest_product_performance import InvestProductPerformance
+from fireblocks.models.invest_provider import InvestProvider
+from fireblocks.models.invest_provider_disclosures import InvestProviderDisclosures
+from fireblocks.models.invest_provider_type import InvestProviderType
+from fireblocks.models.invest_purchase_type import InvestPurchaseType
+from fireblocks.models.invest_securities_status import InvestSecuritiesStatus
+from fireblocks.models.invest_trading_pair import InvestTradingPair
+from fireblocks.models.invest_yield_basis import InvestYieldBasis
 from fireblocks.models.issue_api_user_pairing_token_response import IssueApiUserPairingTokenResponse
 from fireblocks.models.job_created import JobCreated
 from fireblocks.models.js_active_contract import JsActiveContract
@@ -1378,3 +1411,4 @@ from fireblocks.models.write_abi_function import WriteAbiFunction
 from fireblocks.models.write_call_function_dto import WriteCallFunctionDto
 from fireblocks.models.write_call_function_dto_abi_function import WriteCallFunctionDtoAbiFunction
 from fireblocks.models.write_call_function_response_dto import WriteCallFunctionResponseDto
+

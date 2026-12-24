@@ -24,16 +24,18 @@ from typing_extensions import Annotated
 from fireblocks.models.active_contracts_cumulative_filter import ActiveContractsCumulativeFilter
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ActiveContractsPartyFilter(BaseModel):
     """
     The filters that apply to one party.
     """ # noqa: E501
-    cumulative: Annotated[List[ActiveContractsCumulativeFilter], Field(min_length=1, max_length=20)] = Field(description="Between 1 and 20 filters. A contract is returned when it matches any of them.")
+    cumulative: Annotated[List[ActiveContractsCumulativeFilter], Field(min_length=1, max_length=20)] = Field(description="Between 1 and 20 filters. A contract is returned when it matches any of them.", json_schema_extra={"examples": [[{"identifierFilter": {"WildcardFilter": {"value": {}}}}]]})
     __properties: ClassVar[List[str]] = ["cumulative"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +47,7 @@ class ActiveContractsPartyFilter(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -75,8 +76,7 @@ class ActiveContractsPartyFilter(BaseModel):
         _items = []
         if self.cumulative:
             for _item_cumulative in self.cumulative:
-                if _item_cumulative:
-                    _items.append(_item_cumulative.to_dict())
+                _items.append(_item_cumulative.to_dict() if _item_cumulative is not None else None)
             _dict['cumulative'] = _items
         return _dict
 

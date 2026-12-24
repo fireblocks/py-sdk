@@ -24,24 +24,26 @@ from fireblocks.models.alert_level_enum import AlertLevelEnum
 from fireblocks.models.screening_alert_exposure_type_enum import ScreeningAlertExposureTypeEnum
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ScreeningAmlAlert(BaseModel):
     """
     AML alert information
     """ # noqa: E501
     alert_level: AlertLevelEnum = Field(alias="alertLevel")
-    alert_name: Optional[StrictStr] = Field(default=None, description="Name or type of the alert", alias="alertName")
-    category: Optional[StrictStr] = Field(default=None, description="Alert category")
-    service: Optional[StrictStr] = Field(default=None, description="Service that generated the alert")
-    external_id: StrictStr = Field(description="External identifier for the alert", alias="externalId")
-    alert_amount: Union[StrictFloat, StrictInt] = Field(description="Amount associated with the alert", alias="alertAmount")
+    alert_name: Optional[StrictStr] = Field(default=None, description="Name or type of the alert", alias="alertName", json_schema_extra={"examples": ["Sanctions Match"]})
+    category: Optional[StrictStr] = Field(default=None, description="Alert category", json_schema_extra={"examples": ["SANCTIONED_ENTITY"]})
+    service: Optional[StrictStr] = Field(default=None, description="Service that generated the alert", json_schema_extra={"examples": ["CHAINALYSIS"]})
+    external_id: StrictStr = Field(description="External identifier for the alert", alias="externalId", json_schema_extra={"examples": ["alert_12345"]})
+    alert_amount: Union[StrictFloat, StrictInt] = Field(description="Amount associated with the alert", alias="alertAmount", json_schema_extra={"examples": [1000.5]})
     exposure_type: ScreeningAlertExposureTypeEnum = Field(alias="exposureType")
-    policy_action: Optional[StrictStr] = Field(default=None, description="Recommended action based on policy", alias="policyAction")
-    category_id: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Category identifier", alias="categoryId")
+    policy_action: Optional[StrictStr] = Field(default=None, description="Recommended action based on policy", alias="policyAction", json_schema_extra={"examples": ["BLOCK"]})
+    category_id: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Category identifier", alias="categoryId", json_schema_extra={"examples": [101]})
     __properties: ClassVar[List[str]] = ["alertLevel", "alertName", "category", "service", "externalId", "alertAmount", "exposureType", "policyAction", "categoryId"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -53,8 +55,7 @@ class ScreeningAmlAlert(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

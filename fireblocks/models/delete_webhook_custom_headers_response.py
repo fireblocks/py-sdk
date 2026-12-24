@@ -20,24 +20,27 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List
+from uuid import UUID
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class DeleteWebhookCustomHeadersResponse(BaseModel):
     """
     The deleted custom headers set, plus the ids of any webhooks and OAuth credentials the delete detached from it. Things are only detached by `forceDelete=true`; without it a delete is refused with `409` while anything still uses the set.
     """ # noqa: E501
-    id: StrictStr = Field(description="The id of the custom headers set. Pass this as a webhook's, or OAuth credentials', `webhookCustomHeadersId` to attach it.")
-    name: StrictStr = Field(description="The label given to this set.")
-    header_names: List[StrictStr] = Field(description="Names of the headers in the set, lowercased. Header values are never returned.", alias="headerNames")
-    created_at: StrictInt = Field(description="The date and time the set was created, in milliseconds.", alias="createdAt")
-    updated_at: StrictInt = Field(description="The date and time the set was last updated, in milliseconds.", alias="updatedAt")
-    detached_webhook_ids: List[StrictStr] = Field(description="Webhooks whose `webhookCustomHeadersId` was cleared. The webhooks themselves are not deleted and keep delivering, just without these headers. Empty unless `forceDelete=true` detached something.", alias="detachedWebhookIds")
-    detached_webhook_oauth_ids: List[StrictStr] = Field(description="OAuth credentials whose `webhookCustomHeadersId` was cleared. The credentials themselves are not deleted; their token requests just no longer carry these headers. Empty unless `forceDelete=true` detached something.", alias="detachedWebhookOauthIds")
+    id: UUID = Field(description="The id of the custom headers set. Pass this as a webhook's, or OAuth credentials', `webhookCustomHeadersId` to attach it.", json_schema_extra={"examples": ["123e4567-e89b-12d3-a456-426614174000"]})
+    name: StrictStr = Field(description="The label given to this set.", json_schema_extra={"examples": ["Production gateway key"]})
+    header_names: List[StrictStr] = Field(description="Names of the headers in the set, lowercased. Header values are never returned.", alias="headerNames", json_schema_extra={"examples": [["x-gateway-key", "x-region-tag"]]})
+    created_at: StrictInt = Field(description="The date and time the set was created, in milliseconds.", alias="createdAt", json_schema_extra={"examples": [1625097600000]})
+    updated_at: StrictInt = Field(description="The date and time the set was last updated, in milliseconds.", alias="updatedAt", json_schema_extra={"examples": [1625097600000]})
+    detached_webhook_ids: List[UUID] = Field(description="Webhooks whose `webhookCustomHeadersId` was cleared. The webhooks themselves are not deleted and keep delivering, just without these headers. Empty unless `forceDelete=true` detached something.", alias="detachedWebhookIds", json_schema_extra={"examples": [["44fcead0-7053-4831-a53a-df7fb90d440f"]]})
+    detached_webhook_oauth_ids: List[UUID] = Field(description="OAuth credentials whose `webhookCustomHeadersId` was cleared. The credentials themselves are not deleted; their token requests just no longer carry these headers. Empty unless `forceDelete=true` detached something.", alias="detachedWebhookOauthIds", json_schema_extra={"examples": [["55fcead0-7053-4831-a53a-df7fb90d440f"]]})
     __properties: ClassVar[List[str]] = ["id", "name", "headerNames", "createdAt", "updatedAt", "detachedWebhookIds", "detachedWebhookOauthIds"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -49,8 +52,7 @@ class DeleteWebhookCustomHeadersResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

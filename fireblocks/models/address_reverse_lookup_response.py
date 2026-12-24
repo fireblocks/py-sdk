@@ -22,15 +22,16 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class AddressReverseLookupResponse(BaseModel):
     """
     Reverse-lookup result mapping a blockchain address to its owning vault account.
     """ # noqa: E501
     address: StrictStr = Field(description="The queried blockchain address.")
-    type: StrictStr = Field(description="Source type of the resolved address.")
-    vault_account_id: StrictStr = Field(description="Vault account ID that owns the address.", alias="vaultAccountId")
-    blockchains: List[StrictStr] = Field(description="Blockchain assets associated with this address in the vault account.")
+    type: StrictStr = Field(description="Source type of the resolved address.", json_schema_extra={"examples": ["VAULT_ACCOUNT"]})
+    vault_account_id: StrictStr = Field(description="Vault account ID that owns the address.", alias="vaultAccountId", json_schema_extra={"examples": ["0"]})
+    blockchains: List[StrictStr] = Field(description="Blockchain assets associated with this address in the vault account.", json_schema_extra={"examples": [["ETH", "MATIC"]]})
     __properties: ClassVar[List[str]] = ["address", "type", "vaultAccountId", "blockchains"]
 
     @field_validator('type')
@@ -41,7 +42,8 @@ class AddressReverseLookupResponse(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -53,8 +55,7 @@ class AddressReverseLookupResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

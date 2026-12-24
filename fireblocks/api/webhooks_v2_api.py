@@ -1,5 +1,3 @@
-# coding: utf-8
-
 """
     Fireblocks API
 
@@ -12,6 +10,7 @@
     Do not edit the class manually.
 """  # noqa: E501
 
+
 import warnings
 from concurrent.futures import Future
 from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
@@ -21,6 +20,7 @@ from typing_extensions import Annotated
 from pydantic import Field, StrictBool, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import List, Optional, Union
 from typing_extensions import Annotated
+from uuid import UUID
 from fireblocks.models.create_webhook_custom_headers_request import CreateWebhookCustomHeadersRequest
 from fireblocks.models.create_webhook_mtls_config_request import CreateWebhookMtlsConfigRequest
 from fireblocks.models.create_webhook_oauth_request import CreateWebhookOauthRequest
@@ -143,6 +143,8 @@ class WebhooksV2Api:
             _operation_id="create_webhook",
         )
 
+
+
     def _create_webhook_serialize(
         self,
         create_webhook_request,
@@ -160,7 +162,7 @@ class WebhooksV2Api:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -171,7 +173,7 @@ class WebhooksV2Api:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if create_webhook_request is not None:
@@ -179,7 +181,7 @@ class WebhooksV2Api:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -188,7 +190,7 @@ class WebhooksV2Api:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -198,7 +200,7 @@ class WebhooksV2Api:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -292,6 +294,8 @@ class WebhooksV2Api:
             _operation_id="create_webhook_custom_headers",
         )
 
+
+
     def _create_webhook_custom_headers_serialize(
         self,
         create_webhook_custom_headers_request,
@@ -309,7 +313,7 @@ class WebhooksV2Api:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -320,7 +324,7 @@ class WebhooksV2Api:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if create_webhook_custom_headers_request is not None:
@@ -328,7 +332,7 @@ class WebhooksV2Api:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -337,7 +341,7 @@ class WebhooksV2Api:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -347,7 +351,7 @@ class WebhooksV2Api:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -441,6 +445,8 @@ class WebhooksV2Api:
             _operation_id="create_webhook_mtls_config",
         )
 
+
+
     def _create_webhook_mtls_config_serialize(
         self,
         create_webhook_mtls_config_request,
@@ -458,7 +464,7 @@ class WebhooksV2Api:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -469,7 +475,7 @@ class WebhooksV2Api:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if create_webhook_mtls_config_request is not None:
@@ -477,7 +483,7 @@ class WebhooksV2Api:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -486,7 +492,7 @@ class WebhooksV2Api:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -496,7 +502,7 @@ class WebhooksV2Api:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -590,6 +596,8 @@ class WebhooksV2Api:
             _operation_id="create_webhook_oauth",
         )
 
+
+
     def _create_webhook_oauth_serialize(
         self,
         create_webhook_oauth_request,
@@ -607,7 +615,7 @@ class WebhooksV2Api:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -618,7 +626,7 @@ class WebhooksV2Api:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if create_webhook_oauth_request is not None:
@@ -626,7 +634,7 @@ class WebhooksV2Api:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -635,7 +643,7 @@ class WebhooksV2Api:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -645,7 +653,7 @@ class WebhooksV2Api:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -672,7 +680,7 @@ class WebhooksV2Api:
     @validate_call
     def delete_webhook(
         self,
-        webhook_id: Annotated[StrictStr, Field(description="The unique identifier of the webhook")],
+        webhook_id: Annotated[UUID, Field(description="The unique identifier of the webhook")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -691,7 +699,7 @@ class WebhooksV2Api:
         Delete a webhook by its id  Endpoint Permission: Owner, Admin, Non-Signing Admin. 
 
         :param webhook_id: The unique identifier of the webhook (required)
-        :type webhook_id: str
+        :type webhook_id: UUID
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -736,6 +744,8 @@ class WebhooksV2Api:
             _operation_id="delete_webhook",
         )
 
+
+
     def _delete_webhook_serialize(
         self,
         webhook_id,
@@ -752,7 +762,7 @@ class WebhooksV2Api:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -769,7 +779,7 @@ class WebhooksV2Api:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -802,7 +812,7 @@ class WebhooksV2Api:
     @validate_call
     def delete_webhook_custom_headers(
         self,
-        webhook_custom_headers_id: Annotated[StrictStr, Field(description="The unique identifier of the custom headers set")],
+        webhook_custom_headers_id: Annotated[UUID, Field(description="The unique identifier of the custom headers set")],
         force_delete: Annotated[Optional[StrictBool], Field(description="Delete the set even while webhooks or OAuth credentials still use it, detaching them instead of refusing. Leave it unset, or `false`, to get a `409 Conflict` whenever anything still uses the set.")] = None,
         _request_timeout: Union[
             None,
@@ -822,7 +832,7 @@ class WebhooksV2Api:
         Deletes a custom headers set. By default the delete is refused while the set is still in use: if any webhook or OAuth credentials use it, nothing is deleted and the request fails with `409 Conflict`, naming the reason and listing the ids of the webhooks and OAuth credentials using it. This protects a shared set from being removed out from under the things that depend on it.  Pass `forceDelete=true` to delete anyway. That detaches everything using the set — it clears each webhook's and each OAuth credential set's `webhookCustomHeadersId`, it does **not** delete the webhook or the credentials — then deletes the set and returns the deleted resource together with `detachedWebhookIds` and `detachedWebhookOauthIds`. A detached webhook stops sending these headers with its notifications, and detached OAuth credentials stop sending them on the token request.  When nothing uses the set the delete succeeds either way, and both lists come back empty.  **Endpoint Permissions:** Owner, Admin, Non-Signing Admin. 
 
         :param webhook_custom_headers_id: The unique identifier of the custom headers set (required)
-        :type webhook_custom_headers_id: str
+        :type webhook_custom_headers_id: UUID
         :param force_delete: Delete the set even while webhooks or OAuth credentials still use it, detaching them instead of refusing. Leave it unset, or `false`, to get a `409 Conflict` whenever anything still uses the set.
         :type force_delete: bool
         :param _request_timeout: timeout setting for this request. If one
@@ -871,6 +881,8 @@ class WebhooksV2Api:
             _operation_id="delete_webhook_custom_headers",
         )
 
+
+
     def _delete_webhook_custom_headers_serialize(
         self,
         webhook_custom_headers_id,
@@ -888,7 +900,7 @@ class WebhooksV2Api:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -909,7 +921,7 @@ class WebhooksV2Api:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -942,7 +954,7 @@ class WebhooksV2Api:
     @validate_call
     def delete_webhook_mtls_config(
         self,
-        webhook_mtls_id: Annotated[StrictStr, Field(description="The unique identifier of the mTLS configuration")],
+        webhook_mtls_id: Annotated[UUID, Field(description="The unique identifier of the mTLS configuration")],
         force_delete: Annotated[Optional[StrictBool], Field(description="Delete the configuration even while webhooks or OAuth credentials still reference it, detaching them instead of refusing; their ids are returned in `detachedWebhookIds` and `detachedWebhookOauthIds`. Leave it unset, or `false`, to get a `409 Conflict` whenever anything still references the configuration.")] = None,
         _request_timeout: Union[
             None,
@@ -962,7 +974,7 @@ class WebhooksV2Api:
         Deletes an mTLS configuration. By default the delete is refused while the configuration is still in use: if any webhook or OAuth credentials reference it, nothing is deleted and the request fails with `409 Conflict`, naming the reason and listing the ids of what references it. This protects a shared configuration from being removed out from under the webhooks and token requests that depend on it.  Pass `forceDelete=true` to delete anyway. That detaches everything referencing it — it clears `webhookMtlsId` on each webhook and OAuth credentials, it does **not** delete them — then deletes the configuration and returns the deleted resource together with `detachedWebhookIds` and `detachedWebhookOauthIds`. Detached webhooks keep delivering notifications, and detached OAuth credentials keep requesting tokens, but without a client certificate, so an endpoint that requires mTLS will reject them from that point on.  When nothing references the configuration the delete succeeds either way, and both lists come back empty.  **Endpoint Permissions:** Owner, Admin, Non-Signing Admin. 
 
         :param webhook_mtls_id: The unique identifier of the mTLS configuration (required)
-        :type webhook_mtls_id: str
+        :type webhook_mtls_id: UUID
         :param force_delete: Delete the configuration even while webhooks or OAuth credentials still reference it, detaching them instead of refusing; their ids are returned in `detachedWebhookIds` and `detachedWebhookOauthIds`. Leave it unset, or `false`, to get a `409 Conflict` whenever anything still references the configuration.
         :type force_delete: bool
         :param _request_timeout: timeout setting for this request. If one
@@ -1011,6 +1023,8 @@ class WebhooksV2Api:
             _operation_id="delete_webhook_mtls_config",
         )
 
+
+
     def _delete_webhook_mtls_config_serialize(
         self,
         webhook_mtls_id,
@@ -1028,7 +1042,7 @@ class WebhooksV2Api:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1049,7 +1063,7 @@ class WebhooksV2Api:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1082,7 +1096,7 @@ class WebhooksV2Api:
     @validate_call
     def delete_webhook_oauth(
         self,
-        webhook_oauth_id: Annotated[StrictStr, Field(description="The unique identifier of the OAuth credentials")],
+        webhook_oauth_id: Annotated[UUID, Field(description="The unique identifier of the OAuth credentials")],
         force_delete: Annotated[Optional[StrictBool], Field(description="Delete the credentials even while webhooks still reference them, detaching those webhooks instead of refusing. Leave it unset, or `false`, to get a `409 Conflict` whenever anything still references the credentials.")] = None,
         _request_timeout: Union[
             None,
@@ -1102,7 +1116,7 @@ class WebhooksV2Api:
         Deletes an OAuth credential set. By default the delete is refused while the credentials are still in use: if any webhook references them, nothing is deleted and the request fails with `409 Conflict`, naming the reason and listing the ids of the referencing webhooks. This protects a shared credential set from being removed out from under the webhooks that depend on it, since several webhooks may reference the same one.  Pass `forceDelete=true` to delete anyway. That detaches every referencing webhook — it clears each webhook's `webhookOauthId`, it does **not** delete the webhook — then deletes the credential set and returns the deleted resource together with `detachedWebhookIds`. The detached webhooks keep delivering notifications, but without an `Authorization` header, so their endpoints will see unauthenticated deliveries from that point on.  When nothing references the credentials the delete succeeds either way, and `detachedWebhookIds` comes back empty.  **Endpoint Permissions:** Owner, Admin, Non-Signing Admin. 
 
         :param webhook_oauth_id: The unique identifier of the OAuth credentials (required)
-        :type webhook_oauth_id: str
+        :type webhook_oauth_id: UUID
         :param force_delete: Delete the credentials even while webhooks still reference them, detaching those webhooks instead of refusing. Leave it unset, or `false`, to get a `409 Conflict` whenever anything still references the credentials.
         :type force_delete: bool
         :param _request_timeout: timeout setting for this request. If one
@@ -1151,6 +1165,8 @@ class WebhooksV2Api:
             _operation_id="delete_webhook_oauth",
         )
 
+
+
     def _delete_webhook_oauth_serialize(
         self,
         webhook_oauth_id,
@@ -1168,7 +1184,7 @@ class WebhooksV2Api:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1189,7 +1205,7 @@ class WebhooksV2Api:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1222,7 +1238,7 @@ class WebhooksV2Api:
     @validate_call
     def get_metrics(
         self,
-        webhook_id: StrictStr,
+        webhook_id: UUID,
         metric_name: Annotated[StrictStr, Field(description="Name of the metric to retrieve")],
         _request_timeout: Union[
             None,
@@ -1242,7 +1258,7 @@ class WebhooksV2Api:
         Get webhook metrics by webhook id and metric name 
 
         :param webhook_id: (required)
-        :type webhook_id: str
+        :type webhook_id: UUID
         :param metric_name: Name of the metric to retrieve (required)
         :type metric_name: str
         :param _request_timeout: timeout setting for this request. If one
@@ -1291,6 +1307,8 @@ class WebhooksV2Api:
             _operation_id="get_metrics",
         )
 
+
+
     def _get_metrics_serialize(
         self,
         webhook_id,
@@ -1308,7 +1326,7 @@ class WebhooksV2Api:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1327,7 +1345,7 @@ class WebhooksV2Api:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1423,6 +1441,8 @@ class WebhooksV2Api:
             _operation_id="get_mtls_csr",
         )
 
+
+
     def _get_mtls_csr_serialize(
         self,
         key_algorithm,
@@ -1439,7 +1459,7 @@ class WebhooksV2Api:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1458,7 +1478,7 @@ class WebhooksV2Api:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1564,6 +1584,8 @@ class WebhooksV2Api:
             _operation_id="get_notification",
         )
 
+
+
     def _get_notification_serialize(
         self,
         webhook_id,
@@ -1582,7 +1604,7 @@ class WebhooksV2Api:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1605,7 +1627,7 @@ class WebhooksV2Api:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1715,6 +1737,8 @@ class WebhooksV2Api:
             _operation_id="get_notification_attempts",
         )
 
+
+
     def _get_notification_attempts_serialize(
         self,
         webhook_id,
@@ -1734,7 +1758,7 @@ class WebhooksV2Api:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1761,7 +1785,7 @@ class WebhooksV2Api:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1794,7 +1818,7 @@ class WebhooksV2Api:
     @validate_call
     def get_notifications(
         self,
-        webhook_id: StrictStr,
+        webhook_id: UUID,
         order: Annotated[Optional[StrictStr], Field(description="ASC / DESC ordering (default DESC)")] = None,
         sort_by: Annotated[Optional[StrictStr], Field(description="Sort by field")] = None,
         page_cursor: Annotated[Optional[StrictStr], Field(description="Cursor of the required page")] = None,
@@ -1822,7 +1846,7 @@ class WebhooksV2Api:
         Get all notifications by webhook id (paginated) 
 
         :param webhook_id: (required)
-        :type webhook_id: str
+        :type webhook_id: UUID
         :param order: ASC / DESC ordering (default DESC)
         :type order: str
         :param sort_by: Sort by field
@@ -1894,6 +1918,8 @@ class WebhooksV2Api:
             _operation_id="get_notifications",
         )
 
+
+
     def _get_notifications_serialize(
         self,
         webhook_id,
@@ -1921,7 +1947,7 @@ class WebhooksV2Api:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1974,7 +2000,7 @@ class WebhooksV2Api:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2076,6 +2102,8 @@ class WebhooksV2Api:
             _operation_id="get_resend_by_query_job_status",
         )
 
+
+
     def _get_resend_by_query_job_status_serialize(
         self,
         webhook_id,
@@ -2093,7 +2121,7 @@ class WebhooksV2Api:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2112,7 +2140,7 @@ class WebhooksV2Api:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2214,6 +2242,8 @@ class WebhooksV2Api:
             _operation_id="get_resend_job_status",
         )
 
+
+
     def _get_resend_job_status_serialize(
         self,
         webhook_id,
@@ -2231,7 +2261,7 @@ class WebhooksV2Api:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2250,7 +2280,7 @@ class WebhooksV2Api:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2283,7 +2313,7 @@ class WebhooksV2Api:
     @validate_call
     def get_webhook(
         self,
-        webhook_id: Annotated[StrictStr, Field(description="The unique identifier of the webhook")],
+        webhook_id: Annotated[UUID, Field(description="The unique identifier of the webhook")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2302,7 +2332,7 @@ class WebhooksV2Api:
         Retrieve a webhook by its id 
 
         :param webhook_id: The unique identifier of the webhook (required)
-        :type webhook_id: str
+        :type webhook_id: UUID
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2347,6 +2377,8 @@ class WebhooksV2Api:
             _operation_id="get_webhook",
         )
 
+
+
     def _get_webhook_serialize(
         self,
         webhook_id,
@@ -2363,7 +2395,7 @@ class WebhooksV2Api:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2380,7 +2412,7 @@ class WebhooksV2Api:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2413,7 +2445,7 @@ class WebhooksV2Api:
     @validate_call
     def get_webhook_custom_headers(
         self,
-        webhook_custom_headers_id: Annotated[StrictStr, Field(description="The unique identifier of the custom headers set")],
+        webhook_custom_headers_id: Annotated[UUID, Field(description="The unique identifier of the custom headers set")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2432,7 +2464,7 @@ class WebhooksV2Api:
         Retrieve a custom headers set by its id. Header values are never returned, only the header names. 
 
         :param webhook_custom_headers_id: The unique identifier of the custom headers set (required)
-        :type webhook_custom_headers_id: str
+        :type webhook_custom_headers_id: UUID
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2477,6 +2509,8 @@ class WebhooksV2Api:
             _operation_id="get_webhook_custom_headers",
         )
 
+
+
     def _get_webhook_custom_headers_serialize(
         self,
         webhook_custom_headers_id,
@@ -2493,7 +2527,7 @@ class WebhooksV2Api:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2510,7 +2544,7 @@ class WebhooksV2Api:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2602,6 +2636,8 @@ class WebhooksV2Api:
             _operation_id="get_webhook_custom_headers_list",
         )
 
+
+
     def _get_webhook_custom_headers_list_serialize(
         self,
         _request_auth,
@@ -2617,7 +2653,7 @@ class WebhooksV2Api:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2632,7 +2668,7 @@ class WebhooksV2Api:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2665,7 +2701,7 @@ class WebhooksV2Api:
     @validate_call
     def get_webhook_mtls_config(
         self,
-        webhook_mtls_id: Annotated[StrictStr, Field(description="The unique identifier of the mTLS configuration")],
+        webhook_mtls_id: Annotated[UUID, Field(description="The unique identifier of the mTLS configuration")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2684,7 +2720,7 @@ class WebhooksV2Api:
         Retrieve one stored mTLS configuration by its id. 
 
         :param webhook_mtls_id: The unique identifier of the mTLS configuration (required)
-        :type webhook_mtls_id: str
+        :type webhook_mtls_id: UUID
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2729,6 +2765,8 @@ class WebhooksV2Api:
             _operation_id="get_webhook_mtls_config",
         )
 
+
+
     def _get_webhook_mtls_config_serialize(
         self,
         webhook_mtls_id,
@@ -2745,7 +2783,7 @@ class WebhooksV2Api:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2762,7 +2800,7 @@ class WebhooksV2Api:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2795,7 +2833,7 @@ class WebhooksV2Api:
     @validate_call
     def get_webhook_mtls_configs(
         self,
-        ids: Annotated[Optional[Annotated[List[StrictStr], Field(max_length=100)]], Field(description="Return only the configurations with these ids, instead of all of them. Repeat the parameter for each id. An id belonging to another workspace, or to nothing, is left out of the response rather than failing the request.")] = None,
+        ids: Annotated[Optional[Annotated[List[UUID], Field(max_length=100)]], Field(description="Return only the configurations with these ids, instead of all of them. Repeat the parameter for each id. An id belonging to another workspace, or to nothing, is left out of the response rather than failing the request.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2814,7 +2852,7 @@ class WebhooksV2Api:
         Lists the workspace's mTLS configurations, newest first. Pass `ids` to ask about particular ones instead — useful for resolving the `webhookMtlsId` values on a set of webhooks in one call. 
 
         :param ids: Return only the configurations with these ids, instead of all of them. Repeat the parameter for each id. An id belonging to another workspace, or to nothing, is left out of the response rather than failing the request.
-        :type ids: List[str]
+        :type ids: List[UUID]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2858,6 +2896,8 @@ class WebhooksV2Api:
             _operation_id="get_webhook_mtls_configs",
         )
 
+
+
     def _get_webhook_mtls_configs_serialize(
         self,
         ids,
@@ -2875,7 +2915,7 @@ class WebhooksV2Api:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2894,7 +2934,7 @@ class WebhooksV2Api:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2927,7 +2967,7 @@ class WebhooksV2Api:
     @validate_call
     def get_webhook_oauth(
         self,
-        webhook_oauth_id: Annotated[StrictStr, Field(description="The unique identifier of the OAuth credentials")],
+        webhook_oauth_id: Annotated[UUID, Field(description="The unique identifier of the OAuth credentials")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2946,7 +2986,7 @@ class WebhooksV2Api:
         Retrieve an OAuth credential set by its id. The client secret is never returned. 
 
         :param webhook_oauth_id: The unique identifier of the OAuth credentials (required)
-        :type webhook_oauth_id: str
+        :type webhook_oauth_id: UUID
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2991,6 +3031,8 @@ class WebhooksV2Api:
             _operation_id="get_webhook_oauth",
         )
 
+
+
     def _get_webhook_oauth_serialize(
         self,
         webhook_oauth_id,
@@ -3007,7 +3049,7 @@ class WebhooksV2Api:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3024,7 +3066,7 @@ class WebhooksV2Api:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3116,6 +3158,8 @@ class WebhooksV2Api:
             _operation_id="get_webhook_oauths",
         )
 
+
+
     def _get_webhook_oauths_serialize(
         self,
         _request_auth,
@@ -3131,7 +3175,7 @@ class WebhooksV2Api:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3146,7 +3190,7 @@ class WebhooksV2Api:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3250,6 +3294,8 @@ class WebhooksV2Api:
             _operation_id="get_webhooks",
         )
 
+
+
     def _get_webhooks_serialize(
         self,
         order,
@@ -3268,7 +3314,7 @@ class WebhooksV2Api:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3295,7 +3341,7 @@ class WebhooksV2Api:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3401,6 +3447,8 @@ class WebhooksV2Api:
             _operation_id="resend_failed_notifications",
         )
 
+
+
     def _resend_failed_notifications_serialize(
         self,
         webhook_id,
@@ -3419,7 +3467,7 @@ class WebhooksV2Api:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3432,7 +3480,7 @@ class WebhooksV2Api:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if resend_failed_notifications_request is not None:
@@ -3440,7 +3488,7 @@ class WebhooksV2Api:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3449,7 +3497,7 @@ class WebhooksV2Api:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -3459,7 +3507,7 @@ class WebhooksV2Api:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -3559,6 +3607,8 @@ class WebhooksV2Api:
             _operation_id="resend_notification_by_id",
         )
 
+
+
     def _resend_notification_by_id_serialize(
         self,
         webhook_id,
@@ -3577,7 +3627,7 @@ class WebhooksV2Api:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3592,13 +3642,13 @@ class WebhooksV2Api:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3704,6 +3754,8 @@ class WebhooksV2Api:
             _operation_id="resend_notifications_by_query",
         )
 
+
+
     def _resend_notifications_by_query_serialize(
         self,
         webhook_id,
@@ -3722,7 +3774,7 @@ class WebhooksV2Api:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3735,7 +3787,7 @@ class WebhooksV2Api:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if resend_by_query_request is not None:
@@ -3743,7 +3795,7 @@ class WebhooksV2Api:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3752,7 +3804,7 @@ class WebhooksV2Api:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -3762,7 +3814,7 @@ class WebhooksV2Api:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -3861,6 +3913,8 @@ class WebhooksV2Api:
             _operation_id="resend_notifications_by_resource_id",
         )
 
+
+
     def _resend_notifications_by_resource_id_serialize(
         self,
         webhook_id,
@@ -3879,7 +3933,7 @@ class WebhooksV2Api:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3892,7 +3946,7 @@ class WebhooksV2Api:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if resend_notifications_by_resource_id_request is not None:
@@ -3900,7 +3954,7 @@ class WebhooksV2Api:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3909,7 +3963,7 @@ class WebhooksV2Api:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -3919,7 +3973,7 @@ class WebhooksV2Api:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -3946,7 +4000,7 @@ class WebhooksV2Api:
     @validate_call
     def revoke_webhook_oauth_key(
         self,
-        webhook_oauth_id: Annotated[StrictStr, Field(description="The unique identifier of the OAuth credentials")],
+        webhook_oauth_id: Annotated[UUID, Field(description="The unique identifier of the OAuth credentials")],
         idempotency_key: Annotated[Optional[StrictStr], Field(description="A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.")] = None,
         revoke_webhook_oauth_key_request: Optional[RevokeWebhookOauthKeyRequest] = None,
         _request_timeout: Union[
@@ -3967,7 +4021,7 @@ class WebhooksV2Api:
         Deletes a key of OAuth credentials at once, for when a key may have leaked: it drops out of the published set immediately rather than being kept for 30 days. Revoking never causes an outage.  Without a `kid`, revokes the key Fireblocks is signing with: signing switches to the successor, which your authorization server already holds, and a new successor is generated. A cached access token is discarded, so the next delivery fetches a new one.  With the successor's `kid`, deletes the successor and generates a new one; signing is unchanged. With the `kid` of a key rotated out by `rotate_key` and still published, deletes that key, and a cached access token is discarded as well. Credentials using `private_key_jwt` always keep a key to sign with.  Returns the `kid` of the key revoked, which without a `kid` in the request is the key Fireblocks was signing with. The public keys are at the `jwksUri` of the credentials: fetch them again, or register the new successor with your authorization server. Use `rotate_key` for a routine rotation, which keeps the replaced key published for 30 days.  **Endpoint Permissions:** Owner, Admin, Non-Signing Admin. 
 
         :param webhook_oauth_id: The unique identifier of the OAuth credentials (required)
-        :type webhook_oauth_id: str
+        :type webhook_oauth_id: UUID
         :param idempotency_key: A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
         :type idempotency_key: str
         :param revoke_webhook_oauth_key_request:
@@ -4020,6 +4074,8 @@ class WebhooksV2Api:
             _operation_id="revoke_webhook_oauth_key",
         )
 
+
+
     def _revoke_webhook_oauth_key_serialize(
         self,
         webhook_oauth_id,
@@ -4038,7 +4094,7 @@ class WebhooksV2Api:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -4051,7 +4107,7 @@ class WebhooksV2Api:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if revoke_webhook_oauth_key_request is not None:
@@ -4059,7 +4115,7 @@ class WebhooksV2Api:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -4068,7 +4124,7 @@ class WebhooksV2Api:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -4078,7 +4134,7 @@ class WebhooksV2Api:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -4105,7 +4161,7 @@ class WebhooksV2Api:
     @validate_call
     def rotate_webhook_oauth_key(
         self,
-        webhook_oauth_id: Annotated[StrictStr, Field(description="The unique identifier of the OAuth credentials")],
+        webhook_oauth_id: Annotated[UUID, Field(description="The unique identifier of the OAuth credentials")],
         idempotency_key: Annotated[Optional[StrictStr], Field(description="A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.")] = None,
         _request_timeout: Union[
             None,
@@ -4125,7 +4181,7 @@ class WebhooksV2Api:
         Switches the OAuth credentials to their successor key and generates a new successor, for credentials using `private_key_jwt`. Takes no body. The new signing key is one your authorization server already holds, since the successor is published from the start, so the switch causes no outage.  The key replaced is no longer used to sign, but stays in the published set for 30 days and is then deleted. Rotating again within those 30 days is allowed: each key rotated out keeps its own 30 days, and any of them can be revoked by `kid`. The credentials can hold at most 5 keys in their signing algorithm at once, counting the active key, its successor and those rotated out; at that limit, revoke a rotated-out key (the error names the oldest) and rotate again. To stop trusting a key at once — after a leak — use `revoke_key` instead.  Returns the `kid` of the key rotated out. The public keys are at the `jwksUri` of the credentials: fetch them again, or register the new successor with your authorization server, before the next rotation.  **Endpoint Permissions:** Owner, Admin, Non-Signing Admin. 
 
         :param webhook_oauth_id: The unique identifier of the OAuth credentials (required)
-        :type webhook_oauth_id: str
+        :type webhook_oauth_id: UUID
         :param idempotency_key: A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
@@ -4175,6 +4231,8 @@ class WebhooksV2Api:
             _operation_id="rotate_webhook_oauth_key",
         )
 
+
+
     def _rotate_webhook_oauth_key_serialize(
         self,
         webhook_oauth_id,
@@ -4192,7 +4250,7 @@ class WebhooksV2Api:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -4205,13 +4263,13 @@ class WebhooksV2Api:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -4244,7 +4302,7 @@ class WebhooksV2Api:
     @validate_call
     def update_webhook(
         self,
-        webhook_id: Annotated[StrictStr, Field(description="The unique identifier of the webhook")],
+        webhook_id: Annotated[UUID, Field(description="The unique identifier of the webhook")],
         update_webhook_request: UpdateWebhookRequest,
         _request_timeout: Union[
             None,
@@ -4264,7 +4322,7 @@ class WebhooksV2Api:
         Update a webhook by its id  Endpoint Permission: Owner, Admin, Non-Signing Admin. 
 
         :param webhook_id: The unique identifier of the webhook (required)
-        :type webhook_id: str
+        :type webhook_id: UUID
         :param update_webhook_request: (required)
         :type update_webhook_request: UpdateWebhookRequest
         :param _request_timeout: timeout setting for this request. If one
@@ -4312,6 +4370,8 @@ class WebhooksV2Api:
             _operation_id="update_webhook",
         )
 
+
+
     def _update_webhook_serialize(
         self,
         webhook_id,
@@ -4329,7 +4389,7 @@ class WebhooksV2Api:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -4348,7 +4408,7 @@ class WebhooksV2Api:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -4357,7 +4417,7 @@ class WebhooksV2Api:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -4367,7 +4427,7 @@ class WebhooksV2Api:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -4394,7 +4454,7 @@ class WebhooksV2Api:
     @validate_call
     def update_webhook_custom_headers(
         self,
-        webhook_custom_headers_id: Annotated[StrictStr, Field(description="The unique identifier of the custom headers set")],
+        webhook_custom_headers_id: Annotated[UUID, Field(description="The unique identifier of the custom headers set")],
         update_webhook_custom_headers_request: UpdateWebhookCustomHeadersRequest,
         _request_timeout: Union[
             None,
@@ -4414,7 +4474,7 @@ class WebhooksV2Api:
         Updates only the fields present in the request; anything omitted is left as it is. `headers` is merged name by name rather than replaced: a header sent with a value is added or overwritten, a header sent as `null` is deleted, and a header you omit is left alone. The change applies to every webhook and OAuth credential set that uses the set.  A change that would leave the set with no headers is refused with a `400` — delete the set instead. Where Fireblocks sends its own `Authorization` header, a custom `Authorization` header is not sent: on a webhook that has OAuth credentials attached (the OAuth bearer token), and on the token request of OAuth credentials that use `client_secret_basic`.  **Endpoint Permissions:** Owner, Admin, Non-Signing Admin. 
 
         :param webhook_custom_headers_id: The unique identifier of the custom headers set (required)
-        :type webhook_custom_headers_id: str
+        :type webhook_custom_headers_id: UUID
         :param update_webhook_custom_headers_request: (required)
         :type update_webhook_custom_headers_request: UpdateWebhookCustomHeadersRequest
         :param _request_timeout: timeout setting for this request. If one
@@ -4463,6 +4523,8 @@ class WebhooksV2Api:
             _operation_id="update_webhook_custom_headers",
         )
 
+
+
     def _update_webhook_custom_headers_serialize(
         self,
         webhook_custom_headers_id,
@@ -4480,7 +4542,7 @@ class WebhooksV2Api:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -4499,7 +4561,7 @@ class WebhooksV2Api:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -4508,7 +4570,7 @@ class WebhooksV2Api:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -4518,7 +4580,7 @@ class WebhooksV2Api:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -4545,7 +4607,7 @@ class WebhooksV2Api:
     @validate_call
     def update_webhook_mtls_config(
         self,
-        webhook_mtls_id: Annotated[StrictStr, Field(description="The unique identifier of the mTLS configuration")],
+        webhook_mtls_id: Annotated[UUID, Field(description="The unique identifier of the mTLS configuration")],
         update_webhook_mtls_config_request: UpdateWebhookMtlsConfigRequest,
         _request_timeout: Union[
             None,
@@ -4565,7 +4627,7 @@ class WebhooksV2Api:
         Renames a configuration, replaces its certificate, or both. Only the fields present in the request are changed; anything omitted is left as it is, and a request with neither field is rejected with a `400`.  Replacing `signedCert` switches every webhook and OAuth credentials set using this configuration over to the new certificate in one write, and the private key it was issued for is re-derived from the certificate. A replacement is rejected with a `400` when it is not valid PEM, is expired or not yet valid, uses an unsupported signature algorithm, or was not issued for a private key this workspace holds.  Sending `name: null` removes the label.  **Endpoint Permissions:** Owner, Admin, Non-Signing Admin. 
 
         :param webhook_mtls_id: The unique identifier of the mTLS configuration (required)
-        :type webhook_mtls_id: str
+        :type webhook_mtls_id: UUID
         :param update_webhook_mtls_config_request: (required)
         :type update_webhook_mtls_config_request: UpdateWebhookMtlsConfigRequest
         :param _request_timeout: timeout setting for this request. If one
@@ -4614,6 +4676,8 @@ class WebhooksV2Api:
             _operation_id="update_webhook_mtls_config",
         )
 
+
+
     def _update_webhook_mtls_config_serialize(
         self,
         webhook_mtls_id,
@@ -4631,7 +4695,7 @@ class WebhooksV2Api:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -4650,7 +4714,7 @@ class WebhooksV2Api:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -4659,7 +4723,7 @@ class WebhooksV2Api:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -4669,7 +4733,7 @@ class WebhooksV2Api:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -4696,7 +4760,7 @@ class WebhooksV2Api:
     @validate_call
     def update_webhook_oauth(
         self,
-        webhook_oauth_id: Annotated[StrictStr, Field(description="The unique identifier of the OAuth credentials")],
+        webhook_oauth_id: Annotated[UUID, Field(description="The unique identifier of the OAuth credentials")],
         update_webhook_oauth_request: UpdateWebhookOauthRequest,
         _request_timeout: Union[
             None,
@@ -4716,7 +4780,7 @@ class WebhooksV2Api:
         Updates only the fields present in the request; anything omitted is left as it is. Sending `clientSecret` on its own rotates the secret for every webhook using these credentials.  `customJwtClaims` and `customBodyParams` are merged key by key rather than replaced: a key sent with a value is added or overwritten, a key sent with a `null` value is deleted, and a key you omit is left alone. Setting one of the two to `null` as a whole clears that map, which is the quick way to empty it without naming every key. There is no ambiguity between the two uses of `null` — one names an entry to delete, the other names the field. A claim cannot be set to JSON `null`, though, on this endpoint or on create, because `null` is spent on deletion. `webhookMtlsId` and `webhookCustomHeadersId` are scalars rather than maps, so `null` there does remove them. `webhookCustomHeadersId` points the credentials at a set of extra token request headers from `/v1/webhooks_settings/custom_headers`; under `client_secret_basic` Fireblocks sends its own `Authorization` header with the credentials, so a custom `Authorization` header in the set is not sent.  **Endpoint Permissions:** Owner, Admin, Non-Signing Admin. 
 
         :param webhook_oauth_id: The unique identifier of the OAuth credentials (required)
-        :type webhook_oauth_id: str
+        :type webhook_oauth_id: UUID
         :param update_webhook_oauth_request: (required)
         :type update_webhook_oauth_request: UpdateWebhookOauthRequest
         :param _request_timeout: timeout setting for this request. If one
@@ -4764,6 +4828,8 @@ class WebhooksV2Api:
             _operation_id="update_webhook_oauth",
         )
 
+
+
     def _update_webhook_oauth_serialize(
         self,
         webhook_oauth_id,
@@ -4781,7 +4847,7 @@ class WebhooksV2Api:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -4800,7 +4866,7 @@ class WebhooksV2Api:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -4809,7 +4875,7 @@ class WebhooksV2Api:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -4819,7 +4885,7 @@ class WebhooksV2Api:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [

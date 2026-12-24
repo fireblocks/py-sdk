@@ -41,7 +41,7 @@ class TestScreeningVerdict(unittest.TestCase):
                 account = None,
                 asset_id = '',
                 amount = '',
-                matched_rule = fireblocks.models.screening_verdict_matched_rule.ScreeningVerdict_matchedRule(
+                matched_rule = fireblocks.models.screening_verdict_matched_rule.ScreeningVerdictMatchedRule(
                     action = '', 
                     category = [
                         ''

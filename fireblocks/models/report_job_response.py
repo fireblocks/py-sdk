@@ -26,27 +26,29 @@ from fireblocks.models.report_status import ReportStatus
 from fireblocks.models.report_type import ReportType
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ReportJobResponse(BaseModel):
     """
     A report job. Optional fields are status-dependent: `completedAt`, `rowCount`, `fileSizeBytes`, and `links` are present only when `status` is `COMPLETED`; `failedAt` is present only when `status` is `FAILED`.
     """ # noqa: E501
-    id: StrictStr = Field(description="Unique identifier of the report job")
+    id: StrictStr = Field(description="Unique identifier of the report job", json_schema_extra={"examples": ["0190b3c2-7e4a-7c31-9f2a-1b6d8e5a0c11"]})
     status: ReportStatus
     report_type: ReportType = Field(alias="reportType")
     output_format: ReportOutputFormat = Field(alias="outputFormat")
-    compress: StrictBool = Field(description="Whether the output file is gzip-compressed")
-    requested_by_user_id: StrictStr = Field(description="ID of the user who requested the report", alias="requestedByUserId")
-    created_at: StrictInt = Field(description="Epoch milliseconds (UTC) when the job was created", alias="createdAt")
-    completed_at: Optional[StrictInt] = Field(default=None, description="Epoch milliseconds (UTC) when the report completed. Only present when `status` is `COMPLETED`.", alias="completedAt")
-    failed_at: Optional[StrictInt] = Field(default=None, description="Epoch milliseconds (UTC) when the report failed. Only present when `status` is `FAILED`.", alias="failedAt")
-    row_count: Optional[StrictInt] = Field(default=None, description="Number of rows in the report file. Only present when `status` is `COMPLETED`.", alias="rowCount")
-    file_size_bytes: Optional[StrictInt] = Field(default=None, description="Size of the report file in bytes (includes compression when `compress` is `true`). Only present when `status` is `COMPLETED`.", alias="fileSizeBytes")
+    compress: StrictBool = Field(description="Whether the output file is gzip-compressed", json_schema_extra={"examples": [True]})
+    requested_by_user_id: StrictStr = Field(description="ID of the user who requested the report", alias="requestedByUserId", json_schema_extra={"examples": ["44fcead0-7053-4831-a53a-df7fb90d440f"]})
+    created_at: StrictInt = Field(description="Epoch milliseconds (UTC) when the job was created", alias="createdAt", json_schema_extra={"examples": [1717190000000]})
+    completed_at: Optional[StrictInt] = Field(default=None, description="Epoch milliseconds (UTC) when the report completed. Only present when `status` is `COMPLETED`.", alias="completedAt", json_schema_extra={"examples": [1717191800000]})
+    failed_at: Optional[StrictInt] = Field(default=None, description="Epoch milliseconds (UTC) when the report failed. Only present when `status` is `FAILED`.", alias="failedAt", json_schema_extra={"examples": [1717191500000]})
+    row_count: Optional[StrictInt] = Field(default=None, description="Number of rows in the report file. Only present when `status` is `COMPLETED`.", alias="rowCount", json_schema_extra={"examples": [42500]})
+    file_size_bytes: Optional[StrictInt] = Field(default=None, description="Size of the report file in bytes (includes compression when `compress` is `true`). Only present when `status` is `COMPLETED`.", alias="fileSizeBytes", json_schema_extra={"examples": [1048576]})
     links: Optional[ReportJobLinks] = None
     __properties: ClassVar[List[str]] = ["id", "status", "reportType", "outputFormat", "compress", "requestedByUserId", "createdAt", "completedAt", "failedAt", "rowCount", "fileSizeBytes", "links"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -58,8 +60,7 @@ class ReportJobResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

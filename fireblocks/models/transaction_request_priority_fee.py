@@ -29,9 +29,9 @@ class TransactionRequestPriorityFee(BaseModel):
     For Ethereum-based blockchains only, the fee for EIP-1559 transaction pricing mechanism. Value is in Gwei.  Fireblocks recommends using a numeric string for accurate precision. Although a number input exists, it is deprecated.
     """
     # data type: str
-    oneof_schema_1_validator: Optional[StrictStr] = Field(default=None, description="Numeric string (recommended)")
+    oneof_schema_1_validator: Optional[StrictStr] = Field(default=None, description="Numeric string (recommended)", json_schema_extra={"examples": ["2"]})
     # data type: float
-    oneof_schema_2_validator: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Number (deprecated)")
+    oneof_schema_2_validator: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Number (deprecated)", json_schema_extra={"examples": [2]})
     actual_instance: Optional[Union[float, str]] = None
     one_of_schemas: Set[str] = { "float", "str" }
 

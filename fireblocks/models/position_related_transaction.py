@@ -23,19 +23,20 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class PositionRelatedTransaction(BaseModel):
     """
     PositionRelatedTransaction
     """ # noqa: E501
-    tx_id: StrictStr = Field(description="The transaction ID.", alias="txId")
-    tx_hash: Optional[StrictStr] = Field(default=None, description="On-chain transaction hash. Absent while the transaction is pending.", alias="txHash")
-    staking_operation: Optional[StrictStr] = Field(default=None, description="Staking operation type. One of APPROVE, STAKE, UNSTAKE, WITHDRAW, CLAIM_REWARDS, SPLIT, CONSOLIDATE, MERGE, TRANSFER, AUTHORIZE, ADD_TO_STAKE. Absent on legacy persisted rows.", alias="stakingOperation")
-    timestamp: datetime = Field(description="ISO timestamp when the transaction was initiated (send time).")
-    status: StrictStr = Field(description="Transaction outcome.")
-    amount: Optional[StrictStr] = Field(default=None, description="Portion of position amount this transaction moved (native units). Absent on legacy rows.")
-    tx_note: Optional[StrictStr] = Field(default=None, description="User-provided note from the transfer request. Omitted when not set.", alias="txNote")
-    completion_time: Optional[datetime] = Field(default=None, description="ISO timestamp when Cosmos unbonding is scheduled to end. Absent on other chains.", alias="completionTime")
+    tx_id: StrictStr = Field(description="The transaction ID.", alias="txId", json_schema_extra={"examples": ["b70601f4-d7b1-4795-a8ee-b09cdb4r850d"]})
+    tx_hash: Optional[StrictStr] = Field(default=None, description="On-chain transaction hash. Absent while the transaction is pending.", alias="txHash", json_schema_extra={"examples": ["0xabc123..."]})
+    staking_operation: Optional[StrictStr] = Field(default=None, description="Staking operation type. One of APPROVE, STAKE, UNSTAKE, WITHDRAW, CLAIM_REWARDS, SPLIT, CONSOLIDATE, MERGE, TRANSFER, AUTHORIZE, ADD_TO_STAKE. Absent on legacy persisted rows.", alias="stakingOperation", json_schema_extra={"examples": ["STAKE"]})
+    timestamp: datetime = Field(description="ISO timestamp when the transaction was initiated (send time).", json_schema_extra={"examples": ["2024-01-15T10:30:00Z"]})
+    status: StrictStr = Field(description="Transaction outcome.", json_schema_extra={"examples": ["COMPLETED"]})
+    amount: Optional[StrictStr] = Field(default=None, description="Portion of position amount this transaction moved (native units). Absent on legacy rows.", json_schema_extra={"examples": ["32"]})
+    tx_note: Optional[StrictStr] = Field(default=None, description="User-provided note from the transfer request. Omitted when not set.", alias="txNote", json_schema_extra={"examples": ["stake request of 32ETH created on 02.04.23"]})
+    completion_time: Optional[datetime] = Field(default=None, description="ISO timestamp when Cosmos unbonding is scheduled to end. Absent on other chains.", alias="completionTime", json_schema_extra={"examples": ["2026-08-09T03:05:06.122864244Z"]})
     __properties: ClassVar[List[str]] = ["txId", "txHash", "stakingOperation", "timestamp", "status", "amount", "txNote", "completionTime"]
 
     @field_validator('staking_operation')
@@ -56,7 +57,8 @@ class PositionRelatedTransaction(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -68,8 +70,7 @@ class PositionRelatedTransaction(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

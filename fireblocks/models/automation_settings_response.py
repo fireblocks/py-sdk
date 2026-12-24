@@ -20,18 +20,20 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from fireblocks.models.time_based_trigger import TimeBasedTrigger
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class AutomationSettingsResponse(BaseModel):
     """
     AutomationSettingsResponse
     """ # noqa: E501
-    automation_id: StrictStr = Field(description="The ID of this deposit automation.", alias="automationId")
-    vault_account_id: StrictStr = Field(description="The vault account this deposit automation applies to.", alias="vaultAccountId")
-    asset_id: Optional[StrictStr] = Field(default=None, description="The Fireblocks asset ID this automation applies to, if scoped to one.", alias="assetId")
-    automation_type: StrictStr = Field(description="The type of this automation.", alias="automationType")
+    automation_id: UUID = Field(description="The ID of this deposit automation.", alias="automationId", json_schema_extra={"examples": ["b68a9e08-b59c-4ff9-893f-52d4f78c21e6"]})
+    vault_account_id: StrictStr = Field(description="The vault account this deposit automation applies to.", alias="vaultAccountId", json_schema_extra={"examples": ["42"]})
+    asset_id: Optional[StrictStr] = Field(default=None, description="The Fireblocks asset ID this automation applies to, if scoped to one.", alias="assetId", json_schema_extra={"examples": ["USDC_ETH"]})
+    automation_type: StrictStr = Field(description="The type of this automation.", alias="automationType", json_schema_extra={"examples": ["USDC_GATEWAY_DEPOSIT"]})
     time_based: TimeBasedTrigger = Field(alias="timeBased")
     __properties: ClassVar[List[str]] = ["automationId", "vaultAccountId", "assetId", "automationType", "timeBased"]
 
@@ -43,7 +45,8 @@ class AutomationSettingsResponse(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -55,8 +58,7 @@ class AutomationSettingsResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

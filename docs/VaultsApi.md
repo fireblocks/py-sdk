@@ -5,7 +5,7 @@ All URIs are relative to *https://api.fireblocks.io/v1*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**activate_asset_for_vault_account**](VaultsApi.md#activate_asset_for_vault_account) | **POST** /vault/accounts/{vaultAccountId}/{assetId}/activate | Activate a wallet in a vault account
-[**activate_usdc_gateway_wallet_beta**](VaultsApi.md#activate_usdc_gateway_wallet_beta) | **POST** /vault/accounts/{vaultAccountId}/usdc_gateway/activate | Activate a USDC Gateway wallet
+[**activate_usdc_gateway_wallet**](VaultsApi.md#activate_usdc_gateway_wallet) | **POST** /vault/accounts/{vaultAccountId}/usdc_gateway/activate | Activate a USDC Gateway wallet
 [**attach_or_detach_tags_from_vault_accounts**](VaultsApi.md#attach_or_detach_tags_from_vault_accounts) | **POST** /vault/accounts/attached_tags | Attach or detach tags from vault accounts
 [**create_legacy_address**](VaultsApi.md#create_legacy_address) | **POST** /vault/accounts/{vaultAccountId}/{assetId}/addresses/{addressId}/create_legacy | Convert a segwit address to legacy format
 [**create_multiple_accounts**](VaultsApi.md#create_multiple_accounts) | **POST** /vault/accounts/bulk | Bulk creation of new vault accounts
@@ -14,8 +14,8 @@ Method | HTTP request | Description
 [**create_vault_account**](VaultsApi.md#create_vault_account) | **POST** /vault/accounts | Create a new vault account
 [**create_vault_account_asset**](VaultsApi.md#create_vault_account_asset) | **POST** /vault/accounts/{vaultAccountId}/{assetId} | Create a new vault wallet
 [**create_vault_account_asset_address**](VaultsApi.md#create_vault_account_asset_address) | **POST** /vault/accounts/{vaultAccountId}/{assetId}/addresses | Create new asset deposit address
-[**deactivate_usdc_gateway_wallet_beta**](VaultsApi.md#deactivate_usdc_gateway_wallet_beta) | **POST** /vault/accounts/{vaultAccountId}/usdc_gateway/deactivate | Deactivate a USDC Gateway wallet
-[**disable_usdc_gateway_deposit_automation_schedule_beta**](VaultsApi.md#disable_usdc_gateway_deposit_automation_schedule_beta) | **DELETE** /vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation/{automationId} | Stop a USDC Gateway deposit automation&#39;s schedule
+[**deactivate_usdc_gateway_wallet**](VaultsApi.md#deactivate_usdc_gateway_wallet) | **POST** /vault/accounts/{vaultAccountId}/usdc_gateway/deactivate | Deactivate a USDC Gateway wallet
+[**disable_usdc_gateway_deposit_automation_schedule**](VaultsApi.md#disable_usdc_gateway_deposit_automation_schedule) | **DELETE** /vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation/{automationId} | Stop a USDC Gateway deposit automation&#39;s schedule
 [**get_asset_wallets**](VaultsApi.md#get_asset_wallets) | **GET** /vault/asset_wallets | Get vault wallets (Paginated)
 [**get_create_multiple_deposit_addresses_job_status**](VaultsApi.md#get_create_multiple_deposit_addresses_job_status) | **GET** /vault/accounts/addresses/bulk/{jobId} | Get the job status of the bulk deposit address creation
 [**get_create_multiple_vault_accounts_job_status**](VaultsApi.md#get_create_multiple_vault_accounts_job_status) | **GET** /vault/accounts/bulk/{jobId} | Get job status of bulk creation of new vault accounts
@@ -27,8 +27,8 @@ Method | HTTP request | Description
 [**get_public_key_info**](VaultsApi.md#get_public_key_info) | **GET** /vault/public_key_info | Get the public key for a derivation path
 [**get_public_key_info_for_address**](VaultsApi.md#get_public_key_info_for_address) | **GET** /vault/accounts/{vaultAccountId}/{assetId}/{change}/{addressIndex}/public_key_info | Get an asset&#39;s public key
 [**get_unspent_inputs**](VaultsApi.md#get_unspent_inputs) | **GET** /vault/accounts/{vaultAccountId}/{assetId}/unspent_inputs | Get UTXO unspent inputs information
-[**get_usdc_gateway_deposit_automation_beta**](VaultsApi.md#get_usdc_gateway_deposit_automation_beta) | **GET** /vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation | Read the USDC Gateway deposit automations for a vault account
-[**get_usdc_gateway_wallet_info_beta**](VaultsApi.md#get_usdc_gateway_wallet_info_beta) | **GET** /vault/accounts/{vaultAccountId}/usdc_gateway | Get USDC Gateway wallet info
+[**get_usdc_gateway_deposit_automation**](VaultsApi.md#get_usdc_gateway_deposit_automation) | **GET** /vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation | Read the USDC Gateway deposit automations for a vault account
+[**get_usdc_gateway_wallet_info**](VaultsApi.md#get_usdc_gateway_wallet_info) | **GET** /vault/accounts/{vaultAccountId}/usdc_gateway | Get USDC Gateway wallet info
 [**get_vault_account**](VaultsApi.md#get_vault_account) | **GET** /vault/accounts/{vaultAccountId} | Get a vault account by ID
 [**get_vault_account_asset**](VaultsApi.md#get_vault_account_asset) | **GET** /vault/accounts/{vaultAccountId}/{assetId} | Get the asset balance for a vault account
 [**get_vault_account_asset_addresses**](VaultsApi.md#get_vault_account_asset_addresses) | **GET** /vault/accounts/{vaultAccountId}/{assetId}/addresses | Get asset addresses
@@ -40,13 +40,13 @@ Method | HTTP request | Description
 [**lookup_vault_by_address**](VaultsApi.md#lookup_vault_by_address) | **GET** /vault/lookup_by_address | Look up a vault account by blockchain address
 [**register_tempo_omnibus_wallet**](VaultsApi.md#register_tempo_omnibus_wallet) | **POST** /vault/accounts/{vaultAccountId}/omnibus/TEMPO/{assetId}/register | Register a Tempo omnibus wallet
 [**set_customer_ref_id_for_address**](VaultsApi.md#set_customer_ref_id_for_address) | **POST** /vault/accounts/{vaultAccountId}/{assetId}/addresses/{addressId}/set_customer_ref_id | Assign AML customer reference ID
-[**set_usdc_gateway_deposit_automation_beta**](VaultsApi.md#set_usdc_gateway_deposit_automation_beta) | **POST** /vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation | Set up a USDC Gateway deposit automation for a vault account
+[**set_usdc_gateway_deposit_automation**](VaultsApi.md#set_usdc_gateway_deposit_automation) | **POST** /vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation | Set up a USDC Gateway deposit automation for a vault account
 [**set_vault_account_auto_fuel**](VaultsApi.md#set_vault_account_auto_fuel) | **POST** /vault/accounts/{vaultAccountId}/set_auto_fuel | Set auto fueling to on or off
 [**set_vault_account_customer_ref_id**](VaultsApi.md#set_vault_account_customer_ref_id) | **POST** /vault/accounts/{vaultAccountId}/set_customer_ref_id | Set an AML/KYT ID for a vault account
 [**trigger_omnibus_sweep**](VaultsApi.md#trigger_omnibus_sweep) | **POST** /vault/accounts/{vaultAccountId}/omnibus/EVM/{assetId}/sweep | Sweep omnibus deposit addresses
 [**unhide_vault_account**](VaultsApi.md#unhide_vault_account) | **POST** /vault/accounts/{vaultAccountId}/unhide | Unhide a vault account in the console
 [**update_omnibus_address_description**](VaultsApi.md#update_omnibus_address_description) | **PATCH** /vault/accounts/{vaultAccountId}/omnibus/{protocol}/{assetId}/addresses/{addressIndex} | Update an omnibus deposit address description
-[**update_usdc_gateway_deposit_automation_beta**](VaultsApi.md#update_usdc_gateway_deposit_automation_beta) | **PATCH** /vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation/{automationId} | Change a USDC Gateway deposit automation
+[**update_usdc_gateway_deposit_automation**](VaultsApi.md#update_usdc_gateway_deposit_automation) | **PATCH** /vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation/{automationId} | Change a USDC Gateway deposit automation
 [**update_vault_account**](VaultsApi.md#update_vault_account) | **PUT** /vault/accounts/{vaultAccountId} | Rename a vault account
 [**update_vault_account_asset_address**](VaultsApi.md#update_vault_account_asset_address) | **PUT** /vault/accounts/{vaultAccountId}/{assetId}/addresses/{addressId} | Update address description
 [**update_vault_account_asset_balance**](VaultsApi.md#update_vault_account_asset_balance) | **POST** /vault/accounts/{vaultAccountId}/{assetId}/balance | Refresh asset balance data
@@ -82,7 +82,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -134,8 +133,8 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **activate_usdc_gateway_wallet_beta**
-> UsdcGatewayWalletStatusResponse activate_usdc_gateway_wallet_beta(vault_account_id, idempotency_key=idempotency_key)
+# **activate_usdc_gateway_wallet**
+> UsdcGatewayWalletStatusResponse activate_usdc_gateway_wallet(vault_account_id, idempotency_key=idempotency_key)
 
 Activate a USDC Gateway wallet
 
@@ -164,7 +163,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     vault_account_id = 'vault_account_id_example' # str | The ID of the vault account
@@ -172,11 +170,11 @@ with Fireblocks(configuration) as fireblocks:
 
     try:
         # Activate a USDC Gateway wallet
-        api_response = fireblocks.vaults.activate_usdc_gateway_wallet_beta(vault_account_id, idempotency_key=idempotency_key).result()
-        print("The response of VaultsApi->activate_usdc_gateway_wallet_beta:\n")
+        api_response = fireblocks.vaults.activate_usdc_gateway_wallet(vault_account_id, idempotency_key=idempotency_key).result()
+        print("The response of VaultsApi->activate_usdc_gateway_wallet:\n")
         pprint(api_response)
     except Exception as e:
-        print("Exception when calling VaultsApi->activate_usdc_gateway_wallet_beta: %s\n" % e)
+        print("Exception when calling VaultsApi->activate_usdc_gateway_wallet: %s\n" % e)
 ```
 
 
@@ -241,7 +239,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -319,7 +316,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -407,7 +403,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     create_multiple_accounts_request = fireblocks.CreateMultipleAccountsRequest() # CreateMultipleAccountsRequest | 
@@ -491,7 +486,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     create_multiple_deposit_addresses_request = fireblocks.CreateMultipleDepositAddressesRequest() # CreateMultipleDepositAddressesRequest | 
@@ -569,7 +563,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -656,7 +649,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     create_vault_account_request = fireblocks.CreateVaultAccountRequest() # CreateVaultAccountRequest | 
@@ -699,6 +691,10 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | A Vault Account object |  * X-Request-ID -  <br>  |
+**400** | - Invalid request parameters (including invalid &#x60;tagIds&#x60;). - The customer reference ID includes characters that are not allowed. - A vault account with the same name already exists. - The vault account type is not supported by the workspace. - &#x60;autoAssign&#x60; is true but there are no available keys to assign. - The number of tags exceeds the maximum allowed per vault account.  |  * X-Request-ID -  <br>  |
+**403** | - &#x60;tagIds&#x60; was sent but creating vault accounts with tags is not enabled for the workspace. - Creating a vault account with protected tags is not allowed for this workspace.  |  * X-Request-ID -  <br>  |
+**404** | - One or more of the requested tags were not found.  |  * X-Request-ID -  <br>  |
+**409** | - One or more of the requested tags has a pending approval request.  |  * X-Request-ID -  <br>  |
 **0** | Error Response |  * X-Request-ID -  <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -734,7 +730,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -823,7 +818,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     vault_account_id = 'vault_account_id_example' # str | The ID of the vault account to return
@@ -874,8 +868,8 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **deactivate_usdc_gateway_wallet_beta**
-> UsdcGatewayWalletStatusResponse deactivate_usdc_gateway_wallet_beta(vault_account_id, idempotency_key=idempotency_key)
+# **deactivate_usdc_gateway_wallet**
+> UsdcGatewayWalletStatusResponse deactivate_usdc_gateway_wallet(vault_account_id, idempotency_key=idempotency_key)
 
 Deactivate a USDC Gateway wallet
 
@@ -904,7 +898,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     vault_account_id = 'vault_account_id_example' # str | The ID of the vault account
@@ -912,11 +905,11 @@ with Fireblocks(configuration) as fireblocks:
 
     try:
         # Deactivate a USDC Gateway wallet
-        api_response = fireblocks.vaults.deactivate_usdc_gateway_wallet_beta(vault_account_id, idempotency_key=idempotency_key).result()
-        print("The response of VaultsApi->deactivate_usdc_gateway_wallet_beta:\n")
+        api_response = fireblocks.vaults.deactivate_usdc_gateway_wallet(vault_account_id, idempotency_key=idempotency_key).result()
+        print("The response of VaultsApi->deactivate_usdc_gateway_wallet:\n")
         pprint(api_response)
     except Exception as e:
-        print("Exception when calling VaultsApi->deactivate_usdc_gateway_wallet_beta: %s\n" % e)
+        print("Exception when calling VaultsApi->deactivate_usdc_gateway_wallet: %s\n" % e)
 ```
 
 
@@ -951,8 +944,8 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **disable_usdc_gateway_deposit_automation_schedule_beta**
-> disable_usdc_gateway_deposit_automation_schedule_beta(vault_account_id, automation_id)
+# **disable_usdc_gateway_deposit_automation_schedule**
+> disable_usdc_gateway_deposit_automation_schedule(vault_account_id, automation_id)
 
 Stop a USDC Gateway deposit automation's schedule
 
@@ -979,17 +972,16 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     vault_account_id = 'vault_account_id_example' # str | The ID of the vault account
-    automation_id = 'automation_id_example' # str | The ID of the deposit automation, returned when it was created or read
+    automation_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | The ID of the deposit automation, returned when it was created or read
 
     try:
         # Stop a USDC Gateway deposit automation's schedule
-        fireblocks.vaults.disable_usdc_gateway_deposit_automation_schedule_beta(vault_account_id, automation_id).result()
+        fireblocks.vaults.disable_usdc_gateway_deposit_automation_schedule(vault_account_id, automation_id).result()
     except Exception as e:
-        print("Exception when calling VaultsApi->disable_usdc_gateway_deposit_automation_schedule_beta: %s\n" % e)
+        print("Exception when calling VaultsApi->disable_usdc_gateway_deposit_automation_schedule: %s\n" % e)
 ```
 
 
@@ -1000,7 +992,7 @@ with Fireblocks(configuration) as fireblocks:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **vault_account_id** | **str**| The ID of the vault account | 
- **automation_id** | **str**| The ID of the deposit automation, returned when it was created or read | 
+ **automation_id** | **UUID**| The ID of the deposit automation, returned when it was created or read | 
 
 ### Return type
 
@@ -1057,12 +1049,11 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     total_amount_larger_than = 3.4 # float | When specified, only vault wallets with total balance greater than this amount are returned. (optional)
     asset_id = 'asset_id_example' # str | When specified, only vault wallets with the specified ID are returned. (optional)
-    order_by = DESC # str |  (optional) (default to DESC)
+    order_by = 'DESC' # str |  (optional) (default to 'DESC')
     before = 'before_example' # str | Fetches the next paginated response before this element.  This element is a cursor and is returned at the response of the previous page.  (optional)
     after = 'after_example' # str | Fetches the next paginated response after this element. This element is a cursor and is returned at the response of the previous page. (optional)
     limit = 200 # float | The maximum number of vault wallets in a single response.   The default is 200 and the maximum is 1000.  (optional) (default to 200)
@@ -1085,7 +1076,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **total_amount_larger_than** | **float**| When specified, only vault wallets with total balance greater than this amount are returned. | [optional] 
  **asset_id** | **str**| When specified, only vault wallets with the specified ID are returned. | [optional] 
- **order_by** | **str**|  | [optional] [default to DESC]
+ **order_by** | **str**|  | [optional] [default to &#39;DESC&#39;]
  **before** | **str**| Fetches the next paginated response before this element.  This element is a cursor and is returned at the response of the previous page.  | [optional] 
  **after** | **str**| Fetches the next paginated response after this element. This element is a cursor and is returned at the response of the previous page. | [optional] 
  **limit** | **float**| The maximum number of vault wallets in a single response.   The default is 200 and the maximum is 1000.  | [optional] [default to 200]
@@ -1142,7 +1133,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -1220,7 +1210,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     job_id = '019681b4-107d-7243-942d-4c3c30e36fae' # str | The ID of the job to create addresses
@@ -1293,7 +1282,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -1374,7 +1362,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -1467,7 +1454,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     vault_account_id = 'vault_account_id_example' # str | The ID of the omnibus vault account
@@ -1555,7 +1541,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     vault_account_id = 'vault_account_id_example' # str | The ID of the omnibus vault account
@@ -1642,20 +1627,19 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     name_prefix = 'name_prefix_example' # str |  (optional)
     name_suffix = 'name_suffix_example' # str |  (optional)
     min_amount_threshold = 10 # float | Specifying minAmountThreshold will filter accounts whose total balance is greater than this value; otherwise, it returns all accounts. The amount set in this parameter represents the native asset amount, not its USD value. (optional)
     asset_id = 'asset_id_example' # str |  (optional)
-    order_by = DESC # str |  (optional) (default to DESC)
+    order_by = 'DESC' # str |  (optional) (default to 'DESC')
     before = 'before_example' # str |  (optional)
     after = 'after_example' # str |  (optional)
     limit = 200 # float |  (optional) (default to 200)
-    tag_ids = ['tag_ids_example'] # List[str] | DEPRECATED - use includeTagIds instead (optional)
-    include_tag_ids = ['include_tag_ids_example'] # List[str] | List of tag IDs to include. Vault accounts with any of these tags will be included (optional)
-    exclude_tag_ids = ['exclude_tag_ids_example'] # List[str] | List of tag IDs to exclude. Vault accounts with any of these tags will be filtered out (optional)
+    tag_ids = None # List[UUID] | DEPRECATED - use includeTagIds instead (optional)
+    include_tag_ids = None # List[UUID] | List of tag IDs to include. Vault accounts with any of these tags will be included (optional)
+    exclude_tag_ids = None # List[UUID] | List of tag IDs to exclude. Vault accounts with any of these tags will be filtered out (optional)
 
     try:
         # Get vault accounts (Paginated)
@@ -1677,13 +1661,13 @@ Name | Type | Description  | Notes
  **name_suffix** | **str**|  | [optional] 
  **min_amount_threshold** | **float**| Specifying minAmountThreshold will filter accounts whose total balance is greater than this value; otherwise, it returns all accounts. The amount set in this parameter represents the native asset amount, not its USD value. | [optional] 
  **asset_id** | **str**|  | [optional] 
- **order_by** | **str**|  | [optional] [default to DESC]
+ **order_by** | **str**|  | [optional] [default to &#39;DESC&#39;]
  **before** | **str**|  | [optional] 
  **after** | **str**|  | [optional] 
  **limit** | **float**|  | [optional] [default to 200]
- **tag_ids** | [**List[str]**](str.md)| DEPRECATED - use includeTagIds instead | [optional] 
- **include_tag_ids** | [**List[str]**](str.md)| List of tag IDs to include. Vault accounts with any of these tags will be included | [optional] 
- **exclude_tag_ids** | [**List[str]**](str.md)| List of tag IDs to exclude. Vault accounts with any of these tags will be filtered out | [optional] 
+ **tag_ids** | [**List[UUID]**](UUID.md)| DEPRECATED - use includeTagIds instead | [optional] 
+ **include_tag_ids** | [**List[UUID]**](UUID.md)| List of tag IDs to include. Vault accounts with any of these tags will be included | [optional] 
+ **exclude_tag_ids** | [**List[UUID]**](UUID.md)| List of tag IDs to exclude. Vault accounts with any of these tags will be filtered out | [optional] 
 
 ### Return type
 
@@ -1735,7 +1719,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -1814,7 +1797,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -1899,7 +1881,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     vault_account_id = 'vault_account_id_example' # str | The ID of the vault account
@@ -1946,8 +1927,8 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **get_usdc_gateway_deposit_automation_beta**
-> GetAutomationSettingsResponse get_usdc_gateway_deposit_automation_beta(vault_account_id)
+# **get_usdc_gateway_deposit_automation**
+> GetAutomationSettingsResponse get_usdc_gateway_deposit_automation(vault_account_id)
 
 Read the USDC Gateway deposit automations for a vault account
 
@@ -1976,18 +1957,17 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     vault_account_id = 'vault_account_id_example' # str | The ID of the vault account
 
     try:
         # Read the USDC Gateway deposit automations for a vault account
-        api_response = fireblocks.vaults.get_usdc_gateway_deposit_automation_beta(vault_account_id).result()
-        print("The response of VaultsApi->get_usdc_gateway_deposit_automation_beta:\n")
+        api_response = fireblocks.vaults.get_usdc_gateway_deposit_automation(vault_account_id).result()
+        print("The response of VaultsApi->get_usdc_gateway_deposit_automation:\n")
         pprint(api_response)
     except Exception as e:
-        print("Exception when calling VaultsApi->get_usdc_gateway_deposit_automation_beta: %s\n" % e)
+        print("Exception when calling VaultsApi->get_usdc_gateway_deposit_automation: %s\n" % e)
 ```
 
 
@@ -2021,8 +2001,8 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **get_usdc_gateway_wallet_info_beta**
-> UsdcGatewayWalletInfoResponse get_usdc_gateway_wallet_info_beta(vault_account_id)
+# **get_usdc_gateway_wallet_info**
+> UsdcGatewayWalletInfoResponse get_usdc_gateway_wallet_info(vault_account_id)
 
 Get USDC Gateway wallet info
 
@@ -2051,18 +2031,17 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     vault_account_id = 'vault_account_id_example' # str | The ID of the vault account
 
     try:
         # Get USDC Gateway wallet info
-        api_response = fireblocks.vaults.get_usdc_gateway_wallet_info_beta(vault_account_id).result()
-        print("The response of VaultsApi->get_usdc_gateway_wallet_info_beta:\n")
+        api_response = fireblocks.vaults.get_usdc_gateway_wallet_info(vault_account_id).result()
+        print("The response of VaultsApi->get_usdc_gateway_wallet_info:\n")
         pprint(api_response)
     except Exception as e:
-        print("Exception when calling VaultsApi->get_usdc_gateway_wallet_info_beta: %s\n" % e)
+        print("Exception when calling VaultsApi->get_usdc_gateway_wallet_info: %s\n" % e)
 ```
 
 
@@ -2125,7 +2104,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -2202,7 +2180,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -2285,7 +2262,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     vault_account_id = 'vault_account_id_example' # str | The ID of the vault account to return
@@ -2361,7 +2337,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -2445,7 +2420,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     name_prefix = 'name_prefix_example' # str |  (optional)
@@ -2527,7 +2501,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     account_name_prefix = 'account_name_prefix_example' # str |  (optional)
@@ -2604,7 +2577,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -2684,7 +2656,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     vault_account_id = 'vault_account_id_example' # str | The vault account to hide
@@ -2760,7 +2731,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -2839,7 +2809,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -2921,7 +2890,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     vault_account_id = 'vault_account_id_example' # str | The ID of the vault account
@@ -2974,8 +2942,8 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **set_usdc_gateway_deposit_automation_beta**
-> SaveAutomationSettingsResponse set_usdc_gateway_deposit_automation_beta(vault_account_id, automation_settings_request, idempotency_key=idempotency_key)
+# **set_usdc_gateway_deposit_automation**
+> SaveAutomationSettingsResponse set_usdc_gateway_deposit_automation(vault_account_id, automation_settings_request, idempotency_key=idempotency_key)
 
 Set up a USDC Gateway deposit automation for a vault account
 
@@ -3005,7 +2973,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     vault_account_id = 'vault_account_id_example' # str | The ID of the vault account
@@ -3014,11 +2981,11 @@ with Fireblocks(configuration) as fireblocks:
 
     try:
         # Set up a USDC Gateway deposit automation for a vault account
-        api_response = fireblocks.vaults.set_usdc_gateway_deposit_automation_beta(vault_account_id, automation_settings_request, idempotency_key=idempotency_key).result()
-        print("The response of VaultsApi->set_usdc_gateway_deposit_automation_beta:\n")
+        api_response = fireblocks.vaults.set_usdc_gateway_deposit_automation(vault_account_id, automation_settings_request, idempotency_key=idempotency_key).result()
+        print("The response of VaultsApi->set_usdc_gateway_deposit_automation:\n")
         pprint(api_response)
     except Exception as e:
-        print("Exception when calling VaultsApi->set_usdc_gateway_deposit_automation_beta: %s\n" % e)
+        print("Exception when calling VaultsApi->set_usdc_gateway_deposit_automation: %s\n" % e)
 ```
 
 
@@ -3086,7 +3053,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -3165,7 +3131,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -3248,7 +3213,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     vault_account_id = 'vault_account_id_example' # str | The ID of the omnibus vault account
@@ -3329,7 +3293,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     vault_account_id = 'vault_account_id_example' # str | The vault account to unhide
@@ -3409,7 +3372,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     vault_account_id = 'vault_account_id_example' # str | The ID of the omnibus vault account
@@ -3462,8 +3424,8 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **update_usdc_gateway_deposit_automation_beta**
-> AutomationSettingsResponse update_usdc_gateway_deposit_automation_beta(vault_account_id, automation_id, update_automation_settings_request, idempotency_key=idempotency_key)
+# **update_usdc_gateway_deposit_automation**
+> AutomationSettingsResponse update_usdc_gateway_deposit_automation(vault_account_id, automation_id, update_automation_settings_request, idempotency_key=idempotency_key)
 
 Change a USDC Gateway deposit automation
 
@@ -3493,21 +3455,20 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     vault_account_id = 'vault_account_id_example' # str | The ID of the vault account
-    automation_id = 'automation_id_example' # str | The ID of the deposit automation, returned when it was created or read
+    automation_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | The ID of the deposit automation, returned when it was created or read
     update_automation_settings_request = fireblocks.UpdateAutomationSettingsRequest() # UpdateAutomationSettingsRequest | 
     idempotency_key = 'idempotency_key_example' # str | A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. (optional)
 
     try:
         # Change a USDC Gateway deposit automation
-        api_response = fireblocks.vaults.update_usdc_gateway_deposit_automation_beta(vault_account_id, automation_id, update_automation_settings_request, idempotency_key=idempotency_key).result()
-        print("The response of VaultsApi->update_usdc_gateway_deposit_automation_beta:\n")
+        api_response = fireblocks.vaults.update_usdc_gateway_deposit_automation(vault_account_id, automation_id, update_automation_settings_request, idempotency_key=idempotency_key).result()
+        print("The response of VaultsApi->update_usdc_gateway_deposit_automation:\n")
         pprint(api_response)
     except Exception as e:
-        print("Exception when calling VaultsApi->update_usdc_gateway_deposit_automation_beta: %s\n" % e)
+        print("Exception when calling VaultsApi->update_usdc_gateway_deposit_automation: %s\n" % e)
 ```
 
 
@@ -3518,7 +3479,7 @@ with Fireblocks(configuration) as fireblocks:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **vault_account_id** | **str**| The ID of the vault account | 
- **automation_id** | **str**| The ID of the deposit automation, returned when it was created or read | 
+ **automation_id** | **UUID**| The ID of the deposit automation, returned when it was created or read | 
  **update_automation_settings_request** | [**UpdateAutomationSettingsRequest**](UpdateAutomationSettingsRequest.md)|  | 
  **idempotency_key** | **str**| A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. | [optional] 
 
@@ -3574,7 +3535,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -3654,7 +3614,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -3741,7 +3700,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:

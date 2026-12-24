@@ -25,6 +25,7 @@ from fireblocks.models.travel_rule_legal_person_name_identifier import TravelRul
 from fireblocks.models.travel_rule_national_identification import TravelRuleNationalIdentification
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TravelRuleLegalPerson(BaseModel):
     """
@@ -33,13 +34,14 @@ class TravelRuleLegalPerson(BaseModel):
     name: Optional[TravelRuleLegalPersonNameIdentifier] = None
     geographic_address: Optional[List[TravelRuleGeographicAddress]] = Field(default=None, description="The array of geographic addresses associated with the legal person.", alias="geographicAddress")
     national_identification: Optional[TravelRuleNationalIdentification] = Field(default=None, alias="nationalIdentification")
-    customer_identification: Optional[StrictStr] = Field(default=None, description="A unique identifier that identifies the customer in the organization's context. The value must be encrypted.", alias="customerIdentification")
-    customer_number: Optional[StrictStr] = Field(default=None, description="A distinct identifier that uniquely identifies the customer within the organization. The value must be encrypted.", alias="customerNumber")
-    country_of_registration: Optional[StrictStr] = Field(default=None, description="The ISO-3166 Alpha-2 country code where the legal person is registered. The value must be encrypted.", alias="countryOfRegistration")
+    customer_identification: Optional[StrictStr] = Field(default=None, description="A unique identifier that identifies the customer in the organization's context. The value must be encrypted.", alias="customerIdentification", json_schema_extra={"examples": ["QmRY9AA4Uit2JRTxDzfzshrJdTK86Kf5HriA3dXDnihDmy"]})
+    customer_number: Optional[StrictStr] = Field(default=None, description="A distinct identifier that uniquely identifies the customer within the organization. The value must be encrypted.", alias="customerNumber", json_schema_extra={"examples": ["QmXvyML3AJUFpBbJqL5NVp7Vn7xNkuedTsSMk93duLCNW8"]})
+    country_of_registration: Optional[StrictStr] = Field(default=None, description="The ISO-3166 Alpha-2 country code where the legal person is registered. The value must be encrypted.", alias="countryOfRegistration", json_schema_extra={"examples": ["QmeoTk6UPruEAYNbJEAHdQYc53ap9BXmpnPMcuvs8wutdr"]})
     __properties: ClassVar[List[str]] = ["name", "geographicAddress", "nationalIdentification", "customerIdentification", "customerNumber", "countryOfRegistration"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -51,8 +53,7 @@ class TravelRuleLegalPerson(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -84,8 +85,7 @@ class TravelRuleLegalPerson(BaseModel):
         _items = []
         if self.geographic_address:
             for _item_geographic_address in self.geographic_address:
-                if _item_geographic_address:
-                    _items.append(_item_geographic_address.to_dict())
+                _items.append(_item_geographic_address.to_dict() if _item_geographic_address is not None else None)
             _dict['geographicAddress'] = _items
         # override the default output from pydantic by calling `to_dict()` of national_identification
         if self.national_identification:

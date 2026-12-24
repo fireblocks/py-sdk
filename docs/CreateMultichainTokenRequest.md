@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **vault_account_id** | **str** | The id of the vault account that initiated the request to issue the token | 
-**create_params** | [**CreateMultichainTokenRequestCreateParams**](CreateMultichainTokenRequestCreateParams.md) |  | 
+**create_params** | [**EVMTokenCreateParamsDto**](EVMTokenCreateParamsDto.md) |  | 
 **salt** | **str** | The salt to calculate the deterministic address. Must be a number between 0 and 2^256 -1, for it to fit in the bytes32 parameter. | [optional] 
 **chains** | **List[str]** | The base asset identifiers of the blockchains (legacyId) to calculate deterministic addresses | 
 **display_name** | **str** |  | [optional] 

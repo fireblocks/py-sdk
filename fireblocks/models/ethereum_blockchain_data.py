@@ -23,20 +23,22 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class EthereumBlockchainData(BaseModel):
     """
     Additional fields per blockchain for Ethereum (ETH) - can be empty or missing if not initialized or no specific data is available.
     """ # noqa: E501
-    is_compounding_validator: StrictBool = Field(description="Is the validator compounding (i.e it was created with compounding validator type).", alias="isCompoundingValidator")
-    estimated_activation_time: Optional[StrictStr] = Field(default=None, description="Estimated time the staked ETH will activate, derived from the beacon-chain deposit queue. Present only while the position is pending/activating; omitted once active.", alias="estimatedActivationTime")
-    estimated_source_exit_time: Optional[datetime] = Field(default=None, description="Estimated time the source validator will exit the active set and stop earning rewards, derived from the beacon-chain consolidation queue. Present only while a consolidation is in progress.", alias="estimatedSourceExitTime")
-    estimated_consolidation_time: Optional[datetime] = Field(default=None, description="Estimated time the consolidation will complete, i.e. when the source balance is swept to the destination validator, derived from the beacon-chain consolidation queue. Present only while a consolidation is in progress.", alias="estimatedConsolidationTime")
-    estimated_withdrawal_time: Optional[datetime] = Field(default=None, description="Estimated time the in-flight withdrawal will complete, derived from the beacon-chain exit queue for a full exit or the manual withdrawal queue for a partial one. Present only while a withdrawal is in progress.", alias="estimatedWithdrawalTime")
+    is_compounding_validator: StrictBool = Field(description="Is the validator compounding (i.e it was created with compounding validator type).", alias="isCompoundingValidator", json_schema_extra={"examples": [True]})
+    estimated_activation_time: Optional[StrictStr] = Field(default=None, description="Estimated time the staked ETH will activate, derived from the beacon-chain deposit queue. Present only while the position is pending/activating; omitted once active.", alias="estimatedActivationTime", json_schema_extra={"examples": ["2024-01-15T14:30:00.000Z"]})
+    estimated_source_exit_time: Optional[datetime] = Field(default=None, description="Estimated time the source validator will exit the active set and stop earning rewards, derived from the beacon-chain consolidation queue. Present only while a consolidation is in progress.", alias="estimatedSourceExitTime", json_schema_extra={"examples": ["2024-01-15T14:30:00Z"]})
+    estimated_consolidation_time: Optional[datetime] = Field(default=None, description="Estimated time the consolidation will complete, i.e. when the source balance is swept to the destination validator, derived from the beacon-chain consolidation queue. Present only while a consolidation is in progress.", alias="estimatedConsolidationTime", json_schema_extra={"examples": ["2024-01-15T17:45:00Z"]})
+    estimated_withdrawal_time: Optional[datetime] = Field(default=None, description="Estimated time the in-flight withdrawal will complete, derived from the beacon-chain exit queue for a full exit or the manual withdrawal queue for a partial one. Present only while a withdrawal is in progress.", alias="estimatedWithdrawalTime", json_schema_extra={"examples": ["2024-01-15T14:30:00Z"]})
     __properties: ClassVar[List[str]] = ["isCompoundingValidator", "estimatedActivationTime", "estimatedSourceExitTime", "estimatedConsolidationTime", "estimatedWithdrawalTime"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -48,8 +50,7 @@ class EthereumBlockchainData(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -23,14 +23,15 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.quorum_status import QuorumStatus
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ApprovalRequestItem(BaseModel):
     """
     ApprovalRequestItem
     """ # noqa: E501
-    request_payload: StrictStr = Field(description="The pending approval request as a JSON string, exactly as produced by the backend — this is the precise string to sign in order to approve the request (sign it as-is; do not re-serialize). The JSON has the shape { requestId, requestType, requestTimestamp (epoch ms), expiresAt (epoch seconds), requestData }, where requestData is the request-type-specific payload.", alias="requestPayload")
-    request_signature: Optional[StrictStr] = Field(default=None, description="Signature over the requestPayload. Empty until request signing is implemented.", alias="requestSignature")
-    user_status: StrictStr = Field(description="The authenticated user's approval status for this request.", alias="userStatus")
+    request_payload: StrictStr = Field(description="The pending approval request as a JSON string, exactly as produced by the backend — this is the precise string to sign in order to approve the request (sign it as-is; do not re-serialize). The JSON has the shape { requestId, requestType, requestTimestamp (epoch ms), expiresAt (epoch seconds), requestData }, where requestData is the request-type-specific payload.", alias="requestPayload", json_schema_extra={"examples": ["{\"requestId\":\"ccr-1f2e3d4c\",\"requestType\":\"ADD_USER\",\"requestTimestamp\":1750000000000,\"expiresAt\":1750600000,\"requestData\":{\"type\":\"ADD_USER\",\"creator\":\"user-1f2e3d4c\",\"id\":\"ccr-1f2e3d4c\"}}"]})
+    request_signature: Optional[StrictStr] = Field(default=None, description="Signature over the requestPayload. Empty until request signing is implemented.", alias="requestSignature", json_schema_extra={"examples": [""]})
+    user_status: StrictStr = Field(description="The authenticated user's approval status for this request.", alias="userStatus", json_schema_extra={"examples": ["USER_NOT_APPROVED"]})
     quorum_status: Optional[QuorumStatus] = Field(default=None, alias="quorumStatus")
     __properties: ClassVar[List[str]] = ["requestPayload", "requestSignature", "userStatus", "quorumStatus"]
 
@@ -42,7 +43,8 @@ class ApprovalRequestItem(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -54,8 +56,7 @@ class ApprovalRequestItem(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

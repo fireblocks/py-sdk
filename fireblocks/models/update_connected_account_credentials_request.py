@@ -22,17 +22,19 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBytes, StrictStr
 from typing import Any, ClassVar, Dict, List, Union
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class UpdateConnectedAccountCredentialsRequest(BaseModel):
     """
     UpdateConnectedAccountCredentialsRequest
     """ # noqa: E501
-    creds: Union[StrictBytes, StrictStr] = Field(description="Base64-encoded RSA-encrypted credential blob (the new secret). Encrypt using the public key from GET /connected_accounts/credentials/public_key.")
-    api_key: StrictStr = Field(description="The new account-level API key. Mandatory for credential update.", alias="apiKey")
+    creds: Union[StrictBytes, StrictStr] = Field(description="Base64-encoded RSA-encrypted credential blob (the new secret). Encrypt using the public key from GET /connected_accounts/credentials/public_key.", json_schema_extra={"examples": ["YmFzZTY0ZW5jb2RlZGVuY3J5cHRlZGNyZWRlbnRpYWxzPT0="]})
+    api_key: StrictStr = Field(description="The new account-level API key. Mandatory for credential update.", alias="apiKey", json_schema_extra={"examples": ["api_key_new_abc123"]})
     __properties: ClassVar[List[str]] = ["creds", "apiKey"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -44,8 +46,7 @@ class UpdateConnectedAccountCredentialsRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

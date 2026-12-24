@@ -24,6 +24,7 @@ from fireblocks.models.participant_relationship_type import ParticipantRelations
 from fireblocks.models.participants_identification_policy import ParticipantsIdentificationPolicy
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ManifestBase(BaseModel):
     """
@@ -31,11 +32,12 @@ class ManifestBase(BaseModel):
     """ # noqa: E501
     supported: StrictBool = Field(description="Indicates whether the endpoint is supported by the provider")
     participants_identification_policy: Optional[ParticipantsIdentificationPolicy] = Field(default=None, alias="participantsIdentificationPolicy")
-    supported_parties: Optional[List[ParticipantRelationshipType]] = Field(default=None, description="The participant party types the provider supports for this endpoint. ", alias="supportedParties")
+    supported_parties: Optional[List[ParticipantRelationshipType]] = Field(default=None, description="The participant party types the provider supports for this endpoint. ", alias="supportedParties", json_schema_extra={"examples": [["FirstParty", "ThirdParty"]]})
     __properties: ClassVar[List[str]] = ["supported", "participantsIdentificationPolicy", "supportedParties"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +49,7 @@ class ManifestBase(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

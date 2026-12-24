@@ -22,20 +22,22 @@ from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, Stric
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TRLinkAssetData(BaseModel):
     """
     TRLinkAssetData
     """ # noqa: E501
-    ticker: Optional[StrictStr] = Field(default=None, description="Asset ticker symbol (e.g., BTC, ETH, USDT)")
-    network: StrictStr = Field(description="Network identifier from Fireblocks (e.g., ETH, BTC)")
-    ucid: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="CoinMarketCap unique coin ID")
-    contract_address: Optional[StrictStr] = Field(default=None, description="Contract address for tokens", alias="contractAddress")
-    id: Optional[StrictStr] = Field(default=None, description="Fireblocks asset ID")
+    ticker: Optional[StrictStr] = Field(default=None, description="Asset ticker symbol (e.g., BTC, ETH, USDT)", json_schema_extra={"examples": ["USDT"]})
+    network: StrictStr = Field(description="Network identifier from Fireblocks (e.g., ETH, BTC)", json_schema_extra={"examples": ["ETH"]})
+    ucid: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="CoinMarketCap unique coin ID", json_schema_extra={"examples": [825]})
+    contract_address: Optional[StrictStr] = Field(default=None, description="Contract address for tokens", alias="contractAddress", json_schema_extra={"examples": ["0xdac17f958d2ee523a2206206994597c13d831ec7"]})
+    id: Optional[StrictStr] = Field(default=None, description="Fireblocks asset ID", json_schema_extra={"examples": ["USDT_ERC20"]})
     __properties: ClassVar[List[str]] = ["ticker", "network", "ucid", "contractAddress", "id"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +49,7 @@ class TRLinkAssetData(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

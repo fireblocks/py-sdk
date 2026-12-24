@@ -22,19 +22,21 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class SupportedBlockchain(BaseModel):
     """
     SupportedBlockchain
     """ # noqa: E501
-    id: StrictStr = Field(description="The ID of the blockchain")
-    legacy_id: StrictStr = Field(description="The old blockchain ID representation of the blockchain", alias="legacyId")
-    display_name: StrictStr = Field(description="The name of the blockchain", alias="displayName")
-    native_asset_id: StrictStr = Field(description="Native asset ID of this blockchain", alias="nativeAssetId")
+    id: StrictStr = Field(description="The ID of the blockchain", json_schema_extra={"examples": ["9f9f7062-df90-4fc0-8697-96685184357b"]})
+    legacy_id: StrictStr = Field(description="The old blockchain ID representation of the blockchain", alias="legacyId", json_schema_extra={"examples": ["ETH"]})
+    display_name: StrictStr = Field(description="The name of the blockchain", alias="displayName", json_schema_extra={"examples": ["Ethereum"]})
+    native_asset_id: StrictStr = Field(description="Native asset ID of this blockchain", alias="nativeAssetId", json_schema_extra={"examples": ["9f9f7062-df90-4fc0-8697-96685184356a"]})
     __properties: ClassVar[List[str]] = ["id", "legacyId", "displayName", "nativeAssetId"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class SupportedBlockchain(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

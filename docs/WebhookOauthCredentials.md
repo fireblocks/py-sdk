@@ -6,7 +6,7 @@ A stored OAuth 2.0 client credential set, referenced by webhooks through their `
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** | The id of the OAuth credentials. Pass this as a webhook&#39;s &#x60;webhookOauthId&#x60; to attach them. | 
+**id** | **UUID** | The id of the OAuth credentials. Pass this as a webhook&#39;s &#x60;webhookOauthId&#x60; to attach them. | 
 **name** | **str** | The label given to this credential set. | 
 **client_id** | **str** | OAuth client ID used to authenticate with the token endpoint. | 
 **url** | **str** | Token endpoint URL. | 
@@ -14,8 +14,8 @@ Name | Type | Description | Notes
 **signing_alg** | [**WebhookOauthSigningAlg**](WebhookOauthSigningAlg.md) | Algorithm of the key pairs, and of the assertions signed with them. Present only when &#x60;authMethod&#x60; is &#x60;private_key_jwt&#x60;. Which key is signing is never returned; each assertion names it in its &#x60;kid&#x60; header. Defaults to &#x60;RS256&#x60; on create only. | [optional] 
 **custom_jwt_claims** | **List[str]** | Names of the additional claims placed in the JWT assertion. Claim values are write-only and are never returned. Absent when no custom claims are configured. | [optional] 
 **custom_body_params** | **List[str]** | Names of the additional parameters added to the token request body. Parameter values are write-only and are never returned. Absent when no custom parameters are configured. | [optional] 
-**webhook_custom_headers_id** | **str** | The id of the set of custom headers added to **the token request sent to the authorization server** — not to the webhook delivery. Absent when the token request adds none. Header values are write-only and are never returned; read the header names from &#x60;/v1/webhooks_settings/custom_headers/{webhookCustomHeadersId}&#x60;. | [optional] 
-**webhook_mtls_id** | **str** | The id of the mTLS configuration presented to the token endpoint. Absent when the token request does not use mTLS. Read the certificate from &#x60;/v1/webhooks_settings/mtls/{id}&#x60;. | [optional] 
+**webhook_custom_headers_id** | **UUID** | The id of the set of custom headers added to **the token request sent to the authorization server** — not to the webhook delivery. Absent when the token request adds none. Header values are write-only and are never returned; read the header names from &#x60;/v1/webhooks_settings/custom_headers/{webhookCustomHeadersId}&#x60;. | [optional] 
+**webhook_mtls_id** | **UUID** | The id of the mTLS configuration presented to the token endpoint. Absent when the token request does not use mTLS. Read the certificate from &#x60;/v1/webhooks_settings/mtls/{id}&#x60;. | [optional] 
 **created_at** | **int** | The date and time the OAuth credentials were created, in milliseconds. | 
 **updated_at** | **int** | The date and time the OAuth credentials were last updated, in milliseconds. | 
 **jwks_uri** | **str** | The public URL of these credentials&#39; JWKS. Register it as the client&#39;s jwks_uri on your authorization server. Present for private_key_jwt only. | [optional] [readonly] 

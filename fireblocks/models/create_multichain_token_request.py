@@ -20,22 +20,23 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
-from fireblocks.models.create_multichain_token_request_create_params import CreateMultichainTokenRequestCreateParams
+from fireblocks.models.evm_token_create_params_dto import EVMTokenCreateParamsDto
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CreateMultichainTokenRequest(BaseModel):
     """
     CreateMultichainTokenRequest
     """ # noqa: E501
-    vault_account_id: StrictStr = Field(description="The id of the vault account that initiated the request to issue the token", alias="vaultAccountId")
-    create_params: CreateMultichainTokenRequestCreateParams = Field(alias="createParams")
-    salt: Optional[StrictStr] = Field(default=None, description="The salt to calculate the deterministic address. Must be a number between 0 and 2^256 -1, for it to fit in the bytes32 parameter.")
-    chains: List[StrictStr] = Field(description="The base asset identifiers of the blockchains (legacyId) to calculate deterministic addresses")
+    vault_account_id: StrictStr = Field(description="The id of the vault account that initiated the request to issue the token", alias="vaultAccountId", json_schema_extra={"examples": ["0"]})
+    create_params: EVMTokenCreateParamsDto = Field(alias="createParams")
+    salt: Optional[StrictStr] = Field(default=None, description="The salt to calculate the deterministic address. Must be a number between 0 and 2^256 -1, for it to fit in the bytes32 parameter.", json_schema_extra={"examples": ["123456789"]})
+    chains: List[StrictStr] = Field(description="The base asset identifiers of the blockchains (legacyId) to calculate deterministic addresses", json_schema_extra={"examples": [["ETH", "POLYGON"]]})
     display_name: Optional[StrictStr] = Field(default=None, alias="displayName")
-    use_gasless: Optional[StrictBool] = Field(default=None, description="Indicates whether the token should be created in a gasless manner, utilizing the ERC-2771 standard. When set to true, the transaction will be relayed by a designated relayer. The workspace must be configured to use Fireblocks gasless relay.", alias="useGasless")
-    fee: Optional[StrictStr] = Field(default=None, description="Max fee amount for the write function transaction. interchangeable with the 'feeLevel' field")
-    fee_level: Optional[StrictStr] = Field(default=None, description="Fee level for the write function transaction. interchangeable with the 'fee' field", alias="feeLevel")
+    use_gasless: Optional[StrictBool] = Field(default=None, description="Indicates whether the token should be created in a gasless manner, utilizing the ERC-2771 standard. When set to true, the transaction will be relayed by a designated relayer. The workspace must be configured to use Fireblocks gasless relay.", alias="useGasless", json_schema_extra={"examples": [False]})
+    fee: Optional[StrictStr] = Field(default=None, description="Max fee amount for the write function transaction. interchangeable with the 'feeLevel' field", json_schema_extra={"examples": ["2000"]})
+    fee_level: Optional[StrictStr] = Field(default=None, description="Fee level for the write function transaction. interchangeable with the 'fee' field", alias="feeLevel", json_schema_extra={"examples": ["MEDIUM"]})
     __properties: ClassVar[List[str]] = ["vaultAccountId", "createParams", "salt", "chains", "displayName", "useGasless", "fee", "feeLevel"]
 
     @field_validator('fee_level')
@@ -49,7 +50,8 @@ class CreateMultichainTokenRequest(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -61,8 +63,7 @@ class CreateMultichainTokenRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -103,7 +104,7 @@ class CreateMultichainTokenRequest(BaseModel):
 
         _obj = cls.model_validate({
             "vaultAccountId": obj.get("vaultAccountId"),
-            "createParams": CreateMultichainTokenRequestCreateParams.from_dict(obj["createParams"]) if obj.get("createParams") is not None else None,
+            "createParams": EVMTokenCreateParamsDto.from_dict(obj["createParams"]) if obj.get("createParams") is not None else None,
             "salt": obj.get("salt"),
             "chains": obj.get("chains"),
             "displayName": obj.get("displayName"),

@@ -24,21 +24,23 @@ from fireblocks.models.travel_rule_vasp_external_entity import TravelRuleVASPExt
 from fireblocks.models.travel_rule_vasp_external_entity_registration import TravelRuleVASPExternalEntityRegistration
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TravelRuleVASPExternalEntityConfig(BaseModel):
     """
     An entity record for the VASP as resolved from an external registry, together with the registration state reported by that registry.
     """ # noqa: E501
-    provider: Optional[StrictStr] = Field(default=None, description="The external registry the record was resolved from. Returned in lower case, for example `gleif`.")
-    external_id: Optional[StrictStr] = Field(default=None, description="The VASP's identifier within the external registry. For the `gleif` provider this is the Legal Entity Identifier (LEI).", alias="externalId")
-    updated_at: Optional[StrictStr] = Field(default=None, description="Timestamp of the last change to the record at the external registry.", alias="updatedAt")
-    resolved_at: Optional[StrictStr] = Field(default=None, description="Timestamp when the record was last resolved from the external registry.", alias="resolvedAt")
+    provider: Optional[StrictStr] = Field(default=None, description="The external registry the record was resolved from. Returned in lower case, for example `gleif`.", json_schema_extra={"examples": ["gleif"]})
+    external_id: Optional[StrictStr] = Field(default=None, description="The VASP's identifier within the external registry. For the `gleif` provider this is the Legal Entity Identifier (LEI).", alias="externalId", json_schema_extra={"examples": ["9845001C5PA89625E069"]})
+    updated_at: Optional[StrictStr] = Field(default=None, description="Timestamp of the last change to the record at the external registry.", alias="updatedAt", json_schema_extra={"examples": ["2024-07-20T00:00:00Z"]})
+    resolved_at: Optional[StrictStr] = Field(default=None, description="Timestamp when the record was last resolved from the external registry.", alias="resolvedAt", json_schema_extra={"examples": ["2024-07-20T13:27:30.929Z"]})
     entity: Optional[TravelRuleVASPExternalEntity] = None
     registration: Optional[TravelRuleVASPExternalEntityRegistration] = None
     __properties: ClassVar[List[str]] = ["provider", "externalId", "updatedAt", "resolvedAt", "entity", "registration"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -50,8 +52,7 @@ class TravelRuleVASPExternalEntityConfig(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

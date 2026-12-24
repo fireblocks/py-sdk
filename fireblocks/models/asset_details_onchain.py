@@ -22,20 +22,22 @@ from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, Stric
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class AssetDetailsOnchain(BaseModel):
     """
     AssetDetailsOnchain
     """ # noqa: E501
-    symbol: StrictStr = Field(description="The asset symbol")
-    name: StrictStr = Field(description="The asset name")
-    address: Optional[StrictStr] = Field(default=None, description="The asset address")
-    decimals: Union[StrictFloat, StrictInt] = Field(description="Number of decimals")
-    standards: Optional[List[StrictStr]] = Field(default=None, description="Supported standards")
+    symbol: StrictStr = Field(description="The asset symbol", json_schema_extra={"examples": ["USDT"]})
+    name: StrictStr = Field(description="The asset name", json_schema_extra={"examples": ["Tether USD"]})
+    address: Optional[StrictStr] = Field(default=None, description="The asset address", json_schema_extra={"examples": ["0xdAC17F958D2ee523a2206206994597C13D831ec7"]})
+    decimals: Union[StrictFloat, StrictInt] = Field(description="Number of decimals", json_schema_extra={"examples": [6]})
+    standards: Optional[List[StrictStr]] = Field(default=None, description="Supported standards", json_schema_extra={"examples": [["ERC20"]]})
     __properties: ClassVar[List[str]] = ["symbol", "name", "address", "decimals", "standards"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +49,7 @@ class AssetDetailsOnchain(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

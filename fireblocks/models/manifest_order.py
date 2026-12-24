@@ -26,6 +26,7 @@ from fireblocks.models.participants_identification_policy import ParticipantsIde
 from fireblocks.models.settlement_type_enum import SettlementTypeEnum
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ManifestOrder(BaseModel):
     """
@@ -33,14 +34,15 @@ class ManifestOrder(BaseModel):
     """ # noqa: E501
     supported: StrictBool = Field(description="Indicates whether the endpoint is supported by the provider")
     participants_identification_policy: Optional[ParticipantsIdentificationPolicy] = Field(default=None, alias="participantsIdentificationPolicy")
-    supported_parties: Optional[List[ParticipantRelationshipType]] = Field(default=None, description="The participant party types the provider supports for this endpoint. ", alias="supportedParties")
+    supported_parties: Optional[List[ParticipantRelationshipType]] = Field(default=None, description="The participant party types the provider supports for this endpoint. ", alias="supportedParties", json_schema_extra={"examples": [["FirstParty", "ThirdParty"]]})
     settlement_types: Optional[List[SettlementTypeEnum]] = Field(default=None, description="Supported settlement types when creating an order. If present - settlement is required. If absent - no need to provide settlement. ", alias="settlementTypes")
     execution_types: List[ExecutionRequestDetailsType] = Field(description="Supported execution types when creating an order.", alias="executionTypes")
-    requires_reason_for_payment: Optional[StrictBool] = Field(default=None, description="Information about the source and purpose of the funds being transacted. Used by providers that require additional context for compliance and reporting. Provide this field when the provider manifest indicates it is required. ", alias="requiresReasonForPayment")
+    requires_reason_for_payment: Optional[StrictBool] = Field(default=None, description="Information about the source and purpose of the funds being transacted. Used by providers that require additional context for compliance and reporting. Provide this field when the provider manifest indicates it is required. ", alias="requiresReasonForPayment", json_schema_extra={"examples": [True]})
     __properties: ClassVar[List[str]] = ["supported", "participantsIdentificationPolicy", "supportedParties", "settlementTypes", "executionTypes", "requiresReasonForPayment"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -52,8 +54,7 @@ class ManifestOrder(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

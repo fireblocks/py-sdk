@@ -41,7 +41,7 @@ class TestSignedMessage(unittest.TestCase):
                 derivation_path = [
                     1.337
                     ],
-                signature = fireblocks.models.signed_message_signature.SignedMessage_signature(
+                signature = fireblocks.models.signed_message_signature.SignedMessageSignature(
                     full_sig = '', 
                     r = '', 
                     s = '', 

@@ -23,18 +23,20 @@ from typing import Any, ClassVar, Dict, List
 from fireblocks.models.embedded_wallet_algoritm import EmbeddedWalletAlgoritm
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class EmbeddedWalletDeviceKeySetupResponseSetupStatusInner(BaseModel):
     """
     EmbeddedWalletDeviceKeySetupResponseSetupStatusInner
     """ # noqa: E501
     algorithm_name: EmbeddedWalletAlgoritm = Field(alias="algorithmName")
-    confirmed: StrictBool = Field(description="confirmed")
-    backed_up: StrictBool = Field(description="backedUp", alias="backedUp")
+    confirmed: StrictBool = Field(description="confirmed", json_schema_extra={"examples": [True]})
+    backed_up: StrictBool = Field(description="backedUp", alias="backedUp", json_schema_extra={"examples": [True]})
     __properties: ClassVar[List[str]] = ["algorithmName", "confirmed", "backedUp"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class EmbeddedWalletDeviceKeySetupResponseSetupStatusInner(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

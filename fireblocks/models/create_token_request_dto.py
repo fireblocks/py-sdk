@@ -23,22 +23,24 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.create_token_request_dto_create_params import CreateTokenRequestDtoCreateParams
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CreateTokenRequestDto(BaseModel):
     """
     CreateTokenRequestDto
     """ # noqa: E501
-    blockchain_id: Optional[StrictStr] = Field(default=None, description="The id of the blockchain the request was initiated on", alias="blockchainId")
-    asset_id: Optional[StrictStr] = Field(default=None, description="The base asset identifier of the blockchain you want to deploy to", alias="assetId")
-    vault_account_id: StrictStr = Field(description="The id of the vault account that initiated the request to issue the token", alias="vaultAccountId")
+    blockchain_id: Optional[StrictStr] = Field(default=None, description="The id of the blockchain the request was initiated on", alias="blockchainId", json_schema_extra={"examples": ["B7QG017M"]})
+    asset_id: Optional[StrictStr] = Field(default=None, description="The base asset identifier of the blockchain you want to deploy to", alias="assetId", json_schema_extra={"examples": ["ETH_TEST5"]})
+    vault_account_id: StrictStr = Field(description="The id of the vault account that initiated the request to issue the token", alias="vaultAccountId", json_schema_extra={"examples": ["0"]})
     create_params: CreateTokenRequestDtoCreateParams = Field(alias="createParams")
     display_name: Optional[StrictStr] = Field(default=None, alias="displayName")
-    use_gasless: Optional[StrictBool] = Field(default=None, description="Indicates whether the token should be created in a gasless manner, utilizing the ERC-2771 standard. When set to true, the transaction will be relayed by a designated relayer. The workspace must be configured to use Fireblocks gasless relay.", alias="useGasless")
-    fee: Optional[StrictStr] = Field(default=None, description="Max fee amount for the write function transaction. interchangeable with the 'feeLevel' field")
-    fee_level: Optional[StrictStr] = Field(default=None, description="Fee level for the write function transaction. interchangeable with the 'fee' field", alias="feeLevel")
-    tx_note: Optional[StrictStr] = Field(default=None, description="Custom note that describes the transaction at your Fireblocks workspace. This note will be visible in the Fireblocks UI and in the transaction details and not on the blockchain.", alias="txNote")
-    external_id: Optional[StrictStr] = Field(default=None, description="External id that can be used to identify the transaction in your system. The unique identifier of the transaction outside of Fireblocks with max length of 255 characters", alias="externalId")
-    __properties: ClassVar[List[str]] = ["blockchainId", "assetId", "vaultAccountId", "createParams", "displayName", "useGasless", "fee", "feeLevel", "txNote", "externalId"]
+    use_gasless: Optional[StrictBool] = Field(default=None, description="Indicates whether the token should be created in a gasless manner, utilizing the ERC-2771 standard. When set to true, the transaction will be relayed by a designated relayer. The workspace must be configured to use Fireblocks gasless relay.", alias="useGasless", json_schema_extra={"examples": [False]})
+    fee: Optional[StrictStr] = Field(default=None, description="Max fee amount for the write function transaction. interchangeable with the 'feeLevel' field", json_schema_extra={"examples": ["2000"]})
+    fee_level: Optional[StrictStr] = Field(default=None, description="Fee level for the write function transaction. interchangeable with the 'fee' field", alias="feeLevel", json_schema_extra={"examples": ["MEDIUM"]})
+    tx_note: Optional[StrictStr] = Field(default=None, description="Custom note that describes the transaction at your Fireblocks workspace. This note will be visible in the Fireblocks UI and in the transaction details and not on the blockchain.", alias="txNote", json_schema_extra={"examples": ["Token creation transaction for new stablecoin"]})
+    external_tx_id: Optional[StrictStr] = Field(default=None, description="External id that can be used to identify the transaction in your system. The unique identifier of the transaction outside of Fireblocks with max length of 255 characters", alias="externalTxId", json_schema_extra={"examples": ["0192e4f5-924e-7bb9-8e5b-c748270feb38"]})
+    external_id: Optional[StrictStr] = Field(default=None, description="Deprecated - Replaced by `externalTxId`. If both are sent, `externalTxId` is used.", alias="externalId", json_schema_extra={"examples": ["0192e4f5-924e-7bb9-8e5b-c748270feb38"]})
+    __properties: ClassVar[List[str]] = ["blockchainId", "assetId", "vaultAccountId", "createParams", "displayName", "useGasless", "fee", "feeLevel", "txNote", "externalTxId", "externalId"]
 
     @field_validator('fee_level')
     def fee_level_validate_enum(cls, value):
@@ -51,7 +53,8 @@ class CreateTokenRequestDto(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -63,8 +66,7 @@ class CreateTokenRequestDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -113,6 +115,7 @@ class CreateTokenRequestDto(BaseModel):
             "fee": obj.get("fee"),
             "feeLevel": obj.get("feeLevel"),
             "txNote": obj.get("txNote"),
+            "externalTxId": obj.get("externalTxId"),
             "externalId": obj.get("externalId")
         })
         return _obj

@@ -23,25 +23,27 @@ from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TRLinkGeographicAddressRequest(BaseModel):
     """
     Geographic address following IVMS101 standard
     """ # noqa: E501
-    address_line: Optional[Annotated[List[Annotated[str, Field(strict=True, max_length=70)]], Field(max_length=3)]] = Field(default=None, description="Address lines (max 3, each up to 70 characters)", alias="addressLine")
-    street_name: Optional[Annotated[str, Field(strict=True, max_length=70)]] = Field(default=None, description="Street name (required if buildingNumber is provided)", alias="streetName")
-    building_number: Optional[Annotated[str, Field(strict=True, max_length=255)]] = Field(default=None, description="Building number", alias="buildingNumber")
-    floor: Optional[Annotated[str, Field(strict=True, max_length=70)]] = Field(default=None, description="Floor number")
-    post_box: Optional[Annotated[str, Field(strict=True, max_length=16)]] = Field(default=None, description="Post box number", alias="postBox")
-    post_code: Optional[Annotated[str, Field(strict=True, max_length=16)]] = Field(default=None, description="Postal code (required if townName is provided)", alias="postCode")
-    town_name: Optional[Annotated[str, Field(strict=True, max_length=35)]] = Field(default=None, description="City or town name (required if postCode is provided)", alias="townName")
-    district_name: Optional[Annotated[str, Field(strict=True, max_length=35)]] = Field(default=None, description="District name", alias="districtName")
-    country_sub_division: Optional[Annotated[str, Field(strict=True, max_length=35)]] = Field(default=None, description="State or province (validated against country)", alias="countrySubDivision")
-    country: Optional[StrictStr] = Field(default=None, description="ISO 3166-1 alpha-2 country code (required if town, district, or sub-division provided)")
+    address_line: Optional[Annotated[List[Annotated[str, Field(strict=True, max_length=70)]], Field(max_length=3)]] = Field(default=None, description="Address lines (max 3, each up to 70 characters)", alias="addressLine", json_schema_extra={"examples": [["Suite 100"]]})
+    street_name: Optional[Annotated[str, Field(strict=True, max_length=70)]] = Field(default=None, description="Street name (required if buildingNumber is provided)", alias="streetName", json_schema_extra={"examples": ["Main Street"]})
+    building_number: Optional[Annotated[str, Field(strict=True, max_length=255)]] = Field(default=None, description="Building number", alias="buildingNumber", json_schema_extra={"examples": ["123"]})
+    floor: Optional[Annotated[str, Field(strict=True, max_length=70)]] = Field(default=None, description="Floor number", json_schema_extra={"examples": ["5"]})
+    post_box: Optional[Annotated[str, Field(strict=True, max_length=16)]] = Field(default=None, description="Post box number", alias="postBox", json_schema_extra={"examples": ["PO Box 456"]})
+    post_code: Optional[Annotated[str, Field(strict=True, max_length=16)]] = Field(default=None, description="Postal code (required if townName is provided)", alias="postCode", json_schema_extra={"examples": ["10001"]})
+    town_name: Optional[Annotated[str, Field(strict=True, max_length=35)]] = Field(default=None, description="City or town name (required if postCode is provided)", alias="townName", json_schema_extra={"examples": ["New York"]})
+    district_name: Optional[Annotated[str, Field(strict=True, max_length=35)]] = Field(default=None, description="District name", alias="districtName", json_schema_extra={"examples": ["Manhattan"]})
+    country_sub_division: Optional[Annotated[str, Field(strict=True, max_length=35)]] = Field(default=None, description="State or province (validated against country)", alias="countrySubDivision", json_schema_extra={"examples": ["NY"]})
+    country: Optional[StrictStr] = Field(default=None, description="ISO 3166-1 alpha-2 country code (required if town, district, or sub-division provided)", json_schema_extra={"examples": ["US"]})
     __properties: ClassVar[List[str]] = ["addressLine", "streetName", "buildingNumber", "floor", "postBox", "postCode", "townName", "districtName", "countrySubDivision", "country"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -53,8 +55,7 @@ class TRLinkGeographicAddressRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

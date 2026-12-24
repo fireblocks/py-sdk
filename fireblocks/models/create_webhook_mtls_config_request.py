@@ -23,27 +23,29 @@ from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CreateWebhookMtlsConfigRequest(BaseModel):
     """
     CreateWebhookMtlsConfigRequest
     """ # noqa: E501
-    name: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]] = Field(default=None, description="A label for this mTLS configuration, to tell several certificates apart. Letters, digits and spaces only.")
-    signed_cert: StrictStr = Field(description="Signed client certificate PEM, issued for the CSR from `GET /v1/webhooks_settings/mtls_csr`. The private key it belongs to is derived from the certificate itself.", alias="signedCert")
+    name: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]] = Field(default=None, description="A label for this mTLS configuration, to tell several certificates apart. Letters, digits and spaces only.", json_schema_extra={"examples": ["Production gateway 2026"]})
+    signed_cert: StrictStr = Field(description="Signed client certificate PEM, issued for the CSR from `GET /v1/webhooks_settings/mtls_csr`. The private key it belongs to is derived from the certificate itself.", alias="signedCert", json_schema_extra={"examples": ["-----BEGIN CERTIFICATE-----\n...\n-----END CERTIFICATE-----"]})
     __properties: ClassVar[List[str]] = ["name", "signedCert"]
 
-    @field_validator('name')
+    @field_validator('name', mode="before")
     def name_validate_regular_expression(cls, value):
         """Validates the regular expression"""
         if value is None:
             return value
 
-        if not re.match(r"^[a-zA-Z0-9 ]*$", value):
+        if isinstance(value, str) and not re.match(r"^[a-zA-Z0-9 ]*$", value):
             raise ValueError(r"must validate the regular expression /^[a-zA-Z0-9 ]*$/")
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -55,8 +57,7 @@ class CreateWebhookMtlsConfigRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -23,17 +23,19 @@ from typing import Any, ClassVar, Dict, List
 from fireblocks.models.session_metadata import SessionMetadata
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CreateConnectionResponse(BaseModel):
     """
     CreateConnectionResponse
     """ # noqa: E501
-    id: StrictStr = Field(description="The ID of the Web3 connection initiated.")
+    id: StrictStr = Field(description="The ID of the Web3 connection initiated.", json_schema_extra={"examples": ["4e9e7051-f3b2-48e9-8ee6-b12492552657"]})
     session_metadata: SessionMetadata = Field(description="Metadata of the Web3 connection (provided by the DApp).", alias="sessionMetadata")
     __properties: ClassVar[List[str]] = ["id", "sessionMetadata"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +47,7 @@ class CreateConnectionResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

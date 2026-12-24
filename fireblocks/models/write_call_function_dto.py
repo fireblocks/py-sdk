@@ -23,20 +23,22 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.write_call_function_dto_abi_function import WriteCallFunctionDtoAbiFunction
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class WriteCallFunctionDto(BaseModel):
     """
     WriteCallFunctionDto
     """ # noqa: E501
-    vault_account_id: StrictStr = Field(description="The vault account id this contract was deploy from", alias="vaultAccountId")
+    vault_account_id: StrictStr = Field(description="The vault account id this contract was deploy from", alias="vaultAccountId", json_schema_extra={"examples": ["0"]})
     abi_function: WriteCallFunctionDtoAbiFunction = Field(alias="abiFunction")
-    amount: Optional[StrictStr] = Field(default=None, description="Amount in base asset. Being used in payable functions")
-    fee_level: Optional[StrictStr] = Field(default=None, description="Fee level for the write function transaction. interchangeable with the 'fee' field", alias="feeLevel")
-    fee: Optional[StrictStr] = Field(default=None, description="Max fee amount for the write function transaction. interchangeable with the 'feeLevel' field")
+    amount: Optional[StrictStr] = Field(default=None, description="Amount in base asset. Being used in payable functions", json_schema_extra={"examples": ["12.345"]})
+    fee_level: Optional[StrictStr] = Field(default=None, description="Fee level for the write function transaction. interchangeable with the 'fee' field", alias="feeLevel", json_schema_extra={"examples": ["MEDIUM"]})
+    fee: Optional[StrictStr] = Field(default=None, description="Max fee amount for the write function transaction. interchangeable with the 'feeLevel' field", json_schema_extra={"examples": ["2000"]})
     note: Optional[StrictStr] = Field(default=None, description="Custom note, not sent to the blockchain, that describes the transaction at your Fireblocks workspace")
-    use_gasless: Optional[StrictBool] = Field(default=None, description="Indicates whether the token should be created in a gasless manner, utilizing the ERC-2771 standard. When set to true, the transaction will be relayed by a designated relayer. The workspace must be configured to use Fireblocks gasless relay.", alias="useGasless")
-    external_id: Optional[StrictStr] = Field(default=None, description="External id that can be used to identify the transaction in your system. The unique identifier of the transaction outside of Fireblocks with max length of 255 characters", alias="externalId")
-    __properties: ClassVar[List[str]] = ["vaultAccountId", "abiFunction", "amount", "feeLevel", "fee", "note", "useGasless", "externalId"]
+    use_gasless: Optional[StrictBool] = Field(default=None, description="Indicates whether the token should be created in a gasless manner, utilizing the ERC-2771 standard. When set to true, the transaction will be relayed by a designated relayer. The workspace must be configured to use Fireblocks gasless relay.", alias="useGasless", json_schema_extra={"examples": [False]})
+    external_tx_id: Optional[StrictStr] = Field(default=None, description="External id that can be used to identify the transaction in your system. The unique identifier of the transaction outside of Fireblocks with max length of 255 characters", alias="externalTxId", json_schema_extra={"examples": ["0192e4f5-924e-7bb9-8e5b-c748270feb38"]})
+    external_id: Optional[StrictStr] = Field(default=None, description="Deprecated - Replaced by `externalTxId`. If both are sent, `externalTxId` is used.", alias="externalId", json_schema_extra={"examples": ["0192e4f5-924e-7bb9-8e5b-c748270feb38"]})
+    __properties: ClassVar[List[str]] = ["vaultAccountId", "abiFunction", "amount", "feeLevel", "fee", "note", "useGasless", "externalTxId", "externalId"]
 
     @field_validator('fee_level')
     def fee_level_validate_enum(cls, value):
@@ -49,7 +51,8 @@ class WriteCallFunctionDto(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -61,8 +64,7 @@ class WriteCallFunctionDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -109,6 +111,7 @@ class WriteCallFunctionDto(BaseModel):
             "fee": obj.get("fee"),
             "note": obj.get("note"),
             "useGasless": obj.get("useGasless"),
+            "externalTxId": obj.get("externalTxId"),
             "externalId": obj.get("externalId")
         })
         return _obj

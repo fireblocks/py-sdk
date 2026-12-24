@@ -22,36 +22,38 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TravelRuleVASPExternalEntity(BaseModel):
     """
     The VASP's entity data as held by an external registry. These fields mirror a subset of the top-level VASP fields, but carry the registry's values rather than the VASP's own, so the two may differ.
     """ # noqa: E501
-    legal_name: Optional[StrictStr] = Field(default=None, description="The legal name of the entity as recorded by the external registry.", alias="legalName")
-    other_legal_name: Optional[StrictStr] = Field(default=None, description="Alternative legal names of the entity, as a comma-separated list.", alias="otherLegalName")
-    legal_form: Optional[StrictStr] = Field(default=None, description="The Entity Legal Form (ELF) code of the entity.", alias="legalForm")
-    legal_structure: Optional[StrictStr] = Field(default=None, description="The legal structure of the entity. The external registry may return the Entity Legal Form code in this field, so its value can duplicate `legalForm`.", alias="legalStructure")
-    entity_category: Optional[StrictStr] = Field(default=None, description="The category assigned to the entity by the external registry.", alias="entityCategory")
-    entity_status: Optional[StrictStr] = Field(default=None, description="The status of the entity at the external registry.", alias="entityStatus")
-    business_number: Optional[StrictStr] = Field(default=None, description="The business registration number of the entity.", alias="businessNumber")
-    year_founded: Optional[StrictStr] = Field(default=None, description="The year the entity was founded. Returned as a string, not an integer.", alias="yearFounded")
-    jurisdictions: Optional[StrictStr] = Field(default=None, description="The jurisdictions the entity is registered in.")
-    address_line1: Optional[StrictStr] = Field(default=None, description="The first line of the entity's registered address.", alias="addressLine1")
-    number: Optional[StrictStr] = Field(default=None, description="The building number of the entity's registered address. May be returned as an empty string as well as `null` when not supplied.")
-    post_code: Optional[StrictStr] = Field(default=None, description="The postal code of the entity's registered address.", alias="postCode")
-    city: Optional[StrictStr] = Field(default=None, description="The city of the entity's registered address.")
-    state: Optional[StrictStr] = Field(default=None, description="The state or region of the entity's registered address, as an ISO-3166-2 subdivision code.")
-    country: Optional[StrictStr] = Field(default=None, description="The country of the entity's registered address (ISO-3166 Alpha-2 code).")
-    hq_street: Optional[StrictStr] = Field(default=None, description="The street of the entity's headquarters address.", alias="hqStreet")
-    hq_number: Optional[StrictStr] = Field(default=None, description="The building number of the entity's headquarters address. May be returned as an empty string as well as `null` when not supplied.", alias="hqNumber")
-    hq_postcode: Optional[StrictStr] = Field(default=None, description="The postal code of the entity's headquarters address.", alias="hqPostcode")
-    hq_city: Optional[StrictStr] = Field(default=None, description="The city of the entity's headquarters address.", alias="hqCity")
-    hq_region: Optional[StrictStr] = Field(default=None, description="The region of the entity's headquarters address, as an ISO-3166-2 subdivision code.", alias="hqRegion")
-    hq_country: Optional[StrictStr] = Field(default=None, description="The country of the entity's headquarters address (ISO-3166 Alpha-2 code).", alias="hqCountry")
+    legal_name: Optional[StrictStr] = Field(default=None, description="The legal name of the entity as recorded by the external registry.", alias="legalName", json_schema_extra={"examples": ["Fireblocks Inc."]})
+    other_legal_name: Optional[StrictStr] = Field(default=None, description="Alternative legal names of the entity, as a comma-separated list.", alias="otherLegalName", json_schema_extra={"examples": ["SIX Digital Exchange SA, SIX Digital Exchange Ltd"]})
+    legal_form: Optional[StrictStr] = Field(default=None, description="The Entity Legal Form (ELF) code of the entity.", alias="legalForm", json_schema_extra={"examples": ["MVII"]})
+    legal_structure: Optional[StrictStr] = Field(default=None, description="The legal structure of the entity. The external registry may return the Entity Legal Form code in this field, so its value can duplicate `legalForm`.", alias="legalStructure", json_schema_extra={"examples": ["MVII"]})
+    entity_category: Optional[StrictStr] = Field(default=None, description="The category assigned to the entity by the external registry.", alias="entityCategory", json_schema_extra={"examples": ["GENERAL"]})
+    entity_status: Optional[StrictStr] = Field(default=None, description="The status of the entity at the external registry.", alias="entityStatus", json_schema_extra={"examples": ["ACTIVE"]})
+    business_number: Optional[StrictStr] = Field(default=None, description="The business registration number of the entity.", alias="businessNumber", json_schema_extra={"examples": ["CHE-449.145.067"]})
+    year_founded: Optional[StrictStr] = Field(default=None, description="The year the entity was founded. Returned as a string, not an integer.", alias="yearFounded", json_schema_extra={"examples": ["2018"]})
+    jurisdictions: Optional[StrictStr] = Field(default=None, description="The jurisdictions the entity is registered in.", json_schema_extra={"examples": ["CH"]})
+    address_line1: Optional[StrictStr] = Field(default=None, description="The first line of the entity's registered address.", alias="addressLine1", json_schema_extra={"examples": ["Hardturmstrasse 201"]})
+    number: Optional[StrictStr] = Field(default=None, description="The building number of the entity's registered address. May be returned as an empty string as well as `null` when not supplied.", json_schema_extra={"examples": ["201"]})
+    post_code: Optional[StrictStr] = Field(default=None, description="The postal code of the entity's registered address.", alias="postCode", json_schema_extra={"examples": ["8005"]})
+    city: Optional[StrictStr] = Field(default=None, description="The city of the entity's registered address.", json_schema_extra={"examples": ["Zurich"]})
+    state: Optional[StrictStr] = Field(default=None, description="The state or region of the entity's registered address, as an ISO-3166-2 subdivision code.", json_schema_extra={"examples": ["CH-ZH"]})
+    country: Optional[StrictStr] = Field(default=None, description="The country of the entity's registered address (ISO-3166 Alpha-2 code).", json_schema_extra={"examples": ["CH"]})
+    hq_street: Optional[StrictStr] = Field(default=None, description="The street of the entity's headquarters address.", alias="hqStreet", json_schema_extra={"examples": ["Hardturmstrasse 201"]})
+    hq_number: Optional[StrictStr] = Field(default=None, description="The building number of the entity's headquarters address. May be returned as an empty string as well as `null` when not supplied.", alias="hqNumber", json_schema_extra={"examples": ["201"]})
+    hq_postcode: Optional[StrictStr] = Field(default=None, description="The postal code of the entity's headquarters address.", alias="hqPostcode", json_schema_extra={"examples": ["8005"]})
+    hq_city: Optional[StrictStr] = Field(default=None, description="The city of the entity's headquarters address.", alias="hqCity", json_schema_extra={"examples": ["Zurich"]})
+    hq_region: Optional[StrictStr] = Field(default=None, description="The region of the entity's headquarters address, as an ISO-3166-2 subdivision code.", alias="hqRegion", json_schema_extra={"examples": ["CH-ZH"]})
+    hq_country: Optional[StrictStr] = Field(default=None, description="The country of the entity's headquarters address (ISO-3166 Alpha-2 code).", alias="hqCountry", json_schema_extra={"examples": ["CH"]})
     __properties: ClassVar[List[str]] = ["legalName", "otherLegalName", "legalForm", "legalStructure", "entityCategory", "entityStatus", "businessNumber", "yearFounded", "jurisdictions", "addressLine1", "number", "postCode", "city", "state", "country", "hqStreet", "hqNumber", "hqPostcode", "hqCity", "hqRegion", "hqCountry"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -63,8 +65,7 @@ class TravelRuleVASPExternalEntity(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

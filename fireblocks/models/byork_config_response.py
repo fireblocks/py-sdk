@@ -24,22 +24,24 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.byork_timeout_range import ByorkTimeoutRange
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ByorkConfigResponse(BaseModel):
     """
     BYORK Light configuration for the tenant: wait-for-response timeouts, active flag, provider, last update time, and allowed timeout ranges for validation.
     """ # noqa: E501
-    incoming_timeout_seconds: Optional[StrictInt] = Field(default=None, description="Timeout in seconds for incoming BYORK wait-for-response", alias="incomingTimeoutSeconds")
-    outgoing_timeout_seconds: Optional[StrictInt] = Field(default=None, description="Timeout in seconds for outgoing BYORK wait-for-response", alias="outgoingTimeoutSeconds")
-    active: Optional[StrictBool] = Field(default=None, description="Whether BYORK Light is active for the tenant")
-    provider: Optional[StrictStr] = Field(default=None, description="Provider identifier")
-    last_update: Optional[datetime] = Field(default=None, description="Last update timestamp of the configuration", alias="lastUpdate")
+    incoming_timeout_seconds: Optional[StrictInt] = Field(default=None, description="Timeout in seconds for incoming BYORK wait-for-response", alias="incomingTimeoutSeconds", json_schema_extra={"examples": [86400]})
+    outgoing_timeout_seconds: Optional[StrictInt] = Field(default=None, description="Timeout in seconds for outgoing BYORK wait-for-response", alias="outgoingTimeoutSeconds", json_schema_extra={"examples": [3600]})
+    active: Optional[StrictBool] = Field(default=None, description="Whether BYORK Light is active for the tenant", json_schema_extra={"examples": [True]})
+    provider: Optional[StrictStr] = Field(default=None, description="Provider identifier", json_schema_extra={"examples": ["BYORK_LITE"]})
+    last_update: Optional[datetime] = Field(default=None, description="Last update timestamp of the configuration", alias="lastUpdate", json_schema_extra={"examples": ["2026-01-29T12:00:00Z"]})
     timeout_range_incoming: Optional[ByorkTimeoutRange] = Field(default=None, alias="timeoutRangeIncoming")
     timeout_range_outgoing: Optional[ByorkTimeoutRange] = Field(default=None, alias="timeoutRangeOutgoing")
     __properties: ClassVar[List[str]] = ["incomingTimeoutSeconds", "outgoingTimeoutSeconds", "active", "provider", "lastUpdate", "timeoutRangeIncoming", "timeoutRangeOutgoing"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -51,8 +53,7 @@ class ByorkConfigResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

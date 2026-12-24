@@ -6,7 +6,7 @@ Request to assess whether Travel Rule compliance is required for a transaction
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**tx_id** | **str** | Fireblocks transaction ID (optional) - RECOMMENDED for inbound transactions | [optional] 
+**tx_id** | **UUID** | Fireblocks transaction ID (optional) - RECOMMENDED for inbound transactions | [optional] 
 **amount** | **str** | Transaction amount (required when txId not provided) | [optional] 
 **amount_usd** | **str** | Transaction amount in USD (optional) | [optional] 
 **destination** | [**TRLinkDestinationTransferPeerPath**](TRLinkDestinationTransferPeerPath.md) |  | [optional] 

@@ -23,17 +23,19 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.approval_api_key import ApprovalApiKey
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ListApprovalApiKeysResponse(BaseModel):
     """
     The approval API keys registered for the API user.
     """ # noqa: E501
-    data: List[ApprovalApiKey] = Field(description="The registered approval API keys.")
-    next: Optional[StrictStr] = Field(default=None, description="Cursor for the next page of results. Pass it back as the `pageCursor` query param to fetch the next page. Empty or absent when this is the last page.")
+    data: List[ApprovalApiKey] = Field(description="The registered approval API keys.", json_schema_extra={"examples": [[{"id": "fab543c0-d6be-414c-aa05-5c6c84269d7a", "name": "primary signing key", "createdAt": "1750000000", "lastUsedAt": "1750600000", "approvalApiPublicKey": {"algorithm": "ECDSA_SECP256R1", "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQ...\n-----END PUBLIC KEY-----"}, "userId": "8f3c1a2e-4b7d-4c91-a0e5-2d6f8b1c3a94", "status": "APPROVAL_API_KEY_STATUS_ENABLED"}]]})
+    next: Optional[StrictStr] = Field(default=None, description="Cursor for the next page of results. Pass it back as the `pageCursor` query param to fetch the next page. Empty or absent when this is the last page.", json_schema_extra={"examples": ["cursor for the next page"]})
     __properties: ClassVar[List[str]] = ["data", "next"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +47,7 @@ class ListApprovalApiKeysResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -75,8 +76,7 @@ class ListApprovalApiKeysResponse(BaseModel):
         _items = []
         if self.data:
             for _item_data in self.data:
-                if _item_data:
-                    _items.append(_item_data.to_dict())
+                _items.append(_item_data.to_dict() if _item_data is not None else None)
             _dict['data'] = _items
         return _dict
 

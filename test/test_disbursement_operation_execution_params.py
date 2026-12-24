@@ -39,7 +39,7 @@ class TestDisbursementOperationExecutionParams(unittest.TestCase):
         if include_optional:
             return DisbursementOperationExecutionParams(
                 config_operation_id = '',
-                execution_params = fireblocks.models.disbursement_operation_execution_params_execution_params.DisbursementOperationExecutionParams_executionParams(
+                execution_params = fireblocks.models.disbursement_operation_execution_params_execution_params.DisbursementOperationExecutionParamsExecutionParams(
                     amount = '', 
                     payment_account = fireblocks.models.account.Account(
                         account_id = '', 

@@ -22,19 +22,21 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class GaslessInfo(BaseModel):
     """
     Relay (meta-transaction) details. Returned only for meta-transactions (`isMetaTx` is `true`). For meta-transactions the deprecated top-level `fee` field is omitted; use `feeInfo` instead.
     """ # noqa: E501
-    is_meta_tx: Optional[StrictBool] = Field(default=None, description="Indicates the transaction is a meta-transaction (gas paid by a relay tenant).", alias="isMetaTx")
-    relay_tenant_id: Optional[StrictStr] = Field(default=None, description="The tenant ID of the relay that sponsors the gas for the meta-transaction.", alias="relayTenantId")
-    relay_tenant_name: Optional[StrictStr] = Field(default=None, description="The tenant name of the relay that sponsors the gas for the meta-transaction.", alias="relayTenantName")
-    relay_vault_account_id: Optional[StrictStr] = Field(default=None, description="The vault account ID of the relay that sponsors the gas for the meta-transaction.", alias="relayVaultAccountId")
+    is_meta_tx: Optional[StrictBool] = Field(default=None, description="Indicates the transaction is a meta-transaction (gas paid by a relay tenant).", alias="isMetaTx", json_schema_extra={"examples": [True]})
+    relay_tenant_id: Optional[StrictStr] = Field(default=None, description="The tenant ID of the relay that sponsors the gas for the meta-transaction.", alias="relayTenantId", json_schema_extra={"examples": ["97cc731c-f920-5e82-bb56-ba76f292c874"]})
+    relay_tenant_name: Optional[StrictStr] = Field(default=None, description="The tenant name of the relay that sponsors the gas for the meta-transaction.", alias="relayTenantName", json_schema_extra={"examples": ["Or Manzur - Crypto Journey"]})
+    relay_vault_account_id: Optional[StrictStr] = Field(default=None, description="The vault account ID of the relay that sponsors the gas for the meta-transaction.", alias="relayVaultAccountId", json_schema_extra={"examples": ["19"]})
     __properties: ClassVar[List[str]] = ["isMetaTx", "relayTenantId", "relayTenantName", "relayVaultAccountId"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class GaslessInfo(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

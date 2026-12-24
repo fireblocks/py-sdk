@@ -22,27 +22,28 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, Stri
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class EmbeddedWalletAddressDetails(BaseModel):
     """
     EmbeddedWalletAddressDetails
     """ # noqa: E501
-    account_name: StrictStr = Field(description="accountName", alias="accountName")
-    account_id: StrictStr = Field(description="accountId", alias="accountId")
-    asset: StrictStr = Field(description="asset")
-    address: StrictStr = Field(description="address")
-    address_type: StrictStr = Field(description="addressType", alias="addressType")
-    address_description: StrictStr = Field(description="addressDescription", alias="addressDescription")
-    tag: StrictStr = Field(description="tag")
+    account_name: StrictStr = Field(description="accountName", alias="accountName", json_schema_extra={"examples": ["accountName"]})
+    account_id: StrictStr = Field(description="accountId", alias="accountId", json_schema_extra={"examples": ["accountIdName"]})
+    asset: StrictStr = Field(description="asset", json_schema_extra={"examples": ["assetName"]})
+    address: StrictStr = Field(description="address", json_schema_extra={"examples": ["addressName"]})
+    address_type: StrictStr = Field(description="addressType", alias="addressType", json_schema_extra={"examples": ["addressType"]})
+    address_description: StrictStr = Field(description="addressDescription", alias="addressDescription", json_schema_extra={"examples": ["addressDescriptionName"]})
+    tag: StrictStr = Field(description="tag", json_schema_extra={"examples": ["tagName"]})
     address_index: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="addressIndex", alias="addressIndex")
     change: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="change")
     coin_type: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Unique identifier of an asset (0 for BTC, 60 for ETH, etc.)", alias="coinType")
-    customer_ref_id: Optional[StrictStr] = Field(default=None, description="customerRefId", alias="customerRefId")
-    address_format: Optional[StrictStr] = Field(default=None, description="addressFormat", alias="addressFormat")
-    legacy_address: Optional[StrictStr] = Field(default=None, description="legacyAddress", alias="legacyAddress")
-    payment_address: Optional[StrictStr] = Field(default=None, description="paymentAddress", alias="paymentAddress")
-    user_defined: Optional[StrictBool] = Field(default=None, description="userDefined", alias="userDefined")
-    state: Optional[StrictStr] = Field(default=None, description="state")
+    customer_ref_id: Optional[StrictStr] = Field(default=None, description="customerRefId", alias="customerRefId", json_schema_extra={"examples": ["customerRefIdName"]})
+    address_format: Optional[StrictStr] = Field(default=None, description="addressFormat", alias="addressFormat", json_schema_extra={"examples": ["addressFormatName"]})
+    legacy_address: Optional[StrictStr] = Field(default=None, description="legacyAddress", alias="legacyAddress", json_schema_extra={"examples": ["legacyAddressName"]})
+    payment_address: Optional[StrictStr] = Field(default=None, description="paymentAddress", alias="paymentAddress", json_schema_extra={"examples": ["paymentAddressName"]})
+    user_defined: Optional[StrictBool] = Field(default=None, description="userDefined", alias="userDefined", json_schema_extra={"examples": [True]})
+    state: Optional[StrictStr] = Field(default=None, description="state", json_schema_extra={"examples": ["stateName"]})
     __properties: ClassVar[List[str]] = ["accountName", "accountId", "asset", "address", "addressType", "addressDescription", "tag", "addressIndex", "change", "coinType", "customerRefId", "addressFormat", "legacyAddress", "paymentAddress", "userDefined", "state"]
 
     @field_validator('address_type')
@@ -63,7 +64,8 @@ class EmbeddedWalletAddressDetails(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -75,8 +77,7 @@ class EmbeddedWalletAddressDetails(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -24,12 +24,13 @@ from fireblocks.models.approvers_config import ApproversConfig
 from fireblocks.models.designated_signers_config import DesignatedSignersConfig
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class VerdictConfig(BaseModel):
     """
     Verdict configuration
     """ # noqa: E501
-    action: StrictStr = Field(description="Verdict action")
+    action: StrictStr = Field(description="Verdict action", json_schema_extra={"examples": ["ALLOW"]})
     approvers: Optional[ApproversConfig] = None
     designated_signers: Optional[DesignatedSignersConfig] = Field(default=None, alias="designatedSigners")
     __properties: ClassVar[List[str]] = ["action", "approvers", "designatedSigners"]
@@ -42,7 +43,8 @@ class VerdictConfig(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -54,8 +56,7 @@ class VerdictConfig(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

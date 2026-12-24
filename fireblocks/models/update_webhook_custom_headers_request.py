@@ -23,17 +23,19 @@ from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class UpdateWebhookCustomHeadersRequest(BaseModel):
     """
     A partial update. Every field is optional and an omitted field is left as it is. A change to `headers` applies to every webhook and OAuth credential set using the set.
     """ # noqa: E501
-    name: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=128)]] = Field(default=None, description="A label for this set. Omit to leave it unchanged.")
-    headers: Optional[Dict[str, Any]] = Field(default=None, description="A delta applied to the headers. A header with a value is added or replaced, a header with `null` is deleted, and one you leave out is untouched. A value replaces what is stored under that name rather than adding to it, so an array is the complete new set of lines for that header. Names are case-insensitive, so a `null` under one casing deletes a header stored under another, and names are stored and returned lowercased. The set cannot be emptied: a change that would leave no headers is refused with a `400`. To remove the set, delete it. The whole field cannot be `null`. Same rules as on create: a string or a non-empty array, `Cookie` and `Authorization` string-only, 10 headers and under 16 KB in the resulting set, the same reserved names (see the create request) never allowed, and values write-only. Entries set to `null` do not count towards the limit. The change applies to everything already using the set. Where Fireblocks sends its own `Authorization` header, a custom `Authorization` header is not sent: on a webhook that has `webhookOauthId` set (an OAuth bearer token), and on the token request of OAuth credentials that use `client_secret_basic`.")
+    name: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=128)]] = Field(default=None, description="A label for this set. Omit to leave it unchanged.", json_schema_extra={"examples": ["Production gateway key"]})
+    headers: Optional[Dict[str, Any]] = Field(default=None, description="A delta applied to the headers. A header with a value is added or replaced, a header with `null` is deleted, and one you leave out is untouched. A value replaces what is stored under that name rather than adding to it, so an array is the complete new set of lines for that header. Names are case-insensitive, so a `null` under one casing deletes a header stored under another, and names are stored and returned lowercased. The set cannot be emptied: a change that would leave no headers is refused with a `400`. To remove the set, delete it. The whole field cannot be `null`. Same rules as on create: a string or a non-empty array, `Cookie` and `Authorization` string-only, 10 headers and under 16 KB in the resulting set, the same reserved names (see the create request) never allowed, and values write-only. Entries set to `null` do not count towards the limit. The change applies to everything already using the set. Where Fireblocks sends its own `Authorization` header, a custom `Authorization` header is not sent: on a webhook that has `webhookOauthId` set (an OAuth bearer token), and on the token request of OAuth credentials that use `client_secret_basic`.", json_schema_extra={"examples": [{"X-Gateway-Key": "abc123", "X-Forwarded-For": ["203.0.113.7", "198.51.100.4"]}]})
     __properties: ClassVar[List[str]] = ["name", "headers"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +47,7 @@ class UpdateWebhookCustomHeadersRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

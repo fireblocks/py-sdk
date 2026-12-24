@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** | Customer unique identifier | 
+**id** | **UUID** | Customer unique identifier | 
 **discoverable** | [**TRLinkDiscoverableStatus**](TRLinkDiscoverableStatus.md) |  | 
 **short_name** | **str** | Short display name | 
 **full_legal_name** | **str** | Full legal entity name | 

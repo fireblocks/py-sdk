@@ -24,25 +24,27 @@ from typing_extensions import Annotated
 from fireblocks.models.account_holder_details import AccountHolderDetails
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class SwiftAddress(BaseModel):
     """
     SwiftAddress
     """ # noqa: E501
     account_holder: AccountHolderDetails = Field(alias="accountHolder")
-    swift_code: Annotated[str, Field(strict=True)] = Field(alias="swiftCode")
+    swift_code: Annotated[str, Field(strict=True)] = Field(alias="swiftCode", json_schema_extra={"examples": ["CHASUS33XXX"]})
     routing_number: StrictStr = Field(description="Routing number identifying the bank account.", alias="routingNumber")
     __properties: ClassVar[List[str]] = ["accountHolder", "swiftCode", "routingNumber"]
 
-    @field_validator('swift_code')
+    @field_validator('swift_code', mode="before")
     def swift_code_validate_regular_expression(cls, value):
         """Validates the regular expression"""
-        if not re.match(r"^[A-Z]{6}[A-Z0-9]{2}([A-Z0-9]{3})?$", value):
+        if isinstance(value, str) and not re.match(r"^[A-Z]{6}[A-Z0-9]{2}([A-Z0-9]{3})?$", value):
             raise ValueError(r"must validate the regular expression /^[A-Z]{6}[A-Z0-9]{2}([A-Z0-9]{3})?$/")
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -54,8 +56,7 @@ class SwiftAddress(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

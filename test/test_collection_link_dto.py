@@ -38,7 +38,7 @@ class TestCollectionLinkDto(unittest.TestCase):
             return CollectionLinkDto(
                 id = 'fbfbfbfb-fbfb-fbfb-fbfb-fbfbfbfbfbfb',
                 status = 'COMPLETED',
-                type = 'NON_FUNGIBLE_TOKEN',
+                type = NON_FUNGIBLE_TOKEN,
                 display_name = 'My Simple ERC721 Collection',
                 collection_metadata = fireblocks.models.collection_metadata_dto.CollectionMetadataDto(
                     fb_collection_id = '911fe739f0d4d123c98fd366c3bed35c6e30c00e', 
@@ -52,7 +52,7 @@ class TestCollectionLinkDto(unittest.TestCase):
             return CollectionLinkDto(
                 id = 'fbfbfbfb-fbfb-fbfb-fbfb-fbfbfbfbfbfb',
                 status = 'COMPLETED',
-                type = 'NON_FUNGIBLE_TOKEN',
+                type = NON_FUNGIBLE_TOKEN,
         )
         """
 

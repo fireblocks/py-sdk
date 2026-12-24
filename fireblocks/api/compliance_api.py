@@ -1,5 +1,3 @@
-# coding: utf-8
-
 """
     Fireblocks API
 
@@ -12,6 +10,7 @@
     Do not edit the class manually.
 """  # noqa: E501
 
+
 import warnings
 from concurrent.futures import Future
 from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
@@ -21,6 +20,7 @@ from typing_extensions import Annotated
 from pydantic import Field, StrictStr
 from typing import Optional
 from typing_extensions import Annotated
+from uuid import UUID
 from fireblocks.models.address_registry_add_vault_opt_outs_request import AddressRegistryAddVaultOptOutsRequest
 from fireblocks.models.address_registry_add_vault_opt_outs_response import AddressRegistryAddVaultOptOutsResponse
 from fireblocks.models.address_registry_create_proof_of_ownership_request import AddressRegistryCreateProofOfOwnershipRequest
@@ -149,6 +149,8 @@ class ComplianceApi:
             _operation_id="activate_ars_config",
         )
 
+
+
     def _activate_ars_config_serialize(
         self,
         idempotency_key,
@@ -165,7 +167,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -176,13 +178,13 @@ class ComplianceApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -279,6 +281,8 @@ class ComplianceApi:
             _operation_id="activate_byork_config",
         )
 
+
+
     def _activate_byork_config_serialize(
         self,
         idempotency_key,
@@ -295,7 +299,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -306,13 +310,13 @@ class ComplianceApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -413,6 +417,8 @@ class ComplianceApi:
             _operation_id="add_address_registry_vault_opt_outs",
         )
 
+
+
     def _add_address_registry_vault_opt_outs_serialize(
         self,
         address_registry_add_vault_opt_outs_request,
@@ -430,7 +436,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -441,7 +447,7 @@ class ComplianceApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if address_registry_add_vault_opt_outs_request is not None:
@@ -449,7 +455,7 @@ class ComplianceApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -458,7 +464,7 @@ class ComplianceApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -468,7 +474,7 @@ class ComplianceApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -495,7 +501,7 @@ class ComplianceApi:
     @validate_call
     def assign_vaults_to_legal_entity(
         self,
-        legal_entity_id: Annotated[StrictStr, Field(description="The unique ID of the legal entity registration")],
+        legal_entity_id: Annotated[UUID, Field(description="The unique ID of the legal entity registration")],
         assign_vaults_to_legal_entity_request: AssignVaultsToLegalEntityRequest,
         idempotency_key: Annotated[Optional[StrictStr], Field(description="A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.")] = None,
         _request_timeout: Union[
@@ -516,7 +522,7 @@ class ComplianceApi:
         Assigns one or more vault accounts to a specific legal entity registration. Explicitly mapped vault accounts take precedence over the workspace default legal entity. Endpoint Permission: Admin, Non-Signing Admin.
 
         :param legal_entity_id: The unique ID of the legal entity registration (required)
-        :type legal_entity_id: str
+        :type legal_entity_id: UUID
         :param assign_vaults_to_legal_entity_request: (required)
         :type assign_vaults_to_legal_entity_request: AssignVaultsToLegalEntityRequest
         :param idempotency_key: A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
@@ -568,6 +574,8 @@ class ComplianceApi:
             _operation_id="assign_vaults_to_legal_entity",
         )
 
+
+
     def _assign_vaults_to_legal_entity_serialize(
         self,
         legal_entity_id,
@@ -586,7 +594,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -599,7 +607,7 @@ class ComplianceApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if assign_vaults_to_legal_entity_request is not None:
@@ -607,7 +615,7 @@ class ComplianceApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -616,7 +624,7 @@ class ComplianceApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -626,7 +634,7 @@ class ComplianceApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -726,6 +734,8 @@ class ComplianceApi:
             _operation_id="create_address_registry_proof_of_ownership",
         )
 
+
+
     def _create_address_registry_proof_of_ownership_serialize(
         self,
         address_registry_create_proof_of_ownership_request,
@@ -743,7 +753,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -754,7 +764,7 @@ class ComplianceApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if address_registry_create_proof_of_ownership_request is not None:
@@ -762,7 +772,7 @@ class ComplianceApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -771,7 +781,7 @@ class ComplianceApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -781,7 +791,7 @@ class ComplianceApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -875,6 +885,8 @@ class ComplianceApi:
             _operation_id="create_counterparty_group",
         )
 
+
+
     def _create_counterparty_group_serialize(
         self,
         create_counterparty_group_request,
@@ -892,7 +904,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -903,7 +915,7 @@ class ComplianceApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if create_counterparty_group_request is not None:
@@ -911,7 +923,7 @@ class ComplianceApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -920,7 +932,7 @@ class ComplianceApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -930,7 +942,7 @@ class ComplianceApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -1021,6 +1033,8 @@ class ComplianceApi:
             _operation_id="deactivate_ars_config",
         )
 
+
+
     def _deactivate_ars_config_serialize(
         self,
         idempotency_key,
@@ -1037,7 +1051,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1048,13 +1062,13 @@ class ComplianceApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1151,6 +1165,8 @@ class ComplianceApi:
             _operation_id="deactivate_byork_config",
         )
 
+
+
     def _deactivate_byork_config_serialize(
         self,
         idempotency_key,
@@ -1167,7 +1183,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1178,13 +1194,13 @@ class ComplianceApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1217,7 +1233,7 @@ class ComplianceApi:
     @validate_call
     def delete_counterparty_group(
         self,
-        group_id: Annotated[StrictStr, Field(description="The unique identifier of the counterparty group")],
+        group_id: Annotated[UUID, Field(description="The unique identifier of the counterparty group")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1236,7 +1252,7 @@ class ComplianceApi:
         Permanently deletes a counterparty group.  **Endpoint Permissions:** Admin, Non-Signing Admin. 
 
         :param group_id: The unique identifier of the counterparty group (required)
-        :type group_id: str
+        :type group_id: UUID
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1282,6 +1298,8 @@ class ComplianceApi:
             _operation_id="delete_counterparty_group",
         )
 
+
+
     def _delete_counterparty_group_serialize(
         self,
         group_id,
@@ -1298,7 +1316,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1315,7 +1333,7 @@ class ComplianceApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1348,7 +1366,7 @@ class ComplianceApi:
     @validate_call
     def delete_legal_entity(
         self,
-        legal_entity_id: Annotated[StrictStr, Field(description="The unique ID of the legal entity registration to delete")],
+        legal_entity_id: Annotated[UUID, Field(description="The unique ID of the legal entity registration to delete")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1367,7 +1385,7 @@ class ComplianceApi:
         Delete a legal entity will change the status of a legal entity registration to REVOKED. Endpoint Permission: Admin, Non-Signing Admin.
 
         :param legal_entity_id: The unique ID of the legal entity registration to delete (required)
-        :type legal_entity_id: str
+        :type legal_entity_id: UUID
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1414,6 +1432,8 @@ class ComplianceApi:
             _operation_id="delete_legal_entity",
         )
 
+
+
     def _delete_legal_entity_serialize(
         self,
         legal_entity_id,
@@ -1430,7 +1450,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1447,7 +1467,7 @@ class ComplianceApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1539,6 +1559,8 @@ class ComplianceApi:
             _operation_id="get_address_registry_customer_participation_status",
         )
 
+
+
     def _get_address_registry_customer_participation_status_serialize(
         self,
         _request_auth,
@@ -1554,7 +1576,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1569,7 +1591,7 @@ class ComplianceApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1661,6 +1683,8 @@ class ComplianceApi:
             _operation_id="get_address_registry_tenant_participation_status",
         )
 
+
+
     def _get_address_registry_tenant_participation_status_serialize(
         self,
         _request_auth,
@@ -1676,7 +1700,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1691,7 +1715,7 @@ class ComplianceApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1788,6 +1812,8 @@ class ComplianceApi:
             _operation_id="get_address_registry_vault_opt_out",
         )
 
+
+
     def _get_address_registry_vault_opt_out_serialize(
         self,
         vault_account_id,
@@ -1804,7 +1830,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1821,7 +1847,7 @@ class ComplianceApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1912,6 +1938,8 @@ class ComplianceApi:
             _operation_id="get_aml_post_screening_policy",
         )
 
+
+
     def _get_aml_post_screening_policy_serialize(
         self,
         _request_auth,
@@ -1927,7 +1955,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1942,7 +1970,7 @@ class ComplianceApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2033,6 +2061,8 @@ class ComplianceApi:
             _operation_id="get_aml_screening_policy",
         )
 
+
+
     def _get_aml_screening_policy_serialize(
         self,
         _request_auth,
@@ -2048,7 +2078,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2063,7 +2093,7 @@ class ComplianceApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2156,6 +2186,8 @@ class ComplianceApi:
             _operation_id="get_byork_config",
         )
 
+
+
     def _get_byork_config_serialize(
         self,
         _request_auth,
@@ -2171,7 +2203,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2186,7 +2218,7 @@ class ComplianceApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2286,6 +2318,8 @@ class ComplianceApi:
             _operation_id="get_byork_verdict",
         )
 
+
+
     def _get_byork_verdict_serialize(
         self,
         tx_id,
@@ -2302,7 +2336,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2321,7 +2355,7 @@ class ComplianceApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2354,7 +2388,7 @@ class ComplianceApi:
     @validate_call
     def get_counterparty_group(
         self,
-        group_id: Annotated[StrictStr, Field(description="The unique identifier of the counterparty group")],
+        group_id: Annotated[UUID, Field(description="The unique identifier of the counterparty group")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2373,7 +2407,7 @@ class ComplianceApi:
         Returns the details of a specific counterparty group.  **Endpoint Permissions:** Admin, Non-Signing Admin, Viewer. 
 
         :param group_id: The unique identifier of the counterparty group (required)
-        :type group_id: str
+        :type group_id: UUID
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2419,6 +2453,8 @@ class ComplianceApi:
             _operation_id="get_counterparty_group",
         )
 
+
+
     def _get_counterparty_group_serialize(
         self,
         group_id,
@@ -2435,7 +2471,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2452,7 +2488,7 @@ class ComplianceApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2485,7 +2521,7 @@ class ComplianceApi:
     @validate_call
     def get_legal_entity(
         self,
-        legal_entity_id: Annotated[StrictStr, Field(description="The unique ID of the legal entity registration")],
+        legal_entity_id: Annotated[UUID, Field(description="The unique ID of the legal entity registration")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2504,7 +2540,7 @@ class ComplianceApi:
         Returns details of a specific legal entity registration, including GLEIF data when available. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
 
         :param legal_entity_id: The unique ID of the legal entity registration (required)
-        :type legal_entity_id: str
+        :type legal_entity_id: UUID
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2550,6 +2586,8 @@ class ComplianceApi:
             _operation_id="get_legal_entity",
         )
 
+
+
     def _get_legal_entity_serialize(
         self,
         legal_entity_id,
@@ -2566,7 +2604,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2583,7 +2621,7 @@ class ComplianceApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2684,6 +2722,8 @@ class ComplianceApi:
             _operation_id="get_legal_entity_for_address",
         )
 
+
+
     def _get_legal_entity_for_address_serialize(
         self,
         address,
@@ -2700,7 +2740,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2717,7 +2757,7 @@ class ComplianceApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2808,6 +2848,8 @@ class ComplianceApi:
             _operation_id="get_post_screening_policy",
         )
 
+
+
     def _get_post_screening_policy_serialize(
         self,
         _request_auth,
@@ -2823,7 +2865,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2838,7 +2880,7 @@ class ComplianceApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2935,6 +2977,8 @@ class ComplianceApi:
             _operation_id="get_screening_full_details",
         )
 
+
+
     def _get_screening_full_details_serialize(
         self,
         tx_id,
@@ -2951,7 +2995,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2968,7 +3012,7 @@ class ComplianceApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3059,6 +3103,8 @@ class ComplianceApi:
             _operation_id="get_screening_policy",
         )
 
+
+
     def _get_screening_policy_serialize(
         self,
         _request_auth,
@@ -3074,7 +3120,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3089,7 +3135,7 @@ class ComplianceApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3194,6 +3240,8 @@ class ComplianceApi:
             _operation_id="list_address_registry_vault_opt_outs",
         )
 
+
+
     def _list_address_registry_vault_opt_outs_serialize(
         self,
         page_cursor,
@@ -3212,7 +3260,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3239,7 +3287,7 @@ class ComplianceApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3339,6 +3387,8 @@ class ComplianceApi:
             _operation_id="list_counterparty_groups",
         )
 
+
+
     def _list_counterparty_groups_serialize(
         self,
         page_cursor,
@@ -3356,7 +3406,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3379,7 +3429,7 @@ class ComplianceApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3483,6 +3533,8 @@ class ComplianceApi:
             _operation_id="list_legal_entities",
         )
 
+
+
     def _list_legal_entities_serialize(
         self,
         vault_account_id,
@@ -3501,7 +3553,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3528,7 +3580,7 @@ class ComplianceApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3561,7 +3613,7 @@ class ComplianceApi:
     @validate_call
     def list_vaults_for_legal_entity(
         self,
-        legal_entity_id: Annotated[StrictStr, Field(description="The unique ID of the legal entity registration")],
+        legal_entity_id: Annotated[UUID, Field(description="The unique ID of the legal entity registration")],
         page_cursor: Annotated[Optional[StrictStr], Field(description="Cursor string returned in `next` or `prev` of a previous response")] = None,
         page_size: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Maximum number of registrations to return")] = None,
         _request_timeout: Union[
@@ -3582,7 +3634,7 @@ class ComplianceApi:
         Returns vault account IDs explicitly assigned to a specific legal entity registration, with cursor-based pagination. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
 
         :param legal_entity_id: The unique ID of the legal entity registration (required)
-        :type legal_entity_id: str
+        :type legal_entity_id: UUID
         :param page_cursor: Cursor string returned in `next` or `prev` of a previous response
         :type page_cursor: str
         :param page_size: Maximum number of registrations to return
@@ -3634,6 +3686,8 @@ class ComplianceApi:
             _operation_id="list_vaults_for_legal_entity",
         )
 
+
+
     def _list_vaults_for_legal_entity_serialize(
         self,
         legal_entity_id,
@@ -3652,7 +3706,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3677,7 +3731,7 @@ class ComplianceApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3774,6 +3828,8 @@ class ComplianceApi:
             _operation_id="opt_in_address_registry_customer",
         )
 
+
+
     def _opt_in_address_registry_customer_serialize(
         self,
         idempotency_key,
@@ -3790,7 +3846,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3801,13 +3857,13 @@ class ComplianceApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3903,6 +3959,8 @@ class ComplianceApi:
             _operation_id="opt_in_address_registry_tenant",
         )
 
+
+
     def _opt_in_address_registry_tenant_serialize(
         self,
         idempotency_key,
@@ -3919,7 +3977,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3930,13 +3988,13 @@ class ComplianceApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -4029,6 +4087,8 @@ class ComplianceApi:
             _operation_id="opt_out_address_registry_customer",
         )
 
+
+
     def _opt_out_address_registry_customer_serialize(
         self,
         _request_auth,
@@ -4044,7 +4104,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -4059,7 +4119,7 @@ class ComplianceApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -4151,6 +4211,8 @@ class ComplianceApi:
             _operation_id="opt_out_address_registry_tenant",
         )
 
+
+
     def _opt_out_address_registry_tenant_serialize(
         self,
         _request_auth,
@@ -4166,7 +4228,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -4181,7 +4243,7 @@ class ComplianceApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -4285,6 +4347,8 @@ class ComplianceApi:
             _operation_id="register_legal_entity",
         )
 
+
+
     def _register_legal_entity_serialize(
         self,
         register_legal_entity_request,
@@ -4302,7 +4366,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -4313,7 +4377,7 @@ class ComplianceApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if register_legal_entity_request is not None:
@@ -4321,7 +4385,7 @@ class ComplianceApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -4330,7 +4394,7 @@ class ComplianceApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -4340,7 +4404,7 @@ class ComplianceApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -4431,6 +4495,8 @@ class ComplianceApi:
             _operation_id="remove_address_registry_vault_opt_out",
         )
 
+
+
     def _remove_address_registry_vault_opt_out_serialize(
         self,
         vault_account_id,
@@ -4447,7 +4513,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -4464,7 +4530,7 @@ class ComplianceApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -4556,6 +4622,8 @@ class ComplianceApi:
             _operation_id="remove_all_address_registry_vault_opt_outs",
         )
 
+
+
     def _remove_all_address_registry_vault_opt_outs_serialize(
         self,
         _request_auth,
@@ -4571,7 +4639,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -4586,7 +4654,7 @@ class ComplianceApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -4691,6 +4759,8 @@ class ComplianceApi:
             _operation_id="rescreen_rejected_transaction",
         )
 
+
+
     def _rescreen_rejected_transaction_serialize(
         self,
         tx_id,
@@ -4709,7 +4779,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -4722,7 +4792,7 @@ class ComplianceApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if rescreen_transaction_request is not None:
@@ -4730,7 +4800,7 @@ class ComplianceApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -4739,7 +4809,7 @@ class ComplianceApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -4749,7 +4819,7 @@ class ComplianceApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -4844,6 +4914,8 @@ class ComplianceApi:
             _operation_id="retry_rejected_transaction_bypass_screening_checks",
         )
 
+
+
     def _retry_rejected_transaction_bypass_screening_checks_serialize(
         self,
         tx_id,
@@ -4861,7 +4933,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -4874,13 +4946,13 @@ class ComplianceApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -4983,6 +5055,8 @@ class ComplianceApi:
             _operation_id="set_aml_verdict",
         )
 
+
+
     def _set_aml_verdict_serialize(
         self,
         aml_verdict_manual_request,
@@ -5000,7 +5074,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -5011,7 +5085,7 @@ class ComplianceApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if aml_verdict_manual_request is not None:
@@ -5019,7 +5093,7 @@ class ComplianceApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -5028,7 +5102,7 @@ class ComplianceApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -5038,7 +5112,7 @@ class ComplianceApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -5133,6 +5207,8 @@ class ComplianceApi:
             _operation_id="set_byork_timeouts",
         )
 
+
+
     def _set_byork_timeouts_serialize(
         self,
         byork_set_timeouts_request,
@@ -5150,7 +5226,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -5161,7 +5237,7 @@ class ComplianceApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if byork_set_timeouts_request is not None:
@@ -5169,7 +5245,7 @@ class ComplianceApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -5178,7 +5254,7 @@ class ComplianceApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -5188,7 +5264,7 @@ class ComplianceApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -5286,6 +5362,8 @@ class ComplianceApi:
             _operation_id="set_byork_verdict",
         )
 
+
+
     def _set_byork_verdict_serialize(
         self,
         byork_verdict_request,
@@ -5303,7 +5381,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -5314,7 +5392,7 @@ class ComplianceApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if byork_verdict_request is not None:
@@ -5322,7 +5400,7 @@ class ComplianceApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -5331,7 +5409,7 @@ class ComplianceApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -5341,7 +5419,7 @@ class ComplianceApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -5430,6 +5508,8 @@ class ComplianceApi:
             _operation_id="update_aml_screening_configuration",
         )
 
+
+
     def _update_aml_screening_configuration_serialize(
         self,
         idempotency_key,
@@ -5446,7 +5526,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -5457,13 +5537,13 @@ class ComplianceApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -5496,7 +5576,7 @@ class ComplianceApi:
     @validate_call
     def update_counterparty_group(
         self,
-        group_id: Annotated[StrictStr, Field(description="The unique identifier of the counterparty group")],
+        group_id: Annotated[UUID, Field(description="The unique identifier of the counterparty group")],
         update_counterparty_group_request: UpdateCounterpartyGroupRequest,
         idempotency_key: Annotated[Optional[StrictStr], Field(description="A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.")] = None,
         _request_timeout: Union[
@@ -5517,7 +5597,7 @@ class ComplianceApi:
         Updates an existing counterparty group.  **Endpoint Permissions:** Admin, Non-Signing Admin. 
 
         :param group_id: The unique identifier of the counterparty group (required)
-        :type group_id: str
+        :type group_id: UUID
         :param update_counterparty_group_request: (required)
         :type update_counterparty_group_request: UpdateCounterpartyGroupRequest
         :param idempotency_key: A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
@@ -5569,6 +5649,8 @@ class ComplianceApi:
             _operation_id="update_counterparty_group",
         )
 
+
+
     def _update_counterparty_group_serialize(
         self,
         group_id,
@@ -5587,7 +5669,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -5600,7 +5682,7 @@ class ComplianceApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if update_counterparty_group_request is not None:
@@ -5608,7 +5690,7 @@ class ComplianceApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -5617,7 +5699,7 @@ class ComplianceApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -5627,7 +5709,7 @@ class ComplianceApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -5654,7 +5736,7 @@ class ComplianceApi:
     @validate_call
     def update_legal_entity(
         self,
-        legal_entity_id: Annotated[StrictStr, Field(description="The unique ID of the legal entity registration")],
+        legal_entity_id: Annotated[UUID, Field(description="The unique ID of the legal entity registration")],
         update_legal_entity_request: UpdateLegalEntityRequest,
         idempotency_key: Annotated[Optional[StrictStr], Field(description="A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.")] = None,
         _request_timeout: Union[
@@ -5675,7 +5757,7 @@ class ComplianceApi:
         Updates the status of a legal entity registration. Setting isDefault to true marks the registration as the workspace default, which is applied to vault accounts that have no explicit legal entity mapping. Endpoint Permission: Admin, Non-Signing Admin.
 
         :param legal_entity_id: The unique ID of the legal entity registration (required)
-        :type legal_entity_id: str
+        :type legal_entity_id: UUID
         :param update_legal_entity_request: (required)
         :type update_legal_entity_request: UpdateLegalEntityRequest
         :param idempotency_key: A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
@@ -5728,6 +5810,8 @@ class ComplianceApi:
             _operation_id="update_legal_entity",
         )
 
+
+
     def _update_legal_entity_serialize(
         self,
         legal_entity_id,
@@ -5746,7 +5830,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -5759,7 +5843,7 @@ class ComplianceApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if update_legal_entity_request is not None:
@@ -5767,7 +5851,7 @@ class ComplianceApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -5776,7 +5860,7 @@ class ComplianceApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -5786,7 +5870,7 @@ class ComplianceApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -5879,6 +5963,8 @@ class ComplianceApi:
             _operation_id="update_screening_configuration",
         )
 
+
+
     def _update_screening_configuration_serialize(
         self,
         screening_update_configurations,
@@ -5896,7 +5982,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -5907,7 +5993,7 @@ class ComplianceApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if screening_update_configurations is not None:
@@ -5915,7 +6001,7 @@ class ComplianceApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -5924,7 +6010,7 @@ class ComplianceApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -5934,7 +6020,7 @@ class ComplianceApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -6023,6 +6109,8 @@ class ComplianceApi:
             _operation_id="update_travel_rule_config",
         )
 
+
+
     def _update_travel_rule_config_serialize(
         self,
         idempotency_key,
@@ -6039,7 +6127,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -6050,13 +6138,13 @@ class ComplianceApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -6157,6 +6245,8 @@ class ComplianceApi:
             _operation_id="verify_address_registry_proof_of_ownership",
         )
 
+
+
     def _verify_address_registry_proof_of_ownership_serialize(
         self,
         address_registry_verify_proof_of_ownership_request,
@@ -6174,7 +6264,7 @@ class ComplianceApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -6185,7 +6275,7 @@ class ComplianceApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if address_registry_verify_proof_of_ownership_request is not None:
@@ -6193,7 +6283,7 @@ class ComplianceApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -6202,7 +6292,7 @@ class ComplianceApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -6212,7 +6302,7 @@ class ComplianceApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [

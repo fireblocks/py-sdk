@@ -30,7 +30,7 @@ class InitiatorConfigPattern(BaseModel):
     InitiatorConfigPattern
     """
     # data type: str
-    oneof_schema_1_validator: Optional[StrictStr] = Field(default=None, description="All users are allowed")
+    oneof_schema_1_validator: Optional[StrictStr] = Field(default=None, description="All users are allowed", json_schema_extra={"examples": ["*"]})
     # data type: InitiatorConfig
     oneof_schema_2_validator: Optional[InitiatorConfig] = None
     actual_instance: Optional[Union[InitiatorConfig, str]] = None

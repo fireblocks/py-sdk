@@ -23,17 +23,19 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.bulk_signing_key_job import BulkSigningKeyJob
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class GetBulkSigningKeysJobsResponse(BaseModel):
     """
     GetBulkSigningKeysJobsResponse
     """ # noqa: E501
-    data: List[BulkSigningKeyJob] = Field(description="Registration jobs for the workspace, newest first.")
-    next: Optional[StrictStr] = Field(default=None, description="Cursor to the next page. Absent on the last page.")
+    data: List[BulkSigningKeyJob] = Field(description="Registration jobs for the workspace, newest first.", json_schema_extra={"examples": [[]]})
+    next: Optional[StrictStr] = Field(default=None, description="Cursor to the next page. Absent on the last page.", json_schema_extra={"examples": ["MjAyMy0xMi0xMyAyMDozNjowOC4zMDI=:MTEwMA=="]})
     __properties: ClassVar[List[str]] = ["data", "next"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +47,7 @@ class GetBulkSigningKeysJobsResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -75,8 +76,7 @@ class GetBulkSigningKeysJobsResponse(BaseModel):
         _items = []
         if self.data:
             for _item_data in self.data:
-                if _item_data:
-                    _items.append(_item_data.to_dict())
+                _items.append(_item_data.to_dict() if _item_data is not None else None)
             _dict['data'] = _items
         return _dict
 

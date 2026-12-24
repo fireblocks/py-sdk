@@ -23,19 +23,21 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.tr_link_one_time_address import TRLinkOneTimeAddress
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TRLinkDestinationTransferPeerPath(BaseModel):
     """
     Destination peer path for transaction
     """ # noqa: E501
-    type: StrictStr = Field(description="Destination peer type (e.g., ONE_TIME_ADDRESS, VAULT_ACCOUNT)")
-    id: Optional[StrictStr] = Field(default=None, description="Destination peer ID")
-    wallet_id: Optional[StrictStr] = Field(default=None, description="Destination wallet ID", alias="walletId")
+    type: StrictStr = Field(description="Destination peer type (e.g., ONE_TIME_ADDRESS, VAULT_ACCOUNT)", json_schema_extra={"examples": ["ONE_TIME_ADDRESS"]})
+    id: Optional[StrictStr] = Field(default=None, description="Destination peer ID", json_schema_extra={"examples": ["45"]})
+    wallet_id: Optional[StrictStr] = Field(default=None, description="Destination wallet ID", alias="walletId", json_schema_extra={"examples": ["0"]})
     one_time_address: Optional[TRLinkOneTimeAddress] = Field(default=None, alias="oneTimeAddress")
     __properties: ClassVar[List[str]] = ["type", "id", "walletId", "oneTimeAddress"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +49,7 @@ class TRLinkDestinationTransferPeerPath(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

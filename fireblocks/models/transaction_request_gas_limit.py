@@ -29,9 +29,9 @@ class TransactionRequestGasLimit(BaseModel):
     For EVM-based blockchains only. Units of gas required to process the transaction. Note: Only two of the three arguments can be specified in a single transaction: `gasLimit`, `gasPrice` and `networkFee`. Fireblocks recommends using a numeric string for accurate precision. Although a number input exists, it is deprecated.
     """
     # data type: str
-    oneof_schema_1_validator: Optional[StrictStr] = Field(default=None, description="Numeric string (recommended)")
+    oneof_schema_1_validator: Optional[StrictStr] = Field(default=None, description="Numeric string (recommended)", json_schema_extra={"examples": ["21000"]})
     # data type: float
-    oneof_schema_2_validator: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Number (deprecated)")
+    oneof_schema_2_validator: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Number (deprecated)", json_schema_extra={"examples": [21000]})
     actual_instance: Optional[Union[float, str]] = None
     one_of_schemas: Set[str] = { "float", "str" }
 

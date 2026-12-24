@@ -18,22 +18,25 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from fireblocks.models.callback_handler_request import CallbackHandlerRequest
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class PairApiUserResponse(BaseModel):
     """
     PairApiUserResponse
     """ # noqa: E501
-    id: StrictStr = Field(description="The unique identifier of the API user")
+    id: UUID = Field(description="The unique identifier of the API user", json_schema_extra={"examples": ["44fcead0-7053-4831-a53a-df7fb90d440f"]})
     callback_handler: Optional[CallbackHandlerRequest] = Field(default=None, alias="callbackHandler")
     __properties: ClassVar[List[str]] = ["id", "callbackHandler"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +48,7 @@ class PairApiUserResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -22,19 +22,22 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CollectionBurnRequestDto(BaseModel):
     """
     CollectionBurnRequestDto
     """ # noqa: E501
-    vault_account_id: StrictStr = Field(description="The id of the vault account that initiates the burn function", alias="vaultAccountId")
-    token_id: StrictStr = Field(description="The token id", alias="tokenId")
-    amount: Optional[StrictStr] = Field(default=None, description="For ERC721, amount is optional or should always be 1 and for ERC1155, amount should be 1 or greater")
-    external_id: Optional[StrictStr] = Field(default=None, description="External id that can be used to identify the transaction in your system. The unique identifier of the transaction outside of Fireblocks with max length of 255 characters", alias="externalId")
-    __properties: ClassVar[List[str]] = ["vaultAccountId", "tokenId", "amount", "externalId"]
+    vault_account_id: StrictStr = Field(description="The id of the vault account that initiates the burn function", alias="vaultAccountId", json_schema_extra={"examples": ["0"]})
+    token_id: StrictStr = Field(description="The token id", alias="tokenId", json_schema_extra={"examples": ["1"]})
+    amount: Optional[StrictStr] = Field(default=None, description="For ERC721, amount is optional or should always be 1 and for ERC1155, amount should be 1 or greater", json_schema_extra={"examples": ["1"]})
+    external_tx_id: Optional[StrictStr] = Field(default=None, description="External id that can be used to identify the transaction in your system. The unique identifier of the transaction outside of Fireblocks with max length of 255 characters", alias="externalTxId", json_schema_extra={"examples": ["0192e4f5-924e-7bb9-8e5b-c748270feb38"]})
+    external_id: Optional[StrictStr] = Field(default=None, description="Deprecated - Replaced by `externalTxId`. If both are sent, `externalTxId` is used.", alias="externalId", json_schema_extra={"examples": ["0192e4f5-924e-7bb9-8e5b-c748270feb38"]})
+    __properties: ClassVar[List[str]] = ["vaultAccountId", "tokenId", "amount", "externalTxId", "externalId"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +49,7 @@ class CollectionBurnRequestDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -87,6 +89,7 @@ class CollectionBurnRequestDto(BaseModel):
             "vaultAccountId": obj.get("vaultAccountId"),
             "tokenId": obj.get("tokenId"),
             "amount": obj.get("amount"),
+            "externalTxId": obj.get("externalTxId"),
             "externalId": obj.get("externalId")
         })
         return _obj

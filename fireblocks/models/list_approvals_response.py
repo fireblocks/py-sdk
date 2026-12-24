@@ -23,18 +23,20 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.approval_request_item import ApprovalRequestItem
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ListApprovalsResponse(BaseModel):
     """
     ListApprovalsResponse
     """ # noqa: E501
-    data: List[ApprovalRequestItem] = Field(description="The approval requests the authenticated user is eligible to act on.")
-    next: Optional[StrictStr] = Field(default=None, description="Cursor for the next page of results. Pass it back as the `pageCursor` query param to fetch the next page. Empty or absent when this is the last page.")
-    prev: Optional[StrictStr] = Field(default=None, description="Cursor for the previous page of results. Pass it back as the `pageCursor` query param to fetch the previous page. Empty or absent on the first page.")
+    data: List[ApprovalRequestItem] = Field(description="The approval requests the authenticated user is eligible to act on.", json_schema_extra={"examples": [[{"requestPayload": {"requestId": "ccr-1f2e3d4c", "requestType": "ADD_USER", "requestTimestamp": 1750000000000, "expiresAt": 1750600000, "requestData": {"type": "ADD_USER", "creator": "user-1f2e3d4c", "id": "ccr-1f2e3d4c"}}, "userStatus": "USER_NOT_APPROVED"}]]})
+    next: Optional[StrictStr] = Field(default=None, description="Cursor for the next page of results. Pass it back as the `pageCursor` query param to fetch the next page. Empty or absent when this is the last page.", json_schema_extra={"examples": ["cursor for the next page"]})
+    prev: Optional[StrictStr] = Field(default=None, description="Cursor for the previous page of results. Pass it back as the `pageCursor` query param to fetch the previous page. Empty or absent on the first page.", json_schema_extra={"examples": ["cursor for the previous page"]})
     __properties: ClassVar[List[str]] = ["data", "next", "prev"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class ListApprovalsResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -76,8 +77,7 @@ class ListApprovalsResponse(BaseModel):
         _items = []
         if self.data:
             for _item_data in self.data:
-                if _item_data:
-                    _items.append(_item_data.to_dict())
+                _items.append(_item_data.to_dict() if _item_data is not None else None)
             _dict['data'] = _items
         return _dict
 

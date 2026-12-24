@@ -37,7 +37,7 @@ class TestTRLinkPolicyResponse(unittest.TestCase):
         if include_optional:
             return TRLinkPolicyResponse(
                 pre_screening_rules = [
-                    fireblocks.models.tr_link_pre_screening_rule_2.TRLinkPreScreeningRule-2(
+                    fireblocks.models.tr_link_pre_screening_rule2.TRLinkPreScreeningRule2(
                         customer_id = 'cust_123abc', 
                         direction = 'OUTBOUND', 
                         source_type = 'VAULT_ACCOUNT', 
@@ -58,7 +58,7 @@ class TestTRLinkPolicyResponse(unittest.TestCase):
                         action = 'SCREEN', )
                     ],
                 post_screening_rules = [
-                    fireblocks.models.tr_link_post_screening_rule_2.TRLinkPostScreeningRule-2(
+                    fireblocks.models.tr_link_post_screening_rule2.TRLinkPostScreeningRule2(
                         customer_id = 'cust_123abc', 
                         direction = 'OUTBOUND', 
                         source_type = 'EXTERNAL_WALLET', 
@@ -83,7 +83,7 @@ class TestTRLinkPolicyResponse(unittest.TestCase):
                         action = 'ACCEPT', )
                     ],
                 missing_trm_rules = [
-                    fireblocks.models.tr_link_missing_trm_rule_2.TRLinkMissingTrmRule-2(
+                    fireblocks.models.tr_link_missing_trm_rule2.TRLinkMissingTrmRule2(
                         customer_id = 'cust_123abc', 
                         direction = 'OUTBOUND', 
                         source_type = 'EXTERNAL_WALLET', 
@@ -109,7 +109,7 @@ class TestTRLinkPolicyResponse(unittest.TestCase):
         else:
             return TRLinkPolicyResponse(
                 pre_screening_rules = [
-                    fireblocks.models.tr_link_pre_screening_rule_2.TRLinkPreScreeningRule-2(
+                    fireblocks.models.tr_link_pre_screening_rule2.TRLinkPreScreeningRule2(
                         customer_id = 'cust_123abc', 
                         direction = 'OUTBOUND', 
                         source_type = 'VAULT_ACCOUNT', 
@@ -130,7 +130,7 @@ class TestTRLinkPolicyResponse(unittest.TestCase):
                         action = 'SCREEN', )
                     ],
                 post_screening_rules = [
-                    fireblocks.models.tr_link_post_screening_rule_2.TRLinkPostScreeningRule-2(
+                    fireblocks.models.tr_link_post_screening_rule2.TRLinkPostScreeningRule2(
                         customer_id = 'cust_123abc', 
                         direction = 'OUTBOUND', 
                         source_type = 'EXTERNAL_WALLET', 
@@ -155,7 +155,7 @@ class TestTRLinkPolicyResponse(unittest.TestCase):
                         action = 'ACCEPT', )
                     ],
                 missing_trm_rules = [
-                    fireblocks.models.tr_link_missing_trm_rule_2.TRLinkMissingTrmRule-2(
+                    fireblocks.models.tr_link_missing_trm_rule2.TRLinkMissingTrmRule2(
                         customer_id = 'cust_123abc', 
                         direction = 'OUTBOUND', 
                         source_type = 'EXTERNAL_WALLET', 

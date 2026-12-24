@@ -22,18 +22,20 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CallbackHandler(BaseModel):
     """
     CallbackHandler
     """ # noqa: E501
-    url: StrictStr = Field(description="The callback handler's URL")
-    public_key: Optional[StrictStr] = Field(default=None, description="The callback handler's public key", alias="publicKey")
+    url: StrictStr = Field(description="The callback handler's URL", json_schema_extra={"examples": ["https://example.com/callback-handler"]})
+    public_key: Optional[StrictStr] = Field(default=None, description="The callback handler's public key", alias="publicKey", json_schema_extra={"examples": ["-----BEGIN PUBLIC KEY-----\n... truncated ...\n-----END PUBLIC KEY-----"]})
     cert_public_key_hash: Optional[StrictStr] = Field(default=None, description="A hashed representation of the public key of the callback handler's certificate", alias="certPublicKeyHash")
     __properties: ClassVar[List[str]] = ["url", "publicKey", "certPublicKeyHash"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +47,7 @@ class CallbackHandler(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

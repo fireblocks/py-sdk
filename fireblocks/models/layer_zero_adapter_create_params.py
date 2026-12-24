@@ -22,19 +22,21 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class LayerZeroAdapterCreateParams(BaseModel):
     """
     LayerZeroAdapterCreateParams
     """ # noqa: E501
-    token_link_id: StrictStr = Field(description="The token link id of the base token to deploy the adapters for", alias="tokenLinkId")
-    delegate_address: StrictStr = Field(description="Address that will receive `CONTRACT_ADMIN_ROLE`.", alias="delegateAddress")
-    default_admin_address: StrictStr = Field(description="Address that will receive `DEFAULT_ADMIN_ROLE` on the adapter contract.", alias="defaultAdminAddress")
-    pauser_address: StrictStr = Field(description="Address that will receive `PAUSER_ROLE`.", alias="pauserAddress")
+    token_link_id: StrictStr = Field(description="The token link id of the base token to deploy the adapters for", alias="tokenLinkId", json_schema_extra={"examples": ["123-432-1234-1234-123456789012"]})
+    delegate_address: StrictStr = Field(description="Address that will receive `CONTRACT_ADMIN_ROLE`.", alias="delegateAddress", json_schema_extra={"examples": ["0xABCDEF123456789abcdef1234567890abcdef12345678"]})
+    default_admin_address: StrictStr = Field(description="Address that will receive `DEFAULT_ADMIN_ROLE` on the adapter contract.", alias="defaultAdminAddress", json_schema_extra={"examples": ["0xABC123456789abcdef1234567890abcdef12345678"]})
+    pauser_address: StrictStr = Field(description="Address that will receive `PAUSER_ROLE`.", alias="pauserAddress", json_schema_extra={"examples": ["0xDEFABC123456789abcdef1234567890abcdef12345678"]})
     __properties: ClassVar[List[str]] = ["tokenLinkId", "delegateAddress", "defaultAdminAddress", "pauserAddress"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class LayerZeroAdapterCreateParams(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

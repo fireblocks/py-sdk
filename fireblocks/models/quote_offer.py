@@ -27,29 +27,30 @@ from fireblocks.models.side import Side
 from fireblocks.models.transfer_rail import TransferRail
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class QuoteOffer(BaseModel):
     """
     QuoteOffer
     """ # noqa: E501
     via: AccessTypeResponse
-    id: StrictStr = Field(description="The unique identifier of the quote.")
-    quote_asset_id: StrictStr = Field(description="The target asset identifier.", alias="quoteAssetId")
+    id: StrictStr = Field(description="The unique identifier of the quote.", json_schema_extra={"examples": ["quote_8f2e4d1a9c5b7e3f"]})
+    quote_asset_id: StrictStr = Field(description="The target asset identifier.", alias="quoteAssetId", json_schema_extra={"examples": ["USD"]})
     quote_asset_rail: Optional[TransferRail] = Field(default=None, alias="quoteAssetRail")
-    base_asset_id: StrictStr = Field(description="The source asset identifier.", alias="baseAssetId")
+    base_asset_id: StrictStr = Field(description="The source asset identifier.", alias="baseAssetId", json_schema_extra={"examples": ["BTC"]})
     base_asset_rail: Optional[TransferRail] = Field(default=None, alias="baseAssetRail")
-    base_amount: StrictStr = Field(description="The amount of the base asset.", alias="baseAmount")
-    quote_amount: StrictStr = Field(description="The amount of the quote asset.", alias="quoteAmount")
-    price_impact: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The estimated price impact as a decimal fraction.", alias="priceImpact")
-    quote_min_amount: Optional[StrictStr] = Field(default=None, description="The minimum guaranteed amount of the quote asset.", alias="quoteMinAmount")
+    base_amount: StrictStr = Field(description="The amount of the base asset.", alias="baseAmount", json_schema_extra={"examples": ["1000.00"]})
+    quote_amount: StrictStr = Field(description="The amount of the quote asset.", alias="quoteAmount", json_schema_extra={"examples": ["0.02458"]})
+    price_impact: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The estimated price impact as a decimal fraction.", alias="priceImpact", json_schema_extra={"examples": [0.005]})
+    quote_min_amount: Optional[StrictStr] = Field(default=None, description="The minimum guaranteed amount of the quote asset.", alias="quoteMinAmount", json_schema_extra={"examples": ["0.02450"]})
     is_slippage_applied: Optional[StrictBool] = Field(default=False, description="Indicates if slippage was applied to the quote.", alias="isSlippageApplied")
     execution_steps: Optional[List[QuoteExecutionStep]] = Field(default=None, description="Ordered list of execution steps for the quote.", alias="executionSteps")
     general_fees: Optional[List[Fee]] = Field(default=None, description="General fees associated with the quote.", alias="generalFees")
     side: Side
-    expires_at: StrictStr = Field(description="The expiration time of the quote in ISO 8601 format, taken verbatim from the provider. This is not safety-margined by the server — integrators must apply their own margin if one is needed. ", alias="expiresAt")
+    expires_at: StrictStr = Field(description="The expiration time of the quote in ISO 8601 format, taken verbatim from the provider. This is not safety-margined by the server — integrators must apply their own margin if one is needed. ", alias="expiresAt", json_schema_extra={"examples": ["2024-01-15T10:35:00.000Z"]})
     required_participants_identification_on_order: Optional[StrictStr] = Field(default=None, description="A JSON Schema Draft-7 document in string format describing the fields required when creating an order so clients can validate their order payload before sending. ", alias="requiredParticipantsIdentificationOnOrder")
-    type: StrictStr = Field(description="The type of the quote.")
-    offer_type: StrictStr = Field(description="The type of offer — QUOTE for executable committed quotes.", alias="offerType")
+    type: StrictStr = Field(description="The type of the quote.", json_schema_extra={"examples": ["COMMITTED"]})
+    offer_type: StrictStr = Field(description="The type of offer — QUOTE for executable committed quotes.", alias="offerType", json_schema_extra={"examples": ["QUOTE"]})
     __properties: ClassVar[List[str]] = ["via", "id", "quoteAssetId", "quoteAssetRail", "baseAssetId", "baseAssetRail", "baseAmount", "quoteAmount", "priceImpact", "quoteMinAmount", "isSlippageApplied", "executionSteps", "generalFees", "side", "expiresAt", "requiredParticipantsIdentificationOnOrder", "type", "offerType"]
 
     @field_validator('type')
@@ -67,7 +68,8 @@ class QuoteOffer(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -79,8 +81,7 @@ class QuoteOffer(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -112,15 +113,13 @@ class QuoteOffer(BaseModel):
         _items = []
         if self.execution_steps:
             for _item_execution_steps in self.execution_steps:
-                if _item_execution_steps:
-                    _items.append(_item_execution_steps.to_dict())
+                _items.append(_item_execution_steps.to_dict() if _item_execution_steps is not None else None)
             _dict['executionSteps'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in general_fees (list)
         _items = []
         if self.general_fees:
             for _item_general_fees in self.general_fees:
-                if _item_general_fees:
-                    _items.append(_item_general_fees.to_dict())
+                _items.append(_item_general_fees.to_dict() if _item_general_fees is not None else None)
             _dict['generalFees'] = _items
         return _dict
 

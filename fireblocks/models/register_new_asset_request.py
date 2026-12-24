@@ -22,18 +22,20 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class RegisterNewAssetRequest(BaseModel):
     """
     RegisterNewAssetRequest
     """ # noqa: E501
-    blockchain_id: StrictStr = Field(description="Native asset ID of the blockchain", alias="blockchainId")
-    address: StrictStr = Field(description="Asset address. - EVM-based chains: token contract address - Stellar (XLM): issuer address - Algorand (ALGO): asset ID - TRON (TRX): token contract address - NEAR: token address - Solana: token's mint account address - Sui: token's type - TON: token's address ")
-    symbol: Optional[StrictStr] = Field(default=None, description="Required for Stellar only, asset code is expected.")
+    blockchain_id: StrictStr = Field(description="Native asset ID of the blockchain", alias="blockchainId", json_schema_extra={"examples": ["(ETH, ETH_TEST5, MATIC_POLYGON)"]})
+    address: StrictStr = Field(description="Asset address. - EVM-based chains: token contract address - Stellar (XLM): issuer address - Algorand (ALGO): asset ID - TRON (TRX): token contract address - NEAR: token address - Solana: token's mint account address - Sui: token's type - TON: token's address ", json_schema_extra={"examples": ["0xe7A9as1oa38bc4da0248s179E30aa94CcF453991"]})
+    symbol: Optional[StrictStr] = Field(default=None, description="Required for Stellar only, asset code is expected.", json_schema_extra={"examples": ["TST3"]})
     __properties: ClassVar[List[str]] = ["blockchainId", "address", "symbol"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +47,7 @@ class RegisterNewAssetRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

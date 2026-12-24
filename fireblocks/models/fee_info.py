@@ -23,6 +23,7 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.role_fee_info import RoleFeeInfo
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class FeeInfo(BaseModel):
     """
@@ -31,13 +32,13 @@ class FeeInfo(BaseModel):
     network_fee: Optional[StrictStr] = Field(default=None, description="The fee paid to the network", alias="networkFee")
     service_fee: Optional[StrictStr] = Field(default=None, description="The total fee deducted by the exchange from the actual requested amount (serviceFee = amount - netAmount)", alias="serviceFee")
     gas_price: Optional[StrictStr] = Field(default=None, alias="gasPrice")
-    l1network_fee: Optional[StrictStr] = Field(default=None, description="Layer 1 network fee for Layer 2 blockchain transactions", alias="L1networkFee")
-    l2network_fee: Optional[StrictStr] = Field(default=None, description="Layer 2 network fee (gas price component for Layer 2 transactions)", alias="L2networkFee")
-    paid_by_relay: Optional[StrictBool] = Field(default=None, description="Wether the fee was paid by the relay or not", alias="paidByRelay")
-    relay_type: Optional[StrictStr] = Field(default=None, description="Wether the relay is the same tenant (LOCAL) or another tenant (THIRD_PARTY)", alias="relayType")
-    relay_id: Optional[StrictStr] = Field(default=None, description="The vault account ID of the relay", alias="relayId")
-    relay_name: Optional[StrictStr] = Field(default=None, description="The name of the tenant, only for THIRD_PARTY relays", alias="relayName")
-    fee_usd: Optional[StrictStr] = Field(default=None, description="The USD value of the fee", alias="feeUSD")
+    l1network_fee: Optional[StrictStr] = Field(default=None, description="Layer 1 network fee for Layer 2 blockchain transactions", alias="L1networkFee", json_schema_extra={"examples": ["0.003955"]})
+    l2network_fee: Optional[StrictStr] = Field(default=None, description="Layer 2 network fee (gas price component for Layer 2 transactions)", alias="L2networkFee", json_schema_extra={"examples": ["0.0005"]})
+    paid_by_relay: Optional[StrictBool] = Field(default=None, description="Wether the fee was paid by the relay or not", alias="paidByRelay", json_schema_extra={"examples": [True]})
+    relay_type: Optional[StrictStr] = Field(default=None, description="Wether the relay is the same tenant (LOCAL) or another tenant (THIRD_PARTY)", alias="relayType", json_schema_extra={"examples": ["LOCAL"]})
+    relay_id: Optional[StrictStr] = Field(default=None, description="The vault account ID of the relay", alias="relayId", json_schema_extra={"examples": ["1"]})
+    relay_name: Optional[StrictStr] = Field(default=None, description="The name of the tenant, only for THIRD_PARTY relays", alias="relayName", json_schema_extra={"examples": ["Tenant Name"]})
+    fee_usd: Optional[StrictStr] = Field(default=None, description="The USD value of the fee", alias="feeUSD", json_schema_extra={"examples": ["0.0013"]})
     sender: Optional[RoleFeeInfo] = None
     recipient: Optional[RoleFeeInfo] = None
     __properties: ClassVar[List[str]] = ["networkFee", "serviceFee", "gasPrice", "L1networkFee", "L2networkFee", "paidByRelay", "relayType", "relayId", "relayName", "feeUSD", "sender", "recipient"]
@@ -53,7 +54,8 @@ class FeeInfo(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -65,8 +67,7 @@ class FeeInfo(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

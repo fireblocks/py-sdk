@@ -24,6 +24,7 @@ from fireblocks.models.amount_range_min_max2 import AmountRangeMinMax2
 from fireblocks.models.policy_currency import PolicyCurrency
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class AmountConfig(BaseModel):
     """
@@ -34,7 +35,8 @@ class AmountConfig(BaseModel):
     __properties: ClassVar[List[str]] = ["range", "currency"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class AmountConfig(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

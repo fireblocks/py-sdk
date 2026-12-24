@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**customer_integration_id** | **str** | Customer integration unique identifier | 
+**customer_integration_id** | **UUID** | Customer integration unique identifier | 
 **api_key** | **str** | API key for partner integration (censored for security) | [optional] 
 **secret** | **str** | Secret for partner integration (censored for security) | [optional] 
 **create_date** | **datetime** | Timestamp when the integration was created (ISO 8601 format) | 

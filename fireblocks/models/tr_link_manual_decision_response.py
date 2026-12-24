@@ -27,6 +27,7 @@ from fireblocks.models.tr_link_manual_decision_response_status_enum import TRLin
 from fireblocks.models.tr_link_manual_decision_source import TRLinkManualDecisionSource
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TRLinkManualDecisionResponse(BaseModel):
     """
@@ -35,14 +36,15 @@ class TRLinkManualDecisionResponse(BaseModel):
     status: TRLinkManualDecisionResponseStatusEnum
     action: TRLinkManualDecisionAction
     source: TRLinkManualDecisionSource
-    tx_id: StrictStr = Field(description="Transaction ID", alias="txId")
-    destinations_affected: StrictInt = Field(description="Number of destinations where the decision was applied", alias="destinationsAffected")
-    destinations_skipped: StrictInt = Field(description="Number of destinations that were skipped", alias="destinationsSkipped")
+    tx_id: StrictStr = Field(description="Transaction ID", alias="txId", json_schema_extra={"examples": ["b70701f4-d7b1-4795-a8ee-b09cdb5b850e"]})
+    destinations_affected: StrictInt = Field(description="Number of destinations where the decision was applied", alias="destinationsAffected", json_schema_extra={"examples": [2]})
+    destinations_skipped: StrictInt = Field(description="Number of destinations that were skipped", alias="destinationsSkipped", json_schema_extra={"examples": [0]})
     details: Annotated[List[TRLinkManualDecisionDestinationDetail], Field(min_length=0, max_length=100)] = Field(description="Per-destination details")
     __properties: ClassVar[List[str]] = ["status", "action", "source", "txId", "destinationsAffected", "destinationsSkipped", "details"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -54,8 +56,7 @@ class TRLinkManualDecisionResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -84,8 +85,7 @@ class TRLinkManualDecisionResponse(BaseModel):
         _items = []
         if self.details:
             for _item_details in self.details:
-                if _item_details:
-                    _items.append(_item_details.to_dict())
+                _items.append(_item_details.to_dict() if _item_details is not None else None)
             _dict['details'] = _items
         return _dict
 

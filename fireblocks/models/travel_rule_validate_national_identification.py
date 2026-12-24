@@ -23,15 +23,16 @@ from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TravelRuleValidateNationalIdentification(BaseModel):
     """
     Represents a national identifier for a person or entity
     """ # noqa: E501
-    country_of_issue: Optional[StrictStr] = Field(default=None, description="Country that issued the national identifier (ISO-3166 Alpha-2 country code)", alias="countryOfIssue")
-    national_identifier: Optional[Annotated[str, Field(strict=True, max_length=35)]] = Field(default=None, description="National identifier (max 35 characters)", alias="nationalIdentifier")
-    national_identifier_type: Optional[StrictStr] = Field(default=None, description="Type of national identifier. Acceptable values include: - 'PASSPORT': Passport number - 'NATIONAL_ID': National identification number - 'TAX_ID': Tax identification number - 'SOCIAL_SECURITY': Social security number", alias="nationalIdentifierType")
-    registration_authority: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Registration authority (format -> RA followed by 6 digits)", alias="registrationAuthority")
+    country_of_issue: Optional[StrictStr] = Field(default=None, description="Country that issued the national identifier (ISO-3166 Alpha-2 country code)", alias="countryOfIssue", json_schema_extra={"examples": ["US"]})
+    national_identifier: Optional[Annotated[str, Field(strict=True, max_length=35)]] = Field(default=None, description="National identifier (max 35 characters)", alias="nationalIdentifier", json_schema_extra={"examples": ["123456789"]})
+    national_identifier_type: Optional[StrictStr] = Field(default=None, description="Type of national identifier. Acceptable values include: - 'PASSPORT': Passport number - 'NATIONAL_ID': National identification number - 'TAX_ID': Tax identification number - 'SOCIAL_SECURITY': Social security number", alias="nationalIdentifierType", json_schema_extra={"examples": ["NATIONAL_ID"]})
+    registration_authority: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Registration authority (format -> RA followed by 6 digits)", alias="registrationAuthority", json_schema_extra={"examples": ["RA123456"]})
     __properties: ClassVar[List[str]] = ["countryOfIssue", "nationalIdentifier", "nationalIdentifierType", "registrationAuthority"]
 
     @field_validator('national_identifier_type')
@@ -44,18 +45,19 @@ class TravelRuleValidateNationalIdentification(BaseModel):
             raise ValueError("must be one of enum values ('PASSPORT', 'NATIONAL_ID', 'TAX_ID', 'SOCIAL_SECURITY')")
         return value
 
-    @field_validator('registration_authority')
+    @field_validator('registration_authority', mode="before")
     def registration_authority_validate_regular_expression(cls, value):
         """Validates the regular expression"""
         if value is None:
             return value
 
-        if not re.match(r"^RA\d{6}$", value):
+        if isinstance(value, str) and not re.match(r"^RA\d{6}$", value):
             raise ValueError(r"must validate the regular expression /^RA\d{6}$/")
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -67,8 +69,7 @@ class TravelRuleValidateNationalIdentification(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

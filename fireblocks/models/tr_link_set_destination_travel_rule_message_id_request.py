@@ -23,18 +23,20 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.tr_link_transfer_peer_path import TRLinkTransferPeerPath
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TRLinkSetDestinationTravelRuleMessageIdRequest(BaseModel):
     """
     Request to set TRM ID for specific transaction destination
     """ # noqa: E501
-    amount: StrictStr = Field(description="Destination amount for matching")
+    amount: StrictStr = Field(description="Destination amount for matching", json_schema_extra={"examples": ["1000"]})
     destination: TRLinkTransferPeerPath
-    travel_rule_message_id: Optional[StrictStr] = Field(description="Travel Rule Message ID to associate with destination (null to unset)", alias="travelRuleMessageId")
+    travel_rule_message_id: Optional[StrictStr] = Field(description="Travel Rule Message ID to associate with destination (null to unset)", alias="travelRuleMessageId", json_schema_extra={"examples": ["trm_1234567890abcdef"]})
     __properties: ClassVar[List[str]] = ["amount", "destination", "travelRuleMessageId"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class TRLinkSetDestinationTravelRuleMessageIdRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

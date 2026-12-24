@@ -23,13 +23,14 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.time_based_trigger import TimeBasedTrigger
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class AutomationSettingsRequest(BaseModel):
     """
     Request body for setting up a USDC Gateway deposit automation for a vault account.
     """ # noqa: E501
-    automation_type: StrictStr = Field(description="The type of automation to configure.", alias="automationType")
-    asset_id: Optional[StrictStr] = Field(default=None, description="The Fireblocks asset ID this automation applies to. Omit to cover all supported USDC Gateway assets.", alias="assetId")
+    automation_type: StrictStr = Field(description="The type of automation to configure.", alias="automationType", json_schema_extra={"examples": ["USDC_GATEWAY_DEPOSIT"]})
+    asset_id: Optional[StrictStr] = Field(default=None, description="The Fireblocks asset ID this automation applies to. Omit to cover all supported USDC Gateway assets.", alias="assetId", json_schema_extra={"examples": ["USDC_ETH"]})
     time_based: TimeBasedTrigger = Field(alias="timeBased")
     __properties: ClassVar[List[str]] = ["automationType", "assetId", "timeBased"]
 
@@ -41,7 +42,8 @@ class AutomationSettingsRequest(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -53,8 +55,7 @@ class AutomationSettingsRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

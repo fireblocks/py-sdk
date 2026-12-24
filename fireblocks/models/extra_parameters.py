@@ -23,24 +23,26 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.soroban_call_data import SorobanCallData
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ExtraParameters(BaseModel):
     """
     Additional protocol / operation specific key-value parameters:  For UTXO-based blockchain input selection, add the key `inputsSelection` with the value set to the [input selection structure.](https://developers.fireblocks.com/reference/transaction-objects#inputsselection) The inputs can be retrieved from the [Retrieve Unspent Inputs endpoint.](https://developers.fireblocks.com/reference/getunspentinputs)  For `RAW` operations, add the key `rawMessageData` with the value set to the [raw message data structure.](https://developers.fireblocks.com/reference/raw-signing-objects#rawmessagedata)  For `SOROBAN_CALL` operations, add the key `sorobanCallData` with the value set to an object containing `envelopeXdr` - a base64 encoded, unsigned Stellar `TransactionEnvelope` holding the contract invocation.  For `CONTRACT_CALL` operations, add the key `contractCallData` with the value set to the Ethereum smart contract Application Binary Interface (ABI) payload. The Fireblocks [development libraries](https://developers.fireblocks.com/docs/ethereum-development#convenience-libraries) are recommended for building contract call transactions. For **exchange compliance (e.g., Binance) and Travel Rule purposes**, include the key `piiData` containing a **custom JSON structure** with Personally Identifiable Information (PII) relevant to the transaction. This data must be fully **encrypted by the sender** before being submitted to the Fireblocks API. The recommended encryption method is **hybrid encryption** using AES-256-GCM for the payload and RSA-OAEP for key exchange, with the recipient exchange's public key. [development libraries](https://developers.fireblocks.com/docs/a-developers-guide-to-constructing-encrypted-pii-messages-for-binance-via-fireblocks)  **Note:** `rawMessageData`, `contractCallData`, `sorobanCallData`, and `inputsSelection` cannot be used together in the same call. 
     """ # noqa: E501
-    node_controls: Optional[Dict[str, Any]] = Field(default=None, alias="nodeControls")
-    raw_message_data: Optional[Dict[str, Any]] = Field(default=None, alias="rawMessageData")
-    contract_call_data: Optional[StrictStr] = Field(default=None, alias="contractCallData")
-    program_call_data: Optional[StrictStr] = Field(default=None, alias="programCallData")
-    soroban_call_data: Optional[SorobanCallData] = Field(default=None, alias="sorobanCallData")
-    inputs_selection: Optional[Dict[str, Any]] = Field(default=None, alias="inputsSelection")
-    allow_base_asset_address: Optional[StrictBool] = Field(default=None, alias="allowBaseAssetAddress")
-    pii_data: Optional[Dict[str, Any]] = Field(default=None, alias="piiData")
+    node_controls: Optional[Dict[str, Any]] = Field(default=None, description="Configure special node requirements. For routing transactions to a custom node: Set `type` to `NODE_ROUTER` and `tag` to the pre-configured tag value. **For MEV protection:** Set only the `type` property to `MEV` (tag is not required at this stage). **Note:** This is a premium feature that should be enabled in your workspace. Please contact your Customer Success Manager/Fireblocks Support for more info.", alias="nodeControls")
+    raw_message_data: Optional[Dict[str, Any]] = Field(default=None, description="Object containing messages for raw signing and the algorithm to be used. The value should be set to the [raw message data structure.](https://developers.fireblocks.com/reference/raw-signing-objects#rawmessagedata) A single `RAW` transaction may contain at most **250** messages in `messages` by default. Requests exceeding the limit are rejected with HTTP 400 (error code `1409`). The limit may differ per workspace; contact Fireblocks Support if you need a different limit.", alias="rawMessageData")
+    contract_call_data: Optional[StrictStr] = Field(default=None, description="Hex encoded contract call data as a string. For `CONTRACT_CALL` operations, the value should be set to the Ethereum smart contract Application Binary Interface (ABI) payload. The Fireblocks [development libraries](https://developers.fireblocks.com/docs/ethereum-development#convenience-libraries) are recommended for building contract call transactions.", alias="contractCallData")
+    program_call_data: Optional[StrictStr] = Field(default=None, description="BASE64 encoded Solana unsigned serialized transaction object.", alias="programCallData")
+    soroban_call_data: Optional[SorobanCallData] = Field(default=None, description="For `SOROBAN_CALL` operations, the Soroban contract invocation to execute. Contains a base64 encoded, unsigned Stellar `TransactionEnvelope` in `envelopeXdr`.", alias="sorobanCallData")
+    inputs_selection: Optional[Dict[str, Any]] = Field(default=None, description="For UTXO based blockchains, selections of inputs for the transaction. The value should be set to the [input selection structure.](https://developers.fireblocks.com/reference/transaction-objects#inputsselection) The inputs can be retrieved from the [Retrieve Unspent Inputs endpoint.](https://developers.fireblocks.com/reference/get_vault-accounts-vaultaccountid-assetid-unspent-inputs)", alias="inputsSelection")
+    allow_base_asset_address: Optional[StrictBool] = Field(default=None, description="Transfers to unmanaged wallets only. When true, if the destination doesn't have a whitelisted address for the requested asset, we'll use the destination's whitelisted address of the base asset (e.g., use the ETH address for an ERC-20). If the requested asset's whitelisted address exists, it is used. **Note:** This is a premium feature that should be enabled in your workspace. Please contact your Customer Success Manager or Fireblocks Support for more information.", alias="allowBaseAssetAddress")
+    pii_data: Optional[Dict[str, Any]] = Field(default=None, description="For exchange compliance (e.g., Binance) and Travel Rule purposes, contains a custom JSON structure with Personally Identifiable Information (PII) relevant to the transaction. This data must be fully encrypted by the sender before being submitted to the Fireblocks API. The recommended encryption method is hybrid encryption using AES-256-GCM for the payload and RSA-OAEP for key exchange, with the recipient exchange's public key. [Learn more](https://developers.fireblocks.com/docs/a-developers-guide-to-constructing-encrypted-pii-messages-for-binance-via-fireblocks)", alias="piiData")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["nodeControls", "rawMessageData", "contractCallData", "programCallData", "sorobanCallData", "inputsSelection", "allowBaseAssetAddress", "piiData"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -52,8 +54,7 @@ class ExtraParameters(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

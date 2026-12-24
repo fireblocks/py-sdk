@@ -1,5 +1,3 @@
-# coding: utf-8
-
 """
     Fireblocks API
 
@@ -12,6 +10,7 @@
     Do not edit the class manually.
 """  # noqa: E501
 
+
 import warnings
 from concurrent.futures import Future
 from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
@@ -21,6 +20,7 @@ from typing_extensions import Annotated
 from pydantic import Field, StrictBool, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import List, Optional, Union
 from typing_extensions import Annotated
+from uuid import UUID
 from fireblocks.models.embedded_wallet import EmbeddedWallet
 from fireblocks.models.embedded_wallet_account import EmbeddedWalletAccount
 from fireblocks.models.embedded_wallet_address_details import EmbeddedWalletAddressDetails
@@ -138,6 +138,8 @@ class EmbeddedWalletsApi:
             _operation_id="add_embedded_wallet_asset",
         )
 
+
+
     def _add_embedded_wallet_asset_serialize(
         self,
         wallet_id,
@@ -157,7 +159,7 @@ class EmbeddedWalletsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -174,13 +176,13 @@ class EmbeddedWalletsApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -281,6 +283,8 @@ class EmbeddedWalletsApi:
             _operation_id="assign_embedded_wallet",
         )
 
+
+
     def _assign_embedded_wallet_serialize(
         self,
         wallet_id,
@@ -298,7 +302,7 @@ class EmbeddedWalletsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -311,13 +315,13 @@ class EmbeddedWalletsApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -413,6 +417,8 @@ class EmbeddedWalletsApi:
             _operation_id="create_embedded_wallet",
         )
 
+
+
     def _create_embedded_wallet_serialize(
         self,
         idempotency_key,
@@ -429,7 +435,7 @@ class EmbeddedWalletsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -440,13 +446,13 @@ class EmbeddedWalletsApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -547,6 +553,8 @@ class EmbeddedWalletsApi:
             _operation_id="create_embedded_wallet_account",
         )
 
+
+
     def _create_embedded_wallet_account_serialize(
         self,
         wallet_id,
@@ -564,7 +572,7 @@ class EmbeddedWalletsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -577,13 +585,13 @@ class EmbeddedWalletsApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -680,6 +688,8 @@ class EmbeddedWalletsApi:
             _operation_id="get_embedded_wallet",
         )
 
+
+
     def _get_embedded_wallet_serialize(
         self,
         wallet_id,
@@ -696,7 +706,7 @@ class EmbeddedWalletsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -713,7 +723,7 @@ class EmbeddedWalletsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -815,6 +825,8 @@ class EmbeddedWalletsApi:
             _operation_id="get_embedded_wallet_account",
         )
 
+
+
     def _get_embedded_wallet_account_serialize(
         self,
         wallet_id,
@@ -832,7 +844,7 @@ class EmbeddedWalletsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -851,7 +863,7 @@ class EmbeddedWalletsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -978,6 +990,8 @@ class EmbeddedWalletsApi:
             _operation_id="get_embedded_wallet_addresses",
         )
 
+
+
     def _get_embedded_wallet_addresses_serialize(
         self,
         wallet_id,
@@ -1001,7 +1015,7 @@ class EmbeddedWalletsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1042,7 +1056,7 @@ class EmbeddedWalletsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1149,6 +1163,8 @@ class EmbeddedWalletsApi:
             _operation_id="get_embedded_wallet_asset",
         )
 
+
+
     def _get_embedded_wallet_asset_serialize(
         self,
         wallet_id,
@@ -1167,7 +1183,7 @@ class EmbeddedWalletsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1188,7 +1204,7 @@ class EmbeddedWalletsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1295,6 +1311,8 @@ class EmbeddedWalletsApi:
             _operation_id="get_embedded_wallet_asset_balance",
         )
 
+
+
     def _get_embedded_wallet_asset_balance_serialize(
         self,
         wallet_id,
@@ -1313,7 +1331,7 @@ class EmbeddedWalletsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1334,7 +1352,7 @@ class EmbeddedWalletsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1452,6 +1470,8 @@ class EmbeddedWalletsApi:
             _operation_id="get_embedded_wallet_assets",
         )
 
+
+
     def _get_embedded_wallet_assets_serialize(
         self,
         wallet_id,
@@ -1474,7 +1494,7 @@ class EmbeddedWalletsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1509,7 +1529,7 @@ class EmbeddedWalletsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1611,6 +1631,8 @@ class EmbeddedWalletsApi:
             _operation_id="get_embedded_wallet_device",
         )
 
+
+
     def _get_embedded_wallet_device_serialize(
         self,
         wallet_id,
@@ -1628,7 +1650,7 @@ class EmbeddedWalletsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1647,7 +1669,7 @@ class EmbeddedWalletsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1749,6 +1771,8 @@ class EmbeddedWalletsApi:
             _operation_id="get_embedded_wallet_device_setup_state",
         )
 
+
+
     def _get_embedded_wallet_device_setup_state_serialize(
         self,
         wallet_id,
@@ -1766,7 +1790,7 @@ class EmbeddedWalletsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1785,7 +1809,7 @@ class EmbeddedWalletsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1899,6 +1923,8 @@ class EmbeddedWalletsApi:
             _operation_id="get_embedded_wallet_devices_paginated",
         )
 
+
+
     def _get_embedded_wallet_devices_paginated_serialize(
         self,
         wallet_id,
@@ -1920,7 +1946,7 @@ class EmbeddedWalletsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1953,7 +1979,7 @@ class EmbeddedWalletsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2050,6 +2076,8 @@ class EmbeddedWalletsApi:
             _operation_id="get_embedded_wallet_latest_backup",
         )
 
+
+
     def _get_embedded_wallet_latest_backup_serialize(
         self,
         wallet_id,
@@ -2066,7 +2094,7 @@ class EmbeddedWalletsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2083,7 +2111,7 @@ class EmbeddedWalletsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2116,7 +2144,7 @@ class EmbeddedWalletsApi:
     @validate_call
     def get_embedded_wallet_public_key_info_for_address(
         self,
-        x_end_user_wallet_id: Annotated[StrictStr, Field(description="Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.")],
+        x_end_user_wallet_id: Annotated[UUID, Field(description="Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.")],
         wallet_id: Annotated[StrictStr, Field(description="The ID of the Non-Custodial wallet")],
         account_id: Annotated[StrictStr, Field(description="The ID of the account")],
         asset_id: Annotated[StrictStr, Field(description="The ID of the asset")],
@@ -2141,7 +2169,7 @@ class EmbeddedWalletsApi:
         Gets the public key of an asset associated with a specific account within a Non-Custodial Wallet
 
         :param x_end_user_wallet_id: Unique ID of the End-User wallet to the API request. Required for end-user wallet operations. (required)
-        :type x_end_user_wallet_id: str
+        :type x_end_user_wallet_id: UUID
         :param wallet_id: The ID of the Non-Custodial wallet (required)
         :type wallet_id: str
         :param account_id: The ID of the account (required)
@@ -2207,6 +2235,8 @@ class EmbeddedWalletsApi:
             _operation_id="get_embedded_wallet_public_key_info_for_address",
         )
 
+
+
     def _get_embedded_wallet_public_key_info_for_address_serialize(
         self,
         x_end_user_wallet_id,
@@ -2229,7 +2259,7 @@ class EmbeddedWalletsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2254,13 +2284,13 @@ class EmbeddedWalletsApi:
             
         # process the header parameters
         if x_end_user_wallet_id is not None:
-            _header_params['X-End-User-Wallet-Id'] = x_end_user_wallet_id
+            self.api_client._set_header(_header_params, 'X-End-User-Wallet-Id', x_end_user_wallet_id)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2357,6 +2387,8 @@ class EmbeddedWalletsApi:
             _operation_id="get_embedded_wallet_setup_status",
         )
 
+
+
     def _get_embedded_wallet_setup_status_serialize(
         self,
         wallet_id,
@@ -2373,7 +2405,7 @@ class EmbeddedWalletsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2390,7 +2422,7 @@ class EmbeddedWalletsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2494,6 +2526,8 @@ class EmbeddedWalletsApi:
             _operation_id="get_embedded_wallet_supported_assets",
         )
 
+
+
     def _get_embedded_wallet_supported_assets_serialize(
         self,
         page_cursor,
@@ -2512,7 +2546,7 @@ class EmbeddedWalletsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2539,7 +2573,7 @@ class EmbeddedWalletsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2651,6 +2685,8 @@ class EmbeddedWalletsApi:
             _operation_id="get_embedded_wallets",
         )
 
+
+
     def _get_embedded_wallets_serialize(
         self,
         page_cursor,
@@ -2671,7 +2707,7 @@ class EmbeddedWalletsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2706,7 +2742,7 @@ class EmbeddedWalletsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2739,7 +2775,7 @@ class EmbeddedWalletsApi:
     @validate_call
     def get_public_key_info_for_address_ncw(
         self,
-        x_end_user_wallet_id: Annotated[StrictStr, Field(description="Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.")],
+        x_end_user_wallet_id: Annotated[UUID, Field(description="Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.")],
         wallet_id: Annotated[StrictStr, Field(description="The ID of the Non-Custodial wallet")],
         account_id: Annotated[StrictStr, Field(description="The ID of the account")],
         asset_id: Annotated[StrictStr, Field(description="The ID of the asset")],
@@ -2764,7 +2800,7 @@ class EmbeddedWalletsApi:
         Gets the public key of an asset associated with a specific account within a Non-Custodial Wallet
 
         :param x_end_user_wallet_id: Unique ID of the End-User wallet to the API request. Required for end-user wallet operations. (required)
-        :type x_end_user_wallet_id: str
+        :type x_end_user_wallet_id: UUID
         :param wallet_id: The ID of the Non-Custodial wallet (required)
         :type wallet_id: str
         :param account_id: The ID of the account (required)
@@ -2831,6 +2867,8 @@ class EmbeddedWalletsApi:
             _operation_id="get_public_key_info_for_address_ncw",
         )
 
+
+
     def _get_public_key_info_for_address_ncw_serialize(
         self,
         x_end_user_wallet_id,
@@ -2853,7 +2891,7 @@ class EmbeddedWalletsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2878,13 +2916,13 @@ class EmbeddedWalletsApi:
             
         # process the header parameters
         if x_end_user_wallet_id is not None:
-            _header_params['X-End-User-Wallet-Id'] = x_end_user_wallet_id
+            self.api_client._set_header(_header_params, 'X-End-User-Wallet-Id', x_end_user_wallet_id)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2917,7 +2955,7 @@ class EmbeddedWalletsApi:
     @validate_call
     def get_public_key_info_ncw(
         self,
-        x_end_user_wallet_id: Annotated[StrictStr, Field(description="Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.")],
+        x_end_user_wallet_id: Annotated[UUID, Field(description="Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.")],
         wallet_id: Annotated[StrictStr, Field(description="The ID of the Non-Custodial wallet")],
         derivation_path: Annotated[StrictStr, Field(description="An array of integers (passed as JSON stringified array) representing the full BIP44 derivation path of the requested public key.  The first element must always be 44. ")],
         algorithm: Annotated[StrictStr, Field(description="Elliptic Curve")],
@@ -2940,7 +2978,7 @@ class EmbeddedWalletsApi:
         Gets the public key information based on derivation path and signing algorithm within a Non-Custodial Wallet
 
         :param x_end_user_wallet_id: Unique ID of the End-User wallet to the API request. Required for end-user wallet operations. (required)
-        :type x_end_user_wallet_id: str
+        :type x_end_user_wallet_id: UUID
         :param wallet_id: The ID of the Non-Custodial wallet (required)
         :type wallet_id: str
         :param derivation_path: An array of integers (passed as JSON stringified array) representing the full BIP44 derivation path of the requested public key.  The first element must always be 44.  (required)
@@ -3000,6 +3038,8 @@ class EmbeddedWalletsApi:
             _operation_id="get_public_key_info_ncw",
         )
 
+
+
     def _get_public_key_info_ncw_serialize(
         self,
         x_end_user_wallet_id,
@@ -3020,7 +3060,7 @@ class EmbeddedWalletsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3045,13 +3085,13 @@ class EmbeddedWalletsApi:
             
         # process the header parameters
         if x_end_user_wallet_id is not None:
-            _header_params['X-End-User-Wallet-Id'] = x_end_user_wallet_id
+            self.api_client._set_header(_header_params, 'X-End-User-Wallet-Id', x_end_user_wallet_id)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3162,6 +3202,8 @@ class EmbeddedWalletsApi:
             _operation_id="refresh_embedded_wallet_asset_balance",
         )
 
+
+
     def _refresh_embedded_wallet_asset_balance_serialize(
         self,
         wallet_id,
@@ -3181,7 +3223,7 @@ class EmbeddedWalletsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3198,13 +3240,13 @@ class EmbeddedWalletsApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3314,6 +3356,8 @@ class EmbeddedWalletsApi:
             _operation_id="update_embedded_wallet_device_status",
         )
 
+
+
     def _update_embedded_wallet_device_status_serialize(
         self,
         wallet_id,
@@ -3333,7 +3377,7 @@ class EmbeddedWalletsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3348,7 +3392,7 @@ class EmbeddedWalletsApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if enable_device is not None:
@@ -3356,7 +3400,7 @@ class EmbeddedWalletsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3365,7 +3409,7 @@ class EmbeddedWalletsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -3375,7 +3419,7 @@ class EmbeddedWalletsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -3474,6 +3518,8 @@ class EmbeddedWalletsApi:
             _operation_id="update_embedded_wallet_status",
         )
 
+
+
     def _update_embedded_wallet_status_serialize(
         self,
         wallet_id,
@@ -3492,7 +3538,7 @@ class EmbeddedWalletsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3505,7 +3551,7 @@ class EmbeddedWalletsApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if enable_wallet is not None:
@@ -3513,7 +3559,7 @@ class EmbeddedWalletsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3522,7 +3568,7 @@ class EmbeddedWalletsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -3532,7 +3578,7 @@ class EmbeddedWalletsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [

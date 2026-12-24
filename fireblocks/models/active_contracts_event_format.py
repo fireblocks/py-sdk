@@ -23,16 +23,18 @@ from typing import Any, ClassVar, Dict, List
 from fireblocks.models.active_contracts_party_filter import ActiveContractsPartyFilter
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ActiveContractsEventFormat(BaseModel):
     """
     Canton's `eventFormat`. `filtersForAnyParty` and `verbose` are not supported. `filtersByParty` must hold exactly one key.
     """ # noqa: E501
-    filters_by_party: Dict[str, ActiveContractsPartyFilter] = Field(description="Filters keyed by Canton party id. Exactly one key, and it must be the vault account's own Canton party, which is the party of the vault's Canton deposit address.", alias="filtersByParty")
+    filters_by_party: Dict[str, ActiveContractsPartyFilter] = Field(description="Filters keyed by Canton party id. Exactly one key, and it must be the vault account's own Canton party, which is the party of the vault's Canton deposit address.", alias="filtersByParty", json_schema_extra={"examples": [{"placeholder-vault-party": {"cumulative": [{"identifierFilter": {"TemplateFilter": {"value": {"templateId": "#my-package:MyModule:MyTemplate", "includeCreatedEventBlob": False}}}}]}}]})
     __properties: ClassVar[List[str]] = ["filtersByParty"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -44,8 +46,7 @@ class ActiveContractsEventFormat(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -74,8 +75,7 @@ class ActiveContractsEventFormat(BaseModel):
         _field_dict = {}
         if self.filters_by_party:
             for _key_filters_by_party in self.filters_by_party:
-                if self.filters_by_party[_key_filters_by_party]:
-                    _field_dict[_key_filters_by_party] = self.filters_by_party[_key_filters_by_party].to_dict()
+                _field_dict[_key_filters_by_party] = self.filters_by_party[_key_filters_by_party].to_dict() if self.filters_by_party[_key_filters_by_party] is not None else None
             _dict['filtersByParty'] = _field_dict
         return _dict
 

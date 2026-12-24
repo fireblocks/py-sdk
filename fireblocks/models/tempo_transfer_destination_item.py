@@ -23,19 +23,21 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.tempo_transfer_destination import TempoTransferDestination
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TempoTransferDestinationItem(BaseModel):
     """
     One destination in a multi-destination transfer. `destination.type` is narrowed the same way as the top-level `destination` field.
     """ # noqa: E501
-    amount: Optional[StrictStr] = Field(default=None, description="The amount to transfer to this destination, as a numeric string.")
+    amount: Optional[StrictStr] = Field(default=None, description="The amount to transfer to this destination, as a numeric string.", json_schema_extra={"examples": ["0.01"]})
     destination: Optional[TempoTransferDestination] = None
-    travel_rule_message_id: Optional[StrictStr] = Field(default=None, description="Early availability. An identifier of a TravelRule message, already sent to the TravelRule provider.", alias="travelRuleMessageId")
-    customer_ref_id: Optional[StrictStr] = Field(default=None, description="The ID for AML providers to associate the owner of funds with transactions.", alias="customerRefId")
+    travel_rule_message_id: Optional[StrictStr] = Field(default=None, description="Early availability. An identifier of a TravelRule message, already sent to the TravelRule provider.", alias="travelRuleMessageId", json_schema_extra={"examples": ["trm_12345678-1234-1234-1234-123456789012"]})
+    customer_ref_id: Optional[StrictStr] = Field(default=None, description="The ID for AML providers to associate the owner of funds with transactions.", alias="customerRefId", json_schema_extra={"examples": ["abcdef"]})
     __properties: ClassVar[List[str]] = ["amount", "destination", "travelRuleMessageId", "customerRefId"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +49,7 @@ class TempoTransferDestinationItem(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

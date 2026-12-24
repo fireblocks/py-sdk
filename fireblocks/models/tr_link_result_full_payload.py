@@ -26,22 +26,23 @@ from fireblocks.models.tr_link_provider_result_with_rule2 import TRLinkProviderR
 from fireblocks.models.tr_link_verdict_enum import TRLinkVerdictEnum
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TRLinkResultFullPayload(BaseModel):
     """
     TRLink screening result
     """ # noqa: E501
-    provider: StrictStr = Field(description="The TRLink provider name")
-    timestamp: Union[StrictFloat, StrictInt] = Field(description="Unix timestamp of the screening result")
+    provider: StrictStr = Field(description="The TRLink provider name", json_schema_extra={"examples": ["SUMSUB"]})
+    timestamp: Union[StrictFloat, StrictInt] = Field(description="Unix timestamp of the screening result", json_schema_extra={"examples": [1640995200000]})
     status: StrictStr = Field(description="Status of the TRLink screening")
     verdict: Optional[TRLinkVerdictEnum] = None
-    dest_address: Optional[StrictStr] = Field(default=None, description="The destination address associated with the TRLink screening", alias="destAddress")
-    dest_tag: Optional[StrictStr] = Field(default=None, description="Destination tag for the screening", alias="destTag")
-    bypass_reason: Optional[StrictStr] = Field(default=None, description="Reason for bypassing the TRLink screening", alias="bypassReason")
-    details_message: Optional[StrictStr] = Field(default=None, description="Additional details message about the screening result", alias="detailsMessage")
-    customer_integration_id: Optional[StrictStr] = Field(default=None, description="Customer integration identifier", alias="customerIntegrationId")
-    customer_short_name: Optional[StrictStr] = Field(default=None, description="Customer short name", alias="customerShortName")
-    travel_rule_message_id: Optional[StrictStr] = Field(default=None, description="Travel rule message identifier for linking", alias="travelRuleMessageId")
+    dest_address: Optional[StrictStr] = Field(default=None, description="The destination address associated with the TRLink screening", alias="destAddress", json_schema_extra={"examples": ["0xA2dC2490ED1DcA2D21613508fdb0c82daEAb0715"]})
+    dest_tag: Optional[StrictStr] = Field(default=None, description="Destination tag for the screening", alias="destTag", json_schema_extra={"examples": ["memo_12345"]})
+    bypass_reason: Optional[StrictStr] = Field(default=None, description="Reason for bypassing the TRLink screening", alias="bypassReason", json_schema_extra={"examples": ["MANUAL"]})
+    details_message: Optional[StrictStr] = Field(default=None, description="Additional details message about the screening result", alias="detailsMessage", json_schema_extra={"examples": ["Screening completed successfully"]})
+    customer_integration_id: Optional[StrictStr] = Field(default=None, description="Customer integration identifier", alias="customerIntegrationId", json_schema_extra={"examples": ["3fa85f64-5717-4562-b3fc-2c963f66afa6"]})
+    customer_short_name: Optional[StrictStr] = Field(default=None, description="Customer short name", alias="customerShortName", json_schema_extra={"examples": ["ACME Corp"]})
+    travel_rule_message_id: Optional[StrictStr] = Field(default=None, description="Travel rule message identifier for linking", alias="travelRuleMessageId", json_schema_extra={"examples": ["3fa85f64-5717-4562-b3fc-2c963f66afa6"]})
     result: Optional[TRLinkProviderResultWithRule2] = None
     matched_prescreening_rule: Optional[ScreeningTRLinkPrescreeningRule] = Field(default=None, alias="matchedPrescreeningRule")
     matched_no_trm_screening_rule: Optional[ScreeningTRLinkMissingTrmDecision] = Field(default=None, alias="matchedNoTrmScreeningRule")
@@ -55,7 +56,8 @@ class TRLinkResultFullPayload(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -67,8 +69,7 @@ class TRLinkResultFullPayload(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

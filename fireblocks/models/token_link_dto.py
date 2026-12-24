@@ -23,17 +23,18 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.token_link_dto_token_metadata import TokenLinkDtoTokenMetadata
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TokenLinkDto(BaseModel):
     """
     TokenLinkDto
     """ # noqa: E501
-    id: StrictStr = Field(description="The token link id")
-    status: StrictStr = Field(description="The token status")
-    type: Optional[StrictStr] = Field(default=None, description="The type of token")
-    ref_id: Optional[StrictStr] = Field(default=None, description="The Fireblocks' reference id", alias="refId")
-    display_name: Optional[StrictStr] = Field(default=None, description="The token display name. If was not provided, would be taken from the contract template", alias="displayName")
-    base_asset_id: Optional[StrictStr] = Field(default=None, description="The base asset ID of the blockchain the token is on. Omitted for some older links whose base asset ID was never stored.", alias="baseAssetId")
+    id: StrictStr = Field(description="The token link id", json_schema_extra={"examples": ["fbfbfbfb-fbfb-fbfb-fbfb-fbfbfbfbfbfb"]})
+    status: StrictStr = Field(description="The token status", json_schema_extra={"examples": ["COMPLETED"]})
+    type: Optional[StrictStr] = Field(default=None, description="The type of token", json_schema_extra={"examples": ["NON_FUNGIBLE_TOKEN"]})
+    ref_id: Optional[StrictStr] = Field(default=None, description="The Fireblocks' reference id", alias="refId", json_schema_extra={"examples": ["BQ5R_MY_TOKEN"]})
+    display_name: Optional[StrictStr] = Field(default=None, description="The token display name. If was not provided, would be taken from the contract template", alias="displayName", json_schema_extra={"examples": ["My Simple ERC20 Token"]})
+    base_asset_id: Optional[StrictStr] = Field(default=None, description="The base asset ID of the blockchain the token is on. Omitted for some older links whose base asset ID was never stored.", alias="baseAssetId", json_schema_extra={"examples": ["ETH_TEST5"]})
     token_metadata: Optional[TokenLinkDtoTokenMetadata] = Field(default=None, alias="tokenMetadata")
     __properties: ClassVar[List[str]] = ["id", "status", "type", "refId", "displayName", "baseAssetId", "tokenMetadata"]
 
@@ -55,7 +56,8 @@ class TokenLinkDto(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -67,8 +69,7 @@ class TokenLinkDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

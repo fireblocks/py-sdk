@@ -23,18 +23,19 @@ from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class EarnProvider(BaseModel):
     """
     EarnProvider
     """ # noqa: E501
-    provider_id: Optional[StrictStr] = Field(default=None, description="Stable protocol identifier (`MORPHO` or `AAVE`).", alias="providerId")
-    display_name: Optional[StrictStr] = Field(default=None, description="Human-readable protocol name for UI.", alias="displayName")
-    logo_url: Optional[StrictStr] = Field(default=None, description="URL for the provider logo asset.", alias="logoUrl")
-    supported_chain_ids: Optional[Annotated[List[StrictInt], Field(min_length=0, max_length=10)]] = Field(default=None, description="EVM chain IDs where this provider is supported.", alias="supportedChainIds")
-    is_terms_approval_required: Optional[StrictBool] = Field(default=None, description="Whether the user must accept terms before using this provider.", alias="isTermsApprovalRequired")
-    terms_of_service_url: Optional[StrictStr] = Field(default=None, description="URL to the provider terms of service, when applicable.", alias="termsOfServiceUrl")
-    is_terms_of_service_approved: Optional[StrictBool] = Field(default=None, description="Whether terms have been approved for this workspace / context.", alias="isTermsOfServiceApproved")
+    provider_id: Optional[StrictStr] = Field(default=None, description="Stable protocol identifier (`MORPHO` or `AAVE`).", alias="providerId", json_schema_extra={"examples": ["AAVE"]})
+    display_name: Optional[StrictStr] = Field(default=None, description="Human-readable protocol name for UI.", alias="displayName", json_schema_extra={"examples": ["Aave"]})
+    logo_url: Optional[StrictStr] = Field(default=None, description="URL for the provider logo asset.", alias="logoUrl", json_schema_extra={"examples": ["https://cdn.example.com/aave.svg"]})
+    supported_chain_ids: Optional[Annotated[List[StrictInt], Field(min_length=0, max_length=10)]] = Field(default=None, description="EVM chain IDs where this provider is supported.", alias="supportedChainIds", json_schema_extra={"examples": [[1, 42161]]})
+    is_terms_approval_required: Optional[StrictBool] = Field(default=None, description="Whether the user must accept terms before using this provider.", alias="isTermsApprovalRequired", json_schema_extra={"examples": [False]})
+    terms_of_service_url: Optional[StrictStr] = Field(default=None, description="URL to the provider terms of service, when applicable.", alias="termsOfServiceUrl", json_schema_extra={"examples": ["https://aave.com/terms"]})
+    is_terms_of_service_approved: Optional[StrictBool] = Field(default=None, description="Whether terms have been approved for this workspace / context.", alias="isTermsOfServiceApproved", json_schema_extra={"examples": [True]})
     __properties: ClassVar[List[str]] = ["providerId", "displayName", "logoUrl", "supportedChainIds", "isTermsApprovalRequired", "termsOfServiceUrl", "isTermsOfServiceApproved"]
 
     @field_validator('provider_id')
@@ -48,7 +49,8 @@ class EarnProvider(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -60,8 +62,7 @@ class EarnProvider(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

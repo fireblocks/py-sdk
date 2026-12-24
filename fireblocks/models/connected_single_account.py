@@ -23,18 +23,20 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.connected_account_credit import ConnectedAccountCredit
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ConnectedSingleAccount(BaseModel):
     """
     ConnectedSingleAccount
     """ # noqa: E501
-    sub_accounts_ids: Optional[List[StrictStr]] = Field(default=None, description="IDs of sub-accounts associated with this connected account.", alias="subAccountsIds")
+    sub_accounts_ids: Optional[List[StrictStr]] = Field(default=None, description="IDs of sub-accounts associated with this connected account.", alias="subAccountsIds", json_schema_extra={"examples": [["acc-sub-001", "acc-sub-002"]]})
     total_credit: Optional[ConnectedAccountCredit] = Field(default=None, description="Total credit line available on the account. Returned only by the single-account endpoint (Get connected account); the list endpoint does not retrieve balances and never populates it. Omitted when total credit data is unavailable or balance retrieval is skipped. Absence does not imply zero credit.", alias="totalCredit")
     available_credit: Optional[ConnectedAccountCredit] = Field(default=None, description="Remaining unused credit available on the account. Returned only by the single-account endpoint (Get connected account); the list endpoint does not retrieve balances and never populates it. Omitted when available credit data is unavailable or balance retrieval is skipped. Absence does not imply zero credit.", alias="availableCredit")
     __properties: ClassVar[List[str]] = ["subAccountsIds", "totalCredit", "availableCredit"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class ConnectedSingleAccount(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

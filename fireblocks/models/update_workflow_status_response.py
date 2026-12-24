@@ -23,17 +23,19 @@ from typing import Any, ClassVar, Dict, List
 from fireblocks.models.workflow_status_enum import WorkflowStatusEnum
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class UpdateWorkflowStatusResponse(BaseModel):
     """
     The workflow's status after the update.
     """ # noqa: E501
-    workflow_id: StrictStr = Field(description="Unique identifier of the workflow.", alias="workflowId")
+    workflow_id: StrictStr = Field(description="Unique identifier of the workflow.", alias="workflowId", json_schema_extra={"examples": ["f47ac10b-58cc-4372-a567-0e02b2c3d479"]})
     status: WorkflowStatusEnum
     __properties: ClassVar[List[str]] = ["workflowId", "status"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +47,7 @@ class UpdateWorkflowStatusResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

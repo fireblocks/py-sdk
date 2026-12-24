@@ -24,14 +24,15 @@ from fireblocks.models.quorum_approval_state import QuorumApprovalState
 from fireblocks.models.quorum_group import QuorumGroup
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class QuorumRuleset(BaseModel):
     """
     One sub-request of the approval criteria, made up of one or more tiers.
     """ # noqa: E501
-    group_match: StrictStr = Field(description="Whether every tier in `groups` must be satisfied (`ALL`) or any single one of them (`ANY`).", alias="groupMatch")
+    group_match: StrictStr = Field(description="Whether every tier in `groups` must be satisfied (`ALL`) or any single one of them (`ANY`).", alias="groupMatch", json_schema_extra={"examples": ["ALL"]})
     status: QuorumApprovalState
-    groups: List[QuorumGroup] = Field(description="The tiers of this sub-request, evaluated according to `groupMatch`.")
+    groups: List[QuorumGroup] = Field(description="The tiers of this sub-request, evaluated according to `groupMatch`.", json_schema_extra={"examples": [[{"threshold": 1, "currentApprovalCount": 1, "status": "APPROVED"}, {"threshold": 2, "currentApprovalCount": 1, "status": "PENDING"}]]})
     __properties: ClassVar[List[str]] = ["groupMatch", "status", "groups"]
 
     @field_validator('group_match')
@@ -42,7 +43,8 @@ class QuorumRuleset(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -54,8 +56,7 @@ class QuorumRuleset(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -84,8 +85,7 @@ class QuorumRuleset(BaseModel):
         _items = []
         if self.groups:
             for _item_groups in self.groups:
-                if _item_groups:
-                    _items.append(_item_groups.to_dict())
+                _items.append(_item_groups.to_dict() if _item_groups is not None else None)
             _dict['groups'] = _items
         return _dict
 

@@ -18,22 +18,25 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List
+from uuid import UUID
 from fireblocks.models.typed_message_transaction_status_enum import TypedMessageTransactionStatusEnum
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TrustProofOfAddressCreateResponse(BaseModel):
     """
     Response from creating a proof of address transaction
     """ # noqa: E501
-    transaction_id: StrictStr = Field(description="Transaction ID from Fireblocks (UUID format)", alias="transactionId")
+    transaction_id: UUID = Field(description="Transaction ID from Fireblocks (UUID format)", alias="transactionId", json_schema_extra={"examples": ["550e8400-e29b-41d4-a716-446655440000"]})
     status: TypedMessageTransactionStatusEnum
     __properties: ClassVar[List[str]] = ["transactionId", "status"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +48,7 @@ class TrustProofOfAddressCreateResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

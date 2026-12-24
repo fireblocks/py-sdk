@@ -23,13 +23,14 @@ from typing import Any, ClassVar, Dict, List
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class AcceptFindingRequest(BaseModel):
     """
     Request to accept a FSPM finding. A reason is required.
     """ # noqa: E501
-    status: StrictStr = Field(description="Marks the finding as accepted.")
-    status_updated_reason: Annotated[str, Field(min_length=1, strict=True)] = Field(description="The reason for accepting the finding.", alias="statusUpdatedReason")
+    status: StrictStr = Field(description="Marks the finding as accepted.", json_schema_extra={"examples": ["ACCEPTED"]})
+    status_updated_reason: Annotated[str, Field(min_length=1, strict=True)] = Field(description="The reason for accepting the finding.", alias="statusUpdatedReason", json_schema_extra={"examples": ["Risk accepted - compensating controls are in place"]})
     __properties: ClassVar[List[str]] = ["status", "statusUpdatedReason"]
 
     @field_validator('status')
@@ -40,7 +41,8 @@ class AcceptFindingRequest(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -52,8 +54,7 @@ class AcceptFindingRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -22,18 +22,20 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ListVaultsForRegistrationResponse(BaseModel):
     """
     Response containing vault account IDs assigned to a legal entity registration
     """ # noqa: E501
-    total: Optional[StrictInt] = Field(default=None, description="Total number of legal entity registrations (optional)")
-    data: List[StrictStr] = Field(description="List of vault account IDs assigned to the legal entity registration")
-    next: Optional[StrictStr] = Field(default=None, description="Cursor to pass as `pageCursor` to retrieve the next page")
+    total: Optional[StrictInt] = Field(default=None, description="Total number of legal entity registrations (optional)", json_schema_extra={"examples": [5]})
+    data: List[StrictStr] = Field(description="List of vault account IDs assigned to the legal entity registration", json_schema_extra={"examples": [["23", "12", "1"]]})
+    next: Optional[StrictStr] = Field(default=None, description="Cursor to pass as `pageCursor` to retrieve the next page", json_schema_extra={"examples": ["eyJpZCI6IjEyMyJ9"]})
     __properties: ClassVar[List[str]] = ["total", "data", "next"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +47,7 @@ class ListVaultsForRegistrationResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

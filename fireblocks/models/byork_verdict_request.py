@@ -23,17 +23,19 @@ from typing import Any, ClassVar, Dict, List
 from fireblocks.models.byork_set_verdict_enum import ByorkSetVerdictEnum
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ByorkVerdictRequest(BaseModel):
     """
     ByorkVerdictRequest
     """ # noqa: E501
-    tx_id: StrictStr = Field(description="Transaction ID to set the verdict for", alias="txId")
+    tx_id: StrictStr = Field(description="Transaction ID to set the verdict for", alias="txId", json_schema_extra={"examples": ["550e8400-e29b-41d4-a716-446655440000"]})
     verdict: ByorkSetVerdictEnum
     __properties: ClassVar[List[str]] = ["txId", "verdict"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +47,7 @@ class ByorkVerdictRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

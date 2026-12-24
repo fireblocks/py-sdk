@@ -22,19 +22,21 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CantonCallExerciseCommand(BaseModel):
     """
     Exercise a choice on an existing contract.
     """ # noqa: E501
-    template_id: StrictStr = Field(description="The template or interface of the contract.", alias="templateId")
-    contract_id: StrictStr = Field(description="The contract to exercise on.", alias="contractId")
-    choice: StrictStr = Field(description="The choice name.")
-    choice_argument: Optional[Any] = Field(description="The choice argument, forwarded to the ledger as sent. Any JSON value.", alias="choiceArgument")
+    template_id: StrictStr = Field(description="The template or interface of the contract.", alias="templateId", json_schema_extra={"examples": ["#my-package:MyModule:MyTemplate"]})
+    contract_id: StrictStr = Field(description="The contract to exercise on.", alias="contractId", json_schema_extra={"examples": ["00-placeholder-contract-id"]})
+    choice: StrictStr = Field(description="The choice name.", json_schema_extra={"examples": ["MyChoice"]})
+    choice_argument: Optional[Any] = Field(description="The choice argument, forwarded to the ledger as sent. Any JSON value.", alias="choiceArgument", json_schema_extra={"examples": [{"amount": "100.5"}]})
     __properties: ClassVar[List[str]] = ["templateId", "contractId", "choice", "choiceArgument"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class CantonCallExerciseCommand(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

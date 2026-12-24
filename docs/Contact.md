@@ -6,13 +6,13 @@ A contact in the workspace address book.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** | The unique identifier of the contact | 
+**id** | **UUID** | The unique identifier of the contact | 
 **name** | **str** | The contact name, unique across the workspace | 
 **type** | **str** | Whether the contact is an external party or an account the workspace owns elsewhere | 
 **access_control** | **str** | The access control applied to the contact. Absent when none is set. | [optional] 
 **notes** | **str** | Free-text notes on the contact. Absent when none are set. | [optional] 
 **external_ref_id** | **str** | A customer-supplied reference id for the contact. Absent when none is set. | [optional] 
-**container_id** | **str** | The container holding the contact. Absent when the contact sits at the root. | [optional] 
+**container_id** | **UUID** | The container holding the contact. Absent when the contact sits at the root. | [optional] 
 **updated_at** | **datetime** | The date and time the contact was last modified, in ISO-8601 | 
 **archived_at** | **datetime** | The date and time the contact was archived, in ISO-8601. Absent for live contacts, so this only carries a value when the request passed archived&#x3D;true. | [optional] 
 **tags** | [**List[ContactTag]**](ContactTag.md) | The tags attached to the contact | 

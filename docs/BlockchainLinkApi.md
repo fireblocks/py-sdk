@@ -44,7 +44,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     blockchain_id = 'blockchain_id_example' # str | Required blockchain ID to activate
@@ -121,7 +120,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     create_blockchain_request = fireblocks.CreateBlockchainRequest() # CreateBlockchainRequest | 
@@ -195,7 +193,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     blockchain_id = 'blockchain_id_example' # str | tenant_id is extracted from JWT token context
@@ -267,7 +264,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
 
@@ -336,7 +332,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -411,7 +406,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
 
@@ -484,7 +478,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     page_cursor = '1' # str | tenant_id is extracted from JWT token context. Opaque cursor for the requested page. Currently encodes the 1-based page number as a decimal string (\"1\", \"2\", ...); treat as opaque on the client. Absent = first page. (optional)
@@ -493,7 +486,7 @@ with Fireblocks(configuration) as fireblocks:
     status = [fireblocks.BlockchainStateFilter()] # List[BlockchainStateFilter] | Include filter (repeated query params). (optional)
     blockchain_env = fireblocks.BlockchainEnvironment() # BlockchainEnvironment | Filter by network. (optional)
     sort_by = fireblocks.BlockchainSortField() # BlockchainSortField | Sort field. Default: createdAt. (optional)
-    order = DESC # str | Sort order. Default: DESC. (optional) (default to DESC)
+    order = 'DESC' # str | Sort order. Default: DESC. (optional) (default to 'DESC')
     status_exclude = [fireblocks.BlockchainStateFilter()] # List[BlockchainStateFilter] | Exclude filter (repeated query params). (optional)
 
     try:
@@ -518,7 +511,7 @@ Name | Type | Description  | Notes
  **status** | [**List[BlockchainStateFilter]**](BlockchainStateFilter.md)| Include filter (repeated query params). | [optional] 
  **blockchain_env** | [**BlockchainEnvironment**](.md)| Filter by network. | [optional] 
  **sort_by** | [**BlockchainSortField**](.md)| Sort field. Default: createdAt. | [optional] 
- **order** | **str**| Sort order. Default: DESC. | [optional] [default to DESC]
+ **order** | **str**| Sort order. Default: DESC. | [optional] [default to &#39;DESC&#39;]
  **status_exclude** | [**List[BlockchainStateFilter]**](BlockchainStateFilter.md)| Exclude filter (repeated query params). | [optional] 
 
 ### Return type
@@ -572,10 +565,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    blockchain_id = 'f47ac10b-58cc-4372-a567-0e02b2c3d479' # str | ID of the blockchain to validate.
+    blockchain_id = UUID('f47ac10b-58cc-4372-a567-0e02b2c3d479') # UUID | ID of the blockchain to validate.
     idempotency_key = 'idempotency_key_example' # str | A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. (optional)
 
     try:
@@ -594,7 +586,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **blockchain_id** | **str**| ID of the blockchain to validate. | 
+ **blockchain_id** | **UUID**| ID of the blockchain to validate. | 
  **idempotency_key** | **str**| A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. | [optional] 
 
 ### Return type
@@ -648,7 +640,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:

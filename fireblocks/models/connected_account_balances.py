@@ -22,22 +22,24 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ConnectedAccountBalances(BaseModel):
     """
     ConnectedAccountBalances
     """ # noqa: E501
-    asset_id: StrictStr = Field(description="Asset identifier (e.g., BTC, ETH, USDC).", alias="assetId")
-    available_amount: StrictStr = Field(description="Amount available for use.", alias="availableAmount")
-    total_amount: StrictStr = Field(description="Total amount including locked/held balances.", alias="totalAmount")
-    locked_amount: Optional[StrictStr] = Field(default=None, description="Amount currently locked/held.", alias="lockedAmount")
-    credit_amount: Optional[StrictStr] = Field(default=None, description="Credit line amount, if applicable (0 when not used).", alias="creditAmount")
-    balance_type: StrictStr = Field(description="Wallet type/category (e.g., SPOT, MARGIN, FUNDING).", alias="balanceType")
-    balance_name: Optional[StrictStr] = Field(default=None, description="Display name for the balance type (at the provider)", alias="balanceName")
+    asset_id: StrictStr = Field(description="Asset identifier (e.g., BTC, ETH, USDC).", alias="assetId", json_schema_extra={"examples": ["BTC"]})
+    available_amount: StrictStr = Field(description="Amount available for use.", alias="availableAmount", json_schema_extra={"examples": ["100.00"]})
+    total_amount: StrictStr = Field(description="Total amount including locked/held balances.", alias="totalAmount", json_schema_extra={"examples": ["120.00"]})
+    locked_amount: Optional[StrictStr] = Field(default=None, description="Amount currently locked/held.", alias="lockedAmount", json_schema_extra={"examples": ["20.00"]})
+    credit_amount: Optional[StrictStr] = Field(default=None, description="Credit line amount, if applicable (0 when not used).", alias="creditAmount", json_schema_extra={"examples": ["0"]})
+    balance_type: StrictStr = Field(description="Wallet type/category (e.g., SPOT, MARGIN, FUNDING).", alias="balanceType", json_schema_extra={"examples": ["FUNDING"]})
+    balance_name: Optional[StrictStr] = Field(default=None, description="Display name for the balance type (at the provider)", alias="balanceName", json_schema_extra={"examples": ["Trader1 Wallet"]})
     __properties: ClassVar[List[str]] = ["assetId", "availableAmount", "totalAmount", "lockedAmount", "creditAmount", "balanceType", "balanceName"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -49,8 +51,7 @@ class ConnectedAccountBalances(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

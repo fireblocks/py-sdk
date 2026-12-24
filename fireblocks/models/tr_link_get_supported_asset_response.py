@@ -23,20 +23,22 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.tr_link_public_asset_info import TRLinkPublicAssetInfo
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TRLinkGetSupportedAssetResponse(BaseModel):
     """
     Response for getting a single supported asset by ID
     """ # noqa: E501
     fireblocks_asset: TRLinkPublicAssetInfo = Field(alias="fireblocksAsset")
-    partner_response: Optional[Dict[str, Any]] = Field(description="Raw partner response data", alias="partnerResponse")
-    partner_can_handle_any_asset: StrictBool = Field(description="Whether partner can handle any asset (not just explicitly listed ones)", alias="partnerCanHandleAnyAsset")
-    note: StrictStr = Field(description="Note about asset support capabilities")
-    supported: StrictBool = Field(description="Whether the asset is supported by the partner")
+    partner_response: Optional[Dict[str, Any]] = Field(description="Raw partner response data", alias="partnerResponse", json_schema_extra={"examples": [{"assetCode": "USDC", "network": "ethereum", "enabled": True}]})
+    partner_can_handle_any_asset: StrictBool = Field(description="Whether partner can handle any asset (not just explicitly listed ones)", alias="partnerCanHandleAnyAsset", json_schema_extra={"examples": [False]})
+    note: StrictStr = Field(description="Note about asset support capabilities", json_schema_extra={"examples": ["Partner supports only explicitly listed assets"]})
+    supported: StrictBool = Field(description="Whether the asset is supported by the partner", json_schema_extra={"examples": [True]})
     __properties: ClassVar[List[str]] = ["fireblocksAsset", "partnerResponse", "partnerCanHandleAnyAsset", "note", "supported"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -48,8 +50,7 @@ class TRLinkGetSupportedAssetResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

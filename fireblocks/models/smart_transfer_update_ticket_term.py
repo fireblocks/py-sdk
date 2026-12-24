@@ -22,19 +22,21 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class SmartTransferUpdateTicketTerm(BaseModel):
     """
     SmartTransferUpdateTicketTerm
     """ # noqa: E501
-    asset: StrictStr = Field(description="Asset name")
-    amount: StrictStr = Field(description="Amount")
-    from_network_id: StrictStr = Field(description="Identifier of the origination Network Profile", alias="fromNetworkId")
-    to_network_id: StrictStr = Field(description="Identifier of the destination Network Profile", alias="toNetworkId")
+    asset: StrictStr = Field(description="Asset name", json_schema_extra={"examples": ["BTC"]})
+    amount: StrictStr = Field(description="Amount", json_schema_extra={"examples": ["133.789161216184"]})
+    from_network_id: StrictStr = Field(description="Identifier of the origination Network Profile", alias="fromNetworkId", json_schema_extra={"examples": ["947c6115-1f5f-4fb4-9fd6-a1f9dee14670"]})
+    to_network_id: StrictStr = Field(description="Identifier of the destination Network Profile", alias="toNetworkId", json_schema_extra={"examples": ["5d009697-c29b-48e0-aff8-1f4305d19dc2"]})
     __properties: ClassVar[List[str]] = ["asset", "amount", "fromNetworkId", "toNetworkId"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class SmartTransferUpdateTicketTerm(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

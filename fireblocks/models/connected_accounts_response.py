@@ -23,18 +23,20 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.connected_account import ConnectedAccount
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ConnectedAccountsResponse(BaseModel):
     """
     ConnectedAccountsResponse
     """ # noqa: E501
-    data: List[ConnectedAccount] = Field(description="List of connected accounts matching the query.")
-    total: Optional[StrictInt] = Field(default=None, description="Total number of accounts by query.")
-    next: Optional[StrictStr] = Field(default=None, description="A cursor for the next page of results, if available.")
+    data: List[ConnectedAccount] = Field(description="List of connected accounts matching the query.", json_schema_extra={"examples": [[{"id": "acc-123456", "name": "Main Venue Account", "providerId": "BRIDGE", "status": "APPROVED", "totalBalance": {"amount": "1201.15", "denominatedAssetId": "ea6c3cb7-355a-4ee3-82ff-267c69970214", "hasFullAssetCoverage": True}, "manifest": {"assetTypes": [], "capabilities": ["DEPOSITS", "WITHDRAWALS"]}, "accountType": "CONNECTED_ACCOUNT"}, {"id": "acc-654321", "name": "Secondary Account", "providerId": "BRIDGE", "status": "WAITING_FOR_APPROVAL", "totalBalance": {"amount": "0.00", "denominatedAssetId": "ea6c3cb7-355a-4ee3-82ff-267c69970214", "hasFullAssetCoverage": False}, "manifest": {"assetTypes": [], "capabilities": ["WITHDRAWALS"]}, "accountType": "CONNECTED_ACCOUNT"}]]})
+    total: Optional[StrictInt] = Field(default=None, description="Total number of accounts by query.", json_schema_extra={"examples": [2]})
+    next: Optional[StrictStr] = Field(default=None, description="A cursor for the next page of results, if available.", json_schema_extra={"examples": ["eyJwYWdlIjoyfQ=="]})
     __properties: ClassVar[List[str]] = ["data", "total", "next"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class ConnectedAccountsResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -76,8 +77,7 @@ class ConnectedAccountsResponse(BaseModel):
         _items = []
         if self.data:
             for _item_data in self.data:
-                if _item_data:
-                    _items.append(_item_data.to_dict())
+                _items.append(_item_data.to_dict() if _item_data is not None else None)
             _dict['data'] = _items
         return _dict
 

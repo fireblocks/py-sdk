@@ -23,18 +23,20 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.travel_rule_legal_name_identifier import TravelRuleLegalNameIdentifier
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TravelRuleLegalPersonNameIdentifier(BaseModel):
     """
     TravelRuleLegalPersonNameIdentifier
     """ # noqa: E501
-    name_identifier: Optional[List[TravelRuleLegalNameIdentifier]] = Field(default=None, description="An array of name identifiers of the legal person.", alias="nameIdentifier")
-    local_name_identifier: Optional[List[TravelRuleLegalNameIdentifier]] = Field(default=None, description="An array of local name identifiers of the legal person.", alias="localNameIdentifier")
-    phonetic_name_identifier: Optional[List[TravelRuleLegalNameIdentifier]] = Field(default=None, description="An array of phonetic name identifiers of the legal person.", alias="phoneticNameIdentifier")
+    name_identifier: Optional[List[TravelRuleLegalNameIdentifier]] = Field(default=None, description="An array of name identifiers of the legal person.", alias="nameIdentifier", json_schema_extra={"examples": [[{"legalPersonName": "QmVXXj5BJchhqQTU27uEkeghYMnxR6aVjZxJP9jS6uCg9Q", "legalPersonNameIdentifierType": "QmPevsa5xdkxf6Lgt7f9YweRBdgseeAkWVaYyssKF3Q86e"}]]})
+    local_name_identifier: Optional[List[TravelRuleLegalNameIdentifier]] = Field(default=None, description="An array of local name identifiers of the legal person.", alias="localNameIdentifier", json_schema_extra={"examples": [[{"legalPersonName": "QmVXXj5BJchhqQTU27uEkeghYMnxR6aVjZxJP9jS6uCg9Q", "legalPersonNameIdentifierType": "QmPevsa5xdkxf6Lgt7f9YweRBdgseeAkWVaYyssKF3Q86e"}]]})
+    phonetic_name_identifier: Optional[List[TravelRuleLegalNameIdentifier]] = Field(default=None, description="An array of phonetic name identifiers of the legal person.", alias="phoneticNameIdentifier", json_schema_extra={"examples": [[{"legalPersonName": "QmVXXj5BJchhqQTU27uEkeghYMnxR6aVjZxJP9jS6uCg9Q", "legalPersonNameIdentifierType": "QmPevsa5xdkxf6Lgt7f9YweRBdgseeAkWVaYyssKF3Q86e"}]]})
     __properties: ClassVar[List[str]] = ["nameIdentifier", "localNameIdentifier", "phoneticNameIdentifier"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class TravelRuleLegalPersonNameIdentifier(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -76,22 +77,19 @@ class TravelRuleLegalPersonNameIdentifier(BaseModel):
         _items = []
         if self.name_identifier:
             for _item_name_identifier in self.name_identifier:
-                if _item_name_identifier:
-                    _items.append(_item_name_identifier.to_dict())
+                _items.append(_item_name_identifier.to_dict() if _item_name_identifier is not None else None)
             _dict['nameIdentifier'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in local_name_identifier (list)
         _items = []
         if self.local_name_identifier:
             for _item_local_name_identifier in self.local_name_identifier:
-                if _item_local_name_identifier:
-                    _items.append(_item_local_name_identifier.to_dict())
+                _items.append(_item_local_name_identifier.to_dict() if _item_local_name_identifier is not None else None)
             _dict['localNameIdentifier'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in phonetic_name_identifier (list)
         _items = []
         if self.phonetic_name_identifier:
             for _item_phonetic_name_identifier in self.phonetic_name_identifier:
-                if _item_phonetic_name_identifier:
-                    _items.append(_item_phonetic_name_identifier.to_dict())
+                _items.append(_item_phonetic_name_identifier.to_dict() if _item_phonetic_name_identifier is not None else None)
             _dict['phoneticNameIdentifier'] = _items
         return _dict
 

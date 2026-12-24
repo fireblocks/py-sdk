@@ -22,15 +22,16 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CreateEarnActionRequest(BaseModel):
     """
     CreateEarnActionRequest
     """ # noqa: E501
-    action: StrictStr = Field(description="Whether to deposit into or withdraw from the lending opportunity.")
-    opportunity_id: StrictStr = Field(description="Identifier of the vault or market (lending opportunity).", alias="opportunityId")
-    vault_account_id: StrictStr = Field(description="Fireblocks vault account that will execute the action.", alias="vaultAccountId")
-    amount: StrictStr = Field(description="Human-readable token amount (e.g. \"1.6\") or the keyword \"max\" for the full position or available balance.")
+    action: StrictStr = Field(description="Whether to deposit into or withdraw from the lending opportunity.", json_schema_extra={"examples": ["DEPOSIT"]})
+    opportunity_id: StrictStr = Field(description="Identifier of the vault or market (lending opportunity).", alias="opportunityId", json_schema_extra={"examples": ["morpho-usdc-vault-1"]})
+    vault_account_id: StrictStr = Field(description="Fireblocks vault account that will execute the action.", alias="vaultAccountId", json_schema_extra={"examples": ["12345"]})
+    amount: StrictStr = Field(description="Human-readable token amount (e.g. \"1.6\") or the keyword \"max\" for the full position or available balance.", json_schema_extra={"examples": ["1000.0"]})
     __properties: ClassVar[List[str]] = ["action", "opportunityId", "vaultAccountId", "amount"]
 
     @field_validator('action')
@@ -41,7 +42,8 @@ class CreateEarnActionRequest(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -53,8 +55,7 @@ class CreateEarnActionRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

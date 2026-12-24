@@ -22,16 +22,17 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TokenLinkRequestDto(BaseModel):
     """
     TokenLinkRequestDto
     """ # noqa: E501
     type: StrictStr = Field(description="The type of token being linked")
-    ref_id: Optional[StrictStr] = Field(default=None, description="The Fireblocks' token link reference id. For example, 'BQ5R_BDESC_ABC' if it's a fungible       asset", alias="refId")
-    display_name: Optional[StrictStr] = Field(default=None, description="The token display name", alias="displayName")
-    base_asset_id: Optional[StrictStr] = Field(default=None, description="The blockchain base assetId", alias="baseAssetId")
-    contract_address: Optional[StrictStr] = Field(default=None, description="The contract's onchain address", alias="contractAddress")
+    ref_id: Optional[StrictStr] = Field(default=None, description="The Fireblocks' token link reference id. For example, 'BQ5R_BDESC_ABC' if it's a fungible       asset", alias="refId", json_schema_extra={"examples": ["USDC_ETH_TEST3_1XF5"]})
+    display_name: Optional[StrictStr] = Field(default=None, description="The token display name", alias="displayName", json_schema_extra={"examples": ["My Simple ERC20 Token"]})
+    base_asset_id: Optional[StrictStr] = Field(default=None, description="The blockchain base assetId", alias="baseAssetId", json_schema_extra={"examples": ["ETH_TEST3"]})
+    contract_address: Optional[StrictStr] = Field(default=None, description="The contract's onchain address", alias="contractAddress", json_schema_extra={"examples": ["0xC2c4e1Db41F0bB97996D0eD0542D2170d146FB66"]})
     __properties: ClassVar[List[str]] = ["type", "refId", "displayName", "baseAssetId", "contractAddress"]
 
     @field_validator('type')
@@ -42,7 +43,8 @@ class TokenLinkRequestDto(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -54,8 +56,7 @@ class TokenLinkRequestDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

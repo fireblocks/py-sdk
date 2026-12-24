@@ -32,7 +32,7 @@ class SetOtaStatusResponse(BaseModel):
     # data type: SetOtaStatusResponseOneOf
     oneof_schema_1_validator: Optional[SetOtaStatusResponseOneOf] = None
     # data type: str
-    oneof_schema_2_validator: Optional[StrictStr] = Field(default=None, description="Message indicating the result of the operation when config was successfully updated")
+    oneof_schema_2_validator: Optional[StrictStr] = Field(default=None, description="Message indicating the result of the operation when config was successfully updated", json_schema_extra={"examples": ["Accepted"]})
     actual_instance: Optional[Union[SetOtaStatusResponseOneOf, str]] = None
     one_of_schemas: Set[str] = { "SetOtaStatusResponseOneOf", "str" }
 

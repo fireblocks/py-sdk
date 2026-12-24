@@ -6,7 +6,7 @@ A compliance requirement associated with a finding
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** | Identifier of the compliance requirement | 
+**id** | **UUID** | Identifier of the compliance requirement | 
 **standard** | **str** | The compliance standard this requirement belongs to | 
 **criteria** | **str** | The specific criteria within the compliance standard | 
 **description** | **str** | Human-readable description of the requirement, omitted if not available | [optional] 

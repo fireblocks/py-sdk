@@ -24,25 +24,27 @@ from fireblocks.models.rule_set import RuleSet
 from fireblocks.models.screening_operation_enum import ScreeningOperationEnum
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class StepOperationConfig(BaseModel):
     """
     Configuration for one operation the step's connector handles. The operation arrives on the screening request; the connector decides how to handle it.  Two rule sets govern the step, and both are configured here rather than sent per request, so the same call behaves differently across workflows. Trigger rules decide whether the connector runs at all; outcome rules turn the provider's response into the step's verdict. With neither configured the step runs under the connector's own defaults, which for `kyt_trmlabs` are permissive: the screening completes without consulting the provider.  The four parameter lists are the contract for writing those rules: a rule naming a field outside `triggerRuleParameters` or `outcomeEvaluationParameters` is rejected. They are derived from the connector registry rather than stored, so a connector gaining a field is reflected here without a migration.
     """ # noqa: E501
     operation: Optional[ScreeningOperationEnum] = None
-    required_parameters: Optional[List[StrictStr]] = Field(default=None, description="Resolved server-side on every `GetWorkflow` call from the step's connector definition for this operation. Read-only: ignored on write.", alias="requiredParameters")
-    optional_parameters: Optional[List[StrictStr]] = Field(default=None, description="Like `requiredParameters`, but optional inputs to the operation.", alias="optionalParameters")
-    trigger_rule_parameters: Optional[List[StrictStr]] = Field(default=None, description="Fields a condition in `triggerRuleSetStruct` may reference.", alias="triggerRuleParameters")
-    outcome_evaluation_parameters: Optional[List[StrictStr]] = Field(default=None, description="Provider response fields a condition in `outcomeRuleSetStruct` may reference.", alias="outcomeEvaluationParameters")
-    outcome_meta_parameters: Optional[List[StrictStr]] = Field(default=None, description="Additional provider response fields returned with the result; not usable in `outcomeRuleSetStruct` conditions.", alias="outcomeMetaParameters")
+    required_parameters: Optional[List[StrictStr]] = Field(default=None, description="Resolved server-side on every `GetWorkflow` call from the step's connector definition for this operation. Read-only: ignored on write.", alias="requiredParameters", json_schema_extra={"examples": [["address", "blockchain"]]})
+    optional_parameters: Optional[List[StrictStr]] = Field(default=None, description="Like `requiredParameters`, but optional inputs to the operation.", alias="optionalParameters", json_schema_extra={"examples": [["asset", "assetAmount", "usdValue"]]})
+    trigger_rule_parameters: Optional[List[StrictStr]] = Field(default=None, description="Fields a condition in `triggerRuleSetStruct` may reference.", alias="triggerRuleParameters", json_schema_extra={"examples": [["address", "blockchain", "asset"]]})
+    outcome_evaluation_parameters: Optional[List[StrictStr]] = Field(default=None, description="Provider response fields a condition in `outcomeRuleSetStruct` may reference.", alias="outcomeEvaluationParameters", json_schema_extra={"examples": [["addressHighestRiskScoreLevel"]]})
+    outcome_meta_parameters: Optional[List[StrictStr]] = Field(default=None, description="Additional provider response fields returned with the result; not usable in `outcomeRuleSetStruct` conditions.", alias="outcomeMetaParameters", json_schema_extra={"examples": [["address", "blockchain"]]})
     trigger_rule_set_struct: Optional[RuleSet] = Field(default=None, alias="triggerRuleSetStruct")
-    trigger_rule_set_json: Optional[StrictStr] = Field(default=None, description="The tenant's trigger rules, as a JSON-encoded string. Set for steps whose rules are still defined as a legacy screening policy rather than natively in Compliance Orchestrator, and refreshed on every read. Mutually exclusive with `triggerRuleSetStruct`.", alias="triggerRuleSetJson")
+    trigger_rule_set_json: Optional[StrictStr] = Field(default=None, description="The tenant's trigger rules, as a JSON-encoded string. Set for steps whose rules are still defined as a legacy screening policy rather than natively in Compliance Orchestrator, and refreshed on every read. Mutually exclusive with `triggerRuleSetStruct`.", alias="triggerRuleSetJson", json_schema_extra={"examples": ["[{\"ruleId\":\"f47ac10b-58cc-4372-a567-0e02b2c3d479\",\"action\":\"REJECT\"}]"]})
     outcome_rule_set_struct: Optional[RuleSet] = Field(default=None, alias="outcomeRuleSetStruct")
-    outcome_rule_set_json: Optional[StrictStr] = Field(default=None, description="The tenant's outcome rules, as a JSON-encoded string. Set for steps whose rules are still defined as a legacy screening policy rather than natively in Compliance Orchestrator, and refreshed on every read. Mutually exclusive with `outcomeRuleSetStruct`.", alias="outcomeRuleSetJson")
+    outcome_rule_set_json: Optional[StrictStr] = Field(default=None, description="The tenant's outcome rules, as a JSON-encoded string. Set for steps whose rules are still defined as a legacy screening policy rather than natively in Compliance Orchestrator, and refreshed on every read. Mutually exclusive with `outcomeRuleSetStruct`.", alias="outcomeRuleSetJson", json_schema_extra={"examples": ["[{\"ruleId\":\"f47ac10b-58cc-4372-a567-0e02b2c3d479\",\"action\":\"REJECT\"}]"]})
     __properties: ClassVar[List[str]] = ["operation", "requiredParameters", "optionalParameters", "triggerRuleParameters", "outcomeEvaluationParameters", "outcomeMetaParameters", "triggerRuleSetStruct", "triggerRuleSetJson", "outcomeRuleSetStruct", "outcomeRuleSetJson"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -54,8 +56,7 @@ class StepOperationConfig(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

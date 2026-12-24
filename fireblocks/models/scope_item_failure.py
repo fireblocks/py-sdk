@@ -23,18 +23,20 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.trading_error_schema import TradingErrorSchema
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ScopeItemFailure(BaseModel):
     """
     ScopeItemFailure
     """ # noqa: E501
-    provider_id: StrictStr = Field(description="Identifier of the provider for which the request failed.", alias="providerId")
-    account_id: Optional[StrictStr] = Field(default=None, description="Identifier of the account for which the request failed (optional).", alias="accountId")
+    provider_id: StrictStr = Field(description="Identifier of the provider for which the request failed.", alias="providerId", json_schema_extra={"examples": ["BRIDGE"]})
+    account_id: Optional[StrictStr] = Field(default=None, description="Identifier of the account for which the request failed (optional).", alias="accountId", json_schema_extra={"examples": ["acc_9f4e2d8b1c6a5e73"]})
     error: TradingErrorSchema
     __properties: ClassVar[List[str]] = ["providerId", "accountId", "error"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class ScopeItemFailure(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

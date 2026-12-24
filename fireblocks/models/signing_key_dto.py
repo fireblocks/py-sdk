@@ -23,23 +23,25 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class SigningKeyDto(BaseModel):
     """
     SigningKeyDto
     """ # noqa: E501
-    key_id: Annotated[str, Field(min_length=36, strict=True, max_length=36)] = Field(description="External signing key id set by Fireblocks.", alias="keyId")
-    signing_device_key_id: Annotated[str, Field(strict=True, max_length=256)] = Field(description="The ID, name or label of the key specified on the customer's signing device.", alias="signingDeviceKeyId")
-    public_key_pem: StrictStr = Field(description="PEM encoded public key", alias="publicKeyPem")
-    algorithm: StrictStr = Field(description="Algorithm and curve used for the signature. Can be: ECDSA_SECP256K1 or EDDSA_ED25519")
-    enabled: StrictBool = Field(description="True if the signing key is enabled")
-    vault_account_id: Optional[Union[StrictFloat, StrictInt]] = Field(description="Id of the vault account which this key is linked to", alias="vaultAccountId")
-    agent_user_id: Annotated[str, Field(min_length=36, strict=True, max_length=36)] = Field(description="Id of user that represent agent servers that can sign with the key", alias="agentUserId")
-    created_at: Union[StrictFloat, StrictInt] = Field(description="Creation date (timestamp) in milliseconds.", alias="createdAt")
+    key_id: Annotated[str, Field(min_length=36, strict=True, max_length=36)] = Field(description="External signing key id set by Fireblocks.", alias="keyId", json_schema_extra={"examples": ["46a92767-5f93-4a46-9eed-f012196bb4fc"]})
+    signing_device_key_id: Annotated[str, Field(strict=True, max_length=256)] = Field(description="The ID, name or label of the key specified on the customer's signing device.", alias="signingDeviceKeyId", json_schema_extra={"examples": ["MyKey1"]})
+    public_key_pem: StrictStr = Field(description="PEM encoded public key", alias="publicKeyPem", json_schema_extra={"examples": ["-----BEGIN PUBLIC KEY ... END PUBLIC KEY-----"]})
+    algorithm: StrictStr = Field(description="Algorithm and curve used for the signature. Can be: ECDSA_SECP256K1 or EDDSA_ED25519", json_schema_extra={"examples": ["ECDSA_SECP256K1"]})
+    enabled: StrictBool = Field(description="True if the signing key is enabled", json_schema_extra={"examples": [True]})
+    vault_account_id: Optional[Union[StrictFloat, StrictInt]] = Field(description="Id of the vault account which this key is linked to", alias="vaultAccountId", json_schema_extra={"examples": [10]})
+    agent_user_id: Annotated[str, Field(min_length=36, strict=True, max_length=36)] = Field(description="Id of user that represent agent servers that can sign with the key", alias="agentUserId", json_schema_extra={"examples": ["d18847b5-1df6-4c46-8f99-5cce47284529"]})
+    created_at: Union[StrictFloat, StrictInt] = Field(description="Creation date (timestamp) in milliseconds.", alias="createdAt", json_schema_extra={"examples": [124757537]})
     __properties: ClassVar[List[str]] = ["keyId", "signingDeviceKeyId", "publicKeyPem", "algorithm", "enabled", "vaultAccountId", "agentUserId", "createdAt"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -51,8 +53,7 @@ class SigningKeyDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

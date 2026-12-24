@@ -22,16 +22,18 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class EndInvestorPayload(BaseModel):
     """
     The end investor a call acts on.
     """ # noqa: E501
-    end_investor: StrictStr = Field(description="The end investor's Canton party id.", alias="endInvestor")
+    end_investor: StrictStr = Field(description="The end investor's Canton party id.", alias="endInvestor", json_schema_extra={"examples": ["investor-party::1220abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789"]})
     __properties: ClassVar[List[str]] = ["endInvestor"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -43,8 +45,7 @@ class EndInvestorPayload(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -18,23 +18,26 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from uuid import UUID
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class AddCosignerRequest(BaseModel):
     """
     AddCosignerRequest
     """ # noqa: E501
-    api_user_id: StrictStr = Field(description="The id of the API user to be paired with the cosigner", alias="apiUserId")
-    name: Annotated[str, Field(min_length=1, strict=True)] = Field(description="The name of the cosigner")
-    existing_cosigner: Optional[StrictBool] = Field(default=False, description="Whether the cosigner already exists in another workspace", alias="existingCosigner")
+    api_user_id: UUID = Field(description="The id of the API user to be paired with the cosigner", alias="apiUserId", json_schema_extra={"examples": ["123e4567-e89b-12d3-a456-426614174000"]})
+    name: Annotated[str, Field(min_length=1, strict=True)] = Field(description="The name of the cosigner", json_schema_extra={"examples": ["My Cosigner 1"]})
+    existing_cosigner: Optional[StrictBool] = Field(default=False, description="Whether the cosigner already exists in another workspace", alias="existingCosigner", json_schema_extra={"examples": [False]})
     __properties: ClassVar[List[str]] = ["apiUserId", "name", "existingCosigner"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +49,7 @@ class AddCosignerRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -25,21 +25,22 @@ from fireblocks.models.canton_domain_enum import CantonDomainEnum
 from fireblocks.models.canton_vendor_enum import CantonVendorEnum
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CantonOfferResponseDetails(BaseModel):
     """
     The transaction belongs to an offer conversation: the offer itself, a response to it, or a leg that carries no answer of its own. The only block that changes over a transaction's lifetime. An offer can have more than one response — an allocation offer is accepted and later withdrawn — so every response transaction states which answer it is in `responseType`.
     """ # noqa: E501
-    version: Optional[StrictInt] = Field(default=None, description="The shape of this block. Stamped at creation and never changed, so a reader always knows which version it is holding.")
+    version: Optional[StrictInt] = Field(default=None, description="The shape of this block. Stamped at creation and never changed, so a reader always knows which version it is holding.", json_schema_extra={"examples": [1]})
     domain: Optional[CantonDomainEnum] = None
     vendor: Optional[CantonVendorEnum] = None
-    available_responses: Optional[List[StrictStr]] = Field(default=None, description="The responses this offer accepts — copy one into `responseType` to answer it. Present on the offer only, set when it arrives and never changed: it states what the offer TYPE accepts, not whether it is answerable right now. The respond endpoint is the authority on that, and answers `409` when the offer's state or expiry rules a response out — for example an `ALLOCATION_WITHDRAW` sent before the accept has settled. An empty array means nothing is answerable on this transaction — the difference between an actionable offer and a linked leg that shares its sub-status.", alias="availableResponses")
-    expires_at: Optional[datetime] = Field(default=None, description="When the offer expires, where it has a deadline.", alias="expiresAt")
-    approval_transaction_id: Optional[StrictStr] = Field(default=None, description="The response transaction, once one has been dispatched for this offer.", alias="approvalTransactionId")
-    original_transaction_id: Optional[StrictStr] = Field(default=None, description="The transaction this one relates to — the offer a response answered.", alias="originalTransactionId")
-    response_type: Optional[StrictStr] = Field(default=None, description="On a response transaction, which answer it is — the `responseType` that was sent. Absent on the offer itself.", alias="responseType")
-    allocation_transaction_id: Optional[StrictStr] = Field(default=None, description="On an `ALLOCATION_WITHDRAW` response only — the accept whose allocation this withdraw released, so the withdraw transaction read on its own says what it undid.", alias="allocationTransactionId")
-    verdict: Optional[StrictStr] = Field(default=None, description="The outcome, set once the transaction reaches a terminal status.")
+    available_responses: Optional[List[StrictStr]] = Field(default=None, description="The responses this offer accepts — copy one into `responseType` to answer it. Present on the offer only, set when it arrives and never changed: it states what the offer TYPE accepts, not whether it is answerable right now. The respond endpoint is the authority on that, and answers `409` when the offer's state or expiry rules a response out — for example an `ALLOCATION_WITHDRAW` sent before the accept has settled. An empty array means nothing is answerable on this transaction — the difference between an actionable offer and a linked leg that shares its sub-status.", alias="availableResponses", json_schema_extra={"examples": [["DTCC_END_INVESTOR_ONBOARDING_ACCEPT", "DTCC_END_INVESTOR_ONBOARDING_REJECT"]]})
+    expires_at: Optional[datetime] = Field(default=None, description="When the offer expires, where it has a deadline.", alias="expiresAt", json_schema_extra={"examples": ["2026-12-31T23:59:59Z"]})
+    approval_transaction_id: Optional[StrictStr] = Field(default=None, description="The response transaction, once one has been dispatched for this offer.", alias="approvalTransactionId", json_schema_extra={"examples": ["2a7f4c31-9d08-4b52-8e6a-1f3c70b9d485"]})
+    original_transaction_id: Optional[StrictStr] = Field(default=None, description="The transaction this one relates to — the offer a response answered.", alias="originalTransactionId", json_schema_extra={"examples": ["9f2b7c14-8d55-4a02-b6e1-5c3f90a7d488"]})
+    response_type: Optional[StrictStr] = Field(default=None, description="On a response transaction, which answer it is — the `responseType` that was sent. Absent on the offer itself.", alias="responseType", json_schema_extra={"examples": ["ALLOCATION_ACCEPT"]})
+    allocation_transaction_id: Optional[StrictStr] = Field(default=None, description="On an `ALLOCATION_WITHDRAW` response only — the accept whose allocation this withdraw released, so the withdraw transaction read on its own says what it undid.", alias="allocationTransactionId", json_schema_extra={"examples": ["5a1d8b0f-2c31-4c7e-9d0a-118e7b6c4a21"]})
+    verdict: Optional[StrictStr] = Field(default=None, description="The outcome, set once the transaction reaches a terminal status.", json_schema_extra={"examples": ["ACCEPTED"]})
     __properties: ClassVar[List[str]] = ["version", "domain", "vendor", "availableResponses", "expiresAt", "approvalTransactionId", "originalTransactionId", "responseType", "allocationTransactionId", "verdict"]
 
     @field_validator('verdict')
@@ -53,7 +54,8 @@ class CantonOfferResponseDetails(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -65,8 +67,7 @@ class CantonOfferResponseDetails(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

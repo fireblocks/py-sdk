@@ -22,27 +22,28 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, Stri
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class EmbeddedWalletAssetResponse(BaseModel):
     """
     EmbeddedWalletAssetResponse
     """ # noqa: E501
     id: StrictStr
-    symbol: StrictStr = Field(description="The asset symbol")
-    name: StrictStr = Field(description="The asset name")
-    decimals: Union[StrictFloat, StrictInt] = Field(description="Number of decimals")
-    network_protocol: StrictStr = Field(description="Netowrk protocol of the blockchain (BTC, ETH)", alias="networkProtocol")
-    testnet: StrictBool = Field(description="Is in testnet")
-    has_fee: StrictBool = Field(description="Has fee", alias="hasFee")
-    base_asset: StrictStr = Field(description="Base asset symbol BTC_TEST, ETH_TEST5)", alias="baseAsset")
+    symbol: StrictStr = Field(description="The asset symbol", json_schema_extra={"examples": ["USDT"]})
+    name: StrictStr = Field(description="The asset name", json_schema_extra={"examples": ["Tether USD"]})
+    decimals: Union[StrictFloat, StrictInt] = Field(description="Number of decimals", json_schema_extra={"examples": [6]})
+    network_protocol: StrictStr = Field(description="Netowrk protocol of the blockchain (BTC, ETH)", alias="networkProtocol", json_schema_extra={"examples": ["ETH"]})
+    testnet: StrictBool = Field(description="Is in testnet", json_schema_extra={"examples": [True]})
+    has_fee: StrictBool = Field(description="Has fee", alias="hasFee", json_schema_extra={"examples": [True]})
+    base_asset: StrictStr = Field(description="Base asset symbol BTC_TEST, ETH_TEST5)", alias="baseAsset", json_schema_extra={"examples": ["ETH_TEST5"]})
     eth_network: Optional[StrictStr] = Field(default=None, alias="ethNetwork")
     eth_contract_address: Optional[StrictStr] = Field(default=None, alias="ethContractAddress")
-    issuer_address: Optional[StrictStr] = Field(default=None, description="The address of the issuer of this token. Will be part of the identifier of this token on chain.", alias="issuerAddress")
-    blockchain_symbol: Optional[StrictStr] = Field(default=None, description="Name of blockchain", alias="blockchainSymbol")
-    deprecated: Optional[StrictBool] = Field(default=None, description="Is blockchain deprecated")
-    coin_type: Union[StrictFloat, StrictInt] = Field(description="Unique identifier of an asset (0 for BTC, 60 for ETH, etc.)", alias="coinType")
-    blockchain: StrictStr = Field(description="The blockchain native asset id which the token is deployed on")
-    blockchain_display_name: Optional[StrictStr] = Field(default=None, description="Name of blockchain", alias="blockchainDisplayName")
+    issuer_address: Optional[StrictStr] = Field(default=None, description="The address of the issuer of this token. Will be part of the identifier of this token on chain.", alias="issuerAddress", json_schema_extra={"examples": ["rnDV4JiwgRNhudPY2sm65AzECpRXaasL4r"]})
+    blockchain_symbol: Optional[StrictStr] = Field(default=None, description="Name of blockchain", alias="blockchainSymbol", json_schema_extra={"examples": ["BTH"]})
+    deprecated: Optional[StrictBool] = Field(default=None, description="Is blockchain deprecated", json_schema_extra={"examples": [False]})
+    coin_type: Union[StrictFloat, StrictInt] = Field(description="Unique identifier of an asset (0 for BTC, 60 for ETH, etc.)", alias="coinType", json_schema_extra={"examples": [0]})
+    blockchain: StrictStr = Field(description="The blockchain native asset id which the token is deployed on", json_schema_extra={"examples": ["ETH_TEST5"]})
+    blockchain_display_name: Optional[StrictStr] = Field(default=None, description="Name of blockchain", alias="blockchainDisplayName", json_schema_extra={"examples": ["BTH"]})
     algorithm: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = ["id", "symbol", "name", "decimals", "networkProtocol", "testnet", "hasFee", "baseAsset", "ethNetwork", "ethContractAddress", "issuerAddress", "blockchainSymbol", "deprecated", "coinType", "blockchain", "blockchainDisplayName", "algorithm"]
 
@@ -57,7 +58,8 @@ class EmbeddedWalletAssetResponse(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -69,8 +71,7 @@ class EmbeddedWalletAssetResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

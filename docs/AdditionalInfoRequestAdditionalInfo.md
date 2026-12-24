@@ -39,7 +39,7 @@ Name | Type | Description | Notes
 **purpose_code** | **str** | The purpose code for the transfer | [optional] 
 **tax_id** | **str** | The tax identification number | [optional] 
 **account_number** | **str** | Recipient bank account number | 
-**routing_number** | **str** | The bank routing number (ABA routing number) | 
+**routing_number** | **str** | The U.S. ABA routing number (exactly 9 digits) | 
 **account_type** | **str** | The type of bank account | 
 **swift_code** | **str** | SWIFT/BIC code of the recipient bank | 
 **bank_address_line** | **str** | The street address of the bank | 

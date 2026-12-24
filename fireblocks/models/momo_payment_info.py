@@ -22,21 +22,22 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class MomoPaymentInfo(BaseModel):
     """
     Mobile Money (MOMO) payment information for African mobile payment services
     """ # noqa: E501
-    rail: StrictStr = Field(description="The payment rail type for mobile money transfers")
-    addressing_system: StrictStr = Field(description="The addressing system used for mobile money transfers", alias="addressingSystem")
-    account_holder_given_name: StrictStr = Field(description="The given name (first name) of the account holder", alias="accountHolderGivenName")
-    account_holder_surname: StrictStr = Field(description="The surname (last name) of the account holder", alias="accountHolderSurname")
-    country: StrictStr = Field(description="The country for the transfer (ISO 3166-1 alpha-2 code)")
-    mobile_phone_number: StrictStr = Field(description="The mobile phone number associated with the mobile money account", alias="mobilePhoneNumber")
-    provider: StrictStr = Field(description="The mobile money service provider")
-    email: StrictStr = Field(description="The email address of the account holder")
-    beneficiary_document_id: Optional[StrictStr] = Field(default=None, description="The document ID of the beneficiary", alias="beneficiaryDocumentId")
-    beneficiary_relationship: Optional[StrictStr] = Field(default=None, description="The relationship between sender and beneficiary", alias="beneficiaryRelationship")
+    rail: StrictStr = Field(description="The payment rail type for mobile money transfers", json_schema_extra={"examples": ["MOMO"]})
+    addressing_system: StrictStr = Field(description="The addressing system used for mobile money transfers", alias="addressingSystem", json_schema_extra={"examples": ["MOMO"]})
+    account_holder_given_name: StrictStr = Field(description="The given name (first name) of the account holder", alias="accountHolderGivenName", json_schema_extra={"examples": ["Kwame"]})
+    account_holder_surname: StrictStr = Field(description="The surname (last name) of the account holder", alias="accountHolderSurname", json_schema_extra={"examples": ["Asante"]})
+    country: StrictStr = Field(description="The country for the transfer (ISO 3166-1 alpha-2 code)", json_schema_extra={"examples": ["GH"]})
+    mobile_phone_number: StrictStr = Field(description="The mobile phone number associated with the mobile money account", alias="mobilePhoneNumber", json_schema_extra={"examples": ["+233241234567"]})
+    provider: StrictStr = Field(description="The mobile money service provider", json_schema_extra={"examples": ["MTN"]})
+    email: StrictStr = Field(description="The email address of the account holder", json_schema_extra={"examples": ["john.doe@example.com"]})
+    beneficiary_document_id: Optional[StrictStr] = Field(default=None, description="The document ID of the beneficiary", alias="beneficiaryDocumentId", json_schema_extra={"examples": ["GHA-123456789-0"]})
+    beneficiary_relationship: Optional[StrictStr] = Field(default=None, description="The relationship between sender and beneficiary", alias="beneficiaryRelationship", json_schema_extra={"examples": ["Family"]})
     __properties: ClassVar[List[str]] = ["rail", "addressingSystem", "accountHolderGivenName", "accountHolderSurname", "country", "mobilePhoneNumber", "provider", "email", "beneficiaryDocumentId", "beneficiaryRelationship"]
 
     @field_validator('rail')
@@ -61,7 +62,8 @@ class MomoPaymentInfo(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -73,8 +75,7 @@ class MomoPaymentInfo(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

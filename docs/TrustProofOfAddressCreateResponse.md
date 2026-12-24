@@ -6,7 +6,7 @@ Response from creating a proof of address transaction
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**transaction_id** | **str** | Transaction ID from Fireblocks (UUID format) | 
+**transaction_id** | **UUID** | Transaction ID from Fireblocks (UUID format) | 
 **status** | [**TypedMessageTransactionStatusEnum**](TypedMessageTransactionStatusEnum.md) |  | 
 
 ## Example

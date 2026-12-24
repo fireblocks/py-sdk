@@ -27,28 +27,30 @@ from fireblocks.models.connected_account_total_balance import ConnectedAccountTo
 from fireblocks.models.connected_account_type import ConnectedAccountType
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ConnectedSingleAccountResponse(BaseModel):
     """
     ConnectedSingleAccountResponse
     """ # noqa: E501
-    id: StrictStr = Field(description="Unique identifier of the connected account.")
-    name: StrictStr = Field(description="Human-readable name of the connected account.")
-    provider_id: StrictStr = Field(description="The ID of the venue the account belongs to.", alias="providerId")
+    id: StrictStr = Field(description="Unique identifier of the connected account.", json_schema_extra={"examples": ["acc-123456"]})
+    name: StrictStr = Field(description="Human-readable name of the connected account.", json_schema_extra={"examples": ["Main Venue Account"]})
+    provider_id: StrictStr = Field(description="The ID of the venue the account belongs to.", alias="providerId", json_schema_extra={"examples": ["BRIDGE"]})
     status: ConnectedAccountApprovalStatus
     total_balance: ConnectedAccountTotalBalance = Field(alias="totalBalance")
     manifest: ConnectedAccountManifest
-    parent_id: Optional[StrictStr] = Field(default=None, description="The ID of the parent main account, if this is a sub account.", alias="parentId")
-    api_key: Optional[StrictStr] = Field(default=None, description="The API key identifier used to connect this account.", alias="apiKey")
-    provider_account_name: Optional[StrictStr] = Field(default=None, description="The account name provided by the provider.", alias="providerAccountName")
+    parent_id: Optional[StrictStr] = Field(default=None, description="The ID of the parent main account, if this is a sub account.", alias="parentId", json_schema_extra={"examples": ["acc-parent-001"]})
+    api_key: Optional[StrictStr] = Field(default=None, description="The API key identifier used to connect this account.", alias="apiKey", json_schema_extra={"examples": ["rk_live_abc123"]})
+    provider_account_name: Optional[StrictStr] = Field(default=None, description="The account name provided by the provider.", alias="providerAccountName", json_schema_extra={"examples": ["Main Account"]})
     account_type: ConnectedAccountType = Field(alias="accountType")
-    sub_accounts_ids: Optional[List[StrictStr]] = Field(default=None, description="IDs of sub-accounts associated with this connected account.", alias="subAccountsIds")
+    sub_accounts_ids: Optional[List[StrictStr]] = Field(default=None, description="IDs of sub-accounts associated with this connected account.", alias="subAccountsIds", json_schema_extra={"examples": [["acc-sub-001", "acc-sub-002"]]})
     total_credit: Optional[ConnectedAccountCredit] = Field(default=None, description="Total credit line available on the account. Returned only by the single-account endpoint (Get connected account); the list endpoint does not retrieve balances and never populates it. Omitted when total credit data is unavailable or balance retrieval is skipped. Absence does not imply zero credit.", alias="totalCredit")
     available_credit: Optional[ConnectedAccountCredit] = Field(default=None, description="Remaining unused credit available on the account. Returned only by the single-account endpoint (Get connected account); the list endpoint does not retrieve balances and never populates it. Omitted when available credit data is unavailable or balance retrieval is skipped. Absence does not imply zero credit.", alias="availableCredit")
     __properties: ClassVar[List[str]] = ["id", "name", "providerId", "status", "totalBalance", "manifest", "parentId", "apiKey", "providerAccountName", "accountType", "subAccountsIds", "totalCredit", "availableCredit"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -60,8 +62,7 @@ class ConnectedSingleAccountResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -18,11 +18,12 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.system_message_info import SystemMessageInfo
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class InternalTransferResponse(BaseModel):
     """
@@ -30,12 +31,13 @@ class InternalTransferResponse(BaseModel):
     """ # noqa: E501
     success: StrictBool = Field(description="Indicates whether the transfer was successful")
     id: Optional[StrictStr] = Field(default=None, description="The transaction ID of the internal transfer")
-    status: Optional[StrictStr] = Field(default=None, description="The transfer status returned by the transaction manager. Only present when the transfer was processed via the transaction manager flow.")
-    system_messages: Optional[List[SystemMessageInfo]] = Field(default=None, description="System messages returned by the transaction manager about the health of the transfer being performed. Only present when the transfer was processed via the transaction manager flow.", alias="systemMessages")
+    status: Optional[StrictInt] = Field(default=None, description="The internal transfer request status code. A value of `0` means the request succeeded, not that the transfer has completed. Only present for asynchronous internal transfers.", json_schema_extra={"examples": [0]})
+    system_messages: Optional[List[SystemMessageInfo]] = Field(default=None, description="System messages returned by the transaction manager about the health of the transfer being performed. Only present when the transfer was processed via the transaction manager flow.", alias="systemMessages", json_schema_extra={"examples": [[]]})
     __properties: ClassVar[List[str]] = ["success", "id", "status", "systemMessages"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +49,7 @@ class InternalTransferResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -77,8 +78,7 @@ class InternalTransferResponse(BaseModel):
         _items = []
         if self.system_messages:
             for _item_system_messages in self.system_messages:
-                if _item_system_messages:
-                    _items.append(_item_system_messages.to_dict())
+                _items.append(_item_system_messages.to_dict() if _item_system_messages is not None else None)
             _dict['systemMessages'] = _items
         # set to None if id (nullable) is None
         # and model_fields_set contains the field

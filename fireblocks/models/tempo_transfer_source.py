@@ -22,14 +22,15 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TempoTransferSource(BaseModel):
     """
     The transfer's source.
     """ # noqa: E501
-    type: StrictStr = Field(description="The kind of source.")
-    id: Optional[StrictStr] = Field(default=None, description="Required when type is VAULT_ACCOUNT — the vault account ID.")
-    wallet_id: Optional[StrictStr] = Field(default=None, description="Required when type is EMBEDDED_WALLET.", alias="walletId")
+    type: StrictStr = Field(description="The kind of source.", json_schema_extra={"examples": ["VAULT_ACCOUNT"]})
+    id: Optional[StrictStr] = Field(default=None, description="Required when type is VAULT_ACCOUNT — the vault account ID.", json_schema_extra={"examples": ["0"]})
+    wallet_id: Optional[StrictStr] = Field(default=None, description="Required when type is EMBEDDED_WALLET.", alias="walletId", json_schema_extra={"examples": ["wallet-1"]})
     __properties: ClassVar[List[str]] = ["type", "id", "walletId"]
 
     @field_validator('type')
@@ -40,7 +41,8 @@ class TempoTransferSource(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -52,8 +54,7 @@ class TempoTransferSource(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

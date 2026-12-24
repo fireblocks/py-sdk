@@ -30,21 +30,22 @@ from fireblocks.models.screening_outcome_enum import ScreeningOutcomeEnum
 from fireblocks.models.trigger_rule_outcome_enum import TriggerRuleOutcomeEnum
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class StepResult(BaseModel):
     """
     The result of one workflow step's execution during a screening.  Carries the step's outcome next to the two rule evaluations that produced it — which trigger rule decided the connector should run, and which outcome rule read the response — plus the provider's own verdict and risk level.  A step that did not screen carries a `bypassReason` instead of a risk level. Only `PASSED_BY_POLICY` means the policy deliberately let it through; every other reason means the check could not be performed, and the step is rejected rather than passed. A bypass is not an approval.
     """ # noqa: E501
-    step_id: StrictStr = Field(description="Identifier of this step within the workflow.", alias="stepId")
-    connector_id: StrictStr = Field(description="Identifier of the connector that executed this step.", alias="connectorId")
+    step_id: StrictStr = Field(description="Identifier of this step within the workflow.", alias="stepId", json_schema_extra={"examples": ["step-1"]})
+    connector_id: StrictStr = Field(description="Identifier of the connector that executed this step.", alias="connectorId", json_schema_extra={"examples": ["connector-kyt"]})
     operation: ScreeningOperationEnum
     trigger_rule_outcome: TriggerRuleOutcomeEnum = Field(alias="triggerRuleOutcome")
     matched_trigger_rule: Optional[Rule] = Field(default=None, alias="matchedTriggerRule")
     outcome_rule_outcome: Optional[ScreeningOutcomeEnum] = Field(alias="outcomeRuleOutcome")
     matched_outcome_rule: Optional[Rule] = Field(default=None, alias="matchedOutcomeRule")
     outcome: Optional[ScreeningOutcomeEnum]
-    metadata: Optional[Dict[str, Any]] = Field(default=None, description="Connector-specific data, keyed by the connector's configured outcomeMetaParameters for this operation.")
-    ticket_id: Optional[StrictStr] = Field(default=None, description="The connector-side screening ticket identifier.", alias="ticketId")
+    metadata: Optional[Dict[str, Any]] = Field(default=None, description="Connector-specific data, keyed by the connector's configured outcomeMetaParameters for this operation.", json_schema_extra={"examples": [{"address": "0x9876543210fedcba9876543210fedcba98765432", "blockchain": "ETH"}]})
+    ticket_id: Optional[StrictStr] = Field(default=None, description="The connector-side screening ticket identifier.", alias="ticketId", json_schema_extra={"examples": ["ticket-12345"]})
     verdict: Optional[ConnectorVerdictEnum] = None
     connector_status: Optional[ConnectorStatusEnum] = Field(default=None, alias="connectorStatus")
     bypass_reason: Optional[BypassReasonEnum] = Field(default=None, alias="bypassReason")
@@ -52,7 +53,8 @@ class StepResult(BaseModel):
     __properties: ClassVar[List[str]] = ["stepId", "connectorId", "operation", "triggerRuleOutcome", "matchedTriggerRule", "outcomeRuleOutcome", "matchedOutcomeRule", "outcome", "metadata", "ticketId", "verdict", "connectorStatus", "bypassReason", "risk"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -64,8 +66,7 @@ class StepResult(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -23,17 +23,19 @@ from typing import Any, ClassVar, Dict, List, Union
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CreateValidationKeyDto(BaseModel):
     """
     CreateValidationKeyDto
     """ # noqa: E501
-    public_key_pem: StrictStr = Field(description="The PEM encoded public key of the validation key being added", alias="publicKeyPem")
-    days_till_expired: Union[Annotated[float, Field(strict=True, ge=1)], Annotated[int, Field(strict=True, ge=1)]] = Field(description="The number of days from the date the validation key was added until it expires", alias="daysTillExpired")
+    public_key_pem: StrictStr = Field(description="The PEM encoded public key of the validation key being added", alias="publicKeyPem", json_schema_extra={"examples": ["-----BEGIN PUBLIC KEY ...  END PUBLIC KEY-----"]})
+    days_till_expired: Union[Annotated[float, Field(strict=True, ge=1)], Annotated[int, Field(strict=True, ge=1)]] = Field(description="The number of days from the date the validation key was added until it expires", alias="daysTillExpired", json_schema_extra={"examples": [365]})
     __properties: ClassVar[List[str]] = ["publicKeyPem", "daysTillExpired"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +47,7 @@ class CreateValidationKeyDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

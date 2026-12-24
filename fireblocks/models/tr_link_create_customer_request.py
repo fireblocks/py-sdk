@@ -25,24 +25,26 @@ from fireblocks.models.tr_link_discoverable_status import TRLinkDiscoverableStat
 from fireblocks.models.tr_link_geographic_address_request import TRLinkGeographicAddressRequest
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TRLinkCreateCustomerRequest(BaseModel):
     """
     TRLinkCreateCustomerRequest
     """ # noqa: E501
     discoverable: Optional[TRLinkDiscoverableStatus] = None
-    short_name: StrictStr = Field(description="Short display name (required)", alias="shortName")
-    full_legal_name: Optional[StrictStr] = Field(default=None, description="Full legal entity name", alias="fullLegalName")
+    short_name: StrictStr = Field(description="Short display name (required)", alias="shortName", json_schema_extra={"examples": ["Acme Corp"]})
+    full_legal_name: Optional[StrictStr] = Field(default=None, description="Full legal entity name", alias="fullLegalName", json_schema_extra={"examples": ["Acme Corporation Ltd."]})
     geographic_address: Optional[TRLinkGeographicAddressRequest] = Field(default=None, alias="geographicAddress")
-    country_of_registration: Optional[StrictStr] = Field(default=None, description="ISO 3166-1 alpha-2 country code where the entity is registered", alias="countryOfRegistration")
-    national_identification: Optional[StrictStr] = Field(default=None, description="National identification, sent as a JSON-encoded string. The server normalizes input into a compact JSON with these optional keys: `nationalIdentifier`, `nationalIdentifierType` (e.g. `LEIX` for an LEI), `countryOfIssue` (ISO 3166-1 alpha-2), `registrationAuthority`. If the input is not a JSON object, it is wrapped as `{\"nationalIdentifier\":\"<value>\"}`; if the value matches the LEI format, `nationalIdentifierType` is set to `LEIX` automatically and `countryOfIssue` defaults to this request's `countryOfRegistration` if not provided. The compacted JSON must be 240 characters or fewer. On read, the value is returned exactly as stored.", alias="nationalIdentification")
-    date_of_incorporation: Optional[date] = Field(default=None, description="Date of entity incorporation (ISO 8601 format: YYYY-MM-DD)", alias="dateOfIncorporation")
-    vaults: Optional[List[StrictInt]] = Field(default=None, description="Associated Fireblocks vault account IDs")
-    tr_primary_purpose: Optional[StrictStr] = Field(default='trlink', description="Primary Travel Rule role for this customer; determines how the customer's Travel Rule messages are routed. Valid values: `notabene`, `trlink`.", alias="trPrimaryPurpose")
+    country_of_registration: Optional[StrictStr] = Field(default=None, description="ISO 3166-1 alpha-2 country code where the entity is registered", alias="countryOfRegistration", json_schema_extra={"examples": ["US"]})
+    national_identification: Optional[StrictStr] = Field(default=None, description="National identification, sent as a JSON-encoded string. The server normalizes input into a compact JSON with these optional keys: `nationalIdentifier`, `nationalIdentifierType` (e.g. `LEIX` for an LEI), `countryOfIssue` (ISO 3166-1 alpha-2), `registrationAuthority`. If the input is not a JSON object, it is wrapped as `{\"nationalIdentifier\":\"<value>\"}`; if the value matches the LEI format, `nationalIdentifierType` is set to `LEIX` automatically and `countryOfIssue` defaults to this request's `countryOfRegistration` if not provided. The compacted JSON must be 240 characters or fewer. On read, the value is returned exactly as stored.", alias="nationalIdentification", json_schema_extra={"examples": ["{\"nationalIdentifier\":\"EXAMPLELEI1234567890\",\"nationalIdentifierType\":\"LEIX\",\"countryOfIssue\":\"US\"}"]})
+    date_of_incorporation: Optional[date] = Field(default=None, description="Date of entity incorporation (ISO 8601 format: YYYY-MM-DD)", alias="dateOfIncorporation", json_schema_extra={"examples": ["2015-03-15"]})
+    vaults: Optional[List[StrictInt]] = Field(default=None, description="Associated Fireblocks vault account IDs", json_schema_extra={"examples": [[0, 1, 2]]})
+    tr_primary_purpose: Optional[StrictStr] = Field(default='trlink', description="Primary Travel Rule role for this customer; determines how the customer's Travel Rule messages are routed. Valid values: `notabene`, `trlink`.", alias="trPrimaryPurpose", json_schema_extra={"examples": ["trlink"]})
     __properties: ClassVar[List[str]] = ["discoverable", "shortName", "fullLegalName", "geographicAddress", "countryOfRegistration", "nationalIdentification", "dateOfIncorporation", "vaults", "trPrimaryPurpose"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -54,8 +56,7 @@ class TRLinkCreateCustomerRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

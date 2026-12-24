@@ -23,18 +23,20 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.smart_transfer_ticket import SmartTransferTicket
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class SmartTransferTicketFilteredResponse(BaseModel):
     """
     SmartTransferTicketFilteredResponse
     """ # noqa: E501
-    message: Optional[StrictStr] = Field(description="Result message")
-    after: StrictStr = Field(description="Unique id of next filtered result")
+    message: Optional[StrictStr] = Field(description="Result message", json_schema_extra={"examples": ["Success"]})
+    after: StrictStr = Field(description="Unique id of next filtered result", json_schema_extra={"examples": ["118320d2-761f-46c7-96cf-65e71a370b36"]})
     data: List[Optional[SmartTransferTicket]] = Field(description="Result that match given query criteria")
     __properties: ClassVar[List[str]] = ["message", "after", "data"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class SmartTransferTicketFilteredResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -76,8 +77,7 @@ class SmartTransferTicketFilteredResponse(BaseModel):
         _items = []
         if self.data:
             for _item_data in self.data:
-                if _item_data:
-                    _items.append(_item_data.to_dict())
+                _items.append(_item_data.to_dict() if _item_data is not None else None)
             _dict['data'] = _items
         # set to None if message (nullable) is None
         # and model_fields_set contains the field

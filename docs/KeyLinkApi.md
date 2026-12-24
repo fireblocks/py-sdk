@@ -49,7 +49,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     create_bulk_signing_keys = fireblocks.CreateBulkSigningKeys() # CreateBulkSigningKeys | 
@@ -127,7 +126,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     create_signing_key_dto = fireblocks.CreateSigningKeyDto() # CreateSigningKeyDto | 
@@ -203,7 +201,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -282,7 +279,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     key_id = '46a92767-5f93-4a46-9eed-f012196bb4fc' # str | The unique identifier for the validation key provided by Fireblocks
@@ -358,7 +354,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     job_id = '46a92767-5f93-4a46-9eed-f012196bb4fc' # str | The id of the bulk registration job
@@ -431,7 +426,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -508,7 +502,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     key_id = '46a92767-5f93-4a46-9eed-f012196bb4fc' # str | The unique identifier for the signing key provided by Fireblocks
@@ -582,13 +575,12 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     page_cursor = 'MjAyMy0xMi0xMyAyMDozNjowOC4zMDI=:MTEwMA==' # str | Cursor to the next page (optional)
     page_size = 10 # float | Amount of results to return in the next page (optional) (default to 10)
-    sort_by = createdAt # str | Field(s) to use for sorting (optional) (default to createdAt)
-    order = ASC # str | Is the order ascending or descending (optional) (default to ASC)
+    sort_by = 'createdAt' # str | Field(s) to use for sorting (optional) (default to 'createdAt')
+    order = 'ASC' # str | Is the order ascending or descending (optional) (default to 'ASC')
     vault_account_id = 4 # float | Return keys assigned to a specific vault (optional)
     agent_user_id = '12fed207-5bdf-4a0c-ab12-fcd2627f75d1' # str | Return keys associated with a specific agent user (optional)
     algorithm = 'ECDSA_SECP256K1' # str | Return only keys with a specific algorithm (optional)
@@ -615,8 +607,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **page_cursor** | **str**| Cursor to the next page | [optional] 
  **page_size** | **float**| Amount of results to return in the next page | [optional] [default to 10]
- **sort_by** | **str**| Field(s) to use for sorting | [optional] [default to createdAt]
- **order** | **str**| Is the order ascending or descending | [optional] [default to ASC]
+ **sort_by** | **str**| Field(s) to use for sorting | [optional] [default to &#39;createdAt&#39;]
+ **order** | **str**| Is the order ascending or descending | [optional] [default to &#39;ASC&#39;]
  **vault_account_id** | **float**| Return keys assigned to a specific vault | [optional] 
  **agent_user_id** | **str**| Return keys associated with a specific agent user | [optional] 
  **algorithm** | **str**| Return only keys with a specific algorithm | [optional] 
@@ -675,7 +667,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -750,13 +741,12 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     page_cursor = 'MjAyMy0xMi0xMyAyMDozNjowOC4zMDI=:MTEwMA==' # str | Cursor to the next page (optional)
     page_size = 10 # float | Amount of results to return in the next page (optional) (default to 10)
-    sort_by = createdAt # str | Field(s) to use for sorting (optional) (default to createdAt)
-    order = ASC # str | Is the order ascending or descending (optional) (default to ASC)
+    sort_by = 'createdAt' # str | Field(s) to use for sorting (optional) (default to 'createdAt')
+    order = 'ASC' # str | Is the order ascending or descending (optional) (default to 'ASC')
     include_revoked = False # bool | Include revoked validation keys in the response (optional) (default to False)
 
     try:
@@ -777,8 +767,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **page_cursor** | **str**| Cursor to the next page | [optional] 
  **page_size** | **float**| Amount of results to return in the next page | [optional] [default to 10]
- **sort_by** | **str**| Field(s) to use for sorting | [optional] [default to createdAt]
- **order** | **str**| Is the order ascending or descending | [optional] [default to ASC]
+ **sort_by** | **str**| Field(s) to use for sorting | [optional] [default to &#39;createdAt&#39;]
+ **order** | **str**| Is the order ascending or descending | [optional] [default to &#39;ASC&#39;]
  **include_revoked** | **bool**| Include revoked validation keys in the response | [optional] [default to False]
 
 ### Return type
@@ -831,7 +821,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -907,7 +896,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     key_id = '46a92767-5f93-4a46-9eed-f012196bb4fc' # str | The unique identifier for the signing key provided by Fireblocks
@@ -981,7 +969,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:

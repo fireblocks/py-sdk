@@ -28,29 +28,30 @@ from fireblocks.models.earn_metadata import EarnMetadata
 from fireblocks.models.exposure import Exposure
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class Opportunity(BaseModel):
     """
     Opportunity
     """ # noqa: E501
-    id: Optional[StrictStr] = Field(default=None, description="Unique opportunity identifier.")
-    provider_id: Optional[StrictStr] = Field(default=None, description="Lending protocol (`MORPHO` or `AAVE`).", alias="providerId")
-    type: Optional[StrictStr] = Field(default=None, description="Opportunity kind — vault or market.")
-    chain_id: Optional[StrictStr] = Field(default=None, description="Chain identifier as a string (e.g. \"1\" for Ethereum mainnet).", alias="chainId")
-    address: Optional[StrictStr] = Field(default=None, description="Primary contract address for the vault or market.")
-    name: Optional[StrictStr] = Field(default=None, description="Display name of the opportunity.")
-    symbol: Optional[StrictStr] = Field(default=None, description="Symbol or share token ticker for the position asset.")
+    id: Optional[StrictStr] = Field(default=None, description="Unique opportunity identifier.", json_schema_extra={"examples": ["opp-usdc-eth-001"]})
+    provider_id: Optional[StrictStr] = Field(default=None, description="Lending protocol (`MORPHO` or `AAVE`).", alias="providerId", json_schema_extra={"examples": ["MORPHO"]})
+    type: Optional[StrictStr] = Field(default=None, description="Opportunity kind — vault or market.", json_schema_extra={"examples": ["VAULT"]})
+    chain_id: Optional[StrictStr] = Field(default=None, description="Chain identifier as a string (e.g. \"1\" for Ethereum mainnet).", alias="chainId", json_schema_extra={"examples": ["1"]})
+    address: Optional[StrictStr] = Field(default=None, description="Primary contract address for the vault or market.", json_schema_extra={"examples": ["0x1234567890123456789012345678901234567890"]})
+    name: Optional[StrictStr] = Field(default=None, description="Display name of the opportunity.", json_schema_extra={"examples": ["USDC Core"]})
+    symbol: Optional[StrictStr] = Field(default=None, description="Symbol or share token ticker for the position asset.", json_schema_extra={"examples": ["mUSDC"]})
     principal_asset: Optional[EarnAsset] = Field(default=None, description="Underlying token the user deposits (principal).", alias="principalAsset")
     position_asset: Optional[EarnAsset] = Field(default=None, description="Token representing the user’s position in the protocol (e.g. vault share).", alias="positionAsset")
-    total_assets: Optional[StrictStr] = Field(default=None, description="Human-readable total value locked / assets in the opportunity.", alias="totalAssets")
-    total_assets_usd: Optional[StrictStr] = Field(default=None, description="USD-denominated total assets / TVL.", alias="totalAssetsUsd")
-    liquidity: Optional[StrictStr] = Field(default=None, description="Human-readable available liquidity.")
-    liquidity_usd: Optional[StrictStr] = Field(default=None, description="USD-denominated available liquidity.", alias="liquidityUsd")
+    total_assets: Optional[StrictStr] = Field(default=None, description="Human-readable total value locked / assets in the opportunity.", alias="totalAssets", json_schema_extra={"examples": ["50000000.0"]})
+    total_assets_usd: Optional[StrictStr] = Field(default=None, description="USD-denominated total assets / TVL.", alias="totalAssetsUsd", json_schema_extra={"examples": ["50000000.00"]})
+    liquidity: Optional[StrictStr] = Field(default=None, description="Human-readable available liquidity.", json_schema_extra={"examples": ["1200000.0"]})
+    liquidity_usd: Optional[StrictStr] = Field(default=None, description="USD-denominated available liquidity.", alias="liquidityUsd", json_schema_extra={"examples": ["1200000.00"]})
     apy: Optional[Apy] = Field(default=None, description="APY breakdown; values are percentages (e.g. 4.25 means 4.25%).")
-    performance_fee: Optional[StrictStr] = Field(default=None, description="Performance fee as a human-readable decimal string.", alias="performanceFee")
-    management_fee: Optional[StrictStr] = Field(default=None, description="Management fee as a human-readable decimal string.", alias="managementFee")
-    exposure_type: Optional[StrictStr] = Field(default=None, description="What the `exposure` rows represent; `UNSPECIFIED` when there is no exposure.", alias="exposureType")
-    exposure: Optional[Annotated[List[Exposure], Field(min_length=0, max_length=20)]] = Field(default=None, description="Per-asset exposure breakdown (vault allocation slices, top 20 by USD notional). Empty when not applicable.")
+    performance_fee: Optional[StrictStr] = Field(default=None, description="Performance fee as a human-readable decimal string.", alias="performanceFee", json_schema_extra={"examples": ["0.10"]})
+    management_fee: Optional[StrictStr] = Field(default=None, description="Management fee as a human-readable decimal string.", alias="managementFee", json_schema_extra={"examples": ["0.01"]})
+    exposure_type: Optional[StrictStr] = Field(default=None, description="What the `exposure` rows represent; `UNSPECIFIED` when there is no exposure.", alias="exposureType", json_schema_extra={"examples": ["VAULT_ALLOCATION"]})
+    exposure: Optional[Annotated[List[Exposure], Field(min_length=0, max_length=20)]] = Field(default=None, description="Per-asset exposure breakdown (vault allocation slices, top 20 by USD notional). Empty when not applicable.", json_schema_extra={"examples": [[]]})
     curator: Optional[EarnCurator] = Field(default=None, description="Curator information for Morpho vaults.")
     metadata: Optional[EarnMetadata] = Field(default=None, description="Protocol-level metadata (display name and logo).")
     __properties: ClassVar[List[str]] = ["id", "providerId", "type", "chainId", "address", "name", "symbol", "principalAsset", "positionAsset", "totalAssets", "totalAssetsUsd", "liquidity", "liquidityUsd", "apy", "performanceFee", "managementFee", "exposureType", "exposure", "curator", "metadata"]
@@ -86,7 +87,8 @@ class Opportunity(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -98,8 +100,7 @@ class Opportunity(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -137,8 +138,7 @@ class Opportunity(BaseModel):
         _items = []
         if self.exposure:
             for _item_exposure in self.exposure:
-                if _item_exposure:
-                    _items.append(_item_exposure.to_dict())
+                _items.append(_item_exposure.to_dict() if _item_exposure is not None else None)
             _dict['exposure'] = _items
         # override the default output from pydantic by calling `to_dict()` of curator
         if self.curator:

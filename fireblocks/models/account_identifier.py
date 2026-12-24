@@ -23,19 +23,21 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.account_type2 import AccountType2
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class AccountIdentifier(BaseModel):
     """
     Account identifier with type, ID, subtype, and address
     """ # noqa: E501
     type: AccountType2
-    id: Optional[StrictStr] = Field(default=None, description="Account ID")
-    sub_type: Optional[StrictStr] = Field(default=None, description="Account subtype", alias="subType")
-    address: Optional[StrictStr] = Field(default=None, description="Account address")
+    id: Optional[StrictStr] = Field(default=None, description="Account ID", json_schema_extra={"examples": ["account123"]})
+    sub_type: Optional[StrictStr] = Field(default=None, description="Account subtype", alias="subType", json_schema_extra={"examples": ["INTERNAL"]})
+    address: Optional[StrictStr] = Field(default=None, description="Account address", json_schema_extra={"examples": ["0x123..."]})
     __properties: ClassVar[List[str]] = ["type", "id", "subType", "address"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +49,7 @@ class AccountIdentifier(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

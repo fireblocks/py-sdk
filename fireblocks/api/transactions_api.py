@@ -1,5 +1,3 @@
-# coding: utf-8
-
 """
     Fireblocks API
 
@@ -12,6 +10,7 @@
     Do not edit the class manually.
 """  # noqa: E501
 
+
 import warnings
 from concurrent.futures import Future
 from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
@@ -21,6 +20,7 @@ from typing_extensions import Annotated
 from pydantic import Field, StrictStr, field_validator
 from typing import List, Optional
 from typing_extensions import Annotated
+from uuid import UUID
 from fireblocks.models.cancel_transaction_response import CancelTransactionResponse
 from fireblocks.models.create_transaction_response import CreateTransactionResponse
 from fireblocks.models.drop_transaction_request import DropTransactionRequest
@@ -60,7 +60,7 @@ class TransactionsApi:
     def cancel_transaction(
         self,
         tx_id: Annotated[StrictStr, Field(description="The ID of the transaction to cancel")],
-        x_end_user_wallet_id: Annotated[Optional[StrictStr], Field(description="Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.")] = None,
+        x_end_user_wallet_id: Annotated[Optional[UUID], Field(description="Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.")] = None,
         idempotency_key: Annotated[Optional[StrictStr], Field(description="A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.")] = None,
         _request_timeout: Union[
             None,
@@ -82,7 +82,7 @@ class TransactionsApi:
         :param tx_id: The ID of the transaction to cancel (required)
         :type tx_id: str
         :param x_end_user_wallet_id: Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.
-        :type x_end_user_wallet_id: str
+        :type x_end_user_wallet_id: UUID
         :param idempotency_key: A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
@@ -131,6 +131,8 @@ class TransactionsApi:
             _operation_id="cancel_transaction",
         )
 
+
+
     def _cancel_transaction_serialize(
         self,
         tx_id,
@@ -149,7 +151,7 @@ class TransactionsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -162,15 +164,15 @@ class TransactionsApi:
         # process the query parameters
         # process the header parameters
         if x_end_user_wallet_id is not None:
-            _header_params['X-End-User-Wallet-Id'] = x_end_user_wallet_id
+            self.api_client._set_header(_header_params, 'X-End-User-Wallet-Id', x_end_user_wallet_id)
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -203,7 +205,7 @@ class TransactionsApi:
     @validate_call
     def create_transaction(
         self,
-        x_end_user_wallet_id: Annotated[Optional[StrictStr], Field(description="Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.")] = None,
+        x_end_user_wallet_id: Annotated[Optional[UUID], Field(description="Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.")] = None,
         idempotency_key: Annotated[Optional[StrictStr], Field(description="A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.")] = None,
         transaction_request: Optional[TransactionRequest] = None,
         _request_timeout: Union[
@@ -224,7 +226,7 @@ class TransactionsApi:
         Creates a new transaction. This endpoint can be used for regular Transfers, Contract Calls, Raw & Typed message signing. - For Transfers, the required parameters are: `assetId`, `source`, `destination` and `amount`. - For Contract Calls, the required parameters are: `operation.CONTRACT_CALL`, `assetId` (Base Asset), `source`,
 
         :param x_end_user_wallet_id: Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.
-        :type x_end_user_wallet_id: str
+        :type x_end_user_wallet_id: UUID
         :param idempotency_key: A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
         :type idempotency_key: str
         :param transaction_request:
@@ -274,6 +276,8 @@ class TransactionsApi:
             _operation_id="create_transaction",
         )
 
+
+
     def _create_transaction_serialize(
         self,
         x_end_user_wallet_id,
@@ -292,7 +296,7 @@ class TransactionsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -303,9 +307,9 @@ class TransactionsApi:
         # process the query parameters
         # process the header parameters
         if x_end_user_wallet_id is not None:
-            _header_params['X-End-User-Wallet-Id'] = x_end_user_wallet_id
+            self.api_client._set_header(_header_params, 'X-End-User-Wallet-Id', x_end_user_wallet_id)
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if transaction_request is not None:
@@ -313,7 +317,7 @@ class TransactionsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -322,7 +326,7 @@ class TransactionsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -332,7 +336,7 @@ class TransactionsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -360,7 +364,7 @@ class TransactionsApi:
     def drop_transaction(
         self,
         tx_id: Annotated[StrictStr, Field(description="The ID of the transaction")],
-        x_end_user_wallet_id: Annotated[Optional[StrictStr], Field(description="Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.")] = None,
+        x_end_user_wallet_id: Annotated[Optional[UUID], Field(description="Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.")] = None,
         idempotency_key: Annotated[Optional[StrictStr], Field(description="A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.")] = None,
         drop_transaction_request: Optional[DropTransactionRequest] = None,
         _request_timeout: Union[
@@ -383,7 +387,7 @@ class TransactionsApi:
         :param tx_id: The ID of the transaction (required)
         :type tx_id: str
         :param x_end_user_wallet_id: Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.
-        :type x_end_user_wallet_id: str
+        :type x_end_user_wallet_id: UUID
         :param idempotency_key: A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
         :type idempotency_key: str
         :param drop_transaction_request:
@@ -435,6 +439,8 @@ class TransactionsApi:
             _operation_id="drop_transaction",
         )
 
+
+
     def _drop_transaction_serialize(
         self,
         tx_id,
@@ -454,7 +460,7 @@ class TransactionsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -467,9 +473,9 @@ class TransactionsApi:
         # process the query parameters
         # process the header parameters
         if x_end_user_wallet_id is not None:
-            _header_params['X-End-User-Wallet-Id'] = x_end_user_wallet_id
+            self.api_client._set_header(_header_params, 'X-End-User-Wallet-Id', x_end_user_wallet_id)
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if drop_transaction_request is not None:
@@ -477,7 +483,7 @@ class TransactionsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -486,7 +492,7 @@ class TransactionsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -496,7 +502,7 @@ class TransactionsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -587,6 +593,8 @@ class TransactionsApi:
             _operation_id="estimate_network_fee",
         )
 
+
+
     def _estimate_network_fee_serialize(
         self,
         asset_id,
@@ -603,7 +611,7 @@ class TransactionsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -622,7 +630,7 @@ class TransactionsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -722,6 +730,8 @@ class TransactionsApi:
             _operation_id="estimate_transaction_fee",
         )
 
+
+
     def _estimate_transaction_fee_serialize(
         self,
         idempotency_key,
@@ -739,7 +749,7 @@ class TransactionsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -750,7 +760,7 @@ class TransactionsApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if transaction_request is not None:
@@ -758,7 +768,7 @@ class TransactionsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -767,7 +777,7 @@ class TransactionsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -777,7 +787,7 @@ class TransactionsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -805,7 +815,7 @@ class TransactionsApi:
     def freeze_transaction(
         self,
         tx_id: Annotated[StrictStr, Field(description="The ID of the transaction to freeze")],
-        x_end_user_wallet_id: Annotated[Optional[StrictStr], Field(description="Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.")] = None,
+        x_end_user_wallet_id: Annotated[Optional[UUID], Field(description="Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.")] = None,
         idempotency_key: Annotated[Optional[StrictStr], Field(description="A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.")] = None,
         _request_timeout: Union[
             None,
@@ -827,7 +837,7 @@ class TransactionsApi:
         :param tx_id: The ID of the transaction to freeze (required)
         :type tx_id: str
         :param x_end_user_wallet_id: Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.
-        :type x_end_user_wallet_id: str
+        :type x_end_user_wallet_id: UUID
         :param idempotency_key: A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
@@ -875,6 +885,8 @@ class TransactionsApi:
             _operation_id="freeze_transaction",
         )
 
+
+
     def _freeze_transaction_serialize(
         self,
         tx_id,
@@ -893,7 +905,7 @@ class TransactionsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -906,15 +918,15 @@ class TransactionsApi:
         # process the query parameters
         # process the header parameters
         if x_end_user_wallet_id is not None:
-            _header_params['X-End-User-Wallet-Id'] = x_end_user_wallet_id
+            self.api_client._set_header(_header_params, 'X-End-User-Wallet-Id', x_end_user_wallet_id)
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1012,6 +1024,8 @@ class TransactionsApi:
             _operation_id="get_transaction",
         )
 
+
+
     def _get_transaction_serialize(
         self,
         tx_id,
@@ -1028,7 +1042,7 @@ class TransactionsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1045,7 +1059,7 @@ class TransactionsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1142,6 +1156,8 @@ class TransactionsApi:
             _operation_id="get_transaction_by_external_id",
         )
 
+
+
     def _get_transaction_by_external_id_serialize(
         self,
         external_tx_id,
@@ -1158,7 +1174,7 @@ class TransactionsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1175,7 +1191,7 @@ class TransactionsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1331,6 +1347,8 @@ class TransactionsApi:
             _operation_id="get_transactions",
         )
 
+
+
     def _get_transactions_serialize(
         self,
         next,
@@ -1362,7 +1380,7 @@ class TransactionsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1441,7 +1459,7 @@ class TransactionsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1546,6 +1564,8 @@ class TransactionsApi:
             _operation_id="set_confirmation_threshold_by_transaction_hash",
         )
 
+
+
     def _set_confirmation_threshold_by_transaction_hash_serialize(
         self,
         tx_hash,
@@ -1564,7 +1584,7 @@ class TransactionsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1577,7 +1597,7 @@ class TransactionsApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if set_confirmations_threshold_request is not None:
@@ -1585,7 +1605,7 @@ class TransactionsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1594,7 +1614,7 @@ class TransactionsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -1604,7 +1624,7 @@ class TransactionsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -1703,6 +1723,8 @@ class TransactionsApi:
             _operation_id="set_transaction_confirmation_threshold",
         )
 
+
+
     def _set_transaction_confirmation_threshold_serialize(
         self,
         tx_id,
@@ -1721,7 +1743,7 @@ class TransactionsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1734,7 +1756,7 @@ class TransactionsApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if set_confirmations_threshold_request is not None:
@@ -1742,7 +1764,7 @@ class TransactionsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1751,7 +1773,7 @@ class TransactionsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -1761,7 +1783,7 @@ class TransactionsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -1789,7 +1811,7 @@ class TransactionsApi:
     def unfreeze_transaction(
         self,
         tx_id: Annotated[StrictStr, Field(description="The ID of the transaction to unfreeze")],
-        x_end_user_wallet_id: Annotated[Optional[StrictStr], Field(description="Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.")] = None,
+        x_end_user_wallet_id: Annotated[Optional[UUID], Field(description="Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.")] = None,
         idempotency_key: Annotated[Optional[StrictStr], Field(description="A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.")] = None,
         _request_timeout: Union[
             None,
@@ -1811,7 +1833,7 @@ class TransactionsApi:
         :param tx_id: The ID of the transaction to unfreeze (required)
         :type tx_id: str
         :param x_end_user_wallet_id: Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.
-        :type x_end_user_wallet_id: str
+        :type x_end_user_wallet_id: UUID
         :param idempotency_key: A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
@@ -1859,6 +1881,8 @@ class TransactionsApi:
             _operation_id="unfreeze_transaction",
         )
 
+
+
     def _unfreeze_transaction_serialize(
         self,
         tx_id,
@@ -1877,7 +1901,7 @@ class TransactionsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1890,15 +1914,15 @@ class TransactionsApi:
         # process the query parameters
         # process the header parameters
         if x_end_user_wallet_id is not None:
-            _header_params['X-End-User-Wallet-Id'] = x_end_user_wallet_id
+            self.api_client._set_header(_header_params, 'X-End-User-Wallet-Id', x_end_user_wallet_id)
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2004,6 +2028,8 @@ class TransactionsApi:
             _operation_id="utxo_boost_transaction",
         )
 
+
+
     def _utxo_boost_transaction_serialize(
         self,
         tx_id,
@@ -2022,7 +2048,7 @@ class TransactionsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2035,7 +2061,7 @@ class TransactionsApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if utxo_boost_transaction_request is not None:
@@ -2043,7 +2069,7 @@ class TransactionsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2052,7 +2078,7 @@ class TransactionsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -2062,7 +2088,7 @@ class TransactionsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -2158,6 +2184,8 @@ class TransactionsApi:
             _operation_id="validate_address",
         )
 
+
+
     def _validate_address_serialize(
         self,
         asset_id,
@@ -2175,7 +2203,7 @@ class TransactionsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2194,7 +2222,7 @@ class TransactionsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'

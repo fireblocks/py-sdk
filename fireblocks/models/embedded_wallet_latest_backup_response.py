@@ -23,18 +23,20 @@ from typing import Any, ClassVar, Dict, List, Union
 from fireblocks.models.embedded_wallet_latest_backup_key import EmbeddedWalletLatestBackupKey
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class EmbeddedWalletLatestBackupResponse(BaseModel):
     """
     EmbeddedWalletLatestBackupResponse
     """ # noqa: E501
-    passphrase_id: StrictStr = Field(description="passphraseId", alias="passphraseId")
-    created_at: Union[StrictFloat, StrictInt] = Field(description="createdAt", alias="createdAt")
+    passphrase_id: StrictStr = Field(description="passphraseId", alias="passphraseId", json_schema_extra={"examples": ["passphraseId"]})
+    created_at: Union[StrictFloat, StrictInt] = Field(description="createdAt", alias="createdAt", json_schema_extra={"examples": [1713789296]})
     keys: List[EmbeddedWalletLatestBackupKey] = Field(description="keys")
     __properties: ClassVar[List[str]] = ["passphraseId", "createdAt", "keys"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class EmbeddedWalletLatestBackupResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -76,8 +77,7 @@ class EmbeddedWalletLatestBackupResponse(BaseModel):
         _items = []
         if self.keys:
             for _item_keys in self.keys:
-                if _item_keys:
-                    _items.append(_item_keys.to_dict())
+                _items.append(_item_keys.to_dict() if _item_keys is not None else None)
             _dict['keys'] = _items
         return _dict
 

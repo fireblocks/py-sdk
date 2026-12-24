@@ -25,6 +25,7 @@ from fireblocks.models.contract_data_decode_data_type import ContractDataDecodeD
 from fireblocks.models.contract_data_decode_request_data import ContractDataDecodeRequestData
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ContractDataDecodeRequest(BaseModel):
     """
@@ -32,11 +33,12 @@ class ContractDataDecodeRequest(BaseModel):
     """ # noqa: E501
     data: ContractDataDecodeRequestData
     data_type: ContractDataDecodeDataType = Field(alias="dataType")
-    abi: Optional[List[AbiFunction]] = Field(default=None, description="The abi of the function/error/log to decode.")
+    abi: Optional[List[AbiFunction]] = Field(default=None, description="The abi of the function/error/log to decode.", json_schema_extra={"examples": [[{"inputs": [{"name": "to", "type": "address"}, {"name": "amount", "type": "uint256"}], "stateMutability": "nonpayable", "type": "function", "name": "transfer"}]]})
     __properties: ClassVar[List[str]] = ["data", "dataType", "abi"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -48,8 +50,7 @@ class ContractDataDecodeRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -81,8 +82,7 @@ class ContractDataDecodeRequest(BaseModel):
         _items = []
         if self.abi:
             for _item_abi in self.abi:
-                if _item_abi:
-                    _items.append(_item_abi.to_dict())
+                _items.append(_item_abi.to_dict() if _item_abi is not None else None)
             _dict['abi'] = _items
         return _dict
 

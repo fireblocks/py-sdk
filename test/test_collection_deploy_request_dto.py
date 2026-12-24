@@ -38,7 +38,7 @@ class TestCollectionDeployRequestDto(unittest.TestCase):
             return CollectionDeployRequestDto(
                 base_asset_id = 'ETH',
                 vault_account_id = '0',
-                type = 'NON_FUNGIBLE_TOKEN',
+                type = NON_FUNGIBLE_TOKEN,
                 name = 'DigitalArtTokens',
                 symbol = 'DAT',
                 admin_address = '0x5503766D27d1ED4525f5053222E18b29C38eDdB2',
@@ -48,7 +48,7 @@ class TestCollectionDeployRequestDto(unittest.TestCase):
             return CollectionDeployRequestDto(
                 base_asset_id = 'ETH',
                 vault_account_id = '0',
-                type = 'NON_FUNGIBLE_TOKEN',
+                type = NON_FUNGIBLE_TOKEN,
                 name = 'DigitalArtTokens',
                 symbol = 'DAT',
                 admin_address = '0x5503766D27d1ED4525f5053222E18b29C38eDdB2',

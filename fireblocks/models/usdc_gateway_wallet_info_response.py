@@ -23,18 +23,19 @@ from typing import Any, ClassVar, Dict, List
 from fireblocks.models.usdc_gateway_wallet_asset import UsdcGatewayWalletAsset
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class UsdcGatewayWalletInfoResponse(BaseModel):
     """
     UsdcGatewayWalletInfoResponse
     """ # noqa: E501
-    wallet_id: StrictStr = Field(description="The USDC Gateway wallet identifier", alias="walletId")
-    type: StrictStr = Field(description="The USDC Gateway provider identifier")
-    status: StrictStr = Field(description="Current activation status of the USDC Gateway wallet")
-    symbol: StrictStr = Field(description="The token symbol supported by this wallet (e.g. USDC)")
-    total_balance: StrictStr = Field(description="Aggregate USDC balance across all assets", alias="totalBalance")
-    assets: List[UsdcGatewayWalletAsset] = Field(description="Per-chain USDC asset balances")
-    virtual_asset_id: StrictStr = Field(description="The id of the virtual asset", alias="virtualAssetId")
+    wallet_id: StrictStr = Field(description="The USDC Gateway wallet identifier", alias="walletId", json_schema_extra={"examples": ["b68a9e08-b59c-4ff9-893f-52d4f78c21e6"]})
+    type: StrictStr = Field(description="The USDC Gateway provider identifier", json_schema_extra={"examples": ["CIRCLEGATEWAY"]})
+    status: StrictStr = Field(description="Current activation status of the USDC Gateway wallet", json_schema_extra={"examples": ["ACTIVATED"]})
+    symbol: StrictStr = Field(description="The token symbol supported by this wallet (e.g. USDC)", json_schema_extra={"examples": ["USDC"]})
+    total_balance: StrictStr = Field(description="Aggregate USDC balance across all assets", alias="totalBalance", json_schema_extra={"examples": ["150"]})
+    assets: List[UsdcGatewayWalletAsset] = Field(description="Per-chain USDC asset balances", json_schema_extra={"examples": [[{"id": "USDC", "balance": "100", "chain": "Ethereum", "network": "Mainnet"}]]})
+    virtual_asset_id: StrictStr = Field(description="The id of the virtual asset", alias="virtualAssetId", json_schema_extra={"examples": ["0e7e2ab4-544e-40aa-a7d2-93b6f6a1516e"]})
     __properties: ClassVar[List[str]] = ["walletId", "type", "status", "symbol", "totalBalance", "assets", "virtualAssetId"]
 
     @field_validator('status')
@@ -45,7 +46,8 @@ class UsdcGatewayWalletInfoResponse(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -57,8 +59,7 @@ class UsdcGatewayWalletInfoResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -87,8 +88,7 @@ class UsdcGatewayWalletInfoResponse(BaseModel):
         _items = []
         if self.assets:
             for _item_assets in self.assets:
-                if _item_assets:
-                    _items.append(_item_assets.to_dict())
+                _items.append(_item_assets.to_dict() if _item_assets is not None else None)
             _dict['assets'] = _items
         return _dict
 

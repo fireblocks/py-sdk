@@ -23,19 +23,21 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from fireblocks.models.address_balance_item_dto import AddressBalanceItemDto
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class AddressBalancePagedResponse2(BaseModel):
     """
     AddressBalancePagedResponse2
     """ # noqa: E501
     data: List[AddressBalanceItemDto] = Field(description="Array of address balance data")
-    next: Optional[StrictStr] = Field(default=None, description="Cursor for next page")
-    prev: Optional[StrictStr] = Field(default=None, description="Cursor for previous page (reserved for future support)")
-    total: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Total count of items")
+    next: Optional[StrictStr] = Field(default=None, description="Cursor for next page", json_schema_extra={"examples": ["MjAyMy0xMi0xMyAyMDozNjowOC4zMDI=:MTEwMA=="]})
+    prev: Optional[StrictStr] = Field(default=None, description="Cursor for previous page (reserved for future support)", json_schema_extra={"examples": ["dGhpcyBpcyBhIHByZXZpb3VzIGN1cnNvcg=="]})
+    total: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Total count of items", json_schema_extra={"examples": [150]})
     __properties: ClassVar[List[str]] = ["data", "next", "prev", "total"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +49,7 @@ class AddressBalancePagedResponse2(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -77,8 +78,7 @@ class AddressBalancePagedResponse2(BaseModel):
         _items = []
         if self.data:
             for _item_data in self.data:
-                if _item_data:
-                    _items.append(_item_data.to_dict())
+                _items.append(_item_data.to_dict() if _item_data is not None else None)
             _dict['data'] = _items
         return _dict
 

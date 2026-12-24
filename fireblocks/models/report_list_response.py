@@ -23,18 +23,20 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.report_job import ReportJob
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ReportListResponse(BaseModel):
     """
     Paginated list of report jobs. Download URLs are not included in list items — call `GET /v1/reports/{reportId}` to retrieve the download URL for a specific completed report.
     """ # noqa: E501
-    data: List[ReportJob] = Field(description="Page of report jobs")
-    next: Optional[StrictStr] = Field(description="Opaque cursor for the next page. Null on the last page.")
-    prev: Optional[StrictStr] = Field(description="Opaque cursor for the previous page. Null on the first page.")
+    data: List[ReportJob] = Field(description="Page of report jobs", json_schema_extra={"examples": [[]]})
+    next: Optional[StrictStr] = Field(description="Opaque cursor for the next page. Null on the last page.", json_schema_extra={"examples": ["eJ0eXAiOiJKV1QiLCJhbGcOiJIUzI1NiJ9"]})
+    prev: Optional[StrictStr] = Field(description="Opaque cursor for the previous page. Null on the first page.", json_schema_extra={"examples": ["eJ0eXAiOiJKV1QiLCJhbGcOiJIUzI1NiJ9"]})
     __properties: ClassVar[List[str]] = ["data", "next", "prev"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class ReportListResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -76,8 +77,7 @@ class ReportListResponse(BaseModel):
         _items = []
         if self.data:
             for _item_data in self.data:
-                if _item_data:
-                    _items.append(_item_data.to_dict())
+                _items.append(_item_data.to_dict() if _item_data is not None else None)
             _dict['data'] = _items
         # set to None if next (nullable) is None
         # and model_fields_set contains the field

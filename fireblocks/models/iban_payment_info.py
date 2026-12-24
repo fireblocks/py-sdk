@@ -22,26 +22,28 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class IbanPaymentInfo(BaseModel):
     """
     IBAN payment information for European bank transfers
     """ # noqa: E501
-    account_holder_given_name: StrictStr = Field(description="The given name (first name) of the account holder", alias="accountHolderGivenName")
-    account_holder_surname: Optional[StrictStr] = Field(default=None, description="The surname (last name) of the account holder", alias="accountHolderSurname")
-    account_holder_city: StrictStr = Field(description="The city where the account holder resides", alias="accountHolderCity")
-    account_holder_country: StrictStr = Field(description="The country where the account holder resides (ISO 3166-1 alpha-2 code)", alias="accountHolderCountry")
-    account_holder_address1: StrictStr = Field(description="The primary address line of the account holder", alias="accountHolderAddress1")
-    account_holder_address2: Optional[StrictStr] = Field(default=None, description="The secondary address line of the account holder (optional)", alias="accountHolderAddress2")
-    account_holder_district: Optional[StrictStr] = Field(default=None, description="The district or region where the account holder resides", alias="accountHolderDistrict")
-    account_holder_postal_code: StrictStr = Field(description="The postal code of the account holder's address", alias="accountHolderPostalCode")
-    iban: StrictStr = Field(description="The International Bank Account Number (IBAN)")
-    iban_city: StrictStr = Field(description="The city associated with the IBAN", alias="ibanCity")
-    iban_country: StrictStr = Field(description="The country associated with the IBAN (ISO 3166-1 alpha-2 code)", alias="ibanCountry")
+    account_holder_given_name: StrictStr = Field(description="The given name (first name) of the account holder", alias="accountHolderGivenName", json_schema_extra={"examples": ["John"]})
+    account_holder_surname: Optional[StrictStr] = Field(default=None, description="The surname (last name) of the account holder", alias="accountHolderSurname", json_schema_extra={"examples": ["Doe"]})
+    account_holder_city: StrictStr = Field(description="The city where the account holder resides", alias="accountHolderCity", json_schema_extra={"examples": ["London"]})
+    account_holder_country: StrictStr = Field(description="The country where the account holder resides (ISO 3166-1 alpha-2 code)", alias="accountHolderCountry", json_schema_extra={"examples": ["GB"]})
+    account_holder_address1: StrictStr = Field(description="The primary address line of the account holder", alias="accountHolderAddress1", json_schema_extra={"examples": ["123 Main Street"]})
+    account_holder_address2: Optional[StrictStr] = Field(default=None, description="The secondary address line of the account holder (optional)", alias="accountHolderAddress2", json_schema_extra={"examples": ["Apartment 4B"]})
+    account_holder_district: Optional[StrictStr] = Field(default=None, description="The district or region where the account holder resides", alias="accountHolderDistrict", json_schema_extra={"examples": ["Westminster"]})
+    account_holder_postal_code: StrictStr = Field(description="The postal code of the account holder's address", alias="accountHolderPostalCode", json_schema_extra={"examples": ["SW1A 1AA"]})
+    iban: StrictStr = Field(description="The International Bank Account Number (IBAN)", json_schema_extra={"examples": ["GB82WEST12345698765432"]})
+    iban_city: StrictStr = Field(description="The city associated with the IBAN", alias="ibanCity", json_schema_extra={"examples": ["London"]})
+    iban_country: StrictStr = Field(description="The country associated with the IBAN (ISO 3166-1 alpha-2 code)", alias="ibanCountry", json_schema_extra={"examples": ["GB"]})
     __properties: ClassVar[List[str]] = ["accountHolderGivenName", "accountHolderSurname", "accountHolderCity", "accountHolderCountry", "accountHolderAddress1", "accountHolderAddress2", "accountHolderDistrict", "accountHolderPostalCode", "iban", "ibanCity", "ibanCountry"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -53,8 +55,7 @@ class IbanPaymentInfo(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

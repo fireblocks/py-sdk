@@ -23,17 +23,18 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.quorum_approval_state import QuorumApprovalState
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class SimpleQuorum(BaseModel):
     """
     The flattened shape used when the request has a single sub-request with a single tier, which is the common case. The threshold and approval count sit directly on the quorum object instead of inside `rulesets`.
     """ # noqa: E501
-    type: StrictStr = Field(description="Discriminator identifying the flattened single-tier shape.")
-    threshold: StrictInt = Field(description="Number of approvals this request requires.")
-    current_approval_count: StrictInt = Field(description="Approvals collected so far toward `threshold`.", alias="currentApprovalCount")
+    type: StrictStr = Field(description="Discriminator identifying the flattened single-tier shape.", json_schema_extra={"examples": ["SIMPLE"]})
+    threshold: StrictInt = Field(description="Number of approvals this request requires.", json_schema_extra={"examples": [2]})
+    current_approval_count: StrictInt = Field(description="Approvals collected so far toward `threshold`.", alias="currentApprovalCount", json_schema_extra={"examples": [1]})
     status: QuorumApprovalState
-    is_mandatory_owner_approved: Optional[StrictBool] = Field(default=None, description="Present only when this request additionally requires the workspace owner's approval. `false` means the owner has not approved yet, which is why `status` can remain `PENDING` even once `currentApprovalCount` reaches `threshold`. Absent when no owner approval is required.", alias="isMandatoryOwnerApproved")
-    members: Optional[List[StrictInt]] = Field(default=None, description="Indexes into the top-level `users` array identifying the users who may approve. Returned only for `quorumStatusMode=FULL`; omitted otherwise.")
+    is_mandatory_owner_approved: Optional[StrictBool] = Field(default=None, description="Present only when this request additionally requires the workspace owner's approval. `false` means the owner has not approved yet, which is why `status` can remain `PENDING` even once `currentApprovalCount` reaches `threshold`. Absent when no owner approval is required.", alias="isMandatoryOwnerApproved", json_schema_extra={"examples": [False]})
+    members: Optional[List[StrictInt]] = Field(default=None, description="Indexes into the top-level `users` array identifying the users who may approve. Returned only for `quorumStatusMode=FULL`; omitted otherwise.", json_schema_extra={"examples": [[0, 1]]})
     __properties: ClassVar[List[str]] = ["type", "threshold", "currentApprovalCount", "status", "isMandatoryOwnerApproved", "members"]
 
     @field_validator('type')
@@ -44,7 +45,8 @@ class SimpleQuorum(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -56,8 +58,7 @@ class SimpleQuorum(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -23,18 +23,20 @@ from typing import Any, ClassVar, Dict, List
 from fireblocks.models.order_requirement_allowed_file_type import OrderRequirementAllowedFileType
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class OrderRequirementFile(BaseModel):
     """
     A file the provider requires as part of the order requirement response.
     """ # noqa: E501
-    file_key: StrictStr = Field(description="Stable identifier for this required file. Used to correlate uploads on submission.", alias="fileKey")
-    description: StrictStr = Field(description="Human-readable description of what the file should contain.")
-    allowed_file_types: List[OrderRequirementAllowedFileType] = Field(description="File formats the provider accepts for this entry.", alias="allowedFileTypes")
+    file_key: StrictStr = Field(description="Stable identifier for this required file. Used to correlate uploads on submission.", alias="fileKey", json_schema_extra={"examples": ["identity_document"]})
+    description: StrictStr = Field(description="Human-readable description of what the file should contain.", json_schema_extra={"examples": ["A clear photo or scan of the account holder's government-issued ID."]})
+    allowed_file_types: List[OrderRequirementAllowedFileType] = Field(description="File formats the provider accepts for this entry.", alias="allowedFileTypes", json_schema_extra={"examples": [["PDF", "JPEG", "PNG"]]})
     __properties: ClassVar[List[str]] = ["fileKey", "description", "allowedFileTypes"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class OrderRequirementFile(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

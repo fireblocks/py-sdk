@@ -39,7 +39,9 @@ class TestCreateMultichainTokenRequest(unittest.TestCase):
         if include_optional:
             return CreateMultichainTokenRequest(
                 vault_account_id = '0',
-                create_params = None,
+                create_params = fireblocks.models.evm_token_create_params_dto.EVMTokenCreateParamsDto(
+                    contract_id = 'b70701f4-d7b1-4795-a8ee-b09cdb5b850d', 
+                    deploy_function_params = [{"internalType":"string","name":"name","type":"string","value":"name"},{"internalType":"string","name":"symbol","type":"string","value":"symbol"},{"components":[{"internalType":"bool","name":"_isMintable","type":"bool"}],"internalType":"struct MyStruct","name":"customConfigProps","type":"tuple","value":[{"internalType":"bool","name":"_isMintable","type":"bool","value":false}]}], ),
                 salt = '123456789',
                 chains = ["ETH","POLYGON"],
                 display_name = '',
@@ -50,7 +52,9 @@ class TestCreateMultichainTokenRequest(unittest.TestCase):
         else:
             return CreateMultichainTokenRequest(
                 vault_account_id = '0',
-                create_params = None,
+                create_params = fireblocks.models.evm_token_create_params_dto.EVMTokenCreateParamsDto(
+                    contract_id = 'b70701f4-d7b1-4795-a8ee-b09cdb5b850d', 
+                    deploy_function_params = [{"internalType":"string","name":"name","type":"string","value":"name"},{"internalType":"string","name":"symbol","type":"string","value":"symbol"},{"components":[{"internalType":"bool","name":"_isMintable","type":"bool"}],"internalType":"struct MyStruct","name":"customConfigProps","type":"tuple","value":[{"internalType":"bool","name":"_isMintable","type":"bool","value":false}]}], ),
                 chains = ["ETH","POLYGON"],
         )
         """

@@ -24,35 +24,37 @@ from typing_extensions import Annotated
 from fireblocks.models.account_holder_details import AccountHolderDetails
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ChapsAddress(BaseModel):
     """
     ChapsAddress
     """ # noqa: E501
     account_holder: AccountHolderDetails = Field(alias="accountHolder")
-    sort_code: StrictStr = Field(description="UK bank sort code (format XX-XX-XX)", alias="sortCode")
-    account_number: StrictStr = Field(description="UK bank account number", alias="accountNumber")
-    bank_name: Optional[StrictStr] = Field(default=None, description="Name of the bank", alias="bankName")
-    bank_account_country: Annotated[str, Field(strict=True)] = Field(description="CHAPS bank account holder name", alias="bankAccountCountry")
-    bank_account_holder_name: Annotated[str, Field(strict=True)] = Field(description="CHAPS bank account holder name", alias="bankAccountHolderName")
+    sort_code: StrictStr = Field(description="UK bank sort code (format XX-XX-XX)", alias="sortCode", json_schema_extra={"examples": ["12-34-56"]})
+    account_number: StrictStr = Field(description="UK bank account number", alias="accountNumber", json_schema_extra={"examples": ["12345678"]})
+    bank_name: Optional[StrictStr] = Field(default=None, description="Name of the bank", alias="bankName", json_schema_extra={"examples": ["Barclays Bank"]})
+    bank_account_country: Annotated[str, Field(strict=True)] = Field(description="CHAPS bank account holder name", alias="bankAccountCountry", json_schema_extra={"examples": ["GB"]})
+    bank_account_holder_name: Annotated[str, Field(strict=True)] = Field(description="CHAPS bank account holder name", alias="bankAccountHolderName", json_schema_extra={"examples": ["John Smith"]})
     __properties: ClassVar[List[str]] = ["accountHolder", "sortCode", "accountNumber", "bankName", "bankAccountCountry", "bankAccountHolderName"]
 
-    @field_validator('bank_account_country')
+    @field_validator('bank_account_country', mode="before")
     def bank_account_country_validate_regular_expression(cls, value):
         """Validates the regular expression"""
-        if not re.match(r"^\d{2}$", value):
+        if isinstance(value, str) and not re.match(r"^\d{2}$", value):
             raise ValueError(r"must validate the regular expression /^\d{2}$/")
         return value
 
-    @field_validator('bank_account_holder_name')
+    @field_validator('bank_account_holder_name', mode="before")
     def bank_account_holder_name_validate_regular_expression(cls, value):
         """Validates the regular expression"""
-        if not re.match(r"^(?=.{1,140}$)[^\s]+(\s+[^\s]+)*$", value):
+        if isinstance(value, str) and not re.match(r"^(?=.{1,140}$)[^\s]+(\s+[^\s]+)*$", value):
             raise ValueError(r"must validate the regular expression /^(?=.{1,140}$)[^\s]+(\s+[^\s]+)*$/")
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -64,8 +66,7 @@ class ChapsAddress(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

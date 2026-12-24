@@ -24,17 +24,19 @@ from typing_extensions import Annotated
 from fireblocks.models.bulk_signing_key import BulkSigningKey
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CreateBulkSigningKeys(BaseModel):
     """
     CreateBulkSigningKeys
     """ # noqa: E501
-    validation_key_id: Annotated[str, Field(strict=True, max_length=64)] = Field(description="The id of the validation key that signed every certificate in this request, as returned when the validation key was registered. Not the signingDeviceKeyId of any signing key.", alias="validationKeyId")
-    keys: Annotated[List[BulkSigningKey], Field(min_length=1, max_length=10000)] = Field(description="The signing keys to register.")
+    validation_key_id: Annotated[str, Field(strict=True, max_length=64)] = Field(description="The id of the validation key that signed every certificate in this request, as returned when the validation key was registered. Not the signingDeviceKeyId of any signing key.", alias="validationKeyId", json_schema_extra={"examples": ["fb5d0a66-ca01-44f0-9080-8c3282964a23"]})
+    keys: Annotated[List[BulkSigningKey], Field(min_length=1, max_length=10000)] = Field(description="The signing keys to register.", json_schema_extra={"examples": [[]]})
     __properties: ClassVar[List[str]] = ["validationKeyId", "keys"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class CreateBulkSigningKeys(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -76,8 +77,7 @@ class CreateBulkSigningKeys(BaseModel):
         _items = []
         if self.keys:
             for _item_keys in self.keys:
-                if _item_keys:
-                    _items.append(_item_keys.to_dict())
+                _items.append(_item_keys.to_dict() if _item_keys is not None else None)
             _dict['keys'] = _items
         return _dict
 

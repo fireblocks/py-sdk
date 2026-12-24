@@ -23,17 +23,19 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.active_contract_entry_body import ActiveContractEntryBody
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ActiveContractEntry(BaseModel):
     """
     One entry of the Canton active contract set.
     """ # noqa: E501
-    workflow_id: Optional[StrictStr] = Field(default=None, description="The workflow id of the transaction that created the contract, when set.", alias="workflowId")
+    workflow_id: Optional[StrictStr] = Field(default=None, description="The workflow id of the transaction that created the contract, when set.", alias="workflowId", json_schema_extra={"examples": ["placeholder-workflow"]})
     contract_entry: ActiveContractEntryBody = Field(alias="contractEntry")
     __properties: ClassVar[List[str]] = ["workflowId", "contractEntry"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +47,7 @@ class ActiveContractEntry(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

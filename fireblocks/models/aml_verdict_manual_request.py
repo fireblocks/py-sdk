@@ -20,15 +20,17 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List
+from uuid import UUID
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class AmlVerdictManualRequest(BaseModel):
     """
     AmlVerdictManualRequest
     """ # noqa: E501
-    verdict: StrictStr = Field(description="The AML verdict to set for the transaction")
-    tx_id: StrictStr = Field(description="The transaction ID to set the verdict for", alias="txId")
+    verdict: StrictStr = Field(description="The AML verdict to set for the transaction", json_schema_extra={"examples": ["ACCEPT"]})
+    tx_id: UUID = Field(description="The transaction ID to set the verdict for", alias="txId", json_schema_extra={"examples": ["550e8400-e29b-41d4-a716-446655440000"]})
     __properties: ClassVar[List[str]] = ["verdict", "txId"]
 
     @field_validator('verdict')
@@ -39,7 +41,8 @@ class AmlVerdictManualRequest(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -51,8 +54,7 @@ class AmlVerdictManualRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

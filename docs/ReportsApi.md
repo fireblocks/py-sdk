@@ -44,7 +44,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     create_report_request = fireblocks.CreateReportRequest() # CreateReportRequest | 
@@ -129,7 +128,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     report_id = '0190b3c2-7e4a-7c31-9f2a-1b6d8e5a0c11' # str | The unique identifier of the report job
@@ -211,13 +209,12 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     page_cursor = 'page_cursor_example' # str | Opaque cursor returned from a previous list call (optional)
     page_size = 20 # int | Maximum number of items per page (optional) (default to 20)
-    sort_by = createdAt # str | Field to sort by (optional) (default to createdAt)
-    order = DESC # str | Sort direction (optional) (default to DESC)
+    sort_by = 'createdAt' # str | Field to sort by (optional) (default to 'createdAt')
+    order = 'DESC' # str | Sort direction (optional) (default to 'DESC')
     status = [fireblocks.ReportStatus()] # List[ReportStatus] | Filter by lifecycle status. Repeat the parameter to filter on multiple statuses (e.g., ?status=QUEUED&status=PROCESSING). (optional)
     report_type = [fireblocks.ReportType()] # List[ReportType] | Filter by report type. Repeat the parameter to filter on multiple types. (optional)
 
@@ -239,8 +236,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **page_cursor** | **str**| Opaque cursor returned from a previous list call | [optional] 
  **page_size** | **int**| Maximum number of items per page | [optional] [default to 20]
- **sort_by** | **str**| Field to sort by | [optional] [default to createdAt]
- **order** | **str**| Sort direction | [optional] [default to DESC]
+ **sort_by** | **str**| Field to sort by | [optional] [default to &#39;createdAt&#39;]
+ **order** | **str**| Sort direction | [optional] [default to &#39;DESC&#39;]
  **status** | [**List[ReportStatus]**](ReportStatus.md)| Filter by lifecycle status. Repeat the parameter to filter on multiple statuses (e.g., ?status&#x3D;QUEUED&amp;status&#x3D;PROCESSING). | [optional] 
  **report_type** | [**List[ReportType]**](ReportType.md)| Filter by report type. Repeat the parameter to filter on multiple types. | [optional] 
 

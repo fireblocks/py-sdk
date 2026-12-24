@@ -22,15 +22,16 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_v
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class NotificationAttempt(BaseModel):
     """
     NotificationAttempt
     """ # noqa: E501
-    sent_time: StrictInt = Field(description="The time when the attempt was sent in milliseconds.", alias="sentTime")
-    duration: StrictInt = Field(description="The duration of the attempt in milliseconds.")
-    response_code: Optional[StrictInt] = Field(default=None, description="The response code of the attempt, when missing refer to failureReason.", alias="responseCode")
-    failure_reason: Optional[StrictStr] = Field(default=None, description="The request failure reason in case responseCode is missing.", alias="failureReason")
+    sent_time: StrictInt = Field(description="The time when the attempt was sent in milliseconds.", alias="sentTime", json_schema_extra={"examples": [1625126400000]})
+    duration: StrictInt = Field(description="The duration of the attempt in milliseconds.", json_schema_extra={"examples": [130]})
+    response_code: Optional[StrictInt] = Field(default=None, description="The response code of the attempt, when missing refer to failureReason.", alias="responseCode", json_schema_extra={"examples": [200]})
+    failure_reason: Optional[StrictStr] = Field(default=None, description="The request failure reason in case responseCode is missing.", alias="failureReason", json_schema_extra={"examples": ["TIMED_OUT"]})
     __properties: ClassVar[List[str]] = ["sentTime", "duration", "responseCode", "failureReason"]
 
     @field_validator('failure_reason')
@@ -44,7 +45,8 @@ class NotificationAttempt(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -56,8 +58,7 @@ class NotificationAttempt(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

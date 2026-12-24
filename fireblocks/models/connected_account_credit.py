@@ -23,24 +23,26 @@ from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ConnectedAccountCredit(BaseModel):
     """
     ConnectedAccountCredit
     """ # noqa: E501
-    amount: Annotated[str, Field(strict=True, max_length=64)] = Field(description="The credit amount, as a decimal number string.")
-    denominated_asset_id: Optional[StrictStr] = Field(default=None, description="The asset ID the credit amount is denominated in. Omitted when the denomination asset ID is unavailable; the amount is still returned, but its denomination is unknown. Do not assume it matches the asset used for totalBalance.", alias="denominatedAssetId")
+    amount: Annotated[str, Field(strict=True, max_length=64)] = Field(description="The credit amount, as a decimal number string.", json_schema_extra={"examples": ["500.00"]})
+    denominated_asset_id: Optional[StrictStr] = Field(default=None, description="The asset ID the credit amount is denominated in. Omitted when the denomination asset ID is unavailable; the amount is still returned, but its denomination is unknown. Do not assume it matches the asset used for totalBalance.", alias="denominatedAssetId", json_schema_extra={"examples": ["ea6c3cb7-355a-4ee3-82ff-267c69970214"]})
     __properties: ClassVar[List[str]] = ["amount", "denominatedAssetId"]
 
-    @field_validator('amount')
+    @field_validator('amount', mode="before")
     def amount_validate_regular_expression(cls, value):
         """Validates the regular expression"""
-        if not re.match(r"^-?\d+(\.\d+)?$", value):
+        if isinstance(value, str) and not re.match(r"^-?\d+(\.\d+)?$", value):
             raise ValueError(r"must validate the regular expression /^-?\d+(\.\d+)?$/")
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -52,8 +54,7 @@ class ConnectedAccountCredit(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

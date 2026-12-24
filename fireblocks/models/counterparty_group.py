@@ -22,24 +22,27 @@ from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from uuid import UUID
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CounterpartyGroup(BaseModel):
     """
     A counterparty group used to classify counterparties for compliance and routing purposes
     """ # noqa: E501
-    group_id: StrictStr = Field(description="Unique identifier of the counterparty group", alias="groupId")
-    name: Annotated[str, Field(min_length=1, strict=True)] = Field(description="Human-readable name of the group")
-    description: Optional[StrictStr] = Field(default=None, description="Optional description of the group")
-    jurisdiction_codes: Optional[List[StrictStr]] = Field(default=None, description="List of jurisdiction codes associated with the group", alias="jurisdictionCodes")
-    is_active: StrictBool = Field(description="Whether the counterparty group is currently active", alias="isActive")
-    created_at: datetime = Field(description="ISO 8601 timestamp when the group was created", alias="createdAt")
-    updated_at: datetime = Field(description="ISO 8601 timestamp when the group was last updated", alias="updatedAt")
+    group_id: UUID = Field(description="Unique identifier of the counterparty group", alias="groupId", json_schema_extra={"examples": ["44fcead0-7053-4831-a53a-df7fb90d440f"]})
+    name: Annotated[str, Field(min_length=1, strict=True)] = Field(description="Human-readable name of the group", json_schema_extra={"examples": ["APAC Financial Partners"]})
+    description: Optional[StrictStr] = Field(default=None, description="Optional description of the group", json_schema_extra={"examples": ["Group for all APAC-based financial institution counterparties"]})
+    jurisdiction_codes: Optional[List[StrictStr]] = Field(default=None, description="List of jurisdiction codes associated with the group", alias="jurisdictionCodes", json_schema_extra={"examples": [["US", "SG"]]})
+    is_active: StrictBool = Field(description="Whether the counterparty group is currently active", alias="isActive", json_schema_extra={"examples": [True]})
+    created_at: datetime = Field(description="ISO 8601 timestamp when the group was created", alias="createdAt", json_schema_extra={"examples": ["2024-01-15T10:30:00Z"]})
+    updated_at: datetime = Field(description="ISO 8601 timestamp when the group was last updated", alias="updatedAt", json_schema_extra={"examples": ["2024-01-15T10:30:00Z"]})
     __properties: ClassVar[List[str]] = ["groupId", "name", "description", "jurisdictionCodes", "isActive", "createdAt", "updatedAt"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -51,8 +54,7 @@ class CounterpartyGroup(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

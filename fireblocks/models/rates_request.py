@@ -25,30 +25,32 @@ from fireblocks.models.pricing_side import PricingSide
 from fireblocks.models.scope_item import ScopeItem
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class RatesRequest(BaseModel):
     """
     RatesRequest
     """ # noqa: E501
     scope: Annotated[List[ScopeItem], Field(min_length=1)] = Field(description="One or more providers/accounts to request rates from. At least one scope item is required.")
-    base_asset_id: StrictStr = Field(description="The source asset identifier.", alias="baseAssetId")
-    quote_asset_id: StrictStr = Field(description="The target asset identifier.", alias="quoteAssetId")
-    base_amount: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="The amount to convert from", alias="baseAmount")
+    base_asset_id: StrictStr = Field(description="The source asset identifier.", alias="baseAssetId", json_schema_extra={"examples": ["BTC"]})
+    quote_asset_id: StrictStr = Field(description="The target asset identifier.", alias="quoteAssetId", json_schema_extra={"examples": ["USD"]})
+    base_amount: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="The amount to convert from", alias="baseAmount", json_schema_extra={"examples": ["100.00"]})
     side: Optional[PricingSide] = PricingSide.SELL
     __properties: ClassVar[List[str]] = ["scope", "baseAssetId", "quoteAssetId", "baseAmount", "side"]
 
-    @field_validator('base_amount')
+    @field_validator('base_amount', mode="before")
     def base_amount_validate_regular_expression(cls, value):
         """Validates the regular expression"""
         if value is None:
             return value
 
-        if not re.match(r"^\d+(\.\d+)?$", value):
+        if isinstance(value, str) and not re.match(r"^\d+(\.\d+)?$", value):
             raise ValueError(r"must validate the regular expression /^\d+(\.\d+)?$/")
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -60,8 +62,7 @@ class RatesRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -90,8 +91,7 @@ class RatesRequest(BaseModel):
         _items = []
         if self.scope:
             for _item_scope in self.scope:
-                if _item_scope:
-                    _items.append(_item_scope.to_dict())
+                _items.append(_item_scope.to_dict() if _item_scope is not None else None)
             _dict['scope'] = _items
         return _dict
 

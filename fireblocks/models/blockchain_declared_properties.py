@@ -24,30 +24,31 @@ from typing_extensions import Annotated
 from fireblocks.models.blockchain_rpc_auth import BlockchainRpcAuth
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class BlockchainDeclaredProperties(BaseModel):
     """
     Declared properties for blockchain configuration (create/update API and response) Only the fields sent by the API and returned in list/create/update responses.
     """ # noqa: E501
-    chain_name: StrictStr = Field(description="Human-readable name of the blockchain.", alias="chainName")
-    chain_id: Union[StrictFloat, StrictInt] = Field(description="EVM chain ID of the blockchain.", alias="chainId")
-    symbol_name: StrictStr = Field(description="Native asset symbol of the blockchain.", alias="symbolName")
-    decimals: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Number of decimals for the native asset.")
-    rpc_urls: Annotated[List[StrictStr], Field(min_length=1, max_length=1)] = Field(description="RPC endpoint URLs for the blockchain.", alias="rpcUrls")
-    environment_type: StrictStr = Field(description="Network environment (mainnet or testnet).", alias="environmentType")
-    block_explorer_url: Optional[StrictStr] = Field(default=None, description="Base URL of the block explorer.", alias="blockExplorerUrl")
-    block_explorer_transaction_path: Optional[StrictStr] = Field(default=None, description="Path template for a transaction on the block explorer.", alias="blockExplorerTransactionPath")
-    block_explorer_address_path: Optional[StrictStr] = Field(default=None, description="Path template for an address on the block explorer.", alias="blockExplorerAddressPath")
-    network_id: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="EVM network ID of the blockchain.", alias="networkId")
-    has_fee: Optional[StrictBool] = Field(default=None, description="Whether the blockchain charges transaction fees.", alias="hasFee")
-    is_poa: Optional[StrictBool] = Field(default=None, description="Whether the blockchain uses proof-of-authority consensus.", alias="isPoa")
-    has_layered_fee: Optional[StrictBool] = Field(default=None, description="Whether the blockchain uses a layered fee model.", alias="hasLayeredFee")
-    node_type: Optional[StrictStr] = Field(default=None, description="Node client type for the blockchain.", alias="nodeType")
-    transaction_format: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Transaction format identifier.", alias="transactionFormat")
-    base_asset_tenant_ids: Optional[List[StrictStr]] = Field(default=None, description="Tenant IDs that share this base asset.", alias="baseAssetTenantIds")
-    explorer_api_url: Optional[StrictStr] = Field(default=None, description="Block explorer API base URL.", alias="explorerApiUrl")
-    explorer_api_key: Optional[StrictStr] = Field(default=None, description="API key for the block explorer API.", alias="explorerApiKey")
-    is_trace_enabled: Optional[StrictBool] = Field(default=None, description="Whether trace/debug RPC methods are enabled.", alias="isTraceEnabled")
+    chain_name: StrictStr = Field(description="Human-readable name of the blockchain.", alias="chainName", json_schema_extra={"examples": ["Ethereum"]})
+    chain_id: Union[StrictFloat, StrictInt] = Field(description="EVM chain ID of the blockchain.", alias="chainId", json_schema_extra={"examples": [1]})
+    symbol_name: StrictStr = Field(description="Native asset symbol of the blockchain.", alias="symbolName", json_schema_extra={"examples": ["ETH"]})
+    decimals: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Number of decimals for the native asset.", json_schema_extra={"examples": [18]})
+    rpc_urls: Annotated[List[StrictStr], Field(min_length=1, max_length=1)] = Field(description="RPC endpoint URLs for the blockchain.", alias="rpcUrls", json_schema_extra={"examples": [["https://rpc.example.com"]]})
+    environment_type: StrictStr = Field(description="Network environment (mainnet or testnet).", alias="environmentType", json_schema_extra={"examples": ["ENVIRONMENT_TYPE_MAINNET"]})
+    block_explorer_url: Optional[StrictStr] = Field(default=None, description="Base URL of the block explorer.", alias="blockExplorerUrl", json_schema_extra={"examples": ["https://etherscan.io"]})
+    block_explorer_transaction_path: Optional[StrictStr] = Field(default=None, description="Path template for a transaction on the block explorer.", alias="blockExplorerTransactionPath", json_schema_extra={"examples": ["/tx"]})
+    block_explorer_address_path: Optional[StrictStr] = Field(default=None, description="Path template for an address on the block explorer.", alias="blockExplorerAddressPath", json_schema_extra={"examples": ["/address"]})
+    network_id: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="EVM network ID of the blockchain.", alias="networkId", json_schema_extra={"examples": [1]})
+    has_fee: Optional[StrictBool] = Field(default=None, description="Whether the blockchain charges transaction fees.", alias="hasFee", json_schema_extra={"examples": [True]})
+    is_poa: Optional[StrictBool] = Field(default=None, description="Whether the blockchain uses proof-of-authority consensus.", alias="isPoa", json_schema_extra={"examples": [False]})
+    has_layered_fee: Optional[StrictBool] = Field(default=None, description="Whether the blockchain uses a layered fee model.", alias="hasLayeredFee", json_schema_extra={"examples": [False]})
+    node_type: Optional[StrictStr] = Field(default=None, description="Node client type for the blockchain.", alias="nodeType", json_schema_extra={"examples": ["NODE_TYPE_CORE_GETH"]})
+    transaction_format: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Transaction format identifier.", alias="transactionFormat", json_schema_extra={"examples": [0]})
+    base_asset_tenant_ids: Optional[List[StrictStr]] = Field(default=None, description="Tenant IDs that share this base asset.", alias="baseAssetTenantIds", json_schema_extra={"examples": [["f47ac10b-58cc-4372-a567-0e02b2c3d479"]]})
+    explorer_api_url: Optional[StrictStr] = Field(default=None, description="Block explorer API base URL.", alias="explorerApiUrl", json_schema_extra={"examples": ["https://api.etherscan.io"]})
+    explorer_api_key: Optional[StrictStr] = Field(default=None, description="API key for the block explorer API.", alias="explorerApiKey", json_schema_extra={"examples": ["my-explorer-api-key"]})
+    is_trace_enabled: Optional[StrictBool] = Field(default=None, description="Whether trace/debug RPC methods are enabled.", alias="isTraceEnabled", json_schema_extra={"examples": [False]})
     rpc_auth: Optional[BlockchainRpcAuth] = Field(default=None, alias="rpcAuth")
     __properties: ClassVar[List[str]] = ["chainName", "chainId", "symbolName", "decimals", "rpcUrls", "environmentType", "blockExplorerUrl", "blockExplorerTransactionPath", "blockExplorerAddressPath", "networkId", "hasFee", "isPoa", "hasLayeredFee", "nodeType", "transactionFormat", "baseAssetTenantIds", "explorerApiUrl", "explorerApiKey", "isTraceEnabled", "rpcAuth"]
 
@@ -69,7 +70,8 @@ class BlockchainDeclaredProperties(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -81,8 +83,7 @@ class BlockchainDeclaredProperties(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

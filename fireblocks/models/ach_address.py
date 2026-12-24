@@ -25,6 +25,7 @@ from fireblocks.models.account_holder_details import AccountHolderDetails
 from fireblocks.models.ach_account_type import AchAccountType
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class AchAddress(BaseModel):
     """
@@ -37,22 +38,23 @@ class AchAddress(BaseModel):
     account_type: AchAccountType = Field(alias="accountType")
     __properties: ClassVar[List[str]] = ["accountHolder", "bankName", "bankAccountNumber", "routingNumber", "accountType"]
 
-    @field_validator('bank_account_number')
+    @field_validator('bank_account_number', mode="before")
     def bank_account_number_validate_regular_expression(cls, value):
         """Validates the regular expression"""
-        if not re.match(r"^\d{4,17}$", value):
+        if isinstance(value, str) and not re.match(r"^\d{4,17}$", value):
             raise ValueError(r"must validate the regular expression /^\d{4,17}$/")
         return value
 
-    @field_validator('routing_number')
+    @field_validator('routing_number', mode="before")
     def routing_number_validate_regular_expression(cls, value):
         """Validates the regular expression"""
-        if not re.match(r"^\d{9}$", value):
+        if isinstance(value, str) and not re.match(r"^\d{9}$", value):
             raise ValueError(r"must validate the regular expression /^\d{9}$/")
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -64,8 +66,7 @@ class AchAddress(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

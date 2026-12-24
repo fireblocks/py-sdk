@@ -1,5 +1,3 @@
-# coding: utf-8
-
 """
     Fireblocks API
 
@@ -12,6 +10,7 @@
     Do not edit the class manually.
 """  # noqa: E501
 
+
 import warnings
 from concurrent.futures import Future
 from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
@@ -21,6 +20,7 @@ from typing_extensions import Annotated
 from pydantic import Field, StrictStr, field_validator
 from typing import Optional, Union
 from typing_extensions import Annotated
+from uuid import UUID
 from fireblocks.models.create_connection_request import CreateConnectionRequest
 from fireblocks.models.create_connection_response import CreateConnectionResponse
 from fireblocks.models.get_connections_response import GetConnectionsResponse
@@ -51,7 +51,7 @@ class Web3ConnectionsApi:
         self,
         create_connection_request: CreateConnectionRequest,
         idempotency_key: Annotated[Optional[StrictStr], Field(description="A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.")] = None,
-        x_end_user_wallet_id: Annotated[Optional[StrictStr], Field(description="Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.")] = None,
+        x_end_user_wallet_id: Annotated[Optional[UUID], Field(description="Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -74,7 +74,7 @@ class Web3ConnectionsApi:
         :param idempotency_key: A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
         :type idempotency_key: str
         :param x_end_user_wallet_id: Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.
-        :type x_end_user_wallet_id: str
+        :type x_end_user_wallet_id: UUID
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -121,6 +121,8 @@ class Web3ConnectionsApi:
             _operation_id="create",
         )
 
+
+
     def _create_serialize(
         self,
         create_connection_request,
@@ -139,7 +141,7 @@ class Web3ConnectionsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -150,9 +152,9 @@ class Web3ConnectionsApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         if x_end_user_wallet_id is not None:
-            _header_params['X-End-User-Wallet-Id'] = x_end_user_wallet_id
+            self.api_client._set_header(_header_params, 'X-End-User-Wallet-Id', x_end_user_wallet_id)
         # process the form parameters
         # process the body parameter
         if create_connection_request is not None:
@@ -160,7 +162,7 @@ class Web3ConnectionsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -169,7 +171,7 @@ class Web3ConnectionsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -179,7 +181,7 @@ class Web3ConnectionsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -206,7 +208,7 @@ class Web3ConnectionsApi:
     @validate_call
     def get(
         self,
-        x_end_user_wallet_id: Annotated[Optional[StrictStr], Field(description="Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.")] = None,
+        x_end_user_wallet_id: Annotated[Optional[UUID], Field(description="Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.")] = None,
         order: Annotated[Optional[StrictStr], Field(description="List order; ascending or descending.")] = None,
         filter: Annotated[Optional[GetFilterParameter], Field(description="Parsed filter object")] = None,
         sort: Annotated[Optional[StrictStr], Field(description="Property to sort Web3 connections by.")] = None,
@@ -230,7 +232,7 @@ class Web3ConnectionsApi:
         Get open Web3 connections.
 
         :param x_end_user_wallet_id: Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.
-        :type x_end_user_wallet_id: str
+        :type x_end_user_wallet_id: UUID
         :param order: List order; ascending or descending.
         :type order: str
         :param filter: Parsed filter object
@@ -290,6 +292,8 @@ class Web3ConnectionsApi:
             _operation_id="get",
         )
 
+
+
     def _get_serialize(
         self,
         x_end_user_wallet_id,
@@ -311,7 +315,7 @@ class Web3ConnectionsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -326,7 +330,7 @@ class Web3ConnectionsApi:
             
         if filter is not None:
             
-            _query_params.append(('filter', filter))
+            _query_params.extend(self.api_client.explode_query_object('filter', filter))
             
         if sort is not None:
             
@@ -342,13 +346,13 @@ class Web3ConnectionsApi:
             
         # process the header parameters
         if x_end_user_wallet_id is not None:
-            _header_params['X-End-User-Wallet-Id'] = x_end_user_wallet_id
+            self.api_client._set_header(_header_params, 'X-End-User-Wallet-Id', x_end_user_wallet_id)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -382,7 +386,7 @@ class Web3ConnectionsApi:
     def remove(
         self,
         id: Annotated[StrictStr, Field(description="The ID of the existing Web3 connection to remove.")],
-        x_end_user_wallet_id: Annotated[Optional[StrictStr], Field(description="Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.")] = None,
+        x_end_user_wallet_id: Annotated[Optional[UUID], Field(description="Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -403,7 +407,7 @@ class Web3ConnectionsApi:
         :param id: The ID of the existing Web3 connection to remove. (required)
         :type id: str
         :param x_end_user_wallet_id: Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.
-        :type x_end_user_wallet_id: str
+        :type x_end_user_wallet_id: UUID
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -450,6 +454,8 @@ class Web3ConnectionsApi:
             _operation_id="remove",
         )
 
+
+
     def _remove_serialize(
         self,
         id,
@@ -467,7 +473,7 @@ class Web3ConnectionsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -480,7 +486,7 @@ class Web3ConnectionsApi:
         # process the query parameters
         # process the header parameters
         if x_end_user_wallet_id is not None:
-            _header_params['X-End-User-Wallet-Id'] = x_end_user_wallet_id
+            self.api_client._set_header(_header_params, 'X-End-User-Wallet-Id', x_end_user_wallet_id)
         # process the form parameters
         # process the body parameter
 
@@ -515,7 +521,7 @@ class Web3ConnectionsApi:
         id: Annotated[StrictStr, Field(description="The ID of the initiated Web3 connection to approve.")],
         respond_to_connection_request: RespondToConnectionRequest,
         idempotency_key: Annotated[Optional[StrictStr], Field(description="A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.")] = None,
-        x_end_user_wallet_id: Annotated[Optional[StrictStr], Field(description="Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.")] = None,
+        x_end_user_wallet_id: Annotated[Optional[UUID], Field(description="Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -540,7 +546,7 @@ class Web3ConnectionsApi:
         :param idempotency_key: A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
         :type idempotency_key: str
         :param x_end_user_wallet_id: Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.
-        :type x_end_user_wallet_id: str
+        :type x_end_user_wallet_id: UUID
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -590,6 +596,8 @@ class Web3ConnectionsApi:
             _operation_id="submit",
         )
 
+
+
     def _submit_serialize(
         self,
         id,
@@ -609,7 +617,7 @@ class Web3ConnectionsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -622,9 +630,9 @@ class Web3ConnectionsApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         if x_end_user_wallet_id is not None:
-            _header_params['X-End-User-Wallet-Id'] = x_end_user_wallet_id
+            self.api_client._set_header(_header_params, 'X-End-User-Wallet-Id', x_end_user_wallet_id)
         # process the form parameters
         # process the body parameter
         if respond_to_connection_request is not None:
@@ -634,7 +642,7 @@ class Web3ConnectionsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -644,7 +652,7 @@ class Web3ConnectionsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [

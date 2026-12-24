@@ -6,8 +6,8 @@ Address Registry Proof of Ownership PDF export, created successfully.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**pdf** | **bytearray** | Base64-encoded Proof of Ownership PDF bytes. Fireblocks does not store the PDF: save it immediately, there is no re-download route. | 
-**export_id** | **str** | Stable id of the online-verifiable export record. | 
+**pdf** | **bytes** | Base64-encoded Proof of Ownership PDF bytes. Fireblocks does not store the PDF: save it immediately, there is no re-download route. | 
+**export_id** | **UUID** | Stable id of the online-verifiable export record. | 
 **verification_hash** | **str** | Verification hash bound to the export (also printed on the PDF). | 
 **expires_at** | **str** | Inclusive last UTC calendar day online verification is available (&#x60;YYYY-MM-DD&#x60;). | 
 

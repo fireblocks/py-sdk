@@ -21,26 +21,29 @@ import json
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from fireblocks.models.tr_link_customer_response import TRLinkCustomerResponse
 from fireblocks.models.tr_link_partner_response import TRLinkPartnerResponse
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TRLinkCustomerIntegrationResponse(BaseModel):
     """
     TRLinkCustomerIntegrationResponse
     """ # noqa: E501
-    customer_integration_id: StrictStr = Field(description="Customer integration unique identifier", alias="customerIntegrationId")
-    api_key: Optional[StrictStr] = Field(default=None, description="API key for partner integration (censored for security)", alias="apiKey")
-    secret: Optional[StrictStr] = Field(default=None, description="Secret for partner integration (censored for security)")
-    create_date: datetime = Field(description="Timestamp when the integration was created (ISO 8601 format)", alias="createDate")
-    last_update: datetime = Field(description="Timestamp when the integration was last updated (ISO 8601 format)", alias="lastUpdate")
+    customer_integration_id: UUID = Field(description="Customer integration unique identifier", alias="customerIntegrationId", json_schema_extra={"examples": ["123e4567-e89b-12d3-a456-426614174000"]})
+    api_key: Optional[StrictStr] = Field(default=None, description="API key for partner integration (censored for security)", alias="apiKey", json_schema_extra={"examples": ["fb_***************"]})
+    secret: Optional[StrictStr] = Field(default=None, description="Secret for partner integration (censored for security)", json_schema_extra={"examples": ["***"]})
+    create_date: datetime = Field(description="Timestamp when the integration was created (ISO 8601 format)", alias="createDate", json_schema_extra={"examples": ["2025-01-20T10:30:00Z"]})
+    last_update: datetime = Field(description="Timestamp when the integration was last updated (ISO 8601 format)", alias="lastUpdate", json_schema_extra={"examples": ["2025-01-24T08:45:00Z"]})
     partner: TRLinkPartnerResponse
     customer: TRLinkCustomerResponse
     __properties: ClassVar[List[str]] = ["customerIntegrationId", "apiKey", "secret", "createDate", "lastUpdate", "partner", "customer"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -52,8 +55,7 @@ class TRLinkCustomerIntegrationResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

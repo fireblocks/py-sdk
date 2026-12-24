@@ -22,20 +22,21 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CipsPaymentInfo(BaseModel):
     """
     CIPS payment information for Cross-Border Interbank Payment System transfers (CNY)
     """ # noqa: E501
-    rail: StrictStr = Field(description="The payment rail type for CIPS transfers")
-    addressing_system: StrictStr = Field(description="The addressing system used for CIPS transfers", alias="addressingSystem")
-    account_holder_given_name: StrictStr = Field(description="The given name (first name) of the account holder", alias="accountHolderGivenName")
-    account_holder_surname: Optional[StrictStr] = Field(default=None, description="The surname (last name) of the account holder", alias="accountHolderSurname")
-    bank_name: StrictStr = Field(description="Name of the recipient's bank", alias="bankName")
-    bank_country: StrictStr = Field(description="ISO 3166-1 alpha-2 country code of the bank", alias="bankCountry")
-    swift_code: StrictStr = Field(description="SWIFT/BIC code of the recipient bank", alias="swiftCode")
-    account_number: StrictStr = Field(description="Recipient bank account number", alias="accountNumber")
-    reference_id: Optional[StrictStr] = Field(default=None, description="Optional payment reference", alias="referenceId")
+    rail: StrictStr = Field(description="The payment rail type for CIPS transfers", json_schema_extra={"examples": ["CIPS"]})
+    addressing_system: StrictStr = Field(description="The addressing system used for CIPS transfers", alias="addressingSystem", json_schema_extra={"examples": ["CIPS"]})
+    account_holder_given_name: StrictStr = Field(description="The given name (first name) of the account holder", alias="accountHolderGivenName", json_schema_extra={"examples": ["Wei"]})
+    account_holder_surname: Optional[StrictStr] = Field(default=None, description="The surname (last name) of the account holder", alias="accountHolderSurname", json_schema_extra={"examples": ["Zhang"]})
+    bank_name: StrictStr = Field(description="Name of the recipient's bank", alias="bankName", json_schema_extra={"examples": ["Bank of China"]})
+    bank_country: StrictStr = Field(description="ISO 3166-1 alpha-2 country code of the bank", alias="bankCountry", json_schema_extra={"examples": ["CN"]})
+    swift_code: StrictStr = Field(description="SWIFT/BIC code of the recipient bank", alias="swiftCode", json_schema_extra={"examples": ["BKCHCNBJ"]})
+    account_number: StrictStr = Field(description="Recipient bank account number", alias="accountNumber", json_schema_extra={"examples": ["6217000010000000000"]})
+    reference_id: Optional[StrictStr] = Field(default=None, description="Optional payment reference", alias="referenceId", json_schema_extra={"examples": ["INV-2024-0001"]})
     __properties: ClassVar[List[str]] = ["rail", "addressingSystem", "accountHolderGivenName", "accountHolderSurname", "bankName", "bankCountry", "swiftCode", "accountNumber", "referenceId"]
 
     @field_validator('rail')
@@ -53,7 +54,8 @@ class CipsPaymentInfo(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -65,8 +67,7 @@ class CipsPaymentInfo(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -23,19 +23,21 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from fireblocks.models.blockchain import Blockchain
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ListBlockchainsResponse2(BaseModel):
     """
     ListBlockchainsResponse2
     """ # noqa: E501
-    data: List[Blockchain] = Field(description="Blockchains for the current page.")
-    total: Union[StrictFloat, StrictInt] = Field(description="Total number of items across all pages, matching the current filter.")
-    next: Optional[StrictStr] = Field(default=None, description="Cursor for the next page; absent when the current page is the last. Opaque base64 blob bundling the target pageCursor and current query params (pageSize, search, status, statusExclude, blockchainEnv, sortBy, order).")
-    prev: Optional[StrictStr] = Field(default=None, description="Cursor for the previous page; absent when the current page is the first.")
+    data: List[Blockchain] = Field(description="Blockchains for the current page.", json_schema_extra={"examples": [[]]})
+    total: Union[StrictFloat, StrictInt] = Field(description="Total number of items across all pages, matching the current filter.", json_schema_extra={"examples": [100]})
+    next: Optional[StrictStr] = Field(default=None, description="Cursor for the next page; absent when the current page is the last. Opaque base64 blob bundling the target pageCursor and current query params (pageSize, search, status, statusExclude, blockchainEnv, sortBy, order).", json_schema_extra={"examples": ["some_value"]})
+    prev: Optional[StrictStr] = Field(default=None, description="Cursor for the previous page; absent when the current page is the first.", json_schema_extra={"examples": ["some_value"]})
     __properties: ClassVar[List[str]] = ["data", "total", "next", "prev"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +49,7 @@ class ListBlockchainsResponse2(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -77,8 +78,7 @@ class ListBlockchainsResponse2(BaseModel):
         _items = []
         if self.data:
             for _item_data in self.data:
-                if _item_data:
-                    _items.append(_item_data.to_dict())
+                _items.append(_item_data.to_dict() if _item_data is not None else None)
             _dict['data'] = _items
         return _dict
 

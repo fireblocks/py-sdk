@@ -21,10 +21,12 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from uuid import UUID
 from fireblocks.models.transaction_tag import TransactionTag
 from fireblocks.models.transfer_peer_path_type import TransferPeerPathType
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class DestinationTransferPeerPathResponse(BaseModel):
     """
@@ -34,13 +36,14 @@ class DestinationTransferPeerPathResponse(BaseModel):
     sub_type: Optional[StrictStr] = Field(default=None, description="In case the type is set to `EXCHANGE_ACCOUNT` or `FIAT_ACCOUNT`, the specific exchange vendor name or fiat vendor name.In case the type is set to `INTERNAL_WALLET` or `EXTERNAL_WALLET`, the subType is set to `Internal` or `External`.", alias="subType")
     id: Optional[StrictStr] = Field(default=None, description="The ID of the peer. You can retrieve the ID of each venue object using the endpoints for [listing vault accounts](https://developers.fireblocks.com/reference/getpagedvaultaccounts), [listing exchange account](https://developers.fireblocks.com/reference/getexchangeaccounts), [listing fiat accounts](https://developers.fireblocks.com/reference/getfiataccounts), [listing internal wallets](https://developers.fireblocks.com/reference/getinternalwallets), [listing external wallets](https://developers.fireblocks.com/reference/getexternalwallets), [listing network connections](https://developers.fireblocks.com/reference/getnetworkconnections). For the other types, this parameter is not needed.")
     name: Optional[StrictStr] = Field(default=None, description="The name of the peer.")
-    wallet_id: Optional[StrictStr] = Field(default=None, alias="walletId")
+    wallet_id: Optional[UUID] = Field(default=None, alias="walletId")
     trading_account: Optional[StrictStr] = Field(default=None, description="If this transaction is an exchange internal transfer, this field will be populated with the type of that trading account.", alias="tradingAccount")
-    tags: Optional[Annotated[List[TransactionTag], Field(min_length=1, max_length=20)]] = Field(default=None, description="Tags associated with the transaction's destination.")
+    tags: Optional[Annotated[List[TransactionTag], Field(min_length=1, max_length=20)]] = Field(default=None, description="Tags associated with the transaction's destination.", json_schema_extra={"examples": [[{"id": "df4c0987-30da-4976-8dcf-bc2dd41ae331", "label": "VIP"}]]})
     __properties: ClassVar[List[str]] = ["type", "subType", "id", "name", "walletId", "tradingAccount", "tags"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -52,8 +55,7 @@ class DestinationTransferPeerPathResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -82,8 +84,7 @@ class DestinationTransferPeerPathResponse(BaseModel):
         _items = []
         if self.tags:
             for _item_tags in self.tags:
-                if _item_tags:
-                    _items.append(_item_tags.to_dict())
+                _items.append(_item_tags.to_dict() if _item_tags is not None else None)
             _dict['tags'] = _items
         # set to None if id (nullable) is None
         # and model_fields_set contains the field

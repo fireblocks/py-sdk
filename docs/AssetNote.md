@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **text** | **str** | Note content | 
-**user_id** | **str** | Who updated the note (uuid) | 
+**user_id** | **UUID** | Who updated the note (uuid) | 
 **user_name** | **str** | User name | 
 **updated_at** | **datetime** | ISO Timestamp when last updated | 
 

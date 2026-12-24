@@ -23,6 +23,7 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.travel_rule_validate_person import TravelRuleValidatePerson
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TravelRuleValidatePiiIVMS(BaseModel):
     """
@@ -34,7 +35,8 @@ class TravelRuleValidatePiiIVMS(BaseModel):
     __properties: ClassVar[List[str]] = ["originatorPersons", "beneficiaryPersons", "accountNumber"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class TravelRuleValidatePiiIVMS(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -76,15 +77,13 @@ class TravelRuleValidatePiiIVMS(BaseModel):
         _items = []
         if self.originator_persons:
             for _item_originator_persons in self.originator_persons:
-                if _item_originator_persons:
-                    _items.append(_item_originator_persons.to_dict())
+                _items.append(_item_originator_persons.to_dict() if _item_originator_persons is not None else None)
             _dict['originatorPersons'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in beneficiary_persons (list)
         _items = []
         if self.beneficiary_persons:
             for _item_beneficiary_persons in self.beneficiary_persons:
-                if _item_beneficiary_persons:
-                    _items.append(_item_beneficiary_persons.to_dict())
+                _items.append(_item_beneficiary_persons.to_dict() if _item_beneficiary_persons is not None else None)
             _dict['beneficiaryPersons'] = _items
         return _dict
 

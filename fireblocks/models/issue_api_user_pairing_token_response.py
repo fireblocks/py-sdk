@@ -25,22 +25,24 @@ from fireblocks.models.user_status import UserStatus
 from fireblocks.models.user_type import UserType
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class IssueApiUserPairingTokenResponse(BaseModel):
     """
     IssueApiUserPairingTokenResponse
     """ # noqa: E501
     id: StrictStr = Field(description="The unique identifier of the user")
-    name: Optional[StrictStr] = Field(default=None, description="The name of the user")
+    name: Optional[StrictStr] = Field(default=None, description="The name of the user", json_schema_extra={"examples": ["John Doe"]})
     role: UserRole
     enabled: StrictBool = Field(description="Whether the user is enabled")
     user_type: Optional[UserType] = Field(default=None, alias="userType")
     status: Optional[UserStatus] = None
-    pairing_token: StrictStr = Field(description="The device pairing token issued for the given user", alias="pairingToken")
+    pairing_token: StrictStr = Field(description="The device pairing token issued for the given user", alias="pairingToken", json_schema_extra={"examples": ["access-token-for-pairing"]})
     __properties: ClassVar[List[str]] = ["id", "name", "role", "enabled", "userType", "status", "pairingToken"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -52,8 +54,7 @@ class IssueApiUserPairingTokenResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

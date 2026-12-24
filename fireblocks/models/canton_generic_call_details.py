@@ -22,23 +22,25 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CantonGenericCallDetails(BaseModel):
     """
     Written for `GENERIC_CANTON_CALL` transactions. `callData` is the call input as submitted.
     """ # noqa: E501
-    version: StrictInt = Field(description="The shape of this block, stamped at creation.")
-    command_type: StrictStr = Field(description="The kind of the single command in the call, `CreateCommand` or `ExerciseCommand`.", alias="commandType")
-    template_id: StrictStr = Field(description="The template the command targets.", alias="templateId")
-    contract_id: Optional[StrictStr] = Field(default=None, description="The contract exercised. Set for `ExerciseCommand`.", alias="contractId")
-    choice: Optional[StrictStr] = Field(default=None, description="The choice exercised. Set for `ExerciseCommand`.")
-    command_id: Optional[StrictStr] = Field(default=None, description="The Canton command id of the submission. Present when you sent a `commandId` in `payload.commands`. Optional.", alias="commandId")
-    update_id: Optional[StrictStr] = Field(default=None, description="The Canton update id of the ledger transaction that carried the call, for matching the call to ledger events. Optional: present once the call has completed and Fireblocks has recorded it.", alias="updateId")
-    call_data: Dict[str, Any] = Field(description="The call input, the `JsCommands` the customer sent in `payload.commands`, as submitted. Free-form.", alias="callData")
+    version: StrictInt = Field(description="The shape of this block, stamped at creation.", json_schema_extra={"examples": [1]})
+    command_type: StrictStr = Field(description="The kind of the single command in the call, `CreateCommand` or `ExerciseCommand`.", alias="commandType", json_schema_extra={"examples": ["ExerciseCommand"]})
+    template_id: StrictStr = Field(description="The template the command targets.", alias="templateId", json_schema_extra={"examples": ["#my-package:MyModule:MyTemplate"]})
+    contract_id: Optional[StrictStr] = Field(default=None, description="The contract exercised. Set for `ExerciseCommand`.", alias="contractId", json_schema_extra={"examples": ["00-placeholder-contract-id"]})
+    choice: Optional[StrictStr] = Field(default=None, description="The choice exercised. Set for `ExerciseCommand`.", json_schema_extra={"examples": ["MyChoice"]})
+    command_id: Optional[StrictStr] = Field(default=None, description="The Canton command id of the submission. Present when you sent a `commandId` in `payload.commands`. Optional.", alias="commandId", json_schema_extra={"examples": ["my-command-0001"]})
+    update_id: Optional[StrictStr] = Field(default=None, description="The Canton update id of the ledger transaction that carried the call, for matching the call to ledger events. Optional: present once the call has completed and Fireblocks has recorded it.", alias="updateId", json_schema_extra={"examples": ["placeholder-update-id"]})
+    call_data: Dict[str, Any] = Field(description="The call input, the `JsCommands` the customer sent in `payload.commands`, as submitted. Free-form.", alias="callData", json_schema_extra={"examples": [{"commandId": "my-command-0001", "commands": [{"ExerciseCommand": {"templateId": "#my-package:MyModule:MyTemplate", "contractId": "00-placeholder-contract-id", "choice": "MyChoice", "choiceArgument": {}}}]}]})
     __properties: ClassVar[List[str]] = ["version", "commandType", "templateId", "contractId", "choice", "commandId", "updateId", "callData"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -50,8 +52,7 @@ class CantonGenericCallDetails(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -23,16 +23,18 @@ from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class RevokeWebhookOauthKeyRequest(BaseModel):
     """
     Which key to revoke. Omit `kid`, or send an empty body, to revoke the key Fireblocks is signing with.
     """ # noqa: E501
-    kid: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=64)]] = Field(default=None, description="The `kid` of the key to revoke, as the JWKS at `jwksUri` lists it: the signing key, its successor, or a key rotated out and still published. Omit to revoke the signing key; `null` is refused rather than read as omitted.")
+    kid: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=64)]] = Field(default=None, description="The `kid` of the key to revoke, as the JWKS at `jwksUri` lists it: the signing key, its successor, or a key rotated out and still published. Omit to revoke the signing key; `null` is refused rather than read as omitted.", json_schema_extra={"examples": ["a1b2c3d4e5f60718..."]})
     __properties: ClassVar[List[str]] = ["kid"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -44,8 +46,7 @@ class RevokeWebhookOauthKeyRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

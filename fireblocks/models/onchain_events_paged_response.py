@@ -23,19 +23,21 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.onchain_event import OnchainEvent
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class OnchainEventsPagedResponse(BaseModel):
     """
     OnchainEventsPagedResponse
     """ # noqa: E501
-    data: List[OnchainEvent] = Field(description="Array of onchain events")
-    next: Optional[StrictStr] = Field(default=None, description="Cursor for next page")
-    prev: Optional[StrictStr] = Field(default=None, description="Cursor for previous page")
-    total: Optional[StrictInt] = Field(default=None, description="Total count of items")
+    data: List[OnchainEvent] = Field(description="Array of onchain events", json_schema_extra={"examples": [[{"id": "550e8400-e29b-41d4-a716-446655440000", "transactionHash": "0xabcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890", "contractAddress": "0x1234567890123456789012345678901234567890", "chainId": 11155111, "baseAssetId": "ETH_TEST5", "blockNumber": 12345678, "logIndex": 0, "data": "0x0000000000000000000000000000000000000000000000000de0b6b3a7640000", "topics0": "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef", "topics1": "0x000000000000000000000000abcdef1234567890abcdef1234567890abcdef12", "topics2": "0x0000000000000000000000001234567890123456789012345678901234567890", "eventName": "Transfer", "decodedLog": {"address": "0x1234567890123456789012345678901234567890", "blockHash": "0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef", "blockNumber": "12345678", "transactionHash": "0xabcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890", "logIndex": "0"}, "blockTimestamp": "2025-01-16T15:45:00Z", "createdAt": "2025-01-16T15:45:05Z"}]]})
+    next: Optional[StrictStr] = Field(default=None, description="Cursor for next page", json_schema_extra={"examples": ["MjAyMy0xMi0xMyAyMDozNjowOC4zMDI=:MTEwMA=="]})
+    prev: Optional[StrictStr] = Field(default=None, description="Cursor for previous page", json_schema_extra={"examples": ["dGhpcyBpcyBhIHByZXZpb3VzIGN1cnNvcg=="]})
+    total: Optional[StrictInt] = Field(default=None, description="Total count of items", json_schema_extra={"examples": [150]})
     __properties: ClassVar[List[str]] = ["data", "next", "prev", "total"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +49,7 @@ class OnchainEventsPagedResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -77,8 +78,7 @@ class OnchainEventsPagedResponse(BaseModel):
         _items = []
         if self.data:
             for _item_data in self.data:
-                if _item_data:
-                    _items.append(_item_data.to_dict())
+                _items.append(_item_data.to_dict() if _item_data is not None else None)
             _dict['data'] = _items
         return _dict
 

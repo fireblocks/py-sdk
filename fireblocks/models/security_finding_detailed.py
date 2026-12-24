@@ -21,27 +21,29 @@ import json
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from fireblocks.models.compliance_requirement import ComplianceRequirement
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class SecurityFindingDetailed(BaseModel):
     """
     SecurityFindingDetailed
     """ # noqa: E501
-    id: StrictStr = Field(description="Unique identifier of the finding")
-    status: StrictStr = Field(description="Current status of the finding")
-    severity: StrictStr = Field(description="Severity level of the finding")
-    category: StrictStr = Field(description="Category of the finding")
-    created_at: datetime = Field(description="When the finding was first detected", alias="createdAt")
-    title: StrictStr = Field(description="Human-readable title of the finding")
-    status_updated_at: Optional[datetime] = Field(default=None, description="When the finding status was last updated, omitted if the status was never updated", alias="statusUpdatedAt")
-    status_updated_by_user_id: Optional[StrictStr] = Field(default=None, description="The user who last updated the finding status, omitted if the status was never updated", alias="statusUpdatedByUserId")
-    status_updated_reason: Optional[StrictStr] = Field(default=None, description="The reason provided for the last status update, omitted if none was provided", alias="statusUpdatedReason")
-    info: Dict[str, Any] = Field(description="Additional structured context about the finding. Shape varies by finding type.")
-    compliance_reqs: List[ComplianceRequirement] = Field(description="Compliance requirements this finding relates to", alias="complianceReqs")
-    risk_explanation: StrictStr = Field(description="Explanation of the risk this finding represents", alias="riskExplanation")
-    mitigation_guidance: StrictStr = Field(description="Guidance on how to mitigate this finding", alias="mitigationGuidance")
+    id: UUID = Field(description="Unique identifier of the finding", json_schema_extra={"examples": ["2f8a132e-623d-3a97-841f-2c5d9b7a3e60"]})
+    status: StrictStr = Field(description="Current status of the finding", json_schema_extra={"examples": ["ACCEPTED"]})
+    severity: StrictStr = Field(description="Severity level of the finding", json_schema_extra={"examples": ["MEDIUM"]})
+    category: StrictStr = Field(description="Category of the finding", json_schema_extra={"examples": ["USER_MANAGEMENT"]})
+    created_at: datetime = Field(description="When the finding was first detected", alias="createdAt", json_schema_extra={"examples": ["2026-07-21T07:49:28Z"]})
+    title: StrictStr = Field(description="Human-readable title of the finding", json_schema_extra={"examples": ["The API user 'Admin API' is missing an IP allowlist"]})
+    status_updated_at: Optional[datetime] = Field(default=None, description="When the finding status was last updated, omitted if the status was never updated", alias="statusUpdatedAt", json_schema_extra={"examples": ["2026-08-16T08:52:57Z"]})
+    status_updated_by_user_id: Optional[UUID] = Field(default=None, description="The user who last updated the finding status, omitted if the status was never updated", alias="statusUpdatedByUserId", json_schema_extra={"examples": ["7c2e3a4f-144d-4f23-932c-518b3d7f1a09"]})
+    status_updated_reason: Optional[StrictStr] = Field(default=None, description="The reason provided for the last status update, omitted if none was provided", alias="statusUpdatedReason", json_schema_extra={"examples": ["False positive, the API user only ever connects from a fixed, trusted network"]})
+    info: Dict[str, Any] = Field(description="Additional structured context about the finding. Shape varies by finding type.", json_schema_extra={"examples": [{"id": "2a6f3c4e-9d33-437e-8f2a-2c9b4d3e1f35", "createdAt": "2026-05-12T12:06:26.242Z", "email": "", "enabled": True, "firstName": "Admin API", "isWhitelisted": False, "lastName": "testd6", "role": "ADMIN", "status": "READY", "tenantId": "6d13843c-4e2b-4a22-2c6f-3b8e3d4a7f52", "userType": "API"}]})
+    compliance_reqs: List[ComplianceRequirement] = Field(description="Compliance requirements this finding relates to", alias="complianceReqs", json_schema_extra={"examples": [[{"id": "8a1e6f19-1c4b-2d7e-2f1a-2b6c8d2e4f50", "standard": "SOC 2", "criteria": "CC6.2", "description": "Access provisioning and credential lifecycle"}, {"id": "5e2b8e47-ea9c-ef36-8e2d-ea4b9c3e6f18", "standard": "SOC 2", "criteria": "CC6.3", "description": "Least privilege and attack surface, roles and SoD"}]]})
+    risk_explanation: StrictStr = Field(description="Explanation of the risk this finding represents", alias="riskExplanation", json_schema_extra={"examples": ["This API user has no IP allowlist, so it can be accessed from anywhere, increasing the risk of unauthorized activity."]})
+    mitigation_guidance: StrictStr = Field(description="Guidance on how to mitigate this finding", alias="mitigationGuidance", json_schema_extra={"examples": ["Go to Developer Center > API Users, click the actions button (3 dots) next to the API user, and select 'Allowlist IP address'."]})
     __properties: ClassVar[List[str]] = ["id", "status", "severity", "category", "createdAt", "title", "statusUpdatedAt", "statusUpdatedByUserId", "statusUpdatedReason", "info", "complianceReqs", "riskExplanation", "mitigationGuidance"]
 
     @field_validator('status')
@@ -66,7 +68,8 @@ class SecurityFindingDetailed(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -78,8 +81,7 @@ class SecurityFindingDetailed(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -108,8 +110,7 @@ class SecurityFindingDetailed(BaseModel):
         _items = []
         if self.compliance_reqs:
             for _item_compliance_reqs in self.compliance_reqs:
-                if _item_compliance_reqs:
-                    _items.append(_item_compliance_reqs.to_dict())
+                _items.append(_item_compliance_reqs.to_dict() if _item_compliance_reqs is not None else None)
             _dict['complianceReqs'] = _items
         return _dict
 

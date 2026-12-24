@@ -21,19 +21,22 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing_extensions import Annotated
+from uuid import UUID
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class RemoveLayerZeroAdaptersRequest(BaseModel):
     """
     RemoveLayerZeroAdaptersRequest
     """ # noqa: E501
-    vault_account_id: StrictStr = Field(description="The vault account ID to use for signing the role revocation transactions.", alias="vaultAccountId")
-    adapter_token_link_ids: Annotated[List[StrictStr], Field(min_length=1)] = Field(description="A list of adapter token link IDs to be deactivated and unlinked.", alias="adapterTokenLinkIds")
+    vault_account_id: StrictStr = Field(description="The vault account ID to use for signing the role revocation transactions.", alias="vaultAccountId", json_schema_extra={"examples": ["1"]})
+    adapter_token_link_ids: Annotated[List[UUID], Field(min_length=1)] = Field(description="A list of adapter token link IDs to be deactivated and unlinked.", alias="adapterTokenLinkIds", json_schema_extra={"examples": [["d290f1ee-6c54-4b01-90e6-d701748f0851", "e290f1ee-6c54-4b01-90e6-d701748f0852"]]})
     __properties: ClassVar[List[str]] = ["vaultAccountId", "adapterTokenLinkIds"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +48,7 @@ class RemoveLayerZeroAdaptersRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

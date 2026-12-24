@@ -22,18 +22,20 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TRLinkIvms(BaseModel):
     """
     IVMS101 data structure containing encrypted PII
     """ # noqa: E501
-    version: StrictStr = Field(description="IVMS version")
-    data: StrictStr = Field(description="Encrypted IVMS101 data containing originator and beneficiary information")
-    filled_fields: List[StrictStr] = Field(description="List of fields that are filled in the IVMS data", alias="filledFields")
+    version: StrictStr = Field(description="IVMS version", json_schema_extra={"examples": ["IVMS101.2023"]})
+    data: StrictStr = Field(description="Encrypted IVMS101 data containing originator and beneficiary information", json_schema_extra={"examples": ["aGVsbG8gd29ybGQgdGhpcyBpcyBlbmNyeXB0ZWQgZGF0YQ=="]})
+    filled_fields: List[StrictStr] = Field(description="List of fields that are filled in the IVMS data", alias="filledFields", json_schema_extra={"examples": [["Beneficiary.beneficiaryPersons[].legalPerson.name.nameIdentifier", "Beneficiary.beneficiaryPersons[].naturalPerson.name.nameIdentifier"]]})
     __properties: ClassVar[List[str]] = ["version", "data", "filledFields"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +47,7 @@ class TRLinkIvms(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

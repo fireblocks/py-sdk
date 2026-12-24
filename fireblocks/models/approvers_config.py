@@ -23,15 +23,16 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.approvers_config_approval_groups_inner import ApproversConfigApprovalGroupsInner
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ApproversConfig(BaseModel):
     """
     Approvers configuration
     """ # noqa: E501
-    can_initiator_approve: StrictBool = Field(description="Whether initiator can approve", alias="canInitiatorApprove")
-    operator: Optional[StrictStr] = Field(default=None, description="Operator for approval groups")
-    allow_operator_as_authorizer: Optional[StrictBool] = Field(default=None, description="Whether operator can be authorizer", alias="allowOperatorAsAuthorizer")
-    approval_groups: Optional[List[ApproversConfigApprovalGroupsInner]] = Field(default=None, description="List of approval groups", alias="approvalGroups")
+    can_initiator_approve: StrictBool = Field(description="Whether initiator can approve", alias="canInitiatorApprove", json_schema_extra={"examples": [False]})
+    operator: Optional[StrictStr] = Field(default=None, description="Operator for approval groups", json_schema_extra={"examples": ["AND"]})
+    allow_operator_as_authorizer: Optional[StrictBool] = Field(default=None, description="Whether operator can be authorizer", alias="allowOperatorAsAuthorizer", json_schema_extra={"examples": [False]})
+    approval_groups: Optional[List[ApproversConfigApprovalGroupsInner]] = Field(default=None, description="List of approval groups", alias="approvalGroups", json_schema_extra={"examples": [[{"threshold": 2, "users": ["user1", "user2"]}]]})
     __properties: ClassVar[List[str]] = ["canInitiatorApprove", "operator", "allowOperatorAsAuthorizer", "approvalGroups"]
 
     @field_validator('operator')
@@ -45,7 +46,8 @@ class ApproversConfig(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -57,8 +59,7 @@ class ApproversConfig(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -87,8 +88,7 @@ class ApproversConfig(BaseModel):
         _items = []
         if self.approval_groups:
             for _item_approval_groups in self.approval_groups:
-                if _item_approval_groups:
-                    _items.append(_item_approval_groups.to_dict())
+                _items.append(_item_approval_groups.to_dict() if _item_approval_groups is not None else None)
             _dict['approvalGroups'] = _items
         return _dict
 

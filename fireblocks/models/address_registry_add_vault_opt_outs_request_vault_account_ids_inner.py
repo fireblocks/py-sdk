@@ -29,9 +29,9 @@ class AddressRegistryAddVaultOptOutsRequestVaultAccountIdsInner(BaseModel):
     AddressRegistryAddVaultOptOutsRequestVaultAccountIdsInner
     """
     # data type: int
-    oneof_schema_1_validator: Optional[StrictInt] = None
+    oneof_schema_1_validator: Optional[StrictInt] = Field(default=None, json_schema_extra={"examples": [10001]})
     # data type: str
-    oneof_schema_2_validator: Optional[StrictStr] = None
+    oneof_schema_2_validator: Optional[StrictStr] = Field(default=None, json_schema_extra={"examples": ["10001"]})
     actual_instance: Optional[Union[int, str]] = None
     one_of_schemas: Set[str] = { "int", "str" }
 

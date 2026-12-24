@@ -1,5 +1,3 @@
-# coding: utf-8
-
 """
     Fireblocks API
 
@@ -12,6 +10,7 @@
     Do not edit the class manually.
 """  # noqa: E501
 
+
 import warnings
 from concurrent.futures import Future
 from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
@@ -21,6 +20,7 @@ from typing_extensions import Annotated
 from pydantic import Field, StrictStr, field_validator
 from typing import Optional, Union
 from typing_extensions import Annotated
+from uuid import UUID
 from fireblocks.models.add_cosigner_request import AddCosignerRequest
 from fireblocks.models.add_cosigner_response import AddCosignerResponse
 from fireblocks.models.api_users_paginated_response import ApiUsersPaginatedResponse
@@ -123,6 +123,8 @@ class CosignersApi:
             _operation_id="add_cosigner",
         )
 
+
+
     def _add_cosigner_serialize(
         self,
         add_cosigner_request,
@@ -140,7 +142,7 @@ class CosignersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -151,7 +153,7 @@ class CosignersApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if add_cosigner_request is not None:
@@ -159,7 +161,7 @@ class CosignersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -168,7 +170,7 @@ class CosignersApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -178,7 +180,7 @@ class CosignersApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -205,7 +207,7 @@ class CosignersApi:
     @validate_call
     def get_cosigner(
         self,
-        cosigner_id: Annotated[StrictStr, Field(description="The unique identifier of the cosigner")],
+        cosigner_id: Annotated[UUID, Field(description="The unique identifier of the cosigner")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -224,7 +226,7 @@ class CosignersApi:
         Get a cosigner by ID. Endpoint Permission: Admin and Non-Signing Admin.
 
         :param cosigner_id: The unique identifier of the cosigner (required)
-        :type cosigner_id: str
+        :type cosigner_id: UUID
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -269,6 +271,8 @@ class CosignersApi:
             _operation_id="get_cosigner",
         )
 
+
+
     def _get_cosigner_serialize(
         self,
         cosigner_id,
@@ -285,7 +289,7 @@ class CosignersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -302,7 +306,7 @@ class CosignersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -335,7 +339,7 @@ class CosignersApi:
     @validate_call
     def get_cosigner_api_user(
         self,
-        cosigner_id: Annotated[StrictStr, Field(description="The unique identifier of the cosigner")],
+        cosigner_id: Annotated[UUID, Field(description="The unique identifier of the cosigner")],
         api_user_id: Annotated[StrictStr, Field(description="The unique identifier of the API user")],
         _request_timeout: Union[
             None,
@@ -355,7 +359,7 @@ class CosignersApi:
         Get an API user by ID. Endpoint Permission: Admin and Non-Signing Admin.
 
         :param cosigner_id: The unique identifier of the cosigner (required)
-        :type cosigner_id: str
+        :type cosigner_id: UUID
         :param api_user_id: The unique identifier of the API user (required)
         :type api_user_id: str
         :param _request_timeout: timeout setting for this request. If one
@@ -404,6 +408,8 @@ class CosignersApi:
             _operation_id="get_cosigner_api_user",
         )
 
+
+
     def _get_cosigner_api_user_serialize(
         self,
         cosigner_id,
@@ -421,7 +427,7 @@ class CosignersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -440,7 +446,7 @@ class CosignersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -473,7 +479,7 @@ class CosignersApi:
     @validate_call
     def get_cosigner_api_user_request_status(
         self,
-        cosigner_id: Annotated[StrictStr, Field(description="The unique identifier of the cosigner")],
+        cosigner_id: Annotated[UUID, Field(description="The unique identifier of the cosigner")],
         api_user_id: Annotated[StrictStr, Field(description="The unique identifier of the API user")],
         request_id: StrictStr,
         _request_timeout: Union[
@@ -494,7 +500,7 @@ class CosignersApi:
         Get the status of an asynchronous request Endpoint Permission: Admin and Non-Signing Admin.
 
         :param cosigner_id: The unique identifier of the cosigner (required)
-        :type cosigner_id: str
+        :type cosigner_id: UUID
         :param api_user_id: The unique identifier of the API user (required)
         :type api_user_id: str
         :param request_id: (required)
@@ -547,6 +553,8 @@ class CosignersApi:
             _operation_id="get_cosigner_api_user_request_status",
         )
 
+
+
     def _get_cosigner_api_user_request_status_serialize(
         self,
         cosigner_id,
@@ -565,7 +573,7 @@ class CosignersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -586,7 +594,7 @@ class CosignersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -619,7 +627,7 @@ class CosignersApi:
     @validate_call
     def get_cosigner_api_users(
         self,
-        cosigner_id: Annotated[StrictStr, Field(description="The unique identifier of the cosigner")],
+        cosigner_id: Annotated[UUID, Field(description="The unique identifier of the cosigner")],
         order: Annotated[Optional[StrictStr], Field(description="ASC / DESC ordering (default DESC)")] = None,
         page_cursor: Annotated[Optional[StrictStr], Field(description="Cursor of the required page")] = None,
         page_size: Annotated[Optional[Union[Annotated[float, Field(le=100, strict=True, ge=1)], Annotated[int, Field(le=100, strict=True, ge=1)]]], Field(description="Maximum number of items in the page")] = None,
@@ -641,7 +649,7 @@ class CosignersApi:
         Get all cosigner paired API users (paginated). Endpoint Permission: Admin and Non-Signing Admin.
 
         :param cosigner_id: The unique identifier of the cosigner (required)
-        :type cosigner_id: str
+        :type cosigner_id: UUID
         :param order: ASC / DESC ordering (default DESC)
         :type order: str
         :param page_cursor: Cursor of the required page
@@ -695,6 +703,8 @@ class CosignersApi:
             _operation_id="get_cosigner_api_users",
         )
 
+
+
     def _get_cosigner_api_users_serialize(
         self,
         cosigner_id,
@@ -714,7 +724,7 @@ class CosignersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -743,7 +753,7 @@ class CosignersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -847,6 +857,8 @@ class CosignersApi:
             _operation_id="get_cosigners",
         )
 
+
+
     def _get_cosigners_serialize(
         self,
         order,
@@ -865,7 +877,7 @@ class CosignersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -892,7 +904,7 @@ class CosignersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -925,7 +937,7 @@ class CosignersApi:
     @validate_call
     def pair_cosigner_api_user(
         self,
-        cosigner_id: Annotated[StrictStr, Field(description="The unique identifier of the cosigner")],
+        cosigner_id: Annotated[UUID, Field(description="The unique identifier of the cosigner")],
         api_user_id: Annotated[StrictStr, Field(description="The unique identifier of the API user")],
         pair_api_user_request: PairApiUserRequest,
         idempotency_key: Annotated[Optional[StrictStr], Field(description="A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.")] = None,
@@ -947,7 +959,7 @@ class CosignersApi:
         Pair an API user to a cosigner Endpoint Permission: Admin and Non-Signing Admin.
 
         :param cosigner_id: The unique identifier of the cosigner (required)
-        :type cosigner_id: str
+        :type cosigner_id: UUID
         :param api_user_id: The unique identifier of the API user (required)
         :type api_user_id: str
         :param pair_api_user_request: (required)
@@ -1002,6 +1014,8 @@ class CosignersApi:
             _operation_id="pair_cosigner_api_user",
         )
 
+
+
     def _pair_cosigner_api_user_serialize(
         self,
         cosigner_id,
@@ -1021,7 +1035,7 @@ class CosignersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1036,7 +1050,7 @@ class CosignersApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if pair_api_user_request is not None:
@@ -1044,7 +1058,7 @@ class CosignersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1053,7 +1067,7 @@ class CosignersApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -1063,7 +1077,7 @@ class CosignersApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -1090,7 +1104,7 @@ class CosignersApi:
     @validate_call
     def rename_cosigner(
         self,
-        cosigner_id: Annotated[StrictStr, Field(description="The unique identifier of the cosigner")],
+        cosigner_id: Annotated[UUID, Field(description="The unique identifier of the cosigner")],
         rename_cosigner: RenameCosigner,
         _request_timeout: Union[
             None,
@@ -1110,7 +1124,7 @@ class CosignersApi:
         Rename a cosigner by ID. Endpoint Permission: Admin and Non-Signing Admin.
 
         :param cosigner_id: The unique identifier of the cosigner (required)
-        :type cosigner_id: str
+        :type cosigner_id: UUID
         :param rename_cosigner: (required)
         :type rename_cosigner: RenameCosigner
         :param _request_timeout: timeout setting for this request. If one
@@ -1158,6 +1172,8 @@ class CosignersApi:
             _operation_id="rename_cosigner",
         )
 
+
+
     def _rename_cosigner_serialize(
         self,
         cosigner_id,
@@ -1175,7 +1191,7 @@ class CosignersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1194,7 +1210,7 @@ class CosignersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1203,7 +1219,7 @@ class CosignersApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -1213,7 +1229,7 @@ class CosignersApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -1240,7 +1256,7 @@ class CosignersApi:
     @validate_call
     def unpair_cosigner_api_user(
         self,
-        cosigner_id: Annotated[StrictStr, Field(description="The unique identifier of the cosigner")],
+        cosigner_id: Annotated[UUID, Field(description="The unique identifier of the cosigner")],
         api_user_id: Annotated[StrictStr, Field(description="The unique identifier of the API user")],
         _request_timeout: Union[
             None,
@@ -1260,7 +1276,7 @@ class CosignersApi:
         Unpair an API user from a cosigner Endpoint Permission: Admin and Non-Signing Admin.
 
         :param cosigner_id: The unique identifier of the cosigner (required)
-        :type cosigner_id: str
+        :type cosigner_id: UUID
         :param api_user_id: The unique identifier of the API user (required)
         :type api_user_id: str
         :param _request_timeout: timeout setting for this request. If one
@@ -1309,6 +1325,8 @@ class CosignersApi:
             _operation_id="unpair_cosigner_api_user",
         )
 
+
+
     def _unpair_cosigner_api_user_serialize(
         self,
         cosigner_id,
@@ -1326,7 +1344,7 @@ class CosignersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1345,7 +1363,7 @@ class CosignersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1378,7 +1396,7 @@ class CosignersApi:
     @validate_call
     def update_cosigner_api_user_callback_handler(
         self,
-        cosigner_id: Annotated[StrictStr, Field(description="The unique identifier of the cosigner")],
+        cosigner_id: Annotated[UUID, Field(description="The unique identifier of the cosigner")],
         api_user_id: Annotated[StrictStr, Field(description="The unique identifier of the API user")],
         update_callback_handler_request: UpdateCallbackHandlerRequest,
         _request_timeout: Union[
@@ -1399,7 +1417,7 @@ class CosignersApi:
         Update the callback handler of an API user Endpoint Permission: Admin and Non-Signing Admin.
 
         :param cosigner_id: The unique identifier of the cosigner (required)
-        :type cosigner_id: str
+        :type cosigner_id: UUID
         :param api_user_id: The unique identifier of the API user (required)
         :type api_user_id: str
         :param update_callback_handler_request: (required)
@@ -1451,6 +1469,8 @@ class CosignersApi:
             _operation_id="update_cosigner_api_user_callback_handler",
         )
 
+
+
     def _update_cosigner_api_user_callback_handler_serialize(
         self,
         cosigner_id,
@@ -1469,7 +1489,7 @@ class CosignersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1490,7 +1510,7 @@ class CosignersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1499,7 +1519,7 @@ class CosignersApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -1509,7 +1529,7 @@ class CosignersApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [

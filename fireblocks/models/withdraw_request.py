@@ -23,20 +23,22 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.fee_level import FeeLevel
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class WithdrawRequest(BaseModel):
     """
     WithdrawRequest
     """ # noqa: E501
-    id: StrictStr = Field(description="id of position to withdraw")
-    fee: Optional[StrictStr] = Field(default=None, description="Represents the fee for a transaction, which can be specified as a percentage value. Only one of fee/feeLevel is required.")
+    id: StrictStr = Field(description="id of position to withdraw", json_schema_extra={"examples": ["b70701f4-d7b1-4795-a8ee-b09cdb5b850d"]})
+    fee: Optional[StrictStr] = Field(default=None, description="Represents the fee for a transaction, which can be specified as a percentage value. Only one of fee/feeLevel is required.", json_schema_extra={"examples": ["7"]})
     fee_level: Optional[FeeLevel] = Field(default=None, alias="feeLevel")
-    tx_note: Optional[StrictStr] = Field(default=None, description="The note to associate with the transactions.", alias="txNote")
-    amount: Optional[StrictStr] = Field(default=None, description="Amount of tokens to withdraw. Only supported for ETH compounding validators (EIP-7251/Pectra) and Cosmos chains to enable partial withdrawals. For ETH compounding validators, the remaining balance must be at least 32 ETH after withdrawal. For other chains, this field is ignored and the entire available amount will be withdrawn. If not provided, the entire available amount will be withdrawn.")
+    tx_note: Optional[StrictStr] = Field(default=None, description="The note to associate with the transactions.", alias="txNote", json_schema_extra={"examples": ["withdraw request id b70701f4-d7b1-4795-a8ee-b09cdb5b850d #ETH"]})
+    amount: Optional[StrictStr] = Field(default=None, description="Amount of tokens to withdraw. Only supported for ETH compounding validators (EIP-7251/Pectra) and Cosmos chains to enable partial withdrawals. For ETH compounding validators, the remaining balance must be at least 32 ETH after withdrawal. For other chains, this field is ignored and the entire available amount will be withdrawn. If not provided, the entire available amount will be withdrawn.", json_schema_extra={"examples": ["7"]})
     __properties: ClassVar[List[str]] = ["id", "fee", "feeLevel", "txNote", "amount"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -48,8 +50,7 @@ class WithdrawRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

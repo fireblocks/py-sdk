@@ -22,19 +22,20 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class InteracPaymentInfo(BaseModel):
     """
     Interac e-Transfer payment information for Canadian dollar transfers
     """ # noqa: E501
-    rail: StrictStr = Field(description="The payment rail type for Interac transfers")
-    addressing_system: StrictStr = Field(description="The addressing system used for Interac transfers", alias="addressingSystem")
-    account_holder_given_name: StrictStr = Field(description="The given name (first name) of the account holder", alias="accountHolderGivenName")
-    account_holder_surname: StrictStr = Field(description="The surname (last name) of the account holder", alias="accountHolderSurname")
-    country: StrictStr = Field(description="The country for the transfer (ISO 3166-1 alpha-2 code)")
-    recipient_handle_type: StrictStr = Field(description="The type of recipient handler being used", alias="recipientHandleType")
-    recipient_handle_value: StrictStr = Field(description="Email address registered for Interac e-Transfer", alias="recipientHandleValue")
-    message: StrictStr = Field(description="The message to be sent to the recipient")
+    rail: StrictStr = Field(description="The payment rail type for Interac transfers", json_schema_extra={"examples": ["INTERAC"]})
+    addressing_system: StrictStr = Field(description="The addressing system used for Interac transfers", alias="addressingSystem", json_schema_extra={"examples": ["INTERAC"]})
+    account_holder_given_name: StrictStr = Field(description="The given name (first name) of the account holder", alias="accountHolderGivenName", json_schema_extra={"examples": ["John"]})
+    account_holder_surname: StrictStr = Field(description="The surname (last name) of the account holder", alias="accountHolderSurname", json_schema_extra={"examples": ["Smith"]})
+    country: StrictStr = Field(description="The country for the transfer (ISO 3166-1 alpha-2 code)", json_schema_extra={"examples": ["CA"]})
+    recipient_handle_type: StrictStr = Field(description="The type of recipient handler being used", alias="recipientHandleType", json_schema_extra={"examples": ["EMAIL"]})
+    recipient_handle_value: StrictStr = Field(description="Email address registered for Interac e-Transfer", alias="recipientHandleValue", json_schema_extra={"examples": ["john.smith@email.com"]})
+    message: StrictStr = Field(description="The message to be sent to the recipient", json_schema_extra={"examples": ["Please deposit the funds into the account"]})
     __properties: ClassVar[List[str]] = ["rail", "addressingSystem", "accountHolderGivenName", "accountHolderSurname", "country", "recipientHandleType", "recipientHandleValue", "message"]
 
     @field_validator('rail')
@@ -59,7 +60,8 @@ class InteracPaymentInfo(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -71,8 +73,7 @@ class InteracPaymentInfo(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -22,20 +22,21 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class PixPaymentInfo(BaseModel):
     """
     PIX payment information for Brazilian instant payments
     """ # noqa: E501
-    rail: StrictStr = Field(description="The payment rail type for PIX transfers")
-    addressing_system: StrictStr = Field(description="The addressing system used for PIX transfers", alias="addressingSystem")
-    account_holder_given_name: StrictStr = Field(description="The given name (first name) of the account holder", alias="accountHolderGivenName")
-    account_holder_surname: StrictStr = Field(description="The surname (last name) of the account holder", alias="accountHolderSurname")
-    country: StrictStr = Field(description="The country for the transfer (ISO 3166-1 alpha-2 code)")
-    pix_key: StrictStr = Field(description="The PIX key used for the transfer", alias="pixKey")
-    bank_name: Optional[StrictStr] = Field(default=None, description="The name of the bank", alias="bankName")
-    bank_code: Optional[StrictStr] = Field(default=None, description="The bank code (ISPB - Identificador do Sistema de Pagamentos Brasileiros)", alias="bankCode")
-    key_type: StrictStr = Field(description="The type of PIX key being used", alias="keyType")
+    rail: StrictStr = Field(description="The payment rail type for PIX transfers", json_schema_extra={"examples": ["PIX"]})
+    addressing_system: StrictStr = Field(description="The addressing system used for PIX transfers", alias="addressingSystem", json_schema_extra={"examples": ["PIX"]})
+    account_holder_given_name: StrictStr = Field(description="The given name (first name) of the account holder", alias="accountHolderGivenName", json_schema_extra={"examples": ["João"]})
+    account_holder_surname: StrictStr = Field(description="The surname (last name) of the account holder", alias="accountHolderSurname", json_schema_extra={"examples": ["Silva"]})
+    country: StrictStr = Field(description="The country for the transfer (ISO 3166-1 alpha-2 code)", json_schema_extra={"examples": ["BR"]})
+    pix_key: StrictStr = Field(description="The PIX key used for the transfer", alias="pixKey", json_schema_extra={"examples": ["joao.silva@email.com"]})
+    bank_name: Optional[StrictStr] = Field(default=None, description="The name of the bank", alias="bankName", json_schema_extra={"examples": ["Banco do Brasil"]})
+    bank_code: Optional[StrictStr] = Field(default=None, description="The bank code (ISPB - Identificador do Sistema de Pagamentos Brasileiros)", alias="bankCode", json_schema_extra={"examples": ["00000000"]})
+    key_type: StrictStr = Field(description="The type of PIX key being used", alias="keyType", json_schema_extra={"examples": ["EMAIL"]})
     __properties: ClassVar[List[str]] = ["rail", "addressingSystem", "accountHolderGivenName", "accountHolderSurname", "country", "pixKey", "bankName", "bankCode", "keyType"]
 
     @field_validator('rail')
@@ -60,7 +61,8 @@ class PixPaymentInfo(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -72,8 +74,7 @@ class PixPaymentInfo(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

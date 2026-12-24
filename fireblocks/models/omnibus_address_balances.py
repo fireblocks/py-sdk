@@ -24,20 +24,22 @@ from typing_extensions import Annotated
 from fireblocks.models.omnibus_asset_balance import OmnibusAssetBalance
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class OmnibusAddressBalances(BaseModel):
     """
     OmnibusAddressBalances
     """ # noqa: E501
-    address: StrictStr = Field(description="The deposit address")
-    index: StrictInt = Field(description="The index of the deposit address within the omnibus account")
-    description: Optional[StrictStr] = Field(default=None, description="The caller-supplied label of the address. Absent when no label was set.")
-    last_deposit_at: Optional[StrictInt] = Field(default=None, description="The time of the last recorded deposit of the asset at the address, in epoch milliseconds. Returned only when `sortBy` or `excludeZeroBalances` is set, and absent when no deposit was recorded.", alias="lastDepositAt")
-    assets: Annotated[List[OmnibusAssetBalance], Field(max_length=1)] = Field(description="The balance of the requested asset at the address")
+    address: StrictStr = Field(description="The deposit address", json_schema_extra={"examples": ["0x2f1a9b6e3c4d5e6f708192a3b4c5d6e7f8091a2b"]})
+    index: StrictInt = Field(description="The index of the deposit address within the omnibus account", json_schema_extra={"examples": [1]})
+    description: Optional[StrictStr] = Field(default=None, description="The caller-supplied label of the address. Absent when no label was set.", json_schema_extra={"examples": ["customer-1234"]})
+    last_deposit_at: Optional[StrictInt] = Field(default=None, description="The time of the last recorded deposit of the asset at the address, in epoch milliseconds. Returned only when `sortBy` or `excludeZeroBalances` is set, and absent when no deposit was recorded.", alias="lastDepositAt", json_schema_extra={"examples": [1759838400000]})
+    assets: Annotated[List[OmnibusAssetBalance], Field(max_length=1)] = Field(description="The balance of the requested asset at the address", json_schema_extra={"examples": [[{"id": "ETH_TEST5", "total": "2.5", "pending": "0.5", "frozen": "0", "available": "2"}]]})
     __properties: ClassVar[List[str]] = ["address", "index", "description", "lastDepositAt", "assets"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -49,8 +51,7 @@ class OmnibusAddressBalances(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -79,8 +80,7 @@ class OmnibusAddressBalances(BaseModel):
         _items = []
         if self.assets:
             for _item_assets in self.assets:
-                if _item_assets:
-                    _items.append(_item_assets.to_dict())
+                _items.append(_item_assets.to_dict() if _item_assets is not None else None)
             _dict['assets'] = _items
         return _dict
 

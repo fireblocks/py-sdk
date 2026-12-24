@@ -65,10 +65,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    customer_integration_id = 'customer_integration_id_example' # str | Customer integration unique identifier
+    customer_integration_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Customer integration unique identifier
     tr_link_assess_travel_rule_request = fireblocks.TRLinkAssessTravelRuleRequest() # TRLinkAssessTravelRuleRequest | 
     idempotency_key = 'idempotency_key_example' # str | A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. (optional)
 
@@ -88,7 +87,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **customer_integration_id** | **str**| Customer integration unique identifier | 
+ **customer_integration_id** | **UUID**| Customer integration unique identifier | 
  **tr_link_assess_travel_rule_request** | [**TRLinkAssessTravelRuleRequest**](TRLinkAssessTravelRuleRequest.md)|  | 
  **idempotency_key** | **str**| A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. | [optional] 
 
@@ -144,10 +143,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    customer_integration_id = 'customer_integration_id_example' # str | Customer integration unique identifier
+    customer_integration_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Customer integration unique identifier
     trm_id = 'trm_id_example' # str | Travel Rule Message unique identifier
     tr_link_cancel_trm_request = fireblocks.TRLinkCancelTrmRequest() # TRLinkCancelTrmRequest | 
     idempotency_key = 'idempotency_key_example' # str | A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. (optional)
@@ -168,7 +166,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **customer_integration_id** | **str**| Customer integration unique identifier | 
+ **customer_integration_id** | **UUID**| Customer integration unique identifier | 
  **trm_id** | **str**| Travel Rule Message unique identifier | 
  **tr_link_cancel_trm_request** | [**TRLinkCancelTrmRequest**](TRLinkCancelTrmRequest.md)|  | 
  **idempotency_key** | **str**| A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. | [optional] 
@@ -225,10 +223,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    customer_integration_id = '123e4567-e89b-12d3-a456-426614174000' # str | Customer integration unique identifier
+    customer_integration_id = UUID('123e4567-e89b-12d3-a456-426614174000') # UUID | Customer integration unique identifier
     tr_link_connect_integration_request = fireblocks.TRLinkConnectIntegrationRequest() # TRLinkConnectIntegrationRequest | 
     idempotency_key = 'idempotency_key_example' # str | A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. (optional)
 
@@ -248,7 +245,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **customer_integration_id** | **str**| Customer integration unique identifier | 
+ **customer_integration_id** | **UUID**| Customer integration unique identifier | 
  **tr_link_connect_integration_request** | [**TRLinkConnectIntegrationRequest**](TRLinkConnectIntegrationRequest.md)|  | 
  **idempotency_key** | **str**| A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. | [optional] 
 
@@ -303,7 +300,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -381,7 +377,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     tr_link_create_integration_request = fireblocks.TRLinkCreateIntegrationRequest() # TRLinkCreateIntegrationRequest | 
@@ -458,11 +453,10 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    customer_integration_id = '3fa85f64-5717-4562-b3fc-2c963f66afa6' # str | Customer integration unique identifier
-    tx_id = 'b70701f4-d7b1-4795-a8ee-b09cdb5b850e' # str | Fireblocks transaction unique identifier
+    customer_integration_id = UUID('3fa85f64-5717-4562-b3fc-2c963f66afa6') # UUID | Customer integration unique identifier
+    tx_id = UUID('b70701f4-d7b1-4795-a8ee-b09cdb5b850e') # UUID | Fireblocks transaction unique identifier
     tr_link_manual_decision_request = fireblocks.TRLinkManualDecisionRequest() # TRLinkManualDecisionRequest | 
     idempotency_key = 'idempotency_key_example' # str | A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. (optional)
 
@@ -482,8 +476,8 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **customer_integration_id** | **str**| Customer integration unique identifier | 
- **tx_id** | **str**| Fireblocks transaction unique identifier | 
+ **customer_integration_id** | **UUID**| Customer integration unique identifier | 
+ **tx_id** | **UUID**| Fireblocks transaction unique identifier | 
  **tr_link_manual_decision_request** | [**TRLinkManualDecisionRequest**](TRLinkManualDecisionRequest.md)|  | 
  **idempotency_key** | **str**| A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. | [optional] 
 
@@ -542,10 +536,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    customer_integration_id = 'customer_integration_id_example' # str | Customer integration unique identifier
+    customer_integration_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Customer integration unique identifier
     tr_link_create_trm_request = fireblocks.TRLinkCreateTrmRequest() # TRLinkCreateTrmRequest | 
     idempotency_key = 'idempotency_key_example' # str | A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. (optional)
 
@@ -565,7 +558,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **customer_integration_id** | **str**| Customer integration unique identifier | 
+ **customer_integration_id** | **UUID**| Customer integration unique identifier | 
  **tr_link_create_trm_request** | [**TRLinkCreateTrmRequest**](TRLinkCreateTrmRequest.md)|  | 
  **idempotency_key** | **str**| A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. | [optional] 
 
@@ -618,10 +611,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    customer_id = '550e8400-e29b-41d4-a716-446655440001' # str | Customer unique identifier
+    customer_id = UUID('550e8400-e29b-41d4-a716-446655440001') # UUID | Customer unique identifier
 
     try:
         # Delete customer
@@ -637,7 +629,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **customer_id** | **str**| Customer unique identifier | 
+ **customer_id** | **UUID**| Customer unique identifier | 
 
 ### Return type
 
@@ -688,10 +680,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    customer_integration_id = '123e4567-e89b-12d3-a456-426614174000' # str | Customer integration unique identifier
+    customer_integration_id = UUID('123e4567-e89b-12d3-a456-426614174000') # UUID | Customer integration unique identifier
 
     try:
         # Disconnect customer integration
@@ -707,7 +698,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **customer_integration_id** | **str**| Customer integration unique identifier | 
+ **customer_integration_id** | **UUID**| Customer integration unique identifier | 
 
 ### Return type
 
@@ -760,10 +751,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    customer_id = '550e8400-e29b-41d4-a716-446655440001' # str | Customer unique identifier
+    customer_id = UUID('550e8400-e29b-41d4-a716-446655440001') # UUID | Customer unique identifier
 
     try:
         # Get customer by ID
@@ -781,7 +771,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **customer_id** | **str**| Customer unique identifier | 
+ **customer_id** | **UUID**| Customer unique identifier | 
 
 ### Return type
 
@@ -834,11 +824,10 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    customer_id = '550e8400-e29b-41d4-a716-446655440001' # str | Customer unique identifier
-    customer_integration_id = '123e4567-e89b-12d3-a456-426614174000' # str | Customer integration unique identifier
+    customer_id = UUID('550e8400-e29b-41d4-a716-446655440001') # UUID | Customer unique identifier
+    customer_integration_id = UUID('123e4567-e89b-12d3-a456-426614174000') # UUID | Customer integration unique identifier
 
     try:
         # Get customer integration by ID
@@ -856,8 +845,8 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **customer_id** | **str**| Customer unique identifier | 
- **customer_integration_id** | **str**| Customer integration unique identifier | 
+ **customer_id** | **UUID**| Customer unique identifier | 
+ **customer_integration_id** | **UUID**| Customer integration unique identifier | 
 
 ### Return type
 
@@ -910,10 +899,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    customer_id = '550e8400-e29b-41d4-a716-446655440001' # str | Customer unique identifier
+    customer_id = UUID('550e8400-e29b-41d4-a716-446655440001') # UUID | Customer unique identifier
 
     try:
         # Get customer integrations
@@ -931,7 +919,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **customer_id** | **str**| Customer unique identifier | 
+ **customer_id** | **UUID**| Customer unique identifier | 
 
 ### Return type
 
@@ -983,7 +971,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -1054,10 +1041,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    customer_integration_id = '123e4567-e89b-12d3-a456-426614174000' # str | Customer integration unique identifier
+    customer_integration_id = UUID('123e4567-e89b-12d3-a456-426614174000') # UUID | Customer integration unique identifier
 
     try:
         # Get public key for PII encryption
@@ -1075,7 +1061,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **customer_integration_id** | **str**| Customer integration unique identifier | 
+ **customer_integration_id** | **UUID**| Customer integration unique identifier | 
 
 ### Return type
 
@@ -1128,11 +1114,10 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    customer_integration_id = '3fa85f64-5717-4562-b3fc-2c963f66afa6' # str | Customer integration unique identifier
-    tx_id = 'b70701f4-d7b1-4795-a8ee-b09cdb5b850e' # str | Fireblocks transaction unique identifier
+    customer_integration_id = UUID('3fa85f64-5717-4562-b3fc-2c963f66afa6') # UUID | Customer integration unique identifier
+    tx_id = UUID('b70701f4-d7b1-4795-a8ee-b09cdb5b850e') # UUID | Fireblocks transaction unique identifier
 
     try:
         # Get manual decision for missing TRM
@@ -1150,8 +1135,8 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **customer_integration_id** | **str**| Customer integration unique identifier | 
- **tx_id** | **str**| Fireblocks transaction unique identifier | 
+ **customer_integration_id** | **UUID**| Customer integration unique identifier | 
+ **tx_id** | **UUID**| Fireblocks transaction unique identifier | 
 
 ### Return type
 
@@ -1204,7 +1189,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -1275,7 +1259,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
 
@@ -1345,10 +1328,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    customer_integration_id = 'customer_integration_id_example' # str | Customer integration unique identifier
+    customer_integration_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Customer integration unique identifier
     asset_id = 'asset_id_example' # str | Fireblocks asset ID
 
     try:
@@ -1367,7 +1349,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **customer_integration_id** | **str**| Customer integration unique identifier | 
+ **customer_integration_id** | **UUID**| Customer integration unique identifier | 
  **asset_id** | **str**| Fireblocks asset ID | 
 
 ### Return type
@@ -1421,10 +1403,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    customer_integration_id = 'customer_integration_id_example' # str | Customer integration unique identifier
+    customer_integration_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Customer integration unique identifier
     trm_id = 'trm_id_example' # str | Travel Rule Message unique identifier
 
     try:
@@ -1443,7 +1424,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **customer_integration_id** | **str**| Customer integration unique identifier | 
+ **customer_integration_id** | **UUID**| Customer integration unique identifier | 
  **trm_id** | **str**| Travel Rule Message unique identifier | 
 
 ### Return type
@@ -1497,10 +1478,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    customer_integration_id = 'customer_integration_id_example' # str | Customer integration unique identifier
+    customer_integration_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Customer integration unique identifier
     trm_id = 'trm_id_example' # str | Travel Rule Message unique identifier
 
     try:
@@ -1519,7 +1499,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **customer_integration_id** | **str**| Customer integration unique identifier | 
+ **customer_integration_id** | **UUID**| Customer integration unique identifier | 
  **trm_id** | **str**| Travel Rule Message unique identifier | 
 
 ### Return type
@@ -1573,10 +1553,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    customer_integration_id = 'customer_integration_id_example' # str | Customer integration unique identifier
+    customer_integration_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Customer integration unique identifier
     vasp_id = 'vasp_id_example' # str | VASP unique identifier (DID format)
 
     try:
@@ -1595,7 +1574,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **customer_integration_id** | **str**| Customer integration unique identifier | 
+ **customer_integration_id** | **UUID**| Customer integration unique identifier | 
  **vasp_id** | **str**| VASP unique identifier (DID format) | 
 
 ### Return type
@@ -1649,10 +1628,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    customer_integration_id = 'customer_integration_id_example' # str | Customer integration unique identifier
+    customer_integration_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Customer integration unique identifier
     page_size = 100 # int | Number of results per page (max 100) (optional) (default to 100)
     page_cursor = 'page_cursor_example' # str | Cursor for pagination (from previous response) (optional)
 
@@ -1672,7 +1650,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **customer_integration_id** | **str**| Customer integration unique identifier | 
+ **customer_integration_id** | **UUID**| Customer integration unique identifier | 
  **page_size** | **int**| Number of results per page (max 100) | [optional] [default to 100]
  **page_cursor** | **str**| Cursor for pagination (from previous response) | [optional] 
 
@@ -1727,10 +1705,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    customer_integration_id = 'customer_integration_id_example' # str | Customer integration unique identifier
+    customer_integration_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Customer integration unique identifier
     page_size = 100 # int | Number of results per page (max 100) (optional) (default to 100)
     page_cursor = 'page_cursor_example' # str | Cursor for pagination (from previous response) (optional)
 
@@ -1750,7 +1727,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **customer_integration_id** | **str**| Customer integration unique identifier | 
+ **customer_integration_id** | **UUID**| Customer integration unique identifier | 
  **page_size** | **int**| Number of results per page (max 100) | [optional] [default to 100]
  **page_cursor** | **str**| Cursor for pagination (from previous response) | [optional] 
 
@@ -1806,10 +1783,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    customer_integration_id = 'customer_integration_id_example' # str | Customer integration unique identifier
+    customer_integration_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Customer integration unique identifier
     trm_id = 'trm_id_example' # str | Travel Rule Message unique identifier
     tr_link_redirect_trm_request = fireblocks.TRLinkRedirectTrmRequest() # TRLinkRedirectTrmRequest | 
     idempotency_key = 'idempotency_key_example' # str | A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. (optional)
@@ -1830,7 +1806,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **customer_integration_id** | **str**| Customer integration unique identifier | 
+ **customer_integration_id** | **UUID**| Customer integration unique identifier | 
  **trm_id** | **str**| Travel Rule Message unique identifier | 
  **tr_link_redirect_trm_request** | [**TRLinkRedirectTrmRequest**](TRLinkRedirectTrmRequest.md)|  | 
  **idempotency_key** | **str**| A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. | [optional] 
@@ -1887,10 +1863,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    customer_integration_id = 'customer_integration_id_example' # str | Customer integration unique identifier
+    customer_integration_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Customer integration unique identifier
     trm_id = 'trm_id_example' # str | Travel Rule Message unique identifier
     tr_link_resolve_action_request = fireblocks.TRLinkResolveActionRequest() # TRLinkResolveActionRequest | 
     idempotency_key = 'idempotency_key_example' # str | A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. (optional)
@@ -1911,7 +1886,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **customer_integration_id** | **str**| Customer integration unique identifier | 
+ **customer_integration_id** | **UUID**| Customer integration unique identifier | 
  **trm_id** | **str**| Travel Rule Message unique identifier | 
  **tr_link_resolve_action_request** | [**TRLinkResolveActionRequest**](TRLinkResolveActionRequest.md)|  | 
  **idempotency_key** | **str**| A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. | [optional] 
@@ -1968,10 +1943,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    tx_id = 'tx_id_example' # str | Fireblocks transaction unique identifier
+    tx_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Fireblocks transaction unique identifier
     tr_link_set_destination_travel_rule_message_id_request = fireblocks.TRLinkSetDestinationTravelRuleMessageIdRequest() # TRLinkSetDestinationTravelRuleMessageIdRequest | 
     idempotency_key = 'idempotency_key_example' # str | A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. (optional)
 
@@ -1991,7 +1965,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **tx_id** | **str**| Fireblocks transaction unique identifier | 
+ **tx_id** | **UUID**| Fireblocks transaction unique identifier | 
  **tr_link_set_destination_travel_rule_message_id_request** | [**TRLinkSetDestinationTravelRuleMessageIdRequest**](TRLinkSetDestinationTravelRuleMessageIdRequest.md)|  | 
  **idempotency_key** | **str**| A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. | [optional] 
 
@@ -2047,10 +2021,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    tx_id = 'tx_id_example' # str | Fireblocks transaction unique identifier
+    tx_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Fireblocks transaction unique identifier
     tr_link_set_transaction_travel_rule_message_id_request = fireblocks.TRLinkSetTransactionTravelRuleMessageIdRequest() # TRLinkSetTransactionTravelRuleMessageIdRequest | 
     idempotency_key = 'idempotency_key_example' # str | A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. (optional)
 
@@ -2070,7 +2043,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **tx_id** | **str**| Fireblocks transaction unique identifier | 
+ **tx_id** | **UUID**| Fireblocks transaction unique identifier | 
  **tr_link_set_transaction_travel_rule_message_id_request** | [**TRLinkSetTransactionTravelRuleMessageIdRequest**](TRLinkSetTransactionTravelRuleMessageIdRequest.md)|  | 
  **idempotency_key** | **str**| A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. | [optional] 
 
@@ -2125,10 +2098,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    customer_integration_id = '123e4567-e89b-12d3-a456-426614174000' # str | Customer integration unique identifier
+    customer_integration_id = UUID('123e4567-e89b-12d3-a456-426614174000') # UUID | Customer integration unique identifier
     idempotency_key = 'idempotency_key_example' # str | A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. (optional)
 
     try:
@@ -2147,7 +2119,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **customer_integration_id** | **str**| Customer integration unique identifier | 
+ **customer_integration_id** | **UUID**| Customer integration unique identifier | 
  **idempotency_key** | **str**| A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. | [optional] 
 
 ### Return type
@@ -2202,10 +2174,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    customer_id = '550e8400-e29b-41d4-a716-446655440001' # str | Customer unique identifier
+    customer_id = UUID('550e8400-e29b-41d4-a716-446655440001') # UUID | Customer unique identifier
     tr_link_update_customer_request = fireblocks.TRLinkUpdateCustomerRequest() # TRLinkUpdateCustomerRequest | 
     idempotency_key = 'idempotency_key_example' # str | A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. (optional)
 
@@ -2225,7 +2196,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **customer_id** | **str**| Customer unique identifier | 
+ **customer_id** | **UUID**| Customer unique identifier | 
  **tr_link_update_customer_request** | [**TRLinkUpdateCustomerRequest**](TRLinkUpdateCustomerRequest.md)|  | 
  **idempotency_key** | **str**| A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. | [optional] 
 

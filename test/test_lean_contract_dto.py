@@ -39,17 +39,7 @@ class TestLeanContractDto(unittest.TestCase):
                 id = 'b70701f4-d7b1-4795-a8ee-b09cdb5b850d',
                 name = 'My Contract',
                 description = 'an ERC20 implementation',
-                attributes = fireblocks.models.contract_attributes.ContractAttributes(
-                    use_cases = [
-                        ''
-                        ], 
-                    standards = [
-                        ''
-                        ], 
-                    auditor = fireblocks.models.auditor_data.AuditorData(
-                        name = '', 
-                        image_url = '', 
-                        link = '', ), ),
+                attributes = {"useCases":["Stablecoin","CBDC"],"standards":["ERC-20","ERC-1400"],"auditor":{"name":"MyAuditor","imageURL":"https://my-images.com/my-image.jpg","link":"https://my-auditor.com/my-audit-report"}},
                 is_public = True,
                 can_deploy = True,
                 owner = 'b70701f4-d7b1-4795-a8ee-b09cdb5b850d',

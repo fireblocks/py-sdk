@@ -23,12 +23,13 @@ from typing import Any, ClassVar, Dict, List
 from fireblocks.models.dtcc_onboarding_reject_payload import DtccOnboardingRejectPayload
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class OfferResponseDtccOnboardingReject(BaseModel):
     """
     Reject a DTCC end-investor onboarding offer.
     """ # noqa: E501
-    response_type: StrictStr = Field(description="How you are answering the offer — one of the offer transaction's `cantonDetails.offerResponse.availableResponses`. That list does not change after the offer arrives; check `expiresAt` and the transaction status to see whether it is still answerable.", alias="responseType")
+    response_type: StrictStr = Field(description="How you are answering the offer — one of the offer transaction's `cantonDetails.offerResponse.availableResponses`. That list does not change after the offer arrives; check `expiresAt` and the transaction status to see whether it is still answerable.", alias="responseType", json_schema_extra={"examples": ["DTCC_END_INVESTOR_ONBOARDING_REJECT"]})
     payload: DtccOnboardingRejectPayload
     __properties: ClassVar[List[str]] = ["responseType", "payload"]
 
@@ -40,7 +41,8 @@ class OfferResponseDtccOnboardingReject(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -52,8 +54,7 @@ class OfferResponseDtccOnboardingReject(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

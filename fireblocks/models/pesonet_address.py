@@ -23,18 +23,20 @@ from typing import Any, ClassVar, Dict, List
 from fireblocks.models.account_holder_details import AccountHolderDetails
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class PesonetAddress(BaseModel):
     """
     PesonetAddress
     """ # noqa: E501
     account_holder: AccountHolderDetails = Field(alias="accountHolder")
-    bank_name: StrictStr = Field(description="Name of the recipient's bank", alias="bankName")
-    account_number: StrictStr = Field(description="Recipient bank account number", alias="accountNumber")
+    bank_name: StrictStr = Field(description="Name of the recipient's bank", alias="bankName", json_schema_extra={"examples": ["BPI"]})
+    account_number: StrictStr = Field(description="Recipient bank account number", alias="accountNumber", json_schema_extra={"examples": ["001234567890"]})
     __properties: ClassVar[List[str]] = ["accountHolder", "bankName", "accountNumber"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class PesonetAddress(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

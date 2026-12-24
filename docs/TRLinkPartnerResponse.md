@@ -5,7 +5,6 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** | Partner unique identifier | 
 **ident** | **str** | Partner identification code | 
 **name** | **str** | Partner display name | 
 **description** | **str** | Partner description | [optional] 

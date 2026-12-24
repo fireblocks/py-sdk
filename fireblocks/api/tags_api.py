@@ -1,5 +1,3 @@
-# coding: utf-8
-
 """
     Fireblocks API
 
@@ -12,6 +10,7 @@
     Do not edit the class manually.
 """  # noqa: E501
 
+
 import warnings
 from concurrent.futures import Future
 from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
@@ -21,6 +20,7 @@ from typing_extensions import Annotated
 from pydantic import Field, StrictBool, StrictStr
 from typing import List, Optional, Union
 from typing_extensions import Annotated
+from uuid import UUID
 from fireblocks.models.approval_request import ApprovalRequest
 from fireblocks.models.create_tag_request import CreateTagRequest
 from fireblocks.models.tag import Tag
@@ -116,6 +116,8 @@ class TagsApi:
             _operation_id="create_tag",
         )
 
+
+
     def _create_tag_serialize(
         self,
         create_tag_request,
@@ -133,7 +135,7 @@ class TagsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -144,7 +146,7 @@ class TagsApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if create_tag_request is not None:
@@ -152,7 +154,7 @@ class TagsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -161,7 +163,7 @@ class TagsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -171,7 +173,7 @@ class TagsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -198,7 +200,7 @@ class TagsApi:
     @validate_call
     def delete_tag(
         self,
-        tag_id: Annotated[StrictStr, Field(description="The ID of the tag to retrieve")],
+        tag_id: Annotated[UUID, Field(description="The ID of the tag to retrieve")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -217,7 +219,7 @@ class TagsApi:
         Delete the specified tag. Endpoint Permission: For protected tags: Owner, Admin, Non-Signing Admin. For non protected tags: Owner, Admin, Non-Signing Admin, Signer, Editor, Approver.
 
         :param tag_id: The ID of the tag to retrieve (required)
-        :type tag_id: str
+        :type tag_id: UUID
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -261,6 +263,8 @@ class TagsApi:
             _operation_id="delete_tag",
         )
 
+
+
     def _delete_tag_serialize(
         self,
         tag_id,
@@ -277,7 +281,7 @@ class TagsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -386,6 +390,8 @@ class TagsApi:
             _operation_id="get_approval_request",
         )
 
+
+
     def _get_approval_request_serialize(
         self,
         id,
@@ -402,7 +408,7 @@ class TagsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -419,7 +425,7 @@ class TagsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -452,7 +458,7 @@ class TagsApi:
     @validate_call
     def get_tag(
         self,
-        tag_id: Annotated[StrictStr, Field(description="The ID of the tag to retrieve")],
+        tag_id: Annotated[UUID, Field(description="The ID of the tag to retrieve")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -471,7 +477,7 @@ class TagsApi:
         Retrieve an existing tag by ID.
 
         :param tag_id: The ID of the tag to retrieve (required)
-        :type tag_id: str
+        :type tag_id: UUID
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -515,6 +521,8 @@ class TagsApi:
             _operation_id="get_tag",
         )
 
+
+
     def _get_tag_serialize(
         self,
         tag_id,
@@ -531,7 +539,7 @@ class TagsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -548,7 +556,7 @@ class TagsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -584,7 +592,7 @@ class TagsApi:
         page_cursor: Annotated[Optional[StrictStr], Field(description="Page cursor to get the next page. Pass the `next` value of a page to get the page after it, or the `prev` value of a page to get the page before it, in the same order. A cursor only works with the same filters that returned it.")] = None,
         page_size: Annotated[Optional[Union[Annotated[float, Field(le=100, strict=True, ge=1)], Annotated[int, Field(le=100, strict=True, ge=1)]]], Field(description="Maximum number of items in the page")] = None,
         label: Annotated[Optional[StrictStr], Field(description="Label prefix to filter by.")] = None,
-        tag_ids: Annotated[Optional[Annotated[List[StrictStr], Field(max_length=100)]], Field(description="List of tag IDs to filter by.")] = None,
+        tag_ids: Annotated[Optional[Annotated[List[UUID], Field(max_length=100)]], Field(description="List of tag IDs to filter by.")] = None,
         include_pending_approvals_info: Annotated[Optional[StrictBool], Field(description="Whether to include pending approval requests info.")] = None,
         is_protected: Optional[StrictBool] = None,
         type: Annotated[Optional[List[TagType]], Field(description="Filter by tag type")] = None,
@@ -613,7 +621,7 @@ class TagsApi:
         :param label: Label prefix to filter by.
         :type label: str
         :param tag_ids: List of tag IDs to filter by.
-        :type tag_ids: List[str]
+        :type tag_ids: List[UUID]
         :param include_pending_approvals_info: Whether to include pending approval requests info.
         :type include_pending_approvals_info: bool
         :param is_protected:
@@ -671,6 +679,8 @@ class TagsApi:
             _operation_id="get_tags",
         )
 
+
+
     def _get_tags_serialize(
         self,
         page_cursor,
@@ -696,7 +706,7 @@ class TagsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -743,7 +753,7 @@ class TagsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -776,7 +786,7 @@ class TagsApi:
     @validate_call
     def update_tag(
         self,
-        tag_id: Annotated[StrictStr, Field(description="The ID of the tag to update")],
+        tag_id: Annotated[UUID, Field(description="The ID of the tag to update")],
         update_tag_request: UpdateTagRequest,
         idempotency_key: Annotated[Optional[StrictStr], Field(description="A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.")] = None,
         _request_timeout: Union[
@@ -797,7 +807,7 @@ class TagsApi:
         Update an existing specified tag. Endpoint Permission: For protected tags: Owner, Admin, Non-Signing Admin. For non protected tags: Owner, Admin, Non-Signing Admin, Signer, Editor, Approver.
 
         :param tag_id: The ID of the tag to update (required)
-        :type tag_id: str
+        :type tag_id: UUID
         :param update_tag_request: (required)
         :type update_tag_request: UpdateTagRequest
         :param idempotency_key: A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
@@ -847,6 +857,8 @@ class TagsApi:
             _operation_id="update_tag",
         )
 
+
+
     def _update_tag_serialize(
         self,
         tag_id,
@@ -865,7 +877,7 @@ class TagsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -878,7 +890,7 @@ class TagsApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if update_tag_request is not None:
@@ -886,7 +898,7 @@ class TagsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -895,7 +907,7 @@ class TagsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -905,7 +917,7 @@ class TagsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [

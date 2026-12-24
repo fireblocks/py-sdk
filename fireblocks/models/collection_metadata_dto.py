@@ -22,21 +22,23 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CollectionMetadataDto(BaseModel):
     """
     CollectionMetadataDto
     """ # noqa: E501
-    fb_collection_id: StrictStr = Field(description="Fireblocks collection id", alias="fbCollectionId")
-    name: Optional[StrictStr] = Field(default=None, description="Collection name")
-    symbol: Optional[StrictStr] = Field(default=None, description="Collection symbol")
-    standard: Optional[StrictStr] = Field(default=None, description="Collection contract standard")
-    blockchain_descriptor: StrictStr = Field(description="Collection's blockchain", alias="blockchainDescriptor")
-    contract_address: Optional[StrictStr] = Field(default=None, description="Collection contract address", alias="contractAddress")
+    fb_collection_id: StrictStr = Field(description="Fireblocks collection id", alias="fbCollectionId", json_schema_extra={"examples": ["911fe739f0d4d123c98fd366c3bed35c6e30c00e"]})
+    name: Optional[StrictStr] = Field(default=None, description="Collection name", json_schema_extra={"examples": ["Rarible"]})
+    symbol: Optional[StrictStr] = Field(default=None, description="Collection symbol", json_schema_extra={"examples": ["RARI"]})
+    standard: Optional[StrictStr] = Field(default=None, description="Collection contract standard", json_schema_extra={"examples": ["[\"ERC721\",\"ERC1155\",\"FA2\"]"]})
+    blockchain_descriptor: StrictStr = Field(description="Collection's blockchain", alias="blockchainDescriptor", json_schema_extra={"examples": ["ETH"]})
+    contract_address: Optional[StrictStr] = Field(default=None, description="Collection contract address", alias="contractAddress", json_schema_extra={"examples": ["0x1723017329a804564bC8d215496C89eaBf1F3211"]})
     __properties: ClassVar[List[str]] = ["fbCollectionId", "name", "symbol", "standard", "blockchainDescriptor", "contractAddress"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -48,8 +50,7 @@ class CollectionMetadataDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -21,20 +21,23 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from uuid import UUID
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class VaultAccountsTagAttachmentOperationsRequest(BaseModel):
     """
     VaultAccountsTagAttachmentOperationsRequest
     """ # noqa: E501
-    vault_account_ids: Annotated[List[StrictStr], Field(min_length=1, max_length=100)] = Field(description="The IDs of the vault accounts to attach tags to", alias="vaultAccountIds")
-    tag_ids_to_attach: Optional[Annotated[List[StrictStr], Field(min_length=1, max_length=20)]] = Field(default=None, description="The IDs of the tags to attach", alias="tagIdsToAttach")
-    tag_ids_to_detach: Optional[Annotated[List[StrictStr], Field(min_length=1, max_length=20)]] = Field(default=None, description="The IDs of the tags to detach", alias="tagIdsToDetach")
+    vault_account_ids: Annotated[List[StrictStr], Field(min_length=1, max_length=100)] = Field(description="The IDs of the vault accounts to attach tags to", alias="vaultAccountIds", json_schema_extra={"examples": [["0", "1"]]})
+    tag_ids_to_attach: Optional[Annotated[List[UUID], Field(min_length=1, max_length=20)]] = Field(default=None, description="The IDs of the tags to attach", alias="tagIdsToAttach", json_schema_extra={"examples": [["df4c0987-30da-4976-8dcf-bc2dd41ae331", "a1b2c3d4-e5f6-7890-abcd-ef1234567890"]]})
+    tag_ids_to_detach: Optional[Annotated[List[UUID], Field(min_length=1, max_length=20)]] = Field(default=None, description="The IDs of the tags to detach", alias="tagIdsToDetach", json_schema_extra={"examples": [["df4c0987-30da-4976-8dcf-bc2dd41ae331", "a1b2c3d4-e5f6-7890-abcd-ef1234567890"]]})
     __properties: ClassVar[List[str]] = ["vaultAccountIds", "tagIdsToAttach", "tagIdsToDetach"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +49,7 @@ class VaultAccountsTagAttachmentOperationsRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -46,24 +46,9 @@ class TestContractUploadRequest(unittest.TestCase):
                 bytecode = '',
                 sourcecode = '',
                 type = 'FUNGIBLE_TOKEN',
-                docs = fireblocks.models.contract_doc.ContractDoc(
-                    details = 'A token that can be minted and burned', 
-                    events = 'Upgraded(address): {"details": "Emitted when the implementation is upgraded."}', 
-                    kind = 'dev', 
-                    methods = {"constructor":{"details":"Initializes the contract"}}, 
-                    version = 1, ),
+                docs = {"details":"This contract implements an upgradeable proxy. It is upgradeable because calls are delegated to an implementation address that can be changed. This address is stored in storage in the location specified by https://eips.ethereum.org/EIPS/eip-1967[EIP1967], so that it doesn't conflict with the storage layout of the implementation behind the proxy.","errors":{"ERC1967NonPayable()":[{"details":"An upgrade function sees `msg.value > 0` that may be lost."}]},"events":{"Upgraded(address)":{"details":"Emitted when the implementation is upgraded."}},"kind":"dev","methods":{"constructor":{"details":"Initializes the upgradeable proxy with an initial implementation specified by `implementation`. If `_data` is nonempty, it's used as data in a delegate call to `implementation`. This will typically be an encoded function call, and allows initializing the storage of the proxy like a Solidity constructor. Requirements: - If `data` is empty, `msg.value` must be zero."}},"version":1},
                 abi = [{"inputs":[{"internalType":"address","name":"implementation","type":"address"},{"internalType":"bytes","name":"_data","type":"bytes"}],"stateMutability":"payable","type":"constructor"}],
-                attributes = fireblocks.models.contract_attributes.ContractAttributes(
-                    use_cases = [
-                        ''
-                        ], 
-                    standards = [
-                        ''
-                        ], 
-                    auditor = fireblocks.models.auditor_data.AuditorData(
-                        name = '', 
-                        image_url = '', 
-                        link = '', ), ),
+                attributes = {"useCases":["Stablecoin","CBDC"],"standards":["ERC-20","ERC-1400"],"auditor":{"name":"MyAuditor","imageURL":"https://my-images.com/my-image.jpg","link":"https://my-auditor.com/my-audit-report"}},
                 protocol = 'ETH'
             )
         else:

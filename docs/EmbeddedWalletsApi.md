@@ -58,7 +58,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     wallet_id = '550e8400-e29b-41d4-a716-446655440000' # str | Wallet Id
@@ -138,7 +137,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     wallet_id = '550e8400-e29b-41d4-a716-446655440000' # str | Wallet Id
@@ -214,7 +212,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     idempotency_key = 'idempotency_key_example' # str | A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. (optional)
@@ -287,7 +284,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -364,7 +360,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     wallet_id = '550e8400-e29b-41d4-a716-446655440000' # str | Wallet Id
@@ -437,7 +432,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -514,7 +508,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     wallet_id = '550e8400-e29b-41d4-a716-446655440000' # str | Wallet Id
@@ -522,8 +515,8 @@ with Fireblocks(configuration) as fireblocks:
     asset_id = 'BTC' # str | The ID of the asset
     page_cursor = 'MjAyMy0xMi0xMyAyMDozNjowOC4zMDI=:MTEwMA==' # str | Cursor to the next page (optional)
     page_size = 10 # float | Items per page (optional)
-    sort = createdAt # str | Sort by address (optional) (default to createdAt)
-    order = ASC # str | Is the order ascending or descending (optional) (default to ASC)
+    sort = 'createdAt' # str | Sort by address (optional) (default to 'createdAt')
+    order = 'ASC' # str | Is the order ascending or descending (optional) (default to 'ASC')
     enabled = true # bool | Enabled (optional)
 
     try:
@@ -547,8 +540,8 @@ Name | Type | Description  | Notes
  **asset_id** | **str**| The ID of the asset | 
  **page_cursor** | **str**| Cursor to the next page | [optional] 
  **page_size** | **float**| Items per page | [optional] 
- **sort** | **str**| Sort by address | [optional] [default to createdAt]
- **order** | **str**| Is the order ascending or descending | [optional] [default to ASC]
+ **sort** | **str**| Sort by address | [optional] [default to &#39;createdAt&#39;]
+ **order** | **str**| Is the order ascending or descending | [optional] [default to &#39;ASC&#39;]
  **enabled** | **bool**| Enabled | [optional] 
 
 ### Return type
@@ -601,7 +594,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -680,7 +672,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     wallet_id = '550e8400-e29b-41d4-a716-446655440000' # str | Wallet Id
@@ -758,7 +749,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     wallet_id = '550e8400-e29b-41d4-a716-446655440000' # str | Wallet Id
@@ -766,7 +756,7 @@ with Fireblocks(configuration) as fireblocks:
     sort = ["assetId"] # List[str] | Sort by fields (optional) (default to ["assetId"])
     page_cursor = 'page_cursor_example' # str | Cursor to the next page (optional)
     page_size = 200 # float | Amount of results to return in the next page (optional) (default to 200)
-    order = ASC # str | Is the order ascending or descending (optional) (default to ASC)
+    order = 'ASC' # str | Is the order ascending or descending (optional) (default to 'ASC')
 
     try:
         # Retrieve assets
@@ -789,7 +779,7 @@ Name | Type | Description  | Notes
  **sort** | [**List[str]**](str.md)| Sort by fields | [optional] [default to [&quot;assetId&quot;]]
  **page_cursor** | **str**| Cursor to the next page | [optional] 
  **page_size** | **float**| Amount of results to return in the next page | [optional] [default to 200]
- **order** | **str**| Is the order ascending or descending | [optional] [default to ASC]
+ **order** | **str**| Is the order ascending or descending | [optional] [default to &#39;ASC&#39;]
 
 ### Return type
 
@@ -841,7 +831,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -918,7 +907,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     wallet_id = '550e8400-e29b-41d4-a716-446655440000' # str | Wallet Id
@@ -994,14 +982,13 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     wallet_id = '550e8400-e29b-41d4-a716-446655440000' # str | Wallet Id
     sort = ["createdAt"] # List[str] | Sort by fields (optional) (default to ["createdAt"])
     page_cursor = 'page_cursor_example' # str | Cursor to the next page (optional)
     page_size = 200 # float | Amount of results to return in the next page (optional) (default to 200)
-    order = ASC # str | Is the order ascending or descending (optional) (default to ASC)
+    order = 'ASC' # str | Is the order ascending or descending (optional) (default to 'ASC')
 
     try:
         # Get registered devices - paginated
@@ -1023,7 +1010,7 @@ Name | Type | Description  | Notes
  **sort** | [**List[str]**](str.md)| Sort by fields | [optional] [default to [&quot;createdAt&quot;]]
  **page_cursor** | **str**| Cursor to the next page | [optional] 
  **page_size** | **float**| Amount of results to return in the next page | [optional] [default to 200]
- **order** | **str**| Is the order ascending or descending | [optional] [default to ASC]
+ **order** | **str**| Is the order ascending or descending | [optional] [default to &#39;ASC&#39;]
 
 ### Return type
 
@@ -1076,7 +1063,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -1151,10 +1137,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    x_end_user_wallet_id = 'x_end_user_wallet_id_example' # str | Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.
+    x_end_user_wallet_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.
     wallet_id = '550e8400-e29b-41d4-a716-446655440000' # str | The ID of the Non-Custodial wallet
     account_id = '0' # str | The ID of the account
     asset_id = 'BTC' # str | The ID of the asset
@@ -1178,7 +1163,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **x_end_user_wallet_id** | **str**| Unique ID of the End-User wallet to the API request. Required for end-user wallet operations. | 
+ **x_end_user_wallet_id** | **UUID**| Unique ID of the End-User wallet to the API request. Required for end-user wallet operations. | 
  **wallet_id** | **str**| The ID of the Non-Custodial wallet | 
  **account_id** | **str**| The ID of the account | 
  **asset_id** | **str**| The ID of the asset | 
@@ -1236,7 +1221,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -1310,7 +1294,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -1389,13 +1372,12 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     page_cursor = 'MjAyMy0xMi0xMyAyMDozNjowOC4zMDI=:MTEwMA==' # str | Next page cursor to fetch (optional)
     page_size = 200 # float | Items per page (optional) (default to 200)
-    sort = createdAt # str | Field(s) to use for sorting (optional) (default to createdAt)
-    order = ASC # str | Is the order ascending or descending (optional) (default to ASC)
+    sort = 'createdAt' # str | Field(s) to use for sorting (optional) (default to 'createdAt')
+    order = 'ASC' # str | Is the order ascending or descending (optional) (default to 'ASC')
     enabled = true # bool | Enabled Wallets (optional)
 
     try:
@@ -1416,8 +1398,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **page_cursor** | **str**| Next page cursor to fetch | [optional] 
  **page_size** | **float**| Items per page | [optional] [default to 200]
- **sort** | **str**| Field(s) to use for sorting | [optional] [default to createdAt]
- **order** | **str**| Is the order ascending or descending | [optional] [default to ASC]
+ **sort** | **str**| Field(s) to use for sorting | [optional] [default to &#39;createdAt&#39;]
+ **order** | **str**| Is the order ascending or descending | [optional] [default to &#39;ASC&#39;]
  **enabled** | **bool**| Enabled Wallets | [optional] 
 
 ### Return type
@@ -1471,10 +1453,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    x_end_user_wallet_id = 'x_end_user_wallet_id_example' # str | Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.
+    x_end_user_wallet_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.
     wallet_id = '550e8400-e29b-41d4-a716-446655440000' # str | The ID of the Non-Custodial wallet
     account_id = '0' # str | The ID of the account
     asset_id = 'BTC' # str | The ID of the asset
@@ -1498,7 +1479,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **x_end_user_wallet_id** | **str**| Unique ID of the End-User wallet to the API request. Required for end-user wallet operations. | 
+ **x_end_user_wallet_id** | **UUID**| Unique ID of the End-User wallet to the API request. Required for end-user wallet operations. | 
  **wallet_id** | **str**| The ID of the Non-Custodial wallet | 
  **account_id** | **str**| The ID of the account | 
  **asset_id** | **str**| The ID of the asset | 
@@ -1557,10 +1538,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    x_end_user_wallet_id = 'x_end_user_wallet_id_example' # str | Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.
+    x_end_user_wallet_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.
     wallet_id = '550e8400-e29b-41d4-a716-446655440000' # str | The ID of the Non-Custodial wallet
     derivation_path = '[44,0,0,0,0]' # str | An array of integers (passed as JSON stringified array) representing the full BIP44 derivation path of the requested public key.  The first element must always be 44. 
     algorithm = 'MPC_EDDSA_ED25519' # str | Elliptic Curve
@@ -1582,7 +1562,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **x_end_user_wallet_id** | **str**| Unique ID of the End-User wallet to the API request. Required for end-user wallet operations. | 
+ **x_end_user_wallet_id** | **UUID**| Unique ID of the End-User wallet to the API request. Required for end-user wallet operations. | 
  **wallet_id** | **str**| The ID of the Non-Custodial wallet | 
  **derivation_path** | **str**| An array of integers (passed as JSON stringified array) representing the full BIP44 derivation path of the requested public key.  The first element must always be 44.  | 
  **algorithm** | **str**| Elliptic Curve | 
@@ -1638,7 +1618,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -1718,7 +1697,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     wallet_id = '550e8400-e29b-41d4-a716-446655440000' # str | Wallet Id
@@ -1794,7 +1772,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:

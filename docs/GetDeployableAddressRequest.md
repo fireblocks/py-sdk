@@ -7,7 +7,7 @@ Request body for calculating deterministic address
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **chain_descriptor** | **str** | The base asset identifier of the blockchain (legacyId) to calculate deterministic address | 
-**template_id** | **str** | The template identifier | 
+**template_id** | **UUID** | The template identifier | 
 **init_params** | [**List[ParameterWithValue]**](ParameterWithValue.md) | The deploy function parameters and values of the contract template | 
 **salt** | **str** | The salt to calculate the deterministic address. Must be a number between 0 and 2^256 -1, for it to fit in the bytes32 parameter | 
 

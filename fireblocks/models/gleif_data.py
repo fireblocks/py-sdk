@@ -25,22 +25,24 @@ from typing_extensions import Annotated
 from fireblocks.models.gleif_other_legal_entity_name import GleifOtherLegalEntityName
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class GleifData(BaseModel):
     """
     GLEIF (Global Legal Entity Identifier Foundation) data for a legal entity
     """ # noqa: E501
-    lei: StrictStr = Field(description="Legal Entity Identifier (LEI) code")
-    legal_name: StrictStr = Field(description="Official legal name of the entity", alias="legalName")
-    legal_name_language: Optional[Annotated[str, Field(min_length=2, strict=True, max_length=2)]] = Field(default=None, description="Two-letter ISO 639-1 language code", alias="legalNameLanguage")
-    other_names: Optional[Annotated[List[GleifOtherLegalEntityName], Field(min_length=0, max_length=20)]] = Field(default=None, description="Alternative names for the entity", alias="otherNames")
-    legal_address_region: Optional[StrictStr] = Field(default=None, description="Region or state of the legal address", alias="legalAddressRegion")
-    legal_address_country: StrictStr = Field(description="Country code of the legal address (ISO 3166-1 alpha-2)", alias="legalAddressCountry")
-    next_renewal_date: Optional[datetime] = Field(default=None, description="Date when the LEI registration must be renewed", alias="nextRenewalDate")
+    lei: StrictStr = Field(description="Legal Entity Identifier (LEI) code", json_schema_extra={"examples": ["529900HNOAA1KXQJUQ27"]})
+    legal_name: StrictStr = Field(description="Official legal name of the entity", alias="legalName", json_schema_extra={"examples": ["Example Corporation Ltd."]})
+    legal_name_language: Optional[Annotated[str, Field(min_length=2, strict=True, max_length=2)]] = Field(default=None, description="Two-letter ISO 639-1 language code", alias="legalNameLanguage", json_schema_extra={"examples": ["en"]})
+    other_names: Optional[Annotated[List[GleifOtherLegalEntityName], Field(min_length=0, max_length=20)]] = Field(default=None, description="Alternative names for the entity", alias="otherNames", json_schema_extra={"examples": [[{"name": "ExCorp", "language": "en"}, {"name": "Example Corp", "language": "en"}]]})
+    legal_address_region: Optional[StrictStr] = Field(default=None, description="Region or state of the legal address", alias="legalAddressRegion", json_schema_extra={"examples": ["NY"]})
+    legal_address_country: StrictStr = Field(description="Country code of the legal address (ISO 3166-1 alpha-2)", alias="legalAddressCountry", json_schema_extra={"examples": ["US"]})
+    next_renewal_date: Optional[datetime] = Field(default=None, description="Date when the LEI registration must be renewed", alias="nextRenewalDate", json_schema_extra={"examples": ["2025-12-31T00:00:00Z"]})
     __properties: ClassVar[List[str]] = ["lei", "legalName", "legalNameLanguage", "otherNames", "legalAddressRegion", "legalAddressCountry", "nextRenewalDate"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -52,8 +54,7 @@ class GleifData(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -82,8 +83,7 @@ class GleifData(BaseModel):
         _items = []
         if self.other_names:
             for _item_other_names in self.other_names:
-                if _item_other_names:
-                    _items.append(_item_other_names.to_dict())
+                _items.append(_item_other_names.to_dict() if _item_other_names is not None else None)
             _dict['otherNames'] = _items
         return _dict
 

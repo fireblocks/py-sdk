@@ -23,16 +23,18 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TransactionConfigurations(BaseModel):
     """
     TransactionConfigurations
     """ # noqa: E501
-    expires_after_seconds: Optional[Union[Annotated[float, Field(le=86400, strict=True, ge=300)], Annotated[int, Field(le=86400, strict=True, ge=300)]]] = Field(default=None, description="The number of seconds the transaction is valid for before it expires. After the specified duration, the transaction will expire if it has not been broadcasted.", alias="expiresAfterSeconds")
+    expires_after_seconds: Optional[Union[Annotated[float, Field(le=86400, strict=True, ge=300)], Annotated[int, Field(le=86400, strict=True, ge=300)]]] = Field(default=None, description="The number of seconds the transaction is valid for before it expires. After the specified duration, the transaction will expire if it has not been broadcasted.", alias="expiresAfterSeconds", json_schema_extra={"examples": [3600]})
     __properties: ClassVar[List[str]] = ["expiresAfterSeconds"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -44,8 +46,7 @@ class TransactionConfigurations(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

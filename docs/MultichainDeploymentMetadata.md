@@ -6,9 +6,9 @@ The multichain deployment metadata
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** | The unique identifier of the deployment metadata | [optional] 
+**id** | **UUID** | The unique identifier of the deployment metadata | [optional] 
 **address** | **str** | The address of the deployed contract | [optional] 
-**template_id** | **str** | The unique identifier of the contract template | [optional] 
+**template_id** | **UUID** | The unique identifier of the contract template | [optional] 
 **deployment_salt** | **str** | The salt used for the deployment | [optional] 
 **init_params** | [**List[ParameterWithValue]**](ParameterWithValue.md) |  | [optional] 
 **encoded_init_params** | **str** | The encoded init params | [optional] 

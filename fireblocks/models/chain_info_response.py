@@ -23,21 +23,23 @@ from typing import Any, ClassVar, Dict, List, Union
 from fireblocks.models.additional_info import AdditionalInfo
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ChainInfoResponse(BaseModel):
     """
     ChainInfoResponse
     """ # noqa: E501
-    chain_descriptor: StrictStr = Field(description="The protocol identifier (e.g. \"ETH\"/\"SOL\").", alias="chainDescriptor")
-    current_epoch: Union[StrictFloat, StrictInt] = Field(description="The current epoch number of the blockchain network.", alias="currentEpoch")
-    epoch_elapsed: Union[StrictFloat, StrictInt] = Field(description="The percentage of time that has elapsed within the current epoch, represented as a decimal value between 0 and 1.", alias="epochElapsed")
-    epoch_duration: Union[StrictFloat, StrictInt] = Field(description="The total duration in milliseconds of a single epoch.", alias="epochDuration")
+    chain_descriptor: StrictStr = Field(description="The protocol identifier (e.g. \"ETH\"/\"SOL\").", alias="chainDescriptor", json_schema_extra={"examples": ["SOL"]})
+    current_epoch: Union[StrictFloat, StrictInt] = Field(description="The current epoch number of the blockchain network.", alias="currentEpoch", json_schema_extra={"examples": [483]})
+    epoch_elapsed: Union[StrictFloat, StrictInt] = Field(description="The percentage of time that has elapsed within the current epoch, represented as a decimal value between 0 and 1.", alias="epochElapsed", json_schema_extra={"examples": [0.31]})
+    epoch_duration: Union[StrictFloat, StrictInt] = Field(description="The total duration in milliseconds of a single epoch.", alias="epochDuration", json_schema_extra={"examples": [172800000]})
     additional_info: AdditionalInfo = Field(alias="additionalInfo")
-    last_updated: Union[StrictFloat, StrictInt] = Field(description="timestamp (in milliseconds) of last update time", alias="lastUpdated")
+    last_updated: Union[StrictFloat, StrictInt] = Field(description="timestamp (in milliseconds) of last update time", alias="lastUpdated", json_schema_extra={"examples": [1706602061938]})
     __properties: ClassVar[List[str]] = ["chainDescriptor", "currentEpoch", "epochElapsed", "epochDuration", "additionalInfo", "lastUpdated"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -49,8 +51,7 @@ class ChainInfoResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

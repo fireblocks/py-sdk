@@ -22,19 +22,20 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class FpsHkPaymentInfo(BaseModel):
     """
     FPS HK payment information for Hong Kong Faster Payment System transfers (HKD)
     """ # noqa: E501
-    rail: StrictStr = Field(description="The payment rail type for Hong Kong FPS transfers")
-    addressing_system: StrictStr = Field(description="The addressing system used for Hong Kong FPS transfers", alias="addressingSystem")
-    recipient_legal_name: Optional[StrictStr] = Field(default=None, description="Full legal name of the recipient", alias="recipientLegalName")
-    account_number: Optional[StrictStr] = Field(default=None, description="Recipient bank account number", alias="accountNumber")
-    bank_code: Optional[StrictStr] = Field(default=None, description="Hong Kong bank code", alias="bankCode")
-    phone: Optional[StrictStr] = Field(default=None, description="Recipient phone number in E.164 format")
-    email: Optional[StrictStr] = Field(default=None, description="Recipient email address")
-    fps_id: Optional[StrictStr] = Field(default=None, description="Hong Kong FPS identifier", alias="fpsId")
+    rail: StrictStr = Field(description="The payment rail type for Hong Kong FPS transfers", json_schema_extra={"examples": ["FPS_HK"]})
+    addressing_system: StrictStr = Field(description="The addressing system used for Hong Kong FPS transfers", alias="addressingSystem", json_schema_extra={"examples": ["FPS_HK"]})
+    recipient_legal_name: Optional[StrictStr] = Field(default=None, description="Full legal name of the recipient", alias="recipientLegalName", json_schema_extra={"examples": ["Chan Tai Man"]})
+    account_number: Optional[StrictStr] = Field(default=None, description="Recipient bank account number", alias="accountNumber", json_schema_extra={"examples": ["1234567890"]})
+    bank_code: Optional[StrictStr] = Field(default=None, description="Hong Kong bank code", alias="bankCode", json_schema_extra={"examples": ["003"]})
+    phone: Optional[StrictStr] = Field(default=None, description="Recipient phone number in E.164 format", json_schema_extra={"examples": ["+85291234567"]})
+    email: Optional[StrictStr] = Field(default=None, description="Recipient email address", json_schema_extra={"examples": ["chan.taiman@email.com"]})
+    fps_id: Optional[StrictStr] = Field(default=None, description="Hong Kong FPS identifier", alias="fpsId", json_schema_extra={"examples": ["163912345"]})
     __properties: ClassVar[List[str]] = ["rail", "addressingSystem", "recipientLegalName", "accountNumber", "bankCode", "phone", "email", "fpsId"]
 
     @field_validator('rail')
@@ -52,7 +53,8 @@ class FpsHkPaymentInfo(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -64,8 +66,7 @@ class FpsHkPaymentInfo(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

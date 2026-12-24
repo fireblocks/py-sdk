@@ -22,19 +22,21 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class SOLAccount(BaseModel):
     """
     The accounts involved in the instruction
     """ # noqa: E501
-    name: StrictStr = Field(description="The name of the account")
-    signer: Optional[StrictBool] = Field(default=None, description="Indicates if the account needs to sign the instruction. If true a signature for this account must be provided")
-    writable: Optional[StrictBool] = Field(default=None, description="Indicates if the account's data can be changed by the instruction.")
-    address: Optional[StrictStr] = Field(default=None, description="The address of the account")
+    name: StrictStr = Field(description="The name of the account", json_schema_extra={"examples": ["mint"]})
+    signer: Optional[StrictBool] = Field(default=None, description="Indicates if the account needs to sign the instruction. If true a signature for this account must be provided", json_schema_extra={"examples": [False]})
+    writable: Optional[StrictBool] = Field(default=None, description="Indicates if the account's data can be changed by the instruction.", json_schema_extra={"examples": [True]})
+    address: Optional[StrictStr] = Field(default=None, description="The address of the account", json_schema_extra={"examples": ["4PVcDXAkAgQkVx4puiSXdZ5H8BrTqUzstJBKKWFy3XsH"]})
     __properties: ClassVar[List[str]] = ["name", "signer", "writable", "address"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class SOLAccount(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

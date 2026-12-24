@@ -38,7 +38,7 @@ class TestTRLinkProviderResultWithRule2(unittest.TestCase):
         model = TRLinkProviderResultWithRule2()
         if include_optional:
             return TRLinkProviderResultWithRule2(
-                provider_response = None,
+                provider_response = { },
                 matched_rule = fireblocks.models.screening_tr_link_post_screening_rule.ScreeningTRLinkPostScreeningRule()
             )
         else:

@@ -23,21 +23,23 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ParticipantOnboardingPayload(BaseModel):
     """
     Optional, and so is every field in it: omit `payload` entirely to onboard with DTCC's published parties for the blockchain and the default expiry.
     """ # noqa: E501
-    expires_at: Optional[datetime] = Field(default=None, description="When the onboarding request expires if it has not been answered. RFC 3339.", alias="expiresAt")
-    operator: Optional[StrictStr] = Field(default=None, description="DTCC infra operator party id. Optional — overrides the service's default for the blockchain.")
-    compliance: Optional[StrictStr] = Field(default=None, description="DTCC compliance party id. Optional — overrides the service's default for the blockchain.")
-    registrar: Optional[StrictStr] = Field(default=None, description="DTCC registrar party id — co-signs the accept. Optional — overrides the service's default for the blockchain.")
-    client_onboarder: Optional[StrictStr] = Field(default=None, description="DTCC client onboarder party id — co-signs the accept. Optional — overrides the service's default for the blockchain.", alias="clientOnboarder")
-    upgrader: Optional[StrictStr] = Field(default=None, description="DTCC upgrader party id — the Model Upgrade Tool authority. Optional — overrides the service's default for the blockchain.")
+    expires_at: Optional[datetime] = Field(default=None, description="When the onboarding request expires if it has not been answered. RFC 3339.", alias="expiresAt", json_schema_extra={"examples": ["2026-12-31T23:59:59Z"]})
+    operator: Optional[StrictStr] = Field(default=None, description="DTCC infra operator party id. Optional — overrides the service's default for the blockchain.", json_schema_extra={"examples": ["dtcc-operator::1220abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789"]})
+    compliance: Optional[StrictStr] = Field(default=None, description="DTCC compliance party id. Optional — overrides the service's default for the blockchain.", json_schema_extra={"examples": ["dtcc-compliance::1220abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789"]})
+    registrar: Optional[StrictStr] = Field(default=None, description="DTCC registrar party id — co-signs the accept. Optional — overrides the service's default for the blockchain.", json_schema_extra={"examples": ["dtcc-registrar::1220abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789"]})
+    client_onboarder: Optional[StrictStr] = Field(default=None, description="DTCC client onboarder party id — co-signs the accept. Optional — overrides the service's default for the blockchain.", alias="clientOnboarder", json_schema_extra={"examples": ["dtcc-onboarder::1220abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789"]})
+    upgrader: Optional[StrictStr] = Field(default=None, description="DTCC upgrader party id — the Model Upgrade Tool authority. Optional — overrides the service's default for the blockchain.", json_schema_extra={"examples": ["dtcc-upgrader::1220abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789"]})
     __properties: ClassVar[List[str]] = ["expiresAt", "operator", "compliance", "registrar", "clientOnboarder", "upgrader"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -49,8 +51,7 @@ class ParticipantOnboardingPayload(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

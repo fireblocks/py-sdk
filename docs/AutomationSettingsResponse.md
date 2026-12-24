@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**automation_id** | **str** | The ID of this deposit automation. | 
+**automation_id** | **UUID** | The ID of this deposit automation. | 
 **vault_account_id** | **str** | The vault account this deposit automation applies to. | 
 **asset_id** | **str** | The Fireblocks asset ID this automation applies to, if scoped to one. | [optional] 
 **automation_type** | **str** | The type of this automation. | 

@@ -24,18 +24,20 @@ from typing_extensions import Annotated
 from fireblocks.models.utxo_identifier import UtxoIdentifier
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class AttachDetachUtxoLabelsRequest(BaseModel):
     """
     AttachDetachUtxoLabelsRequest
     """ # noqa: E501
     utxo_identifiers: Annotated[List[UtxoIdentifier], Field(min_length=1, max_length=50)] = Field(description="List of UTXO identifiers to apply label changes to", alias="utxoIdentifiers")
-    labels_to_attach: Optional[Annotated[List[Annotated[str, Field(strict=True, max_length=30)]], Field(min_length=1, max_length=5)]] = Field(default=None, description="Labels to attach to the specified UTXOs. At least one of labelsToAttach or labelsToDetach must be provided.", alias="labelsToAttach")
-    labels_to_detach: Optional[Annotated[List[Annotated[str, Field(strict=True, max_length=30)]], Field(min_length=1, max_length=5)]] = Field(default=None, description="Labels to detach from the specified UTXOs. At least one of labelsToAttach or labelsToDetach must be provided.", alias="labelsToDetach")
+    labels_to_attach: Optional[Annotated[List[Annotated[str, Field(strict=True, max_length=30)]], Field(min_length=1, max_length=5)]] = Field(default=None, description="Labels to attach to the specified UTXOs. At least one of labelsToAttach or labelsToDetach must be provided.", alias="labelsToAttach", json_schema_extra={"examples": [["cold-storage", "vip"]]})
+    labels_to_detach: Optional[Annotated[List[Annotated[str, Field(strict=True, max_length=30)]], Field(min_length=1, max_length=5)]] = Field(default=None, description="Labels to detach from the specified UTXOs. At least one of labelsToAttach or labelsToDetach must be provided.", alias="labelsToDetach", json_schema_extra={"examples": [["deprecated"]]})
     __properties: ClassVar[List[str]] = ["utxoIdentifiers", "labelsToAttach", "labelsToDetach"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +49,7 @@ class AttachDetachUtxoLabelsRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -77,8 +78,7 @@ class AttachDetachUtxoLabelsRequest(BaseModel):
         _items = []
         if self.utxo_identifiers:
             for _item_utxo_identifiers in self.utxo_identifiers:
-                if _item_utxo_identifiers:
-                    _items.append(_item_utxo_identifiers.to_dict())
+                _items.append(_item_utxo_identifiers.to_dict() if _item_utxo_identifiers is not None else None)
             _dict['utxoIdentifiers'] = _items
         return _dict
 

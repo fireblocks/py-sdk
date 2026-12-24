@@ -21,31 +21,34 @@ import json
 from datetime import date, datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from fireblocks.models.tr_link_discoverable_status import TRLinkDiscoverableStatus
 from fireblocks.models.tr_link_geographic_address_request import TRLinkGeographicAddressRequest
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TRLinkCustomerResponse(BaseModel):
     """
     TRLinkCustomerResponse
     """ # noqa: E501
-    id: StrictStr = Field(description="Customer unique identifier")
+    id: UUID = Field(description="Customer unique identifier", json_schema_extra={"examples": ["550e8400-e29b-41d4-a716-446655440001"]})
     discoverable: Optional[TRLinkDiscoverableStatus]
-    short_name: StrictStr = Field(description="Short display name", alias="shortName")
-    full_legal_name: StrictStr = Field(description="Full legal entity name", alias="fullLegalName")
+    short_name: StrictStr = Field(description="Short display name", alias="shortName", json_schema_extra={"examples": ["Acme Corp"]})
+    full_legal_name: StrictStr = Field(description="Full legal entity name", alias="fullLegalName", json_schema_extra={"examples": ["Acme Corporation Ltd."]})
     geographic_address: Optional[TRLinkGeographicAddressRequest] = Field(default=None, alias="geographicAddress")
-    country_of_registration: StrictStr = Field(description="ISO 3166-1 alpha-2 country code where the entity is registered", alias="countryOfRegistration")
-    national_identification: Optional[StrictStr] = Field(default=None, description="National identification, returned exactly as stored: a compact, whitespace-free JSON-encoded string with these optional keys (in this order): `nationalIdentifier`, `nationalIdentifierType` (e.g. `LEIX` for an LEI), `countryOfIssue` (ISO 3166-1 alpha-2), `registrationAuthority`. Maximum length is 240 characters.", alias="nationalIdentification")
-    date_of_incorporation: Optional[date] = Field(default=None, description="Date of entity incorporation (ISO 8601 format)", alias="dateOfIncorporation")
-    vaults: Optional[List[StrictInt]] = Field(default=None, description="Associated Fireblocks vault account IDs")
-    tr_primary_purpose: StrictStr = Field(description="Primary Travel Rule role for this customer; determines how the customer's Travel Rule messages are routed. Valid values: `notabene`, `trlink`.", alias="trPrimaryPurpose")
-    create_date: datetime = Field(description="Timestamp when the customer was created (ISO 8601 format)", alias="createDate")
-    last_update: datetime = Field(description="Timestamp when the customer was last updated (ISO 8601 format)", alias="lastUpdate")
+    country_of_registration: StrictStr = Field(description="ISO 3166-1 alpha-2 country code where the entity is registered", alias="countryOfRegistration", json_schema_extra={"examples": ["US"]})
+    national_identification: Optional[StrictStr] = Field(default=None, description="National identification, returned exactly as stored: a compact, whitespace-free JSON-encoded string with these optional keys (in this order): `nationalIdentifier`, `nationalIdentifierType` (e.g. `LEIX` for an LEI), `countryOfIssue` (ISO 3166-1 alpha-2), `registrationAuthority`. Maximum length is 240 characters.", alias="nationalIdentification", json_schema_extra={"examples": ["{\"nationalIdentifier\":\"EXAMPLELEI1234567890\",\"nationalIdentifierType\":\"LEIX\",\"countryOfIssue\":\"US\"}"]})
+    date_of_incorporation: Optional[date] = Field(default=None, description="Date of entity incorporation (ISO 8601 format)", alias="dateOfIncorporation", json_schema_extra={"examples": ["2015-03-15"]})
+    vaults: Optional[List[StrictInt]] = Field(default=None, description="Associated Fireblocks vault account IDs", json_schema_extra={"examples": [[0, 1, 2]]})
+    tr_primary_purpose: StrictStr = Field(description="Primary Travel Rule role for this customer; determines how the customer's Travel Rule messages are routed. Valid values: `notabene`, `trlink`.", alias="trPrimaryPurpose", json_schema_extra={"examples": ["trlink"]})
+    create_date: datetime = Field(description="Timestamp when the customer was created (ISO 8601 format)", alias="createDate", json_schema_extra={"examples": ["2025-01-20T10:30:00Z"]})
+    last_update: datetime = Field(description="Timestamp when the customer was last updated (ISO 8601 format)", alias="lastUpdate", json_schema_extra={"examples": ["2025-01-24T08:45:00Z"]})
     __properties: ClassVar[List[str]] = ["id", "discoverable", "shortName", "fullLegalName", "geographicAddress", "countryOfRegistration", "nationalIdentification", "dateOfIncorporation", "vaults", "trPrimaryPurpose", "createDate", "lastUpdate"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -57,8 +60,7 @@ class TRLinkCustomerResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

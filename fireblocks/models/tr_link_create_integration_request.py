@@ -20,20 +20,23 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TRLinkCreateIntegrationRequest(BaseModel):
     """
     TRLinkCreateIntegrationRequest
     """ # noqa: E501
-    customer_id: StrictStr = Field(description="Customer unique identifier", alias="customerId")
-    partner_ident: StrictStr = Field(description="Partner identification code (e.g., \"sumsub\", \"notabene\")", alias="partnerIdent")
-    customer_integration_id: Optional[StrictStr] = Field(default=None, description="Optional. When supplied and permitted for the tenant (feature flag / CSM arrangement), this value is used as the TRLink integration identifier instead of a server-generated UUID. If omitted, the API generates a UUID. If supplied when the tenant is not permitted to set a custom id, the request fails with 400. Contact your CSM if you need a custom integration id.", alias="customerIntegrationId")
+    customer_id: UUID = Field(description="Customer unique identifier", alias="customerId", json_schema_extra={"examples": ["550e8400-e29b-41d4-a716-446655440001"]})
+    partner_ident: StrictStr = Field(description="Partner identification code (e.g., \"sumsub\", \"notabene\")", alias="partnerIdent", json_schema_extra={"examples": ["sumsub"]})
+    customer_integration_id: Optional[UUID] = Field(default=None, description="Optional. When supplied and permitted for the tenant (feature flag / CSM arrangement), this value is used as the TRLink integration identifier instead of a server-generated UUID. If omitted, the API generates a UUID. If supplied when the tenant is not permitted to set a custom id, the request fails with 400. Contact your CSM if you need a custom integration id.", alias="customerIntegrationId", json_schema_extra={"examples": ["660e8400-e29b-41d4-a716-446655440099"]})
     __properties: ClassVar[List[str]] = ["customerId", "partnerIdent", "customerIntegrationId"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +48,7 @@ class TRLinkCreateIntegrationRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

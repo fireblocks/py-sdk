@@ -1,5 +1,3 @@
-# coding: utf-8
-
 """
     Fireblocks API
 
@@ -12,6 +10,7 @@
     Do not edit the class manually.
 """  # noqa: E501
 
+
 import warnings
 from concurrent.futures import Future
 from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
@@ -21,6 +20,7 @@ from typing_extensions import Annotated
 from pydantic import Field, StrictStr, field_validator
 from typing import List, Optional, Union
 from typing_extensions import Annotated
+from uuid import UUID
 from fireblocks.models.activate_blockchain_response import ActivateBlockchainResponse
 from fireblocks.models.blockchain_declared_properties import BlockchainDeclaredProperties
 from fireblocks.models.blockchain_environment import BlockchainEnvironment
@@ -125,6 +125,8 @@ class BlockchainLinkApi:
             _operation_id="activate_blockchain_link_chain",
         )
 
+
+
     def _activate_blockchain_link_chain_serialize(
         self,
         blockchain_id,
@@ -142,7 +144,7 @@ class BlockchainLinkApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -155,13 +157,13 @@ class BlockchainLinkApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -261,6 +263,8 @@ class BlockchainLinkApi:
             _operation_id="create_blockchain_link_chain",
         )
 
+
+
     def _create_blockchain_link_chain_serialize(
         self,
         create_blockchain_request,
@@ -278,7 +282,7 @@ class BlockchainLinkApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -289,7 +293,7 @@ class BlockchainLinkApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if create_blockchain_request is not None:
@@ -297,7 +301,7 @@ class BlockchainLinkApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -306,7 +310,7 @@ class BlockchainLinkApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -316,7 +320,7 @@ class BlockchainLinkApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -407,6 +411,8 @@ class BlockchainLinkApi:
             _operation_id="delete_blockchain_link_chain",
         )
 
+
+
     def _delete_blockchain_link_chain_serialize(
         self,
         blockchain_id,
@@ -423,7 +429,7 @@ class BlockchainLinkApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -440,7 +446,7 @@ class BlockchainLinkApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -532,6 +538,8 @@ class BlockchainLinkApi:
             _operation_id="get_blockchain_link_billing_info",
         )
 
+
+
     def _get_blockchain_link_billing_info_serialize(
         self,
         _request_auth,
@@ -547,7 +555,7 @@ class BlockchainLinkApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -562,7 +570,7 @@ class BlockchainLinkApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -659,6 +667,8 @@ class BlockchainLinkApi:
             _operation_id="get_blockchain_link_chain",
         )
 
+
+
     def _get_blockchain_link_chain_serialize(
         self,
         blockchain_id,
@@ -675,7 +685,7 @@ class BlockchainLinkApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -692,7 +702,7 @@ class BlockchainLinkApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -784,6 +794,8 @@ class BlockchainLinkApi:
             _operation_id="get_blockchain_link_test_wallet_address",
         )
 
+
+
     def _get_blockchain_link_test_wallet_address_serialize(
         self,
         _request_auth,
@@ -799,7 +811,7 @@ class BlockchainLinkApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -814,7 +826,7 @@ class BlockchainLinkApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -938,6 +950,8 @@ class BlockchainLinkApi:
             _operation_id="list_blockchain_link_chains",
         )
 
+
+
     def _list_blockchain_link_chains_serialize(
         self,
         page_cursor,
@@ -963,7 +977,7 @@ class BlockchainLinkApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1010,7 +1024,7 @@ class BlockchainLinkApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1043,7 +1057,7 @@ class BlockchainLinkApi:
     @validate_call
     def trigger_blockchain_link_validation(
         self,
-        blockchain_id: Annotated[StrictStr, Field(description="ID of the blockchain to validate.")],
+        blockchain_id: Annotated[UUID, Field(description="ID of the blockchain to validate.")],
         idempotency_key: Annotated[Optional[StrictStr], Field(description="A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.")] = None,
         _request_timeout: Union[
             None,
@@ -1063,7 +1077,7 @@ class BlockchainLinkApi:
         Starts the asynchronous validation workflow for a blockchain and its associated validation session.
 
         :param blockchain_id: ID of the blockchain to validate. (required)
-        :type blockchain_id: str
+        :type blockchain_id: UUID
         :param idempotency_key: A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
@@ -1111,6 +1125,8 @@ class BlockchainLinkApi:
             _operation_id="trigger_blockchain_link_validation",
         )
 
+
+
     def _trigger_blockchain_link_validation_serialize(
         self,
         blockchain_id,
@@ -1128,7 +1144,7 @@ class BlockchainLinkApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1141,13 +1157,13 @@ class BlockchainLinkApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1252,6 +1268,8 @@ class BlockchainLinkApi:
             _operation_id="update_blockchain_link_chain",
         )
 
+
+
     def _update_blockchain_link_chain_serialize(
         self,
         blockchain_id,
@@ -1270,7 +1288,7 @@ class BlockchainLinkApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1283,7 +1301,7 @@ class BlockchainLinkApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if blockchain_declared_properties is not None:
@@ -1291,7 +1309,7 @@ class BlockchainLinkApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1300,7 +1318,7 @@ class BlockchainLinkApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -1310,7 +1328,7 @@ class BlockchainLinkApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [

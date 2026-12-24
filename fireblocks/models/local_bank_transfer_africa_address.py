@@ -25,28 +25,30 @@ from fireblocks.models.account_holder_details import AccountHolderDetails
 from fireblocks.models.payment_redirect import PaymentRedirect
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class LocalBankTransferAfricaAddress(BaseModel):
     """
     LocalBankTransferAfricaAddress
     """ # noqa: E501
     account_holder: AccountHolderDetails = Field(alias="accountHolder")
-    account_number: Annotated[str, Field(strict=True)] = Field(alias="accountNumber")
+    account_number: Annotated[str, Field(strict=True)] = Field(alias="accountNumber", json_schema_extra={"examples": ["1234567890123"]})
     bank_name: StrictStr = Field(description="Name of the bank", alias="bankName")
     bank_code: StrictStr = Field(description="Internal bank identifier", alias="bankCode")
     success_payment_instruction_redirect_url: Optional[StrictStr] = Field(default=None, description="The URL to redirect to after the payment instruction is successful", alias="successPaymentInstructionRedirectUrl")
     payment_redirect: Optional[PaymentRedirect] = Field(default=None, alias="paymentRedirect")
     __properties: ClassVar[List[str]] = ["accountHolder", "accountNumber", "bankName", "bankCode", "successPaymentInstructionRedirectUrl", "paymentRedirect"]
 
-    @field_validator('account_number')
+    @field_validator('account_number', mode="before")
     def account_number_validate_regular_expression(cls, value):
         """Validates the regular expression"""
-        if not re.match(r"^\d{4,17}$", value):
+        if isinstance(value, str) and not re.match(r"^\d{4,17}$", value):
             raise ValueError(r"must validate the regular expression /^\d{4,17}$/")
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -58,8 +60,7 @@ class LocalBankTransferAfricaAddress(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -24,14 +24,15 @@ from fireblocks.models.addresses_filters import AddressesFilters
 from fireblocks.models.report_output_format import ReportOutputFormat
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CreateAddressesReportRequest(BaseModel):
     """
     Request body for creating a new ADDRESSES report job
     """ # noqa: E501
-    report_type: StrictStr = Field(description="The type of report to generate.", alias="reportType")
+    report_type: StrictStr = Field(description="The type of report to generate.", alias="reportType", json_schema_extra={"examples": ["ADDRESSES"]})
     output_format: ReportOutputFormat = Field(alias="outputFormat")
-    compress: Optional[StrictBool] = Field(default=False, description="Gzip the output file. Defaults to false.")
+    compress: Optional[StrictBool] = Field(default=False, description="Gzip the output file. Defaults to false.", json_schema_extra={"examples": [True]})
     filters: Optional[AddressesFilters] = None
     __properties: ClassVar[List[str]] = ["reportType", "outputFormat", "compress", "filters"]
 
@@ -43,7 +44,8 @@ class CreateAddressesReportRequest(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -55,8 +57,7 @@ class CreateAddressesReportRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

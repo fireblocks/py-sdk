@@ -20,22 +20,25 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from fireblocks.models.typed_message_transaction_status_enum import TypedMessageTransactionStatusEnum
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TrustProofOfAddressResponse(BaseModel):
     """
     Response containing the TRUST-compatible encoded signature
     """ # noqa: E501
-    transaction_id: StrictStr = Field(description="Transaction ID from Fireblocks (UUID format)", alias="transactionId")
+    transaction_id: UUID = Field(description="Transaction ID from Fireblocks (UUID format)", alias="transactionId", json_schema_extra={"examples": ["550e8400-e29b-41d4-a716-446655440000"]})
     status: TypedMessageTransactionStatusEnum
-    signature: StrictStr = Field(description="TRUST-compatible encoded signature for proof of address verification. ")
-    public_key: Optional[StrictStr] = Field(default=None, description="Hex public key of the Fireblocks vault key that produced the signature. Present only when `status` is `SIGNED` or `COMPLETED`, and only if Fireblocks returned it. TRUST requires this key for SUI, TON and XTZ (as `auxProofData.encryptedPublicKey`). ", alias="publicKey")
+    signature: StrictStr = Field(description="TRUST-compatible encoded signature for proof of address verification. ", json_schema_extra={"examples": ["0x6e6e0da016d49d2eaeefb2ce49efcde627151ce03d3e525963aa541ce07fb41c0f1f70d131f160480b4a68aaefbdae1b6fe3765eee3ceff0a8b47a8c979ccd961c"]})
+    public_key: Optional[StrictStr] = Field(default=None, description="Hex public key of the Fireblocks vault key that produced the signature. Present only when `status` is `SIGNED` or `COMPLETED`, and only if Fireblocks returned it. TRUST requires this key for SUI, TON and XTZ (as `auxProofData.encryptedPublicKey`). ", alias="publicKey", json_schema_extra={"examples": ["0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"]})
     __properties: ClassVar[List[str]] = ["transactionId", "status", "signature", "publicKey"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +50,7 @@ class TrustProofOfAddressResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

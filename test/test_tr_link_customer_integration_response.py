@@ -44,7 +44,6 @@ class TestTRLinkCustomerIntegrationResponse(unittest.TestCase):
                 create_date = '2025-01-20T10:30Z',
                 last_update = '2025-01-24T08:45Z',
                 partner = fireblocks.models.tr_link_partner_response.TRLinkPartnerResponse(
-                    id = '123e4567-e89b-12d3-a456-426614174000', 
                     ident = 'notabene', 
                     name = 'Notabene', 
                     description = 'Travel Rule compliance provider', 
@@ -81,7 +80,6 @@ class TestTRLinkCustomerIntegrationResponse(unittest.TestCase):
                 create_date = '2025-01-20T10:30Z',
                 last_update = '2025-01-24T08:45Z',
                 partner = fireblocks.models.tr_link_partner_response.TRLinkPartnerResponse(
-                    id = '123e4567-e89b-12d3-a456-426614174000', 
                     ident = 'notabene', 
                     name = 'Notabene', 
                     description = 'Travel Rule compliance provider', 

@@ -23,18 +23,20 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.new_address import NewAddress
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CreateMultipleDepositAddressesJobStatus(BaseModel):
     """
     CreateMultipleDepositAddressesJobStatus
     """ # noqa: E501
-    status: StrictStr = Field(description="Status of the job. Possible values - Success, In Progress, Failed")
-    addresses: Optional[List[NewAddress]] = None
-    error_message: Optional[StrictStr] = Field(default=None, alias="errorMessage")
+    status: StrictStr = Field(description="Status of the job. Possible values - Success, In Progress, Failed", json_schema_extra={"examples": ["Success"]})
+    addresses: Optional[List[NewAddress]] = Field(default=None, json_schema_extra={"examples": [[{"address": "addr_test1qp07k5kdwdfx4rpfqud8ry65acxgtgfgrxw0t35cwvl4uasjneqjdc868eqlex5p2f0nyekyyk4ze5xuanvj50ysrj3qqxqhsn", "index": 0, "description": "Address one"}]]})
+    error_message: Optional[StrictStr] = Field(default=None, alias="errorMessage", json_schema_extra={"examples": ["Asset not supported"]})
     __properties: ClassVar[List[str]] = ["status", "addresses", "errorMessage"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class CreateMultipleDepositAddressesJobStatus(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -76,8 +77,7 @@ class CreateMultipleDepositAddressesJobStatus(BaseModel):
         _items = []
         if self.addresses:
             for _item_addresses in self.addresses:
-                if _item_addresses:
-                    _items.append(_item_addresses.to_dict())
+                _items.append(_item_addresses.to_dict() if _item_addresses is not None else None)
             _dict['addresses'] = _items
         return _dict
 

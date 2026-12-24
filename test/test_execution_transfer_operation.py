@@ -61,7 +61,7 @@ class TestExecutionTransferOperation(unittest.TestCase):
                         time_seconds = 1.337, ), 
                     failure = fireblocks.models.transfer_operation_failure.TransferOperationFailure(
                         reason = 'INVALID_AMOUNT', 
-                        data = fireblocks.models.transfer_operation_failure_data.TransferOperationFailure_data(
+                        data = fireblocks.models.transfer_operation_failure_data.TransferOperationFailureData(
                             tx_id = '', 
                             tx_status = '', 
                             tx_sub_status = '', ), ), ),
@@ -85,7 +85,7 @@ class TestExecutionTransferOperation(unittest.TestCase):
                     finished_at = 1.337, 
                     failure = fireblocks.models.transfer_operation_failure.TransferOperationFailure(
                         reason = 'INVALID_AMOUNT', 
-                        data = fireblocks.models.transfer_operation_failure_data.TransferOperationFailure_data(
+                        data = fireblocks.models.transfer_operation_failure_data.TransferOperationFailureData(
                             tx_id = '', 
                             tx_status = '', 
                             tx_sub_status = '', ), ), )

@@ -41,7 +41,8 @@ class TestCreateVaultAccountRequest(unittest.TestCase):
                 customer_ref_id = '',
                 auto_fuel = True,
                 vault_type = 'MPC',
-                auto_assign = True
+                auto_assign = True,
+                tag_ids = ["df4c0987-30da-4976-8dcf-bc2dd41ae331"]
             )
         else:
             return CreateVaultAccountRequest(

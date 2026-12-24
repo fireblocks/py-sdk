@@ -22,17 +22,19 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ContractDataLogDataParam(BaseModel):
     """
     ContractDataLogDataParam
     """ # noqa: E501
-    data: StrictStr = Field(description="The data to decode, which can be a string or an object containing the data and its type.")
-    topics: List[StrictStr] = Field(description="The topics of the log, which is an array of strings.")
+    data: StrictStr = Field(description="The data to decode, which can be a string or an object containing the data and its type.", json_schema_extra={"examples": ["0x1234567890abcdef"]})
+    topics: List[StrictStr] = Field(description="The topics of the log, which is an array of strings.", json_schema_extra={"examples": [[1311768467294899700, 12379813812177893000]]})
     __properties: ClassVar[List[str]] = ["data", "topics"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -44,8 +46,7 @@ class ContractDataLogDataParam(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

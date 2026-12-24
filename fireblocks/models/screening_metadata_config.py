@@ -22,22 +22,23 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ScreeningMetadataConfig(BaseModel):
     """
     Screening metadata configuration
     """ # noqa: E501
-    direction: Optional[StrictStr] = Field(default=None, description="Direction of transaction")
-    provider: Optional[StrictStr] = Field(default=None, description="Screening provider")
-    risk_rating: Optional[StrictStr] = Field(default=None, description="Risk rating threshold", alias="riskRating")
-    risk_score: Optional[StrictStr] = Field(default=None, description="Risk score threshold", alias="riskScore")
-    exposure_type: Optional[StrictStr] = Field(default=None, description="Exposure type", alias="exposureType")
+    direction: Optional[StrictStr] = Field(default=None, description="Direction of transaction", json_schema_extra={"examples": ["OUTBOUND"]})
+    provider: Optional[StrictStr] = Field(default=None, description="Screening provider", json_schema_extra={"examples": ["CHAINALYSIS"]})
+    risk_rating: Optional[StrictStr] = Field(default=None, description="Risk rating threshold", alias="riskRating", json_schema_extra={"examples": ["MEDIUM"]})
+    risk_score: Optional[StrictStr] = Field(default=None, description="Risk score threshold", alias="riskScore", json_schema_extra={"examples": ["0.8"]})
+    exposure_type: Optional[StrictStr] = Field(default=None, description="Exposure type", alias="exposureType", json_schema_extra={"examples": ["DIRECT"]})
     category: Optional[List[StrictStr]] = None
     name: Optional[List[StrictStr]] = None
     category_id: Optional[List[StrictStr]] = Field(default=None, alias="categoryId")
-    status: Optional[StrictStr] = Field(default=None, description="Transaction status")
-    source_address: Optional[StrictStr] = Field(default=None, description="Source address", alias="sourceAddress")
-    dest_address: Optional[StrictStr] = Field(default=None, description="Destination address", alias="destAddress")
+    status: Optional[StrictStr] = Field(default=None, description="Transaction status", json_schema_extra={"examples": ["COMPLETED"]})
+    source_address: Optional[StrictStr] = Field(default=None, description="Source address", alias="sourceAddress", json_schema_extra={"examples": ["0x123..."]})
+    dest_address: Optional[StrictStr] = Field(default=None, description="Destination address", alias="destAddress", json_schema_extra={"examples": ["0x456..."]})
     __properties: ClassVar[List[str]] = ["direction", "provider", "riskRating", "riskScore", "exposureType", "category", "name", "categoryId", "status", "sourceAddress", "destAddress"]
 
     @field_validator('direction')
@@ -91,7 +92,8 @@ class ScreeningMetadataConfig(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -103,8 +105,7 @@ class ScreeningMetadataConfig(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

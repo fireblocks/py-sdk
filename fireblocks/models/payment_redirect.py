@@ -22,17 +22,19 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class PaymentRedirect(BaseModel):
     """
     URL returned by the provider that the end user will be redirected to in order to complete the payment on the bank/mobile provider page. After completion, the bank/mobile provider redirects the end user back to successRedirectUrl (provided in the RAMP request)
     """ # noqa: E501
-    url: Optional[StrictStr] = Field(default=None, description="URL to redirect to")
-    expires_at: Optional[StrictStr] = Field(default=None, description="Expiration date of the redirect", alias="expiresAt")
+    url: Optional[StrictStr] = Field(default=None, description="URL to redirect to", json_schema_extra={"examples": ["https://yellowcard.example.com/authorize?token=abc123&transactionId=16b8b2c3-bd61-4745-9c48-3d30c2bc6907"]})
+    expires_at: Optional[StrictStr] = Field(default=None, description="Expiration date of the redirect", alias="expiresAt", json_schema_extra={"examples": ["2025-01-15T12:00:00Z"]})
     __properties: ClassVar[List[str]] = ["url", "expiresAt"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -44,8 +46,7 @@ class PaymentRedirect(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

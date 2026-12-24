@@ -23,18 +23,20 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class AddressBalanceItemDto(BaseModel):
     """
     AddressBalanceItemDto
     """ # noqa: E501
-    account_address: StrictStr = Field(description="The account address", alias="accountAddress")
-    balance: StrictStr = Field(description="The current balance of the account")
-    last_updated: datetime = Field(description="The timestamp when this balance was last updated", alias="lastUpdated")
+    account_address: StrictStr = Field(description="The account address", alias="accountAddress", json_schema_extra={"examples": ["0x1234567890123456789012345678901234567890"]})
+    balance: StrictStr = Field(description="The current balance of the account", json_schema_extra={"examples": ["1000000000000000000"]})
+    last_updated: datetime = Field(description="The timestamp when this balance was last updated", alias="lastUpdated", json_schema_extra={"examples": ["2023-12-01T12:00:00Z"]})
     __properties: ClassVar[List[str]] = ["accountAddress", "balance", "lastUpdated"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class AddressBalanceItemDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**adapter_token_link_id** | **str** | The token link id of the adapter | 
+**adapter_token_link_id** | **UUID** | The token link id of the adapter | 
 **adapter_address** | **str** | The adapter address | 
 **base_asset_id** | **str** | The base asset id for the base asset that the adapter is deployed on | 
 

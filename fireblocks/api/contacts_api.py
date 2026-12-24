@@ -1,5 +1,3 @@
-# coding: utf-8
-
 """
     Fireblocks API
 
@@ -12,6 +10,7 @@
     Do not edit the class manually.
 """  # noqa: E501
 
+
 import warnings
 from concurrent.futures import Future
 from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
@@ -21,6 +20,7 @@ from typing_extensions import Annotated
 from pydantic import Field, StrictBool, StrictStr, field_validator
 from typing import List, Optional
 from typing_extensions import Annotated
+from uuid import UUID
 from fireblocks.models.contacts_paged_response import ContactsPagedResponse
 
 from fireblocks.api_client import ApiClient, RequestSerialized
@@ -50,11 +50,11 @@ class ContactsApi:
         include_total: Annotated[Optional[StrictBool], Field(description="Return the total count of matching contacts alongside the page. Counting is opt-in because it costs an extra pass over the filtered set; `total` is omitted from the response unless this is `true`.")] = None,
         name: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="Filter by a case-insensitive substring of the contact name")] = None,
         types: Annotated[Optional[Annotated[List[StrictStr], Field(max_length=2)]], Field(description="Filter by one or more contact types")] = None,
-        container_id: Annotated[Optional[StrictStr], Field(description="Filter by the container holding the contact")] = None,
+        container_id: Annotated[Optional[UUID], Field(description="Filter by the container holding the contact")] = None,
         archived: Annotated[Optional[StrictBool], Field(description="Return only archived contacts instead of live ones")] = None,
         access_control: Annotated[Optional[StrictStr], Field(description="Filter by the access control applied to the contact")] = None,
-        include_tag_ids: Annotated[Optional[Annotated[List[StrictStr], Field(max_length=50)]], Field(description="List of tag IDs to include. Contacts with any of these tags will be included")] = None,
-        exclude_tag_ids: Annotated[Optional[Annotated[List[StrictStr], Field(max_length=50)]], Field(description="List of tag IDs to exclude. Contacts with any of these tags will be filtered out")] = None,
+        include_tag_ids: Annotated[Optional[Annotated[List[UUID], Field(max_length=50)]], Field(description="List of tag IDs to include. Contacts with any of these tags will be included")] = None,
+        exclude_tag_ids: Annotated[Optional[Annotated[List[UUID], Field(max_length=50)]], Field(description="List of tag IDs to exclude. Contacts with any of these tags will be filtered out")] = None,
         sort_by: Annotated[Optional[StrictStr], Field(description="The field to sort by")] = None,
         order: Annotated[Optional[StrictStr], Field(description="The sort direction")] = None,
         _request_timeout: Union[
@@ -85,15 +85,15 @@ class ContactsApi:
         :param types: Filter by one or more contact types
         :type types: List[str]
         :param container_id: Filter by the container holding the contact
-        :type container_id: str
+        :type container_id: UUID
         :param archived: Return only archived contacts instead of live ones
         :type archived: bool
         :param access_control: Filter by the access control applied to the contact
         :type access_control: str
         :param include_tag_ids: List of tag IDs to include. Contacts with any of these tags will be included
-        :type include_tag_ids: List[str]
+        :type include_tag_ids: List[UUID]
         :param exclude_tag_ids: List of tag IDs to exclude. Contacts with any of these tags will be filtered out
-        :type exclude_tag_ids: List[str]
+        :type exclude_tag_ids: List[UUID]
         :param sort_by: The field to sort by
         :type sort_by: str
         :param order: The sort direction
@@ -152,6 +152,8 @@ class ContactsApi:
             _operation_id="get_contacts",
         )
 
+
+
     def _get_contacts_serialize(
         self,
         page_cursor,
@@ -182,7 +184,7 @@ class ContactsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -245,7 +247,7 @@ class ContactsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'

@@ -1,5 +1,3 @@
-# coding: utf-8
-
 """
     Fireblocks API
 
@@ -12,6 +10,7 @@
     Do not edit the class manually.
 """  # noqa: E501
 
+
 import warnings
 from concurrent.futures import Future
 from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
@@ -21,6 +20,7 @@ from typing_extensions import Annotated
 from pydantic import Field, StrictBool, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import List, Optional, Union
 from typing_extensions import Annotated
+from uuid import UUID
 from fireblocks.models.address_reverse_lookup_response import AddressReverseLookupResponse
 from fireblocks.models.automation_settings_request import AutomationSettingsRequest
 from fireblocks.models.automation_settings_response import AutomationSettingsResponse
@@ -167,6 +167,8 @@ class VaultsApi:
             _operation_id="activate_asset_for_vault_account",
         )
 
+
+
     def _activate_asset_for_vault_account_serialize(
         self,
         vault_account_id,
@@ -186,7 +188,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -205,13 +207,13 @@ class VaultsApi:
             
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -242,7 +244,7 @@ class VaultsApi:
 
 
     @validate_call
-    def activate_usdc_gateway_wallet_beta(
+    def activate_usdc_gateway_wallet(
         self,
         vault_account_id: Annotated[StrictStr, Field(description="The ID of the vault account")],
         idempotency_key: Annotated[Optional[StrictStr], Field(description="A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.")] = None,
@@ -289,9 +291,9 @@ class VaultsApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        validate_not_empty_string(function_name="activate_usdc_gateway_wallet_beta", param_name="vault_account_id", param_value=vault_account_id)
+        validate_not_empty_string(function_name="activate_usdc_gateway_wallet", param_name="vault_account_id", param_value=vault_account_id)
 
-        _param = self._activate_usdc_gateway_wallet_beta_serialize(
+        _param = self._activate_usdc_gateway_wallet_serialize(
             vault_account_id=vault_account_id,
             idempotency_key=idempotency_key,
             _request_auth=_request_auth,
@@ -309,10 +311,12 @@ class VaultsApi:
             *_param,
             _request_timeout=_request_timeout,
             _response_types_map=_response_types_map,
-            _operation_id="activate_usdc_gateway_wallet_beta",
+            _operation_id="activate_usdc_gateway_wallet",
         )
 
-    def _activate_usdc_gateway_wallet_beta_serialize(
+
+
+    def _activate_usdc_gateway_wallet_serialize(
         self,
         vault_account_id,
         idempotency_key,
@@ -329,7 +333,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -342,13 +346,13 @@ class VaultsApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -449,6 +453,8 @@ class VaultsApi:
             _operation_id="attach_or_detach_tags_from_vault_accounts",
         )
 
+
+
     def _attach_or_detach_tags_from_vault_accounts_serialize(
         self,
         vault_accounts_tag_attachment_operations_request,
@@ -466,7 +472,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -477,7 +483,7 @@ class VaultsApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if vault_accounts_tag_attachment_operations_request is not None:
@@ -485,7 +491,7 @@ class VaultsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -494,7 +500,7 @@ class VaultsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -504,7 +510,7 @@ class VaultsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -609,6 +615,8 @@ class VaultsApi:
             _operation_id="create_legacy_address",
         )
 
+
+
     def _create_legacy_address_serialize(
         self,
         vault_account_id,
@@ -628,7 +636,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -645,13 +653,13 @@ class VaultsApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -751,6 +759,8 @@ class VaultsApi:
             _operation_id="create_multiple_accounts",
         )
 
+
+
     def _create_multiple_accounts_serialize(
         self,
         create_multiple_accounts_request,
@@ -768,7 +778,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -779,7 +789,7 @@ class VaultsApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if create_multiple_accounts_request is not None:
@@ -787,7 +797,7 @@ class VaultsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -796,7 +806,7 @@ class VaultsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -806,7 +816,7 @@ class VaultsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -900,6 +910,8 @@ class VaultsApi:
             _operation_id="create_multiple_deposit_addresses",
         )
 
+
+
     def _create_multiple_deposit_addresses_serialize(
         self,
         create_multiple_deposit_addresses_request,
@@ -917,7 +929,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -928,7 +940,7 @@ class VaultsApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if create_multiple_deposit_addresses_request is not None:
@@ -936,7 +948,7 @@ class VaultsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -945,7 +957,7 @@ class VaultsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -955,7 +967,7 @@ class VaultsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -1064,6 +1076,8 @@ class VaultsApi:
             _operation_id="create_omnibus_addresses",
         )
 
+
+
     def _create_omnibus_addresses_serialize(
         self,
         vault_account_id,
@@ -1084,7 +1098,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1101,7 +1115,7 @@ class VaultsApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if create_omnibus_addresses_request is not None:
@@ -1109,7 +1123,7 @@ class VaultsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1118,7 +1132,7 @@ class VaultsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -1128,7 +1142,7 @@ class VaultsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -1212,6 +1226,10 @@ class VaultsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "VaultAccount",
+            '400': "ErrorSchema",
+            '403': "ErrorSchema",
+            '404': "ErrorSchema",
+            '409': "ErrorSchema",
             'default': "ErrorSchema",
         }
 
@@ -1221,6 +1239,8 @@ class VaultsApi:
             _response_types_map=_response_types_map,
             _operation_id="create_vault_account",
         )
+
+
 
     def _create_vault_account_serialize(
         self,
@@ -1239,7 +1259,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1250,7 +1270,7 @@ class VaultsApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if create_vault_account_request is not None:
@@ -1258,7 +1278,7 @@ class VaultsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1267,7 +1287,7 @@ class VaultsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -1277,7 +1297,7 @@ class VaultsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -1385,6 +1405,8 @@ class VaultsApi:
             _operation_id="create_vault_account_asset",
         )
 
+
+
     def _create_vault_account_asset_serialize(
         self,
         vault_account_id,
@@ -1405,7 +1427,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1424,7 +1446,7 @@ class VaultsApi:
             
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if create_assets_request is not None:
@@ -1432,7 +1454,7 @@ class VaultsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1441,7 +1463,7 @@ class VaultsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -1451,7 +1473,7 @@ class VaultsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -1555,6 +1577,8 @@ class VaultsApi:
             _operation_id="create_vault_account_asset_address",
         )
 
+
+
     def _create_vault_account_asset_address_serialize(
         self,
         vault_account_id,
@@ -1574,7 +1598,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1589,7 +1613,7 @@ class VaultsApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if create_address_request is not None:
@@ -1597,7 +1621,7 @@ class VaultsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1606,7 +1630,7 @@ class VaultsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -1616,7 +1640,7 @@ class VaultsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -1641,7 +1665,7 @@ class VaultsApi:
 
 
     @validate_call
-    def deactivate_usdc_gateway_wallet_beta(
+    def deactivate_usdc_gateway_wallet(
         self,
         vault_account_id: Annotated[StrictStr, Field(description="The ID of the vault account")],
         idempotency_key: Annotated[Optional[StrictStr], Field(description="A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.")] = None,
@@ -1688,9 +1712,9 @@ class VaultsApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        validate_not_empty_string(function_name="deactivate_usdc_gateway_wallet_beta", param_name="vault_account_id", param_value=vault_account_id)
+        validate_not_empty_string(function_name="deactivate_usdc_gateway_wallet", param_name="vault_account_id", param_value=vault_account_id)
 
-        _param = self._deactivate_usdc_gateway_wallet_beta_serialize(
+        _param = self._deactivate_usdc_gateway_wallet_serialize(
             vault_account_id=vault_account_id,
             idempotency_key=idempotency_key,
             _request_auth=_request_auth,
@@ -1708,10 +1732,12 @@ class VaultsApi:
             *_param,
             _request_timeout=_request_timeout,
             _response_types_map=_response_types_map,
-            _operation_id="deactivate_usdc_gateway_wallet_beta",
+            _operation_id="deactivate_usdc_gateway_wallet",
         )
 
-    def _deactivate_usdc_gateway_wallet_beta_serialize(
+
+
+    def _deactivate_usdc_gateway_wallet_serialize(
         self,
         vault_account_id,
         idempotency_key,
@@ -1728,7 +1754,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1741,13 +1767,13 @@ class VaultsApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1778,10 +1804,10 @@ class VaultsApi:
 
 
     @validate_call
-    def disable_usdc_gateway_deposit_automation_schedule_beta(
+    def disable_usdc_gateway_deposit_automation_schedule(
         self,
         vault_account_id: Annotated[StrictStr, Field(description="The ID of the vault account")],
-        automation_id: Annotated[StrictStr, Field(description="The ID of the deposit automation, returned when it was created or read")],
+        automation_id: Annotated[UUID, Field(description="The ID of the deposit automation, returned when it was created or read")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1802,7 +1828,7 @@ class VaultsApi:
         :param vault_account_id: The ID of the vault account (required)
         :type vault_account_id: str
         :param automation_id: The ID of the deposit automation, returned when it was created or read (required)
-        :type automation_id: str
+        :type automation_id: UUID
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1825,10 +1851,10 @@ class VaultsApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        validate_not_empty_string(function_name="disable_usdc_gateway_deposit_automation_schedule_beta", param_name="vault_account_id", param_value=vault_account_id)
-        validate_not_empty_string(function_name="disable_usdc_gateway_deposit_automation_schedule_beta", param_name="automation_id", param_value=automation_id)
+        validate_not_empty_string(function_name="disable_usdc_gateway_deposit_automation_schedule", param_name="vault_account_id", param_value=vault_account_id)
+        validate_not_empty_string(function_name="disable_usdc_gateway_deposit_automation_schedule", param_name="automation_id", param_value=automation_id)
 
-        _param = self._disable_usdc_gateway_deposit_automation_schedule_beta_serialize(
+        _param = self._disable_usdc_gateway_deposit_automation_schedule_serialize(
             vault_account_id=vault_account_id,
             automation_id=automation_id,
             _request_auth=_request_auth,
@@ -1846,10 +1872,12 @@ class VaultsApi:
             *_param,
             _request_timeout=_request_timeout,
             _response_types_map=_response_types_map,
-            _operation_id="disable_usdc_gateway_deposit_automation_schedule_beta",
+            _operation_id="disable_usdc_gateway_deposit_automation_schedule",
         )
 
-    def _disable_usdc_gateway_deposit_automation_schedule_beta_serialize(
+
+
+    def _disable_usdc_gateway_deposit_automation_schedule_serialize(
         self,
         vault_account_id,
         automation_id,
@@ -1866,7 +1894,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1885,7 +1913,7 @@ class VaultsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2000,6 +2028,8 @@ class VaultsApi:
             _operation_id="get_asset_wallets",
         )
 
+
+
     def _get_asset_wallets_serialize(
         self,
         total_amount_larger_than,
@@ -2021,7 +2051,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2060,7 +2090,7 @@ class VaultsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2157,6 +2187,8 @@ class VaultsApi:
             _operation_id="get_create_multiple_deposit_addresses_job_status",
         )
 
+
+
     def _get_create_multiple_deposit_addresses_job_status_serialize(
         self,
         job_id,
@@ -2173,7 +2205,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2190,7 +2222,7 @@ class VaultsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2287,6 +2319,8 @@ class VaultsApi:
             _operation_id="get_create_multiple_vault_accounts_job_status",
         )
 
+
+
     def _get_create_multiple_vault_accounts_job_status_serialize(
         self,
         job_id,
@@ -2303,7 +2337,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2320,7 +2354,7 @@ class VaultsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2422,6 +2456,8 @@ class VaultsApi:
             _operation_id="get_max_bip_index_used",
         )
 
+
+
     def _get_max_bip_index_used_serialize(
         self,
         vault_account_id,
@@ -2439,7 +2475,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2458,7 +2494,7 @@ class VaultsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2588,6 +2624,8 @@ class VaultsApi:
             _operation_id="get_max_spendable_amount",
         )
 
+
+
     def _get_max_spendable_amount_serialize(
         self,
         vault_account_id,
@@ -2615,7 +2653,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2662,7 +2700,7 @@ class VaultsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2785,6 +2823,8 @@ class VaultsApi:
             _operation_id="get_omnibus_addresses",
         )
 
+
+
     def _get_omnibus_addresses_serialize(
         self,
         vault_account_id,
@@ -2807,7 +2847,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2844,7 +2884,7 @@ class VaultsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2966,6 +3006,8 @@ class VaultsApi:
             _operation_id="get_omnibus_balances",
         )
 
+
+
     def _get_omnibus_balances_serialize(
         self,
         vault_account_id,
@@ -2988,7 +3030,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3027,7 +3069,7 @@ class VaultsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3068,9 +3110,9 @@ class VaultsApi:
         before: Optional[StrictStr] = None,
         after: Optional[StrictStr] = None,
         limit: Optional[Union[Annotated[float, Field(le=500, strict=True, ge=1)], Annotated[int, Field(le=500, strict=True, ge=1)]]] = None,
-        tag_ids: Annotated[Optional[Annotated[List[StrictStr], Field(max_length=50)]], Field(description="DEPRECATED - use includeTagIds instead")] = None,
-        include_tag_ids: Annotated[Optional[Annotated[List[StrictStr], Field(max_length=50)]], Field(description="List of tag IDs to include. Vault accounts with any of these tags will be included")] = None,
-        exclude_tag_ids: Annotated[Optional[Annotated[List[StrictStr], Field(max_length=50)]], Field(description="List of tag IDs to exclude. Vault accounts with any of these tags will be filtered out")] = None,
+        tag_ids: Annotated[Optional[Annotated[List[UUID], Field(max_length=50)]], Field(description="DEPRECATED - use includeTagIds instead")] = None,
+        include_tag_ids: Annotated[Optional[Annotated[List[UUID], Field(max_length=50)]], Field(description="List of tag IDs to include. Vault accounts with any of these tags will be included")] = None,
+        exclude_tag_ids: Annotated[Optional[Annotated[List[UUID], Field(max_length=50)]], Field(description="List of tag IDs to exclude. Vault accounts with any of these tags will be filtered out")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3105,11 +3147,11 @@ class VaultsApi:
         :param limit:
         :type limit: float
         :param tag_ids: DEPRECATED - use includeTagIds instead
-        :type tag_ids: List[str]
+        :type tag_ids: List[UUID]
         :param include_tag_ids: List of tag IDs to include. Vault accounts with any of these tags will be included
-        :type include_tag_ids: List[str]
+        :type include_tag_ids: List[UUID]
         :param exclude_tag_ids: List of tag IDs to exclude. Vault accounts with any of these tags will be filtered out
-        :type exclude_tag_ids: List[str]
+        :type exclude_tag_ids: List[UUID]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3162,6 +3204,8 @@ class VaultsApi:
             _operation_id="get_paged_vault_accounts",
         )
 
+
+
     def _get_paged_vault_accounts_serialize(
         self,
         name_prefix,
@@ -3191,7 +3235,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3250,7 +3294,7 @@ class VaultsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3356,6 +3400,8 @@ class VaultsApi:
             _operation_id="get_public_key_info",
         )
 
+
+
     def _get_public_key_info_serialize(
         self,
         derivation_path,
@@ -3374,7 +3420,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3401,7 +3447,7 @@ class VaultsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3515,6 +3561,8 @@ class VaultsApi:
             _operation_id="get_public_key_info_for_address",
         )
 
+
+
     def _get_public_key_info_for_address_serialize(
         self,
         vault_account_id,
@@ -3535,7 +3583,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3562,7 +3610,7 @@ class VaultsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3664,6 +3712,8 @@ class VaultsApi:
             _operation_id="get_unspent_inputs",
         )
 
+
+
     def _get_unspent_inputs_serialize(
         self,
         vault_account_id,
@@ -3681,7 +3731,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3700,7 +3750,7 @@ class VaultsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3731,7 +3781,7 @@ class VaultsApi:
 
 
     @validate_call
-    def get_usdc_gateway_deposit_automation_beta(
+    def get_usdc_gateway_deposit_automation(
         self,
         vault_account_id: Annotated[StrictStr, Field(description="The ID of the vault account")],
         _request_timeout: Union[
@@ -3775,9 +3825,9 @@ class VaultsApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        validate_not_empty_string(function_name="get_usdc_gateway_deposit_automation_beta", param_name="vault_account_id", param_value=vault_account_id)
+        validate_not_empty_string(function_name="get_usdc_gateway_deposit_automation", param_name="vault_account_id", param_value=vault_account_id)
 
-        _param = self._get_usdc_gateway_deposit_automation_beta_serialize(
+        _param = self._get_usdc_gateway_deposit_automation_serialize(
             vault_account_id=vault_account_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -3794,10 +3844,12 @@ class VaultsApi:
             *_param,
             _request_timeout=_request_timeout,
             _response_types_map=_response_types_map,
-            _operation_id="get_usdc_gateway_deposit_automation_beta",
+            _operation_id="get_usdc_gateway_deposit_automation",
         )
 
-    def _get_usdc_gateway_deposit_automation_beta_serialize(
+
+
+    def _get_usdc_gateway_deposit_automation_serialize(
         self,
         vault_account_id,
         _request_auth,
@@ -3813,7 +3865,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3830,7 +3882,7 @@ class VaultsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3861,7 +3913,7 @@ class VaultsApi:
 
 
     @validate_call
-    def get_usdc_gateway_wallet_info_beta(
+    def get_usdc_gateway_wallet_info(
         self,
         vault_account_id: Annotated[StrictStr, Field(description="The ID of the vault account")],
         _request_timeout: Union[
@@ -3905,9 +3957,9 @@ class VaultsApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        validate_not_empty_string(function_name="get_usdc_gateway_wallet_info_beta", param_name="vault_account_id", param_value=vault_account_id)
+        validate_not_empty_string(function_name="get_usdc_gateway_wallet_info", param_name="vault_account_id", param_value=vault_account_id)
 
-        _param = self._get_usdc_gateway_wallet_info_beta_serialize(
+        _param = self._get_usdc_gateway_wallet_info_serialize(
             vault_account_id=vault_account_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -3924,10 +3976,12 @@ class VaultsApi:
             *_param,
             _request_timeout=_request_timeout,
             _response_types_map=_response_types_map,
-            _operation_id="get_usdc_gateway_wallet_info_beta",
+            _operation_id="get_usdc_gateway_wallet_info",
         )
 
-    def _get_usdc_gateway_wallet_info_beta_serialize(
+
+
+    def _get_usdc_gateway_wallet_info_serialize(
         self,
         vault_account_id,
         _request_auth,
@@ -3943,7 +3997,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3960,7 +4014,7 @@ class VaultsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -4057,6 +4111,8 @@ class VaultsApi:
             _operation_id="get_vault_account",
         )
 
+
+
     def _get_vault_account_serialize(
         self,
         vault_account_id,
@@ -4073,7 +4129,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -4090,7 +4146,7 @@ class VaultsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -4192,6 +4248,8 @@ class VaultsApi:
             _operation_id="get_vault_account_asset",
         )
 
+
+
     def _get_vault_account_asset_serialize(
         self,
         vault_account_id,
@@ -4209,7 +4267,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -4228,7 +4286,7 @@ class VaultsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -4331,6 +4389,8 @@ class VaultsApi:
             _operation_id="get_vault_account_asset_addresses",
         )
 
+
+
     def _get_vault_account_asset_addresses_serialize(
         self,
         vault_account_id,
@@ -4348,7 +4408,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -4367,7 +4427,7 @@ class VaultsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -4481,6 +4541,8 @@ class VaultsApi:
             _operation_id="get_vault_account_asset_addresses_paginated",
         )
 
+
+
     def _get_vault_account_asset_addresses_paginated_serialize(
         self,
         vault_account_id,
@@ -4501,7 +4563,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -4532,7 +4594,7 @@ class VaultsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -4641,6 +4703,8 @@ class VaultsApi:
             _operation_id="get_vault_accounts",
         )
 
+
+
     def _get_vault_accounts_serialize(
         self,
         name_prefix,
@@ -4660,7 +4724,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -4691,7 +4755,7 @@ class VaultsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -4791,6 +4855,8 @@ class VaultsApi:
             _operation_id="get_vault_assets",
         )
 
+
+
     def _get_vault_assets_serialize(
         self,
         account_name_prefix,
@@ -4808,7 +4874,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -4831,7 +4897,7 @@ class VaultsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -4928,6 +4994,8 @@ class VaultsApi:
             _operation_id="get_vault_balance_by_asset",
         )
 
+
+
     def _get_vault_balance_by_asset_serialize(
         self,
         asset_id,
@@ -4944,7 +5012,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -4961,7 +5029,7 @@ class VaultsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -5062,6 +5130,8 @@ class VaultsApi:
             _operation_id="hide_vault_account",
         )
 
+
+
     def _hide_vault_account_serialize(
         self,
         vault_account_id,
@@ -5079,7 +5149,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -5092,13 +5162,13 @@ class VaultsApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -5198,6 +5268,8 @@ class VaultsApi:
             _operation_id="lookup_vault_by_address",
         )
 
+
+
     def _lookup_vault_by_address_serialize(
         self,
         address,
@@ -5214,7 +5286,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -5233,7 +5305,7 @@ class VaultsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -5340,6 +5412,8 @@ class VaultsApi:
             _operation_id="register_tempo_omnibus_wallet",
         )
 
+
+
     def _register_tempo_omnibus_wallet_serialize(
         self,
         vault_account_id,
@@ -5358,7 +5432,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -5373,13 +5447,13 @@ class VaultsApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -5494,6 +5568,8 @@ class VaultsApi:
             _operation_id="set_customer_ref_id_for_address",
         )
 
+
+
     def _set_customer_ref_id_for_address_serialize(
         self,
         vault_account_id,
@@ -5514,7 +5590,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -5531,7 +5607,7 @@ class VaultsApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if set_customer_ref_id_for_address_request is not None:
@@ -5539,7 +5615,7 @@ class VaultsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -5548,7 +5624,7 @@ class VaultsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -5558,7 +5634,7 @@ class VaultsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -5583,7 +5659,7 @@ class VaultsApi:
 
 
     @validate_call
-    def set_usdc_gateway_deposit_automation_beta(
+    def set_usdc_gateway_deposit_automation(
         self,
         vault_account_id: Annotated[StrictStr, Field(description="The ID of the vault account")],
         automation_settings_request: AutomationSettingsRequest,
@@ -5633,9 +5709,9 @@ class VaultsApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        validate_not_empty_string(function_name="set_usdc_gateway_deposit_automation_beta", param_name="vault_account_id", param_value=vault_account_id)
+        validate_not_empty_string(function_name="set_usdc_gateway_deposit_automation", param_name="vault_account_id", param_value=vault_account_id)
 
-        _param = self._set_usdc_gateway_deposit_automation_beta_serialize(
+        _param = self._set_usdc_gateway_deposit_automation_serialize(
             vault_account_id=vault_account_id,
             automation_settings_request=automation_settings_request,
             idempotency_key=idempotency_key,
@@ -5654,10 +5730,12 @@ class VaultsApi:
             *_param,
             _request_timeout=_request_timeout,
             _response_types_map=_response_types_map,
-            _operation_id="set_usdc_gateway_deposit_automation_beta",
+            _operation_id="set_usdc_gateway_deposit_automation",
         )
 
-    def _set_usdc_gateway_deposit_automation_beta_serialize(
+
+
+    def _set_usdc_gateway_deposit_automation_serialize(
         self,
         vault_account_id,
         automation_settings_request,
@@ -5675,7 +5753,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -5688,7 +5766,7 @@ class VaultsApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if automation_settings_request is not None:
@@ -5696,7 +5774,7 @@ class VaultsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -5705,7 +5783,7 @@ class VaultsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -5715,7 +5793,7 @@ class VaultsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -5814,6 +5892,8 @@ class VaultsApi:
             _operation_id="set_vault_account_auto_fuel",
         )
 
+
+
     def _set_vault_account_auto_fuel_serialize(
         self,
         vault_account_id,
@@ -5832,7 +5912,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -5845,7 +5925,7 @@ class VaultsApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if set_auto_fuel_request is not None:
@@ -5853,7 +5933,7 @@ class VaultsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -5862,7 +5942,7 @@ class VaultsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -5872,7 +5952,7 @@ class VaultsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -5971,6 +6051,8 @@ class VaultsApi:
             _operation_id="set_vault_account_customer_ref_id",
         )
 
+
+
     def _set_vault_account_customer_ref_id_serialize(
         self,
         vault_account_id,
@@ -5989,7 +6071,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -6002,7 +6084,7 @@ class VaultsApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if set_customer_ref_id_request is not None:
@@ -6010,7 +6092,7 @@ class VaultsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -6019,7 +6101,7 @@ class VaultsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -6029,7 +6111,7 @@ class VaultsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -6133,6 +6215,8 @@ class VaultsApi:
             _operation_id="trigger_omnibus_sweep",
         )
 
+
+
     def _trigger_omnibus_sweep_serialize(
         self,
         vault_account_id,
@@ -6152,7 +6236,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -6167,7 +6251,7 @@ class VaultsApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if trigger_omnibus_sweep_request is not None:
@@ -6175,7 +6259,7 @@ class VaultsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -6184,7 +6268,7 @@ class VaultsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -6194,7 +6278,7 @@ class VaultsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -6289,6 +6373,8 @@ class VaultsApi:
             _operation_id="unhide_vault_account",
         )
 
+
+
     def _unhide_vault_account_serialize(
         self,
         vault_account_id,
@@ -6306,7 +6392,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -6319,13 +6405,13 @@ class VaultsApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -6440,6 +6526,8 @@ class VaultsApi:
             _operation_id="update_omnibus_address_description",
         )
 
+
+
     def _update_omnibus_address_description_serialize(
         self,
         vault_account_id,
@@ -6460,7 +6548,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -6485,7 +6573,7 @@ class VaultsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -6494,7 +6582,7 @@ class VaultsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -6504,7 +6592,7 @@ class VaultsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -6529,10 +6617,10 @@ class VaultsApi:
 
 
     @validate_call
-    def update_usdc_gateway_deposit_automation_beta(
+    def update_usdc_gateway_deposit_automation(
         self,
         vault_account_id: Annotated[StrictStr, Field(description="The ID of the vault account")],
-        automation_id: Annotated[StrictStr, Field(description="The ID of the deposit automation, returned when it was created or read")],
+        automation_id: Annotated[UUID, Field(description="The ID of the deposit automation, returned when it was created or read")],
         update_automation_settings_request: UpdateAutomationSettingsRequest,
         idempotency_key: Annotated[Optional[StrictStr], Field(description="A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.")] = None,
         _request_timeout: Union[
@@ -6555,7 +6643,7 @@ class VaultsApi:
         :param vault_account_id: The ID of the vault account (required)
         :type vault_account_id: str
         :param automation_id: The ID of the deposit automation, returned when it was created or read (required)
-        :type automation_id: str
+        :type automation_id: UUID
         :param update_automation_settings_request: (required)
         :type update_automation_settings_request: UpdateAutomationSettingsRequest
         :param idempotency_key: A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
@@ -6582,10 +6670,10 @@ class VaultsApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        validate_not_empty_string(function_name="update_usdc_gateway_deposit_automation_beta", param_name="vault_account_id", param_value=vault_account_id)
-        validate_not_empty_string(function_name="update_usdc_gateway_deposit_automation_beta", param_name="automation_id", param_value=automation_id)
+        validate_not_empty_string(function_name="update_usdc_gateway_deposit_automation", param_name="vault_account_id", param_value=vault_account_id)
+        validate_not_empty_string(function_name="update_usdc_gateway_deposit_automation", param_name="automation_id", param_value=automation_id)
 
-        _param = self._update_usdc_gateway_deposit_automation_beta_serialize(
+        _param = self._update_usdc_gateway_deposit_automation_serialize(
             vault_account_id=vault_account_id,
             automation_id=automation_id,
             update_automation_settings_request=update_automation_settings_request,
@@ -6605,10 +6693,12 @@ class VaultsApi:
             *_param,
             _request_timeout=_request_timeout,
             _response_types_map=_response_types_map,
-            _operation_id="update_usdc_gateway_deposit_automation_beta",
+            _operation_id="update_usdc_gateway_deposit_automation",
         )
 
-    def _update_usdc_gateway_deposit_automation_beta_serialize(
+
+
+    def _update_usdc_gateway_deposit_automation_serialize(
         self,
         vault_account_id,
         automation_id,
@@ -6627,7 +6717,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -6642,7 +6732,7 @@ class VaultsApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if update_automation_settings_request is not None:
@@ -6650,7 +6740,7 @@ class VaultsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -6659,7 +6749,7 @@ class VaultsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -6669,7 +6759,7 @@ class VaultsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -6768,6 +6858,8 @@ class VaultsApi:
             _operation_id="update_vault_account",
         )
 
+
+
     def _update_vault_account_serialize(
         self,
         vault_account_id,
@@ -6786,7 +6878,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -6799,7 +6891,7 @@ class VaultsApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if update_vault_account_request is not None:
@@ -6807,7 +6899,7 @@ class VaultsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -6816,7 +6908,7 @@ class VaultsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -6826,7 +6918,7 @@ class VaultsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -6935,6 +7027,8 @@ class VaultsApi:
             _operation_id="update_vault_account_asset_address",
         )
 
+
+
     def _update_vault_account_asset_address_serialize(
         self,
         vault_account_id,
@@ -6955,7 +7049,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -6972,7 +7066,7 @@ class VaultsApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if update_vault_account_asset_address_request is not None:
@@ -6980,7 +7074,7 @@ class VaultsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -6989,7 +7083,7 @@ class VaultsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -6999,7 +7093,7 @@ class VaultsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -7099,6 +7193,8 @@ class VaultsApi:
             _operation_id="update_vault_account_asset_balance",
         )
 
+
+
     def _update_vault_account_asset_balance_serialize(
         self,
         vault_account_id,
@@ -7117,7 +7213,7 @@ class VaultsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -7132,13 +7228,13 @@ class VaultsApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'

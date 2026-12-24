@@ -23,19 +23,21 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.policy_rule_quota_participant import PolicyRuleQuotaParticipant
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class PolicyRuleQuotaRequest(BaseModel):
     """
     PolicyRuleQuotaRequest
     """ # noqa: E501
-    rule_id: StrictStr = Field(description="The ID of the policy rule to calculate AOT quota for", alias="ruleId")
-    initiator: Optional[StrictStr] = Field(default=None, description="Optional initiator identifier for the AOT calculation")
+    rule_id: StrictStr = Field(description="The ID of the policy rule to calculate AOT quota for", alias="ruleId", json_schema_extra={"examples": ["a1b2c3d4-e5f6-7890-abcd-ef1234567890"]})
+    initiator: Optional[StrictStr] = Field(default=None, description="Optional initiator identifier for the AOT calculation", json_schema_extra={"examples": ["a1b2c3d4-e5f6-7890-abcd-ef1234567890"]})
     source: Optional[PolicyRuleQuotaParticipant] = None
     destination: Optional[PolicyRuleQuotaParticipant] = None
     __properties: ClassVar[List[str]] = ["ruleId", "initiator", "source", "destination"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +49,7 @@ class PolicyRuleQuotaRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

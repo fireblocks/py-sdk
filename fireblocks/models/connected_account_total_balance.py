@@ -22,18 +22,20 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ConnectedAccountTotalBalance(BaseModel):
     """
     ConnectedAccountTotalBalance
     """ # noqa: E501
-    amount: StrictStr = Field(description="The denominated currency value of the account.")
-    denominated_asset_id: StrictStr = Field(description="The asset ID of the total balance.", alias="denominatedAssetId")
-    has_full_asset_coverage: StrictBool = Field(description="Indicates whether the total amount represents the complete balance of all assets in the account. When true, all asset balances have been successfully converted to the denominated currency. When false, some assets could not be included in the total due to missing exchange rates or non-convertible assets.", alias="hasFullAssetCoverage")
+    amount: StrictStr = Field(description="The denominated currency value of the account.", json_schema_extra={"examples": ["1201.15"]})
+    denominated_asset_id: StrictStr = Field(description="The asset ID of the total balance.", alias="denominatedAssetId", json_schema_extra={"examples": ["ea6c3cb7-355a-4ee3-82ff-267c69970214"]})
+    has_full_asset_coverage: StrictBool = Field(description="Indicates whether the total amount represents the complete balance of all assets in the account. When true, all asset balances have been successfully converted to the denominated currency. When false, some assets could not be included in the total due to missing exchange rates or non-convertible assets.", alias="hasFullAssetCoverage", json_schema_extra={"examples": [True]})
     __properties: ClassVar[List[str]] = ["amount", "denominatedAssetId", "hasFullAssetCoverage"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +47,7 @@ class ConnectedAccountTotalBalance(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

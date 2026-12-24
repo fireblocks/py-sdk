@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** | The unique identifier of the API user | 
+**id** | **UUID** | The unique identifier of the API user | 
 **last_seen** | **datetime** | The date the API user was last seen | [optional] 
 **callback_handler** | [**CallbackHandler**](CallbackHandler.md) |  | [optional] 
 

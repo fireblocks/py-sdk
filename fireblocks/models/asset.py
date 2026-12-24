@@ -25,27 +25,29 @@ from fireblocks.models.asset_details_metadata import AssetDetailsMetadata
 from fireblocks.models.asset_details_onchain import AssetDetailsOnchain
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class Asset(BaseModel):
     """
     Asset
     """ # noqa: E501
-    id: StrictStr = Field(description="The ID of the asset")
-    legacy_id: StrictStr = Field(description="The Legacy ID of the asset", alias="legacyId")
-    blockchain_id: Optional[StrictStr] = Field(default=None, description="The ID of the asset's blockchain", alias="blockchainId")
-    display_name: StrictStr = Field(description="Asset's display name", alias="displayName")
-    display_symbol: StrictStr = Field(description="Asset's display symbol", alias="displaySymbol")
-    provider_id: Optional[StrictStr] = Field(default=None, description="The ID of the asset provider", alias="providerId")
-    pegged_asset_id: Optional[StrictStr] = Field(default=None, description="The ID of the pegged asset", alias="peggedAssetId")
+    id: StrictStr = Field(description="The ID of the asset", json_schema_extra={"examples": ["9f9f7062-df90-4fc0-8697-96685184358d"]})
+    legacy_id: StrictStr = Field(description="The Legacy ID of the asset", alias="legacyId", json_schema_extra={"examples": ["USDT_ERC20"]})
+    blockchain_id: Optional[StrictStr] = Field(default=None, description="The ID of the asset's blockchain", alias="blockchainId", json_schema_extra={"examples": ["e85208ff-3b15-44e9-af14-0ed0280b2a15"]})
+    display_name: StrictStr = Field(description="Asset's display name", alias="displayName", json_schema_extra={"examples": ["Tether USD"]})
+    display_symbol: StrictStr = Field(description="Asset's display symbol", alias="displaySymbol", json_schema_extra={"examples": ["USDT"]})
+    provider_id: Optional[StrictStr] = Field(default=None, description="The ID of the asset provider", alias="providerId", json_schema_extra={"examples": ["SOME_PROVIDER_ID"]})
+    pegged_asset_id: Optional[StrictStr] = Field(default=None, description="The ID of the pegged asset", alias="peggedAssetId", json_schema_extra={"examples": ["6ef19b84-2144-4d38-8056-d423199bce5e"]})
     assets: Optional[List[StrictStr]] = Field(default=None, description="List of asset IDs for virtual assets")
     asset_class: AssetClass = Field(alias="assetClass")
-    decimals: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Number of decimals for FIAT assets")
+    decimals: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Number of decimals for FIAT assets", json_schema_extra={"examples": [2]})
     onchain: Optional[AssetDetailsOnchain] = None
     metadata: AssetDetailsMetadata
     __properties: ClassVar[List[str]] = ["id", "legacyId", "blockchainId", "displayName", "displaySymbol", "providerId", "peggedAssetId", "assets", "assetClass", "decimals", "onchain", "metadata"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -57,8 +59,7 @@ class Asset(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

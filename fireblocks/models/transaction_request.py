@@ -37,37 +37,38 @@ from fireblocks.models.travel_rule_create_transaction_request import TravelRuleC
 from fireblocks.models.utxo_selection_params import UtxoSelectionParams
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TransactionRequest(BaseModel):
     """
     TransactionRequest
     """ # noqa: E501
     operation: Optional[TransactionOperation] = TransactionOperation.TRANSFER
-    note: Optional[StrictStr] = Field(default=None, description="Custom note, not sent to the blockchain, to describe the transaction at your Fireblocks workspace.")
-    external_tx_id: Optional[StrictStr] = Field(default=None, description="This parameter allows you to add a unique ID of your own to help prevent duplicate transactions. No specific format is required for this parameter. After you submit a transaction with an external ID, Fireblocks will automatically reject all future transactions with the same ID. Using an external ID primarily helps in situations where, even though a submitted transaction responds with an error due to an internet outage,  the transaction was still sent to and processed on the blockchain.  Use the [Get a specific transaction by external transaction ID](https://developers.fireblocks.com/reference/gettransactionbyexternalid)  endpoint to validate whether these transactions have been processed.", alias="externalTxId")
-    fee_currency: Optional[StrictStr] = Field(default=None, description="For Tempo-based transactions only, the asset used to pay the transaction's network fee, as an asset ID ([see supported assets](https://developers.fireblocks.com/api-reference/blockchains-&-assets/list-assets)). For any other blockchain, this value is ignored. This feature is currently in early availability and might be subject to changes.", alias="feeCurrency")
-    asset_id: Optional[StrictStr] = Field(default=None, description="The ID of the asset to transfer, for `TRANSFER`, `MINT` or `BURN` operations. [See the list of supported assets and their IDs on Fireblocks.](https://developers.fireblocks.com/reference/gettrlinksupportedasset#/)", alias="assetId")
+    note: Optional[StrictStr] = Field(default=None, description="Custom note, not sent to the blockchain, to describe the transaction at your Fireblocks workspace.", json_schema_extra={"examples": ["Ticket 123"]})
+    external_tx_id: Optional[StrictStr] = Field(default=None, description="This parameter allows you to add a unique ID of your own to help prevent duplicate transactions. No specific format is required for this parameter. After you submit a transaction with an external ID, Fireblocks will automatically reject all future transactions with the same ID. Using an external ID primarily helps in situations where, even though a submitted transaction responds with an error due to an internet outage,  the transaction was still sent to and processed on the blockchain.  Use the [Get a specific transaction by external transaction ID](https://developers.fireblocks.com/reference/gettransactionbyexternalid)  endpoint to validate whether these transactions have been processed.", alias="externalTxId", json_schema_extra={"examples": ["00000000-0000-0000-0000-000000000000"]})
+    fee_currency: Optional[StrictStr] = Field(default=None, description="For Tempo-based transactions only, the asset used to pay the transaction's network fee, as an asset ID ([see supported assets](https://developers.fireblocks.com/api-reference/blockchains-&-assets/list-assets)). For any other blockchain, this value is ignored. This feature is currently in early availability and might be subject to changes.", alias="feeCurrency", json_schema_extra={"examples": ["PATHUSD_TEMPO_54V8"]})
+    asset_id: Optional[StrictStr] = Field(default=None, description="The ID of the asset to transfer, for `TRANSFER`, `MINT` or `BURN` operations. [See the list of supported assets and their IDs on Fireblocks.](https://developers.fireblocks.com/reference/gettrlinksupportedasset#/)", alias="assetId", json_schema_extra={"examples": ["ETH"]})
     source: Optional[SourceTransferPeerPath] = None
     destination: Optional[DestinationTransferPeerPath] = None
     destinations: Optional[List[TransactionRequestDestination]] = Field(default=None, description="For UTXO based blockchains, you can send a single transaction to multiple destinations.")
     amount: Optional[TransactionRequestAmount] = None
-    treat_as_gross_amount: Optional[StrictBool] = Field(default=None, description="\"When set to `true`, the fee will be deducted from the requested amount.\"  **Note**: This parameter can only be considered if a transaction’s asset is a base asset, such as ETH or MATIC. If the asset can’t be used for transaction fees, like USDC, this parameter is ignored and the fee is deducted from the relevant base asset wallet in the source account.", alias="treatAsGrossAmount")
-    force_sweep: Optional[StrictBool] = Field(default=None, description="For Polkadot, Kusama and Westend transactions only. When set to true, Fireblocks will empty the asset wallet.     **Note:** If set to true when the source account is exactly 1 DOT, the transaction will fail. Any amount more or less than 1 DOT succeeds. This is a Polkadot blockchain limitation.     **Note:** `forceSweep` and `treatAsGrossAmount` can also be used to empty a TON/GRAM wallet.", alias="forceSweep")
-    fee_level: Optional[StrictStr] = Field(default=None, description="For UTXO, EVM-based, or Solana blockchains only. Defines the blockchain fee level which will be payed for the transaction. Alternatively, specific fee estimation parameters exist below.", alias="feeLevel")
+    treat_as_gross_amount: Optional[StrictBool] = Field(default=None, description="\"When set to `true`, the fee will be deducted from the requested amount.\"  **Note**: This parameter can only be considered if a transaction’s asset is a base asset, such as ETH or MATIC. If the asset can’t be used for transaction fees, like USDC, this parameter is ignored and the fee is deducted from the relevant base asset wallet in the source account.", alias="treatAsGrossAmount", json_schema_extra={"examples": [False]})
+    force_sweep: Optional[StrictBool] = Field(default=None, description="For Polkadot, Kusama and Westend transactions only. When set to true, Fireblocks will empty the asset wallet.     **Note:** If set to true when the source account is exactly 1 DOT, the transaction will fail. Any amount more or less than 1 DOT succeeds. This is a Polkadot blockchain limitation.     **Note:** `forceSweep` and `treatAsGrossAmount` can also be used to empty a TON/GRAM wallet.", alias="forceSweep", json_schema_extra={"examples": [False]})
+    fee_level: Optional[StrictStr] = Field(default=None, description="For UTXO, EVM-based, or Solana blockchains only. Defines the blockchain fee level which will be payed for the transaction. Alternatively, specific fee estimation parameters exist below.", alias="feeLevel", json_schema_extra={"examples": ["MEDIUM"]})
     fee: Optional[TransactionRequestFee] = None
     priority_fee: Optional[TransactionRequestPriorityFee] = Field(default=None, alias="priorityFee")
     fail_on_low_fee: Optional[StrictBool] = Field(default=None, description="When set to `true`, in case the current `MEDIUM` fee level is higher than the one specified in the transaction, the transaction will fail to avoid getting stuck with no confirmations.", alias="failOnLowFee")
-    max_fee: Optional[StrictStr] = Field(default=None, description="The maximum fee (gas price or fee per byte) that should be payed for the transaction.  In case the current value of the requested `feeLevel` is higher than this requested maximum fee.  Represented by a numeric string for accurate precision.", alias="maxFee")
-    max_total_fee: Optional[StrictStr] = Field(default=None, description="For BTC-based blockchains only. The maximum fee (in the units of the fee-paying asset) that should be paid for the transaction.", alias="maxTotalFee")
+    max_fee: Optional[StrictStr] = Field(default=None, description="The maximum fee (gas price or fee per byte) that should be payed for the transaction.  In case the current value of the requested `feeLevel` is higher than this requested maximum fee.  Represented by a numeric string for accurate precision.", alias="maxFee", json_schema_extra={"examples": ["120"]})
+    max_total_fee: Optional[StrictStr] = Field(default=None, description="For BTC-based blockchains only. The maximum fee (in the units of the fee-paying asset) that should be paid for the transaction.", alias="maxTotalFee", json_schema_extra={"examples": ["88"]})
     gas_limit: Optional[TransactionRequestGasLimit] = Field(default=None, alias="gasLimit")
     gas_price: Optional[TransactionRequestGasPrice] = Field(default=None, alias="gasPrice")
     network_fee: Optional[TransactionRequestNetworkFee] = Field(default=None, alias="networkFee")
-    replace_tx_by_hash: Optional[StrictStr] = Field(default=None, description="For EVM-based blockchains only. In case a transaction is stuck, specify the hash of the stuck transaction to replace it by this transaction with a higher fee, or to replace it with this transaction with a zero fee and drop it from the blockchain.", alias="replaceTxByHash")
+    replace_tx_by_hash: Optional[StrictStr] = Field(default=None, description="For EVM-based blockchains only. In case a transaction is stuck, specify the hash of the stuck transaction to replace it by this transaction with a higher fee, or to replace it with this transaction with a zero fee and drop it from the blockchain.", alias="replaceTxByHash", json_schema_extra={"examples": ["00000000-0000-0000-0000-000000000000"]})
     extra_parameters: Optional[ExtraParameters] = Field(default=None, alias="extraParameters")
     utxo_selection_params: Optional[UtxoSelectionParams] = Field(default=None, alias="utxoSelectionParams")
-    customer_ref_id: Optional[StrictStr] = Field(default=None, description="The ID for AML providers to associate the owner of funds with transactions.", alias="customerRefId")
+    customer_ref_id: Optional[StrictStr] = Field(default=None, description="The ID for AML providers to associate the owner of funds with transactions.", alias="customerRefId", json_schema_extra={"examples": ["abcdef"]})
     travel_rule_message: Optional[TravelRuleCreateTransactionRequest] = Field(default=None, alias="travelRuleMessage")
-    travel_rule_message_id: Optional[StrictStr] = Field(default=None, description="The ID of the travel rule message from any travel rule provider. Used for travel rule supporting functionality to associate transactions with existing travel rule messages.", alias="travelRuleMessageId")
+    travel_rule_message_id: Optional[StrictStr] = Field(default=None, description="The ID of the travel rule message from any travel rule provider. Used for travel rule supporting functionality to associate transactions with existing travel rule messages.", alias="travelRuleMessageId", json_schema_extra={"examples": ["trm_12345678-1234-1234-1234-123456789012"]})
     auto_staking: Optional[StrictBool] = Field(default=None, description="This feature is no longer supported.", alias="autoStaking")
     network_staking: Optional[TransactionRequestNetworkStaking] = Field(default=None, alias="networkStaking")
     cpu_staking: Optional[TransactionRequestNetworkStaking] = Field(default=None, alias="cpuStaking")
@@ -86,7 +87,8 @@ class TransactionRequest(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -98,8 +100,7 @@ class TransactionRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -134,8 +135,7 @@ class TransactionRequest(BaseModel):
         _items = []
         if self.destinations:
             for _item_destinations in self.destinations:
-                if _item_destinations:
-                    _items.append(_item_destinations.to_dict())
+                _items.append(_item_destinations.to_dict() if _item_destinations is not None else None)
             _dict['destinations'] = _items
         # override the default output from pydantic by calling `to_dict()` of amount
         if self.amount:

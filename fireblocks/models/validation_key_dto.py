@@ -23,22 +23,24 @@ from typing import Any, ClassVar, Dict, List, Union
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ValidationKeyDto(BaseModel):
     """
     ValidationKeyDto
     """ # noqa: E501
-    key_id: Annotated[str, Field(min_length=36, strict=True, max_length=36)] = Field(description="External validation key id set by Fireblocks.", alias="keyId")
-    public_key_pem: StrictStr = Field(description="PEM encoded public key used for the validation.", alias="publicKeyPem")
-    days_till_expired: Union[Annotated[float, Field(strict=True, ge=1)], Annotated[int, Field(strict=True, ge=1)]] = Field(alias="daysTillExpired")
-    enabled: StrictBool = Field(description="True if the validation key is enabled.")
-    created_at: Union[StrictFloat, StrictInt] = Field(description="Creation date (timestamp) in milliseconds.", alias="createdAt")
-    expiration_time: Union[StrictFloat, StrictInt] = Field(description="Expiration date (Unix timestamp) in milliseconds.", alias="expirationTime")
-    revoked: StrictBool = Field(description="True if the validation key is revoked.")
+    key_id: Annotated[str, Field(min_length=36, strict=True, max_length=36)] = Field(description="External validation key id set by Fireblocks.", alias="keyId", json_schema_extra={"examples": ["46a92767-5f93-4a46-9eed-f012196bb4fc"]})
+    public_key_pem: StrictStr = Field(description="PEM encoded public key used for the validation.", alias="publicKeyPem", json_schema_extra={"examples": ["-----BEGIN PUBLIC KEY ...  END PUBLIC KEY-----"]})
+    days_till_expired: Union[Annotated[float, Field(strict=True, ge=1)], Annotated[int, Field(strict=True, ge=1)]] = Field(alias="daysTillExpired", json_schema_extra={"examples": [365]})
+    enabled: StrictBool = Field(description="True if the validation key is enabled.", json_schema_extra={"examples": [False]})
+    created_at: Union[StrictFloat, StrictInt] = Field(description="Creation date (timestamp) in milliseconds.", alias="createdAt", json_schema_extra={"examples": [12345633]})
+    expiration_time: Union[StrictFloat, StrictInt] = Field(description="Expiration date (Unix timestamp) in milliseconds.", alias="expirationTime", json_schema_extra={"examples": [17098568]})
+    revoked: StrictBool = Field(description="True if the validation key is revoked.", json_schema_extra={"examples": [False]})
     __properties: ClassVar[List[str]] = ["keyId", "publicKeyPem", "daysTillExpired", "enabled", "createdAt", "expirationTime", "revoked"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -50,8 +52,7 @@ class ValidationKeyDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

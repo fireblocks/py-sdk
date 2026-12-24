@@ -20,28 +20,30 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
-from fireblocks.models.pesonet_address import PesonetAddress
+from fireblocks.models.fedwire_address import FedwireAddress
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class PaymentInstructionsOneOf(BaseModel):
     """
     PaymentInstructionsOneOf
     """ # noqa: E501
-    type: StrictStr = Field(description="The transfer rail type for the destination")
-    address: PesonetAddress
+    type: StrictStr = Field(description="The transfer rail type for the destination", json_schema_extra={"examples": ["FEDWIRE"]})
+    address: FedwireAddress
     reference_id: Optional[StrictStr] = Field(default=None, alias="referenceId")
     __properties: ClassVar[List[str]] = ["type", "address", "referenceId"]
 
     @field_validator('type')
     def type_validate_enum(cls, value):
         """Validates the enum"""
-        if value not in set(['PESONET']):
-            raise ValueError("must be one of enum values ('PESONET')")
+        if value not in set(['FEDWIRE']):
+            raise ValueError("must be one of enum values ('FEDWIRE')")
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -53,8 +55,7 @@ class PaymentInstructionsOneOf(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -95,7 +96,7 @@ class PaymentInstructionsOneOf(BaseModel):
 
         _obj = cls.model_validate({
             "type": obj.get("type"),
-            "address": PesonetAddress.from_dict(obj["address"]) if obj.get("address") is not None else None,
+            "address": FedwireAddress.from_dict(obj["address"]) if obj.get("address") is not None else None,
             "referenceId": obj.get("referenceId")
         })
         return _obj

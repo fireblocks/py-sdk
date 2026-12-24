@@ -23,19 +23,21 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.address_registry_vault_opt_out_item import AddressRegistryVaultOptOutItem
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class AddressRegistryListVaultOptOutsResponse(BaseModel):
     """
     AddressRegistryListVaultOptOutsResponse
     """ # noqa: E501
-    total: StrictInt = Field(description="Total number of vault accounts excluded from the address registry for your workspace.")
-    data: List[AddressRegistryVaultOptOutItem]
-    next: Optional[StrictStr] = Field(default=None, description="Opaque cursor for the next page; empty when there is no next page.")
-    prev: Optional[StrictStr] = Field(default=None, description="Opaque cursor for the previous page; empty when there is no previous page.")
+    total: StrictInt = Field(description="Total number of vault accounts excluded from the address registry for your workspace.", json_schema_extra={"examples": [2]})
+    data: List[AddressRegistryVaultOptOutItem] = Field(json_schema_extra={"examples": [[{"vaultAccountId": 10001}, {"vaultAccountId": 10002}]]})
+    next: Optional[StrictStr] = Field(default=None, description="Opaque cursor for the next page; empty when there is no next page.", json_schema_extra={"examples": ["eyJvZmZzZXQiOjEwLCJwYWdlU2l6ZSI6MTB9"]})
+    prev: Optional[StrictStr] = Field(default=None, description="Opaque cursor for the previous page; empty when there is no previous page.", json_schema_extra={"examples": [""]})
     __properties: ClassVar[List[str]] = ["total", "data", "next", "prev"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +49,7 @@ class AddressRegistryListVaultOptOutsResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -77,8 +78,7 @@ class AddressRegistryListVaultOptOutsResponse(BaseModel):
         _items = []
         if self.data:
             for _item_data in self.data:
-                if _item_data:
-                    _items.append(_item_data.to_dict())
+                _items.append(_item_data.to_dict() if _item_data is not None else None)
             _dict['data'] = _items
         return _dict
 

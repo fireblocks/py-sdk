@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **archived** | **bool** | Whether the cosigner is archived | 
-**id** | **str** | The unique identifier of the cosigner | 
+**id** | **UUID** | The unique identifier of the cosigner | 
 **name** | **str** | The name of the cosigner | [optional] 
 **type** | **str** | The type of the cosigner | [optional] 
 **version** | [**VersionSummary**](VersionSummary.md) |  | [optional] 

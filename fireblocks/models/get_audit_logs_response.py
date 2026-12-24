@@ -23,18 +23,20 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.audit_log_data import AuditLogData
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class GetAuditLogsResponse(BaseModel):
     """
     GetAuditLogsResponse
     """ # noqa: E501
     data: Optional[List[AuditLogData]] = None
-    next: Optional[StrictStr] = Field(default=None, description="Cursor to pass as pageCursor in the next request. Null when no further pages exist.")
+    next: Optional[StrictStr] = Field(default=None, description="Cursor to pass as pageCursor in the next request. Null when no further pages exist.", json_schema_extra={"examples": ["eyJpZCI6IjEyMzQ1NiJ9"]})
     cursor: Optional[StrictStr] = Field(default=None, description="Deprecated. Use next instead.")
     __properties: ClassVar[List[str]] = ["data", "next", "cursor"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class GetAuditLogsResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -76,8 +77,7 @@ class GetAuditLogsResponse(BaseModel):
         _items = []
         if self.data:
             for _item_data in self.data:
-                if _item_data:
-                    _items.append(_item_data.to_dict())
+                _items.append(_item_data.to_dict() if _item_data is not None else None)
             _dict['data'] = _items
         # set to None if next (nullable) is None
         # and model_fields_set contains the field

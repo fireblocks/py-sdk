@@ -23,18 +23,20 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.security_finding import SecurityFinding
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class GetFindingsExternalResponse(BaseModel):
     """
     GetFindingsExternalResponse
     """ # noqa: E501
-    data: List[SecurityFinding] = Field(description="List of FSPM findings for the current page.")
-    total: StrictInt = Field(description="Total number of findings matching the query.")
-    next: Optional[StrictStr] = Field(default=None, description="Cursor for the next page of results, omitted when there are no more results.")
+    data: List[SecurityFinding] = Field(description="List of FSPM findings for the current page.", json_schema_extra={"examples": [[{"id": "d7ca3131-a35e-3a9c-36c1-38bd697e0cd2", "status": "OPEN", "severity": "HIGH", "category": "USER_MANAGEMENT", "createdAt": "2026-07-28T11:37:05.000Z", "title": "The API user 'Admin API' is missing an IP allowlist"}, {"id": "2f6a9c13-7b2d-4158-9a2f-6c3d8b4e0f37", "status": "RESOLVED", "severity": "HIGH", "category": "USER_MANAGEMENT", "createdAt": "2026-08-30T13:36:35.000Z", "title": "The API user 'admin api callback' is paired with a co-signer and has no callback"}]]})
+    total: StrictInt = Field(description="Total number of findings matching the query.", json_schema_extra={"examples": [42]})
+    next: Optional[StrictStr] = Field(default=None, description="Cursor for the next page of results, omitted when there are no more results.", json_schema_extra={"examples": ["eyJzZXZlcml0eVJhbmsiOjMsImNyZWF0ZWRBdCI6IjIwMjYtMDctMTRUMTA6MDU6NTYuMDAwWiIsImlkIjoiYjJmZTkwYjItMWZlMy00ZTczLTg1YTItNjZlMTlmN2RhYzY2In0="]})
     __properties: ClassVar[List[str]] = ["data", "total", "next"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class GetFindingsExternalResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -76,8 +77,7 @@ class GetFindingsExternalResponse(BaseModel):
         _items = []
         if self.data:
             for _item_data in self.data:
-                if _item_data:
-                    _items.append(_item_data.to_dict())
+                _items.append(_item_data.to_dict() if _item_data is not None else None)
             _dict['data'] = _items
         return _dict
 

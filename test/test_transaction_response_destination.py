@@ -60,7 +60,8 @@ class TestTransactionResponseDestination(unittest.TestCase):
                         action = 'ALLOW', ), 
                     matched_prescreening_rule = fireblocks.models.aml_matched_rule.AmlMatchedRule(
                         rule_id = 'rule_001', 
-                        rule_name = 'High Risk Sanctions Check', ), 
+                        rule_name = 'High Risk Sanctions Check', 
+                        action = 'ALLOW', ), 
                     matched_alert = fireblocks.models.aml_alert.AmlAlert(
                         alert_level = 'HIGH', 
                         alert_name = 'Sanctions Match', 

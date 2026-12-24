@@ -23,13 +23,14 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.amount_range_min_max import AmountRangeMinMax
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ScreeningTRLinkAmount(BaseModel):
     """
     TRLink amount definition with range and currency, compatible with TAP format from Policy Engine V2
     """ # noqa: E501
     range: Optional[AmountRangeMinMax] = None
-    currency: Optional[StrictStr] = Field(default=None, description="Currency type")
+    currency: Optional[StrictStr] = Field(default=None, description="Currency type", json_schema_extra={"examples": ["USD"]})
     __properties: ClassVar[List[str]] = ["range", "currency"]
 
     @field_validator('currency')
@@ -43,7 +44,8 @@ class ScreeningTRLinkAmount(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -55,8 +57,7 @@ class ScreeningTRLinkAmount(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

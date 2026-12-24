@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** | The unique identifier of the API user | 
+**id** | **UUID** | The unique identifier of the API user | 
 **callback_handler** | [**CallbackHandlerRequest**](CallbackHandlerRequest.md) |  | [optional] 
 
 ## Example

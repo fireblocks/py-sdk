@@ -25,6 +25,7 @@ from fireblocks.models.tr_link_post_screening_rule2 import TRLinkPostScreeningRu
 from fireblocks.models.tr_link_pre_screening_rule2 import TRLinkPreScreeningRule2
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TRLinkPolicyResponse(BaseModel):
     """
@@ -36,7 +37,8 @@ class TRLinkPolicyResponse(BaseModel):
     __properties: ClassVar[List[str]] = ["preScreeningRules", "postScreeningRules", "missingTrmRules"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -48,8 +50,7 @@ class TRLinkPolicyResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -78,22 +79,19 @@ class TRLinkPolicyResponse(BaseModel):
         _items = []
         if self.pre_screening_rules:
             for _item_pre_screening_rules in self.pre_screening_rules:
-                if _item_pre_screening_rules:
-                    _items.append(_item_pre_screening_rules.to_dict())
+                _items.append(_item_pre_screening_rules.to_dict() if _item_pre_screening_rules is not None else None)
             _dict['preScreeningRules'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in post_screening_rules (list)
         _items = []
         if self.post_screening_rules:
             for _item_post_screening_rules in self.post_screening_rules:
-                if _item_post_screening_rules:
-                    _items.append(_item_post_screening_rules.to_dict())
+                _items.append(_item_post_screening_rules.to_dict() if _item_post_screening_rules is not None else None)
             _dict['postScreeningRules'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in missing_trm_rules (list)
         _items = []
         if self.missing_trm_rules:
             for _item_missing_trm_rules in self.missing_trm_rules:
-                if _item_missing_trm_rules:
-                    _items.append(_item_missing_trm_rules.to_dict())
+                _items.append(_item_missing_trm_rules.to_dict() if _item_missing_trm_rules is not None else None)
             _dict['missingTrmRules'] = _items
         return _dict
 

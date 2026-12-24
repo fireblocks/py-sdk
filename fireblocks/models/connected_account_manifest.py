@@ -24,17 +24,19 @@ from fireblocks.models.connected_account_asset_type import ConnectedAccountAsset
 from fireblocks.models.connected_account_capability import ConnectedAccountCapability
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ConnectedAccountManifest(BaseModel):
     """
     ConnectedAccountManifest
     """ # noqa: E501
-    asset_types: List[ConnectedAccountAssetType] = Field(description="Asset types supported by the connected account.", alias="assetTypes")
-    capabilities: List[ConnectedAccountCapability] = Field(description="Features supported for the connected account. Logic: - If account capabilities include ramp -> TRADING - If account capabilities include transfers -> DEPOSITS - If account capabilities include transfersBlockchain / transfersFiat / transfersPeerAccounts / transfersInternal -> WITHDRAWALS ")
+    asset_types: List[ConnectedAccountAssetType] = Field(description="Asset types supported by the connected account.", alias="assetTypes", json_schema_extra={"examples": [[]]})
+    capabilities: List[ConnectedAccountCapability] = Field(description="Features supported for the connected account. Logic: - If account capabilities include ramp -> TRADING - If account capabilities include transfers -> DEPOSITS - If account capabilities include transfersBlockchain / transfersFiat / transfersPeerAccounts / transfersInternal -> WITHDRAWALS ", json_schema_extra={"examples": [["WITHDRAWALS"]]})
     __properties: ClassVar[List[str]] = ["assetTypes", "capabilities"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class ConnectedAccountManifest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

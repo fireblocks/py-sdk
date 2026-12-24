@@ -25,18 +25,20 @@ from fireblocks.models.embedded_wallet_required_algorithms import EmbeddedWallet
 from fireblocks.models.embedded_wallet_set_up_status import EmbeddedWalletSetUpStatus
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class EmbeddedWalletSetupStatusResponse(BaseModel):
     """
     EmbeddedWalletSetupStatusResponse
     """ # noqa: E501
     status: EmbeddedWalletSetUpStatus
-    required_algorithms: List[EmbeddedWalletRequiredAlgorithms] = Field(description="Required algorithms for the wallet", alias="requiredAlgorithms")
-    device_setup_status: List[EmbeddedWalletDeviceKeySetupResponse] = Field(description="Setup status for each device", alias="deviceSetupStatus")
+    required_algorithms: List[EmbeddedWalletRequiredAlgorithms] = Field(description="Required algorithms for the wallet", alias="requiredAlgorithms", json_schema_extra={"examples": [["MPC_ECDSA_SECP256K1", "MPC_EDDSA_ED25519"]]})
+    device_setup_status: List[EmbeddedWalletDeviceKeySetupResponse] = Field(description="Setup status for each device", alias="deviceSetupStatus", json_schema_extra={"examples": [[{"status": {"status": "COMPLETE"}, "deviceId": "9ee1bff0-6dba-4f0c-9b75-03fe90e66fa3", "enabled": True, "setupStatus": [{"algorithmName": {"algorithm": "MPC_ECDSA_SECP256K1"}, "confirmed": True, "backedUp": True}]}]]})
     __properties: ClassVar[List[str]] = ["status", "requiredAlgorithms", "deviceSetupStatus"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -48,8 +50,7 @@ class EmbeddedWalletSetupStatusResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -81,8 +82,7 @@ class EmbeddedWalletSetupStatusResponse(BaseModel):
         _items = []
         if self.device_setup_status:
             for _item_device_setup_status in self.device_setup_status:
-                if _item_device_setup_status:
-                    _items.append(_item_device_setup_status.to_dict())
+                _items.append(_item_device_setup_status.to_dict() if _item_device_setup_status is not None else None)
             _dict['deviceSetupStatus'] = _items
         return _dict
 

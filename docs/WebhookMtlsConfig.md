@@ -6,7 +6,7 @@ A signed client certificate stored for the workspace, and the id a webhook or OA
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** | The unique identifier of the mTLS configuration, to be set as &#x60;webhookMtlsId&#x60; on a webhook or on OAuth credentials. | 
+**id** | **UUID** | The unique identifier of the mTLS configuration, to be set as &#x60;webhookMtlsId&#x60; on a webhook or on OAuth credentials. | 
 **name** | **str** | The label given to this mTLS configuration. | [optional] 
 **signed_cert** | **str** | The signed client certificate PEM. | 
 **expires_at** | **int** | When the certificate itself expires, in milliseconds since the epoch. | 

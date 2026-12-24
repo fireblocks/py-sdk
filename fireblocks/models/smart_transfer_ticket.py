@@ -24,31 +24,32 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from fireblocks.models.smart_transfer_ticket_term import SmartTransferTicketTerm
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class SmartTransferTicket(BaseModel):
     """
     Data object with result data
     """ # noqa: E501
-    id: StrictStr = Field(description="Unique id of Smart Transfer ticket")
-    type: StrictStr = Field(description="Kind of Smart Transfer. Can be either `ASYNC` or `DVP`")
-    direction: Optional[StrictStr] = Field(default=None, description="Direction of Smart Transfer.")
-    status: StrictStr = Field(description="Current status of Smart Transfer ticket")
-    dvp_execution_status: Optional[StrictStr] = Field(default=None, description="Current status of DVP execution", alias="dvpExecutionStatus")
-    order_created_by_network_id: Optional[StrictStr] = Field(default=None, description="ID of network profile that created order", alias="orderCreatedByNetworkId")
-    terms: Optional[List[Optional[SmartTransferTicketTerm]]] = Field(default=None, description="Ticket terms (legs)")
-    expires_in: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Number of hours for expiration.This data is valid only it ticket not in DRAFT state and it will be used to calculate expiresAt value", alias="expiresIn")
-    expires_at: Optional[datetime] = Field(default=None, description="Date and time at which the ticket will expire if no funding is performed.", alias="expiresAt")
-    submitted_at: Optional[datetime] = Field(default=None, description="Date and time when ticket is submitted.", alias="submittedAt")
-    expired_at: Optional[datetime] = Field(default=None, description="Date and time when ticket is expired.", alias="expiredAt")
-    canceled_at: Optional[datetime] = Field(default=None, description="Date and time when ticket is canceled.", alias="canceledAt")
-    fulfilled_at: Optional[datetime] = Field(default=None, description="Date and time when ticket is fulfilled.", alias="fulfilledAt")
-    external_ref_id: Optional[StrictStr] = Field(default=None, description="External Ref ID for Smart Transfer ticket.", alias="externalRefId")
-    note: Optional[StrictStr] = Field(default=None, description="Note")
-    created_by_network_id: StrictStr = Field(description="ID of network profile that created ticket", alias="createdByNetworkId")
-    created_by_network_id_name: StrictStr = Field(description="Name of network profile that created ticket", alias="createdByNetworkIdName")
-    canceled_by_network_id_name: Optional[StrictStr] = Field(default=None, description="Name of network profile that canceled ticket", alias="canceledByNetworkIdName")
-    created_at: datetime = Field(description="Date and time at which the ticket is created.", alias="createdAt")
-    updated_at: datetime = Field(description="Date and time of last ticket update.", alias="updatedAt")
+    id: StrictStr = Field(description="Unique id of Smart Transfer ticket", json_schema_extra={"examples": ["118320d2-761f-46c7-96cf-65e71a370b36"]})
+    type: StrictStr = Field(description="Kind of Smart Transfer. Can be either `ASYNC` or `DVP`", json_schema_extra={"examples": ["ASYNC"]})
+    direction: Optional[StrictStr] = Field(default=None, description="Direction of Smart Transfer.", json_schema_extra={"examples": ["EXCHANGE"]})
+    status: StrictStr = Field(description="Current status of Smart Transfer ticket", json_schema_extra={"examples": ["DRAFT"]})
+    dvp_execution_status: Optional[StrictStr] = Field(default=None, description="Current status of DVP execution", alias="dvpExecutionStatus", json_schema_extra={"examples": ["STARTED"]})
+    order_created_by_network_id: Optional[StrictStr] = Field(default=None, description="ID of network profile that created order", alias="orderCreatedByNetworkId", json_schema_extra={"examples": ["3eaa94c5-128b-4835-bb08-3111bb6564c7"]})
+    terms: Optional[List[Optional[SmartTransferTicketTerm]]] = Field(default=None, description="Ticket terms (legs)", json_schema_extra={"examples": [[{"id": "84601ee2-b10f-4aa8-be9c-dba259a3533a", "ticketId": "118320d2-761f-46c7-96cf-65e71a370b36", "amount": "10.00", "asset": "ETH", "fromNetworkId": "947c6115-1f5f-4fb4-9fd6-a1f9dee14670", "toNetworkId": "5d009697-c29b-48e0-aff8-1f4305d19dc2", "status": "CREATED"}, {"id": "84601ee2-b10f-4aa8-be9c-dba259a3533a", "ticketId": "118320d2-761f-46c7-96cf-65e71a370b36", "amount": "10.00", "asset": "ETH", "fromNetworkId": "947c6115-1f5f-4fb4-9fd6-a1f9dee14670", "fromNetworkIdName": "Source network profile 1", "toNetworkId": "5d009697-c29b-48e0-aff8-1f4305d19dc2", "toNetworkIdName": "Destination network profile 1", "status": "FUNDING", "connectionId": "14817440-d5c8-4dbd-a754-ad415683610c", "fbTxId": "79075e8c-1fd9-4c97-9575-3bd9229e5c0d", "createdAt": "2023-03-01T11:23:00.000Z", "updatedAt": "2023-03-01T11:23:00.000Z"}, {"id": "84601ee2-b10f-4aa8-be9c-dba259a3533a", "ticketId": "118320d2-761f-46c7-96cf-65e71a370b36", "amount": "10.00", "asset": "ETH", "fromNetworkId": "947c6115-1f5f-4fb4-9fd6-a1f9dee14670", "fromNetworkIdName": "Source network profile 2", "toNetworkId": "5d009697-c29b-48e0-aff8-1f4305d19dc2", "toNetworkIdName": "Destination network profile 2", "status": "FUNDED", "connectionId": "14817440-d5c8-4dbd-a754-ad415683610c", "fbTxId": "79075e8c-1fd9-4c97-9575-3bd9229e5c0d", "txHash": "0xb5c8bd9430b6cc87a0e2fe110ece6bf527fa4f170a4bc8cd032f768fc5219838", "createdAt": "2023-03-01T11:23:00.000Z", "updatedAt": "2023-03-01T11:23:00.000Z"}]]})
+    expires_in: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Number of hours for expiration.This data is valid only it ticket not in DRAFT state and it will be used to calculate expiresAt value", alias="expiresIn", json_schema_extra={"examples": [13]})
+    expires_at: Optional[datetime] = Field(default=None, description="Date and time at which the ticket will expire if no funding is performed.", alias="expiresAt", json_schema_extra={"examples": ["2023-03-01T11:23:00Z"]})
+    submitted_at: Optional[datetime] = Field(default=None, description="Date and time when ticket is submitted.", alias="submittedAt", json_schema_extra={"examples": ["2023-03-01T11:23:00Z"]})
+    expired_at: Optional[datetime] = Field(default=None, description="Date and time when ticket is expired.", alias="expiredAt", json_schema_extra={"examples": ["2023-03-01T11:23:00Z"]})
+    canceled_at: Optional[datetime] = Field(default=None, description="Date and time when ticket is canceled.", alias="canceledAt", json_schema_extra={"examples": ["2023-03-01T11:23:00Z"]})
+    fulfilled_at: Optional[datetime] = Field(default=None, description="Date and time when ticket is fulfilled.", alias="fulfilledAt", json_schema_extra={"examples": ["2023-03-01T11:23:00Z"]})
+    external_ref_id: Optional[StrictStr] = Field(default=None, description="External Ref ID for Smart Transfer ticket.", alias="externalRefId", json_schema_extra={"examples": ["2631ffb9d8fe47c6b0825b5be28297da"]})
+    note: Optional[StrictStr] = Field(default=None, description="Note", json_schema_extra={"examples": ["Random note"]})
+    created_by_network_id: StrictStr = Field(description="ID of network profile that created ticket", alias="createdByNetworkId", json_schema_extra={"examples": ["3eaa94c5-128b-4835-bb08-3111bb6564c7"]})
+    created_by_network_id_name: StrictStr = Field(description="Name of network profile that created ticket", alias="createdByNetworkIdName", json_schema_extra={"examples": ["Network id name"]})
+    canceled_by_network_id_name: Optional[StrictStr] = Field(default=None, description="Name of network profile that canceled ticket", alias="canceledByNetworkIdName", json_schema_extra={"examples": ["Network id name"]})
+    created_at: datetime = Field(description="Date and time at which the ticket is created.", alias="createdAt", json_schema_extra={"examples": ["2023-03-01T11:23:00Z"]})
+    updated_at: datetime = Field(description="Date and time of last ticket update.", alias="updatedAt", json_schema_extra={"examples": ["2023-03-01T11:23:00Z"]})
     canceled_by_me: Optional[StrictBool] = Field(default=None, alias="canceledByMe")
     created_by_me: Optional[StrictBool] = Field(default=None, alias="createdByMe")
     __properties: ClassVar[List[str]] = ["id", "type", "direction", "status", "dvpExecutionStatus", "orderCreatedByNetworkId", "terms", "expiresIn", "expiresAt", "submittedAt", "expiredAt", "canceledAt", "fulfilledAt", "externalRefId", "note", "createdByNetworkId", "createdByNetworkIdName", "canceledByNetworkIdName", "createdAt", "updatedAt", "canceledByMe", "createdByMe"]
@@ -88,7 +89,8 @@ class SmartTransferTicket(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -100,8 +102,7 @@ class SmartTransferTicket(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -130,8 +131,7 @@ class SmartTransferTicket(BaseModel):
         _items = []
         if self.terms:
             for _item_terms in self.terms:
-                if _item_terms:
-                    _items.append(_item_terms.to_dict())
+                _items.append(_item_terms.to_dict() if _item_terms is not None else None)
             _dict['terms'] = _items
         return _dict
 

@@ -24,6 +24,7 @@ from fireblocks.models.quote import Quote
 from fireblocks.models.scope_item_failure import ScopeItemFailure
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class QuotesResponse(BaseModel):
     """
@@ -34,7 +35,8 @@ class QuotesResponse(BaseModel):
     __properties: ClassVar[List[str]] = ["quotes", "quoteFailures"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class QuotesResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -76,15 +77,13 @@ class QuotesResponse(BaseModel):
         _items = []
         if self.quotes:
             for _item_quotes in self.quotes:
-                if _item_quotes:
-                    _items.append(_item_quotes.to_dict())
+                _items.append(_item_quotes.to_dict() if _item_quotes is not None else None)
             _dict['quotes'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in quote_failures (list)
         _items = []
         if self.quote_failures:
             for _item_quote_failures in self.quote_failures:
-                if _item_quote_failures:
-                    _items.append(_item_quote_failures.to_dict())
+                _items.append(_item_quote_failures.to_dict() if _item_quote_failures is not None else None)
             _dict['quoteFailures'] = _items
         return _dict
 

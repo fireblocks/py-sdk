@@ -24,16 +24,17 @@ from fireblocks.models.quorum_approval_state import QuorumApprovalState
 from fireblocks.models.quorum_ruleset import QuorumRuleset
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class RulesetQuorum(BaseModel):
     """
     The general shape, used when the request has more than one sub-request or a sub-request with more than one tier. Each entry in `rulesets` is a sub-request; each of its `groups` is a tier.
     """ # noqa: E501
-    type: StrictStr = Field(description="Discriminator identifying the multi-tier shape.")
-    ruleset_match: StrictStr = Field(description="Whether every sub-request in `rulesets` must be satisfied (`ALL`) or any single one of them (`ANY`).", alias="rulesetMatch")
+    type: StrictStr = Field(description="Discriminator identifying the multi-tier shape.", json_schema_extra={"examples": ["RULESET"]})
+    ruleset_match: StrictStr = Field(description="Whether every sub-request in `rulesets` must be satisfied (`ALL`) or any single one of them (`ANY`).", alias="rulesetMatch", json_schema_extra={"examples": ["ALL"]})
     status: QuorumApprovalState
-    is_mandatory_owner_approved: Optional[StrictBool] = Field(default=None, description="Present only when this request additionally requires the workspace owner's approval. `false` means the owner has not approved yet. Absent when no owner approval is required.", alias="isMandatoryOwnerApproved")
-    rulesets: List[QuorumRuleset] = Field(description="The sub-requests of the approval criteria, evaluated according to `rulesetMatch`.")
+    is_mandatory_owner_approved: Optional[StrictBool] = Field(default=None, description="Present only when this request additionally requires the workspace owner's approval. `false` means the owner has not approved yet. Absent when no owner approval is required.", alias="isMandatoryOwnerApproved", json_schema_extra={"examples": [False]})
+    rulesets: List[QuorumRuleset] = Field(description="The sub-requests of the approval criteria, evaluated according to `rulesetMatch`.", json_schema_extra={"examples": [[{"groupMatch": "ALL", "status": "PENDING", "groups": [{"threshold": 1, "currentApprovalCount": 1, "status": "APPROVED"}, {"threshold": 2, "currentApprovalCount": 1, "status": "PENDING"}]}]]})
     __properties: ClassVar[List[str]] = ["type", "rulesetMatch", "status", "isMandatoryOwnerApproved", "rulesets"]
 
     @field_validator('type')
@@ -51,7 +52,8 @@ class RulesetQuorum(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -63,8 +65,7 @@ class RulesetQuorum(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -93,8 +94,7 @@ class RulesetQuorum(BaseModel):
         _items = []
         if self.rulesets:
             for _item_rulesets in self.rulesets:
-                if _item_rulesets:
-                    _items.append(_item_rulesets.to_dict())
+                _items.append(_item_rulesets.to_dict() if _item_rulesets is not None else None)
             _dict['rulesets'] = _items
         return _dict
 

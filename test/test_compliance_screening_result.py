@@ -37,7 +37,7 @@ class TestComplianceScreeningResult(unittest.TestCase):
         if include_optional:
             return ComplianceScreeningResult(
                 provider = 'NOTABENE',
-                payload = None,
+                payload = { },
                 timestamp = 1753459111824,
                 screening_status = 'COMPLETED',
                 bypass_reason = 'UNSUPPORTED_ASSET',
@@ -90,13 +90,15 @@ class TestComplianceScreeningResult(unittest.TestCase):
                     action = 'ACCEPT', 
                     provider_response = { }, 
                     matched_rule = fireblocks.models.travel_rule_matched_rule.TravelRuleMatchedRule(
+                        direction = 'OUTBOUND', 
                         status = 'COMPLETED', 
                         amount_usd = 1000.5, 
                         amount = 0.025, 
-                        asset = 'BTC', ), ),
+                        asset = 'BTC', 
+                        action = 'ACCEPT', ), ),
                 details_message = 'Travel rule screening completed successfully',
-                matched_alert = None,
-                matched_rule = None,
+                matched_alert = { },
+                matched_rule = { },
                 matched_prescreening_rule = fireblocks.models.travel_rule_prescreening_rule.TravelRulePrescreeningRule(
                     bypass_reason = 'MANUAL', 
                     source_type = 'VAULT_ACCOUNT', 
@@ -115,7 +117,7 @@ class TestComplianceScreeningResult(unittest.TestCase):
                     network_protocol = 'ETH', 
                     operation = 'TRANSFER', 
                     action = 'SCREEN', ),
-                matched_no_trm_screening_rule = None,
+                matched_no_trm_screening_rule = { },
                 customer_integration_id = '3fa85f64-5717-4562-b3fc-2c963f66afa6',
                 customer_short_name = 'ACME Corp',
                 travel_rule_message_id = '3fa85f64-5717-4562-b3fc-2c963f66afa6',

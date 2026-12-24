@@ -22,17 +22,19 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class RegisterApprovalApiKeyResponse(BaseModel):
     """
     The result of registering an approval API key.
     """ # noqa: E501
-    key_id: StrictStr = Field(description="The server-generated ID of the registered key, used for deletion.", alias="keyId")
-    ccr_id_pending_registration: StrictStr = Field(description="Always returned. An empty string when the key is active immediately. Otherwise, the ID of the approval request that must be approved before the key becomes active. The request appears in `GET /v1/approvals`.", alias="ccrIdPendingRegistration")
+    key_id: StrictStr = Field(description="The server-generated ID of the registered key, used for deletion.", alias="keyId", json_schema_extra={"examples": ["fab543c0-d6be-414c-aa05-5c6c84269d7a"]})
+    ccr_id_pending_registration: StrictStr = Field(description="Always returned. An empty string when the key is active immediately. Otherwise, the ID of the approval request that must be approved before the key becomes active. The request appears in `GET /v1/approvals`.", alias="ccrIdPendingRegistration", json_schema_extra={"examples": ["19331"]})
     __properties: ClassVar[List[str]] = ["keyId", "ccrIdPendingRegistration"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -44,8 +46,7 @@ class RegisterApprovalApiKeyResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

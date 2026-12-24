@@ -25,17 +25,19 @@ from fireblocks.models.screening_operation_enum import ScreeningOperationEnum
 from fireblocks.models.screening_payload import ScreeningPayload
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ScreeningInput(BaseModel):
     """
     What the caller wants screened, and how.
     """ # noqa: E501
     operation: ScreeningOperationEnum
-    payload: Annotated[List[ScreeningPayload], Field(min_length=1, max_length=100)] = Field(description="The screening subjects. Up to 100 per request — the provider's own batch limit for address screening — so a bulk check does not need one call per address.")
+    payload: Annotated[List[ScreeningPayload], Field(min_length=1, max_length=100)] = Field(description="The screening subjects. Up to 100 per request — the provider's own batch limit for address screening — so a bulk check does not need one call per address.", json_schema_extra={"examples": [[{"blockchain": "ETH", "asset": "ETH", "address": "0x9876543210fedcba9876543210fedcba98765432"}]]})
     __properties: ClassVar[List[str]] = ["operation", "payload"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +49,7 @@ class ScreeningInput(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -77,8 +78,7 @@ class ScreeningInput(BaseModel):
         _items = []
         if self.payload:
             for _item_payload in self.payload:
-                if _item_payload:
-                    _items.append(_item_payload.to_dict())
+                _items.append(_item_payload.to_dict() if _item_payload is not None else None)
             _dict['payload'] = _items
         return _dict
 

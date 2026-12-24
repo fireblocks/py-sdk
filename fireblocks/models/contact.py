@@ -21,25 +21,27 @@ import json
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from fireblocks.models.contact_approval_request import ContactApprovalRequest
 from fireblocks.models.contact_tag import ContactTag
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class Contact(BaseModel):
     """
     A contact in the workspace address book.
     """ # noqa: E501
-    id: StrictStr = Field(description="The unique identifier of the contact")
-    name: StrictStr = Field(description="The contact name, unique across the workspace")
-    type: StrictStr = Field(description="Whether the contact is an external party or an account the workspace owns elsewhere")
-    access_control: Optional[StrictStr] = Field(default=None, description="The access control applied to the contact. Absent when none is set.", alias="accessControl")
-    notes: Optional[StrictStr] = Field(default=None, description="Free-text notes on the contact. Absent when none are set.")
-    external_ref_id: Optional[StrictStr] = Field(default=None, description="A customer-supplied reference id for the contact. Absent when none is set.", alias="externalRefId")
-    container_id: Optional[StrictStr] = Field(default=None, description="The container holding the contact. Absent when the contact sits at the root.", alias="containerId")
-    updated_at: datetime = Field(description="The date and time the contact was last modified, in ISO-8601", alias="updatedAt")
-    archived_at: Optional[datetime] = Field(default=None, description="The date and time the contact was archived, in ISO-8601. Absent for live contacts, so this only carries a value when the request passed archived=true.", alias="archivedAt")
-    tags: List[ContactTag] = Field(description="The tags attached to the contact")
+    id: UUID = Field(description="The unique identifier of the contact", json_schema_extra={"examples": ["2f78ac4f-c409-4c56-9553-bc603fc0c932"]})
+    name: StrictStr = Field(description="The contact name, unique across the workspace", json_schema_extra={"examples": ["Acme Corp"]})
+    type: StrictStr = Field(description="Whether the contact is an external party or an account the workspace owns elsewhere", json_schema_extra={"examples": ["COUNTERPARTY"]})
+    access_control: Optional[StrictStr] = Field(default=None, description="The access control applied to the contact. Absent when none is set.", alias="accessControl", json_schema_extra={"examples": ["WHITELIST"]})
+    notes: Optional[StrictStr] = Field(default=None, description="Free-text notes on the contact. Absent when none are set.", json_schema_extra={"examples": ["Primary OTC desk"]})
+    external_ref_id: Optional[StrictStr] = Field(default=None, description="A customer-supplied reference id for the contact. Absent when none is set.", alias="externalRefId", json_schema_extra={"examples": ["crm-4471"]})
+    container_id: Optional[UUID] = Field(default=None, description="The container holding the contact. Absent when the contact sits at the root.", alias="containerId", json_schema_extra={"examples": ["11111111-1111-1111-1111-111111111111"]})
+    updated_at: datetime = Field(description="The date and time the contact was last modified, in ISO-8601", alias="updatedAt", json_schema_extra={"examples": ["2026-08-06T12:00:00Z"]})
+    archived_at: Optional[datetime] = Field(default=None, description="The date and time the contact was archived, in ISO-8601. Absent for live contacts, so this only carries a value when the request passed archived=true.", alias="archivedAt", json_schema_extra={"examples": ["2026-08-07T11:00:00Z"]})
+    tags: List[ContactTag] = Field(description="The tags attached to the contact", json_schema_extra={"examples": [[{"id": "df4c0987-30da-4976-8dcf-bc2dd41ae331", "label": "VIP", "color": "#FF5733", "description": "Tag for VIP counterparties", "isProtected": False}]]})
     pending_approval_request: Optional[ContactApprovalRequest] = Field(alias="pendingApprovalRequest")
     __properties: ClassVar[List[str]] = ["id", "name", "type", "accessControl", "notes", "externalRefId", "containerId", "updatedAt", "archivedAt", "tags", "pendingApprovalRequest"]
 
@@ -61,7 +63,8 @@ class Contact(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -73,8 +76,7 @@ class Contact(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -103,8 +105,7 @@ class Contact(BaseModel):
         _items = []
         if self.tags:
             for _item_tags in self.tags:
-                if _item_tags:
-                    _items.append(_item_tags.to_dict())
+                _items.append(_item_tags.to_dict() if _item_tags is not None else None)
             _dict['tags'] = _items
         # override the default output from pydantic by calling `to_dict()` of pending_approval_request
         if self.pending_approval_request:

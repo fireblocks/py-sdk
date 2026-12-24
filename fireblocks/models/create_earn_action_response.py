@@ -22,13 +22,14 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CreateEarnActionResponse(BaseModel):
     """
     CreateEarnActionResponse
     """ # noqa: E501
-    id: StrictStr = Field(description="ActionIntent UUID for tracking the lending action workflow.")
-    status: StrictStr = Field(description="Lifecycle status (e.g. CREATED, IN_PROGRESS, COMPLETED).")
+    id: StrictStr = Field(description="ActionIntent UUID for tracking the lending action workflow.", json_schema_extra={"examples": ["550e8400-e29b-41d4-a716-446655440000"]})
+    status: StrictStr = Field(description="Lifecycle status (e.g. CREATED, IN_PROGRESS, COMPLETED).", json_schema_extra={"examples": ["CREATED"]})
     __properties: ClassVar[List[str]] = ["id", "status"]
 
     @field_validator('status')
@@ -39,7 +40,8 @@ class CreateEarnActionResponse(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -51,8 +53,7 @@ class CreateEarnActionResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

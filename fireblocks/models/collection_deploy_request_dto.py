@@ -23,22 +23,24 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.collection_type import CollectionType
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CollectionDeployRequestDto(BaseModel):
     """
     CollectionDeployRequestDto
     """ # noqa: E501
-    base_asset_id: StrictStr = Field(description="The blockchain base assetId", alias="baseAssetId")
-    vault_account_id: StrictStr = Field(description="The id of the vault account that initiated the request to issue the token", alias="vaultAccountId")
+    base_asset_id: StrictStr = Field(description="The blockchain base assetId", alias="baseAssetId", json_schema_extra={"examples": ["ETH"]})
+    vault_account_id: StrictStr = Field(description="The id of the vault account that initiated the request to issue the token", alias="vaultAccountId", json_schema_extra={"examples": ["0"]})
     type: CollectionType
-    name: StrictStr = Field(description="A string that represents the name of the collection")
-    symbol: StrictStr = Field(description="A string that represents the symbol of the collection")
-    admin_address: StrictStr = Field(description="The EVM address of the user that will be set as the admin user of the collection", alias="adminAddress")
-    display_name: Optional[StrictStr] = Field(default=None, description="A string to display as a name of the collection", alias="displayName")
+    name: StrictStr = Field(description="A string that represents the name of the collection", json_schema_extra={"examples": ["DigitalArtTokens"]})
+    symbol: StrictStr = Field(description="A string that represents the symbol of the collection", json_schema_extra={"examples": ["DAT"]})
+    admin_address: StrictStr = Field(description="The EVM address of the user that will be set as the admin user of the collection", alias="adminAddress", json_schema_extra={"examples": ["0x5503766D27d1ED4525f5053222E18b29C38eDdB2"]})
+    display_name: Optional[StrictStr] = Field(default=None, description="A string to display as a name of the collection", alias="displayName", json_schema_extra={"examples": ["DigitalArtTokens"]})
     __properties: ClassVar[List[str]] = ["baseAssetId", "vaultAccountId", "type", "name", "symbol", "adminAddress", "displayName"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -50,8 +52,7 @@ class CollectionDeployRequestDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

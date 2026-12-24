@@ -52,7 +52,7 @@ class TestPaginatedAssetWalletResponse(unittest.TestCase):
                         block_hash = '', 
                         creation_timestamp = '', )
                     ],
-                paging = fireblocks.models.paginated_asset_wallet_response_paging.PaginatedAssetWalletResponse_paging(
+                paging = fireblocks.models.paginated_asset_wallet_response_paging.PaginatedAssetWalletResponsePaging(
                     before = '', 
                     after = '', )
             )

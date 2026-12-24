@@ -23,19 +23,21 @@ from typing import Any, ClassVar, Dict, List
 from fireblocks.models.connected_account_trading_pair_supported_type import ConnectedAccountTradingPairSupportedType
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ConnectedAccountTradingPair(BaseModel):
     """
     ConnectedAccountTradingPair
     """ # noqa: E501
-    id: StrictStr = Field(description="The ID of the trading pair.")
-    base_asset_id: StrictStr = Field(description="The Symbol of the base asset.", alias="baseAssetId")
-    quote_asset_id: StrictStr = Field(description="The symbol of the quote asset.", alias="quoteAssetId")
+    id: StrictStr = Field(description="The ID of the trading pair.", json_schema_extra={"examples": ["ea6c3cb7-355a-4ee3-82ff-267c69970210"]})
+    base_asset_id: StrictStr = Field(description="The Symbol of the base asset.", alias="baseAssetId", json_schema_extra={"examples": ["BTC"]})
+    quote_asset_id: StrictStr = Field(description="The symbol of the quote asset.", alias="quoteAssetId", json_schema_extra={"examples": ["USD"]})
     supported_types: List[ConnectedAccountTradingPairSupportedType] = Field(alias="supportedTypes")
     __properties: ClassVar[List[str]] = ["id", "baseAssetId", "quoteAssetId", "supportedTypes"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +49,7 @@ class ConnectedAccountTradingPair(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

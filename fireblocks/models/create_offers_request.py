@@ -26,30 +26,32 @@ from fireblocks.models.pricing_side import PricingSide
 from fireblocks.models.transfer_rail import TransferRail
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CreateOffersRequest(BaseModel):
     """
     CreateOffersRequest
     """ # noqa: E501
-    base_asset_id: StrictStr = Field(description="The source asset identifier.", alias="baseAssetId")
+    base_asset_id: StrictStr = Field(description="The source asset identifier.", alias="baseAssetId", json_schema_extra={"examples": ["BTC"]})
     base_asset_rail: Optional[TransferRail] = Field(default=None, alias="baseAssetRail")
-    quote_asset_id: StrictStr = Field(description="The target asset identifier.", alias="quoteAssetId")
+    quote_asset_id: StrictStr = Field(description="The target asset identifier.", alias="quoteAssetId", json_schema_extra={"examples": ["USD"]})
     quote_asset_rail: Optional[TransferRail] = Field(default=None, alias="quoteAssetRail")
-    base_amount: Annotated[str, Field(strict=True)] = Field(description="The amount to get offers for", alias="baseAmount")
+    base_amount: Annotated[str, Field(strict=True)] = Field(description="The amount to get offers for", alias="baseAmount", json_schema_extra={"examples": ["100.00"]})
     slippage_bps: Optional[Annotated[int, Field(le=10000, strict=True, ge=1)]] = Field(default=50, description="Slippage tolerance in basis points (bps) for defi quotes - 1 is 0.01% and 10000 is 100%. If not set, defaults to 50 bps (0.5%).", alias="slippageBps")
     settlement: Optional[DVPSettlement] = None
     side: Optional[PricingSide] = PricingSide.SELL
     __properties: ClassVar[List[str]] = ["baseAssetId", "baseAssetRail", "quoteAssetId", "quoteAssetRail", "baseAmount", "slippageBps", "settlement", "side"]
 
-    @field_validator('base_amount')
+    @field_validator('base_amount', mode="before")
     def base_amount_validate_regular_expression(cls, value):
         """Validates the regular expression"""
-        if not re.match(r"^\d+(\.\d+)?$", value):
+        if isinstance(value, str) and not re.match(r"^\d+(\.\d+)?$", value):
             raise ValueError(r"must validate the regular expression /^\d+(\.\d+)?$/")
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -61,8 +63,7 @@ class CreateOffersRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

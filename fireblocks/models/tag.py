@@ -21,28 +21,31 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
+from uuid import UUID
 from fireblocks.models.approval_request import ApprovalRequest
 from fireblocks.models.tag_type import TagType
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class Tag(BaseModel):
     """
     Tag
     """ # noqa: E501
-    id: StrictStr = Field(description="The unique identifier of the tag")
-    label: StrictStr = Field(description="The tag label")
-    description: Optional[StrictStr] = Field(default=None, description="Description for the tag")
-    color: Optional[StrictStr] = Field(default=None, description="The tag color in hex format")
+    id: UUID = Field(description="The unique identifier of the tag", json_schema_extra={"examples": ["df4c0987-30da-4976-8dcf-bc2dd41ae331"]})
+    label: StrictStr = Field(description="The tag label", json_schema_extra={"examples": ["VIP"]})
+    description: Optional[StrictStr] = Field(default=None, description="Description for the tag", json_schema_extra={"examples": ["Tag for VIP customers"]})
+    color: Optional[StrictStr] = Field(default=None, description="The tag color in hex format", json_schema_extra={"examples": ["#FF5733"]})
     is_protected: StrictBool = Field(description="Indication if the tag is a protected tag", alias="isProtected")
-    updated_at: Union[StrictFloat, StrictInt] = Field(description="The date and time the tag was last updated", alias="updatedAt")
+    updated_at: Union[StrictFloat, StrictInt] = Field(description="The date and time the tag was last updated", alias="updatedAt", json_schema_extra={"examples": [1717084800000]})
     type: Optional[TagType] = None
-    allowed_entity_types: Optional[Annotated[List[StrictStr], Field(min_length=1)]] = Field(default=None, description="The entity types this tag may be attached to. Tags created before this field was introduced read back as ['vault_account']. Known values: vault_account (default), contact.", alias="allowedEntityTypes")
+    allowed_entity_types: Optional[Annotated[List[StrictStr], Field(min_length=1)]] = Field(default=None, description="The entity types this tag may be attached to. Tags created before this field was introduced read back as ['vault_account']. Known values: vault_account (default), contact.", alias="allowedEntityTypes", json_schema_extra={"examples": [["vault_account"]]})
     pending_approval_request: Optional[ApprovalRequest] = Field(default=None, alias="pendingApprovalRequest")
     __properties: ClassVar[List[str]] = ["id", "label", "description", "color", "isProtected", "updatedAt", "type", "allowedEntityTypes", "pendingApprovalRequest"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -54,8 +57,7 @@ class Tag(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

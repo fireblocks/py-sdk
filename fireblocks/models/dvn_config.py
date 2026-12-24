@@ -23,18 +23,20 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class DvnConfig(BaseModel):
     """
     DvnConfig
     """ # noqa: E501
-    dvn_addresses: Annotated[List[StrictStr], Field(min_length=1)] = Field(description="Array of required DVN Ethereum addresses that sign ULN messages.", alias="dvnAddresses")
-    optional_dvn_addresses: Optional[List[StrictStr]] = Field(default=None, description="Array of optional DVN Ethereum addresses that sign ULN messages.", alias="optionalDVNAddresses")
-    optional_threshold: Union[StrictFloat, StrictInt] = Field(description="Minimum number of DVN signatures required (M-of-N).", alias="optionalThreshold")
+    dvn_addresses: Annotated[List[StrictStr], Field(min_length=1)] = Field(description="Array of required DVN Ethereum addresses that sign ULN messages.", alias="dvnAddresses", json_schema_extra={"examples": [[1.0284746938594775E54, 2.5101940177441514E50]]})
+    optional_dvn_addresses: Optional[List[StrictStr]] = Field(default=None, description="Array of optional DVN Ethereum addresses that sign ULN messages.", alias="optionalDVNAddresses", json_schema_extra={"examples": [[1.334824162533763E54]]})
+    optional_threshold: Union[StrictFloat, StrictInt] = Field(description="Minimum number of DVN signatures required (M-of-N).", alias="optionalThreshold", json_schema_extra={"examples": [2]})
     __properties: ClassVar[List[str]] = ["dvnAddresses", "optionalDVNAddresses", "optionalThreshold"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class DvnConfig(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -47,7 +47,7 @@ class TestTRLinkRegistrationResultFullPayload(unittest.TestCase):
                 customer_integration_id = '3fa85f64-5717-4562-b3fc-2c963f66afa6',
                 customer_short_name = 'ACME Corp',
                 result = fireblocks.models.tr_link_provider_result.TRLinkProviderResult(
-                    provider_response = fireblocks.models.provider_response.providerResponse(), ),
+                    provider_response = { }, ),
                 matched_prescreening_rule = fireblocks.models.screening_tr_link_prescreening_rule.ScreeningTRLinkPrescreeningRule()
             )
         else:

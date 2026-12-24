@@ -1,5 +1,3 @@
-# coding: utf-8
-
 """
     Fireblocks API
 
@@ -12,6 +10,7 @@
     Do not edit the class manually.
 """  # noqa: E501
 
+
 import warnings
 from concurrent.futures import Future
 from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
@@ -21,6 +20,7 @@ from typing_extensions import Annotated
 from pydantic import Field, StrictStr, field_validator
 from typing import Optional
 from typing_extensions import Annotated
+from uuid import UUID
 from fireblocks.models.get_findings_external_response import GetFindingsExternalResponse
 from fireblocks.models.security_finding_detailed import SecurityFindingDetailed
 from fireblocks.models.update_finding_external_request import UpdateFindingExternalRequest
@@ -47,7 +47,7 @@ class SecurityPostureManagementApi:
     @validate_call
     def get_security_finding_by_id(
         self,
-        id: Annotated[StrictStr, Field(description="Unique identifier of the finding")],
+        id: Annotated[UUID, Field(description="Unique identifier of the finding")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -66,7 +66,7 @@ class SecurityPostureManagementApi:
         Returns a single FSPM security finding for the workspace, redacted to the public field set. Endpoint Roles: Security Admin, Security Auditor.  **Note:** This endpoint is available only for the FSPM Pro package. It is not available for FSPM Basic. 
 
         :param id: Unique identifier of the finding (required)
-        :type id: str
+        :type id: UUID
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -111,6 +111,8 @@ class SecurityPostureManagementApi:
             _operation_id="get_security_finding_by_id",
         )
 
+
+
     def _get_security_finding_by_id_serialize(
         self,
         id,
@@ -127,7 +129,7 @@ class SecurityPostureManagementApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -144,7 +146,7 @@ class SecurityPostureManagementApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -261,6 +263,8 @@ class SecurityPostureManagementApi:
             _operation_id="get_security_findings",
         )
 
+
+
     def _get_security_findings_serialize(
         self,
         page_cursor,
@@ -281,7 +285,7 @@ class SecurityPostureManagementApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -316,7 +320,7 @@ class SecurityPostureManagementApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -349,7 +353,7 @@ class SecurityPostureManagementApi:
     @validate_call
     def update_security_finding_by_id(
         self,
-        id: Annotated[StrictStr, Field(description="Unique identifier of the finding")],
+        id: Annotated[UUID, Field(description="Unique identifier of the finding")],
         update_finding_external_request: UpdateFindingExternalRequest,
         idempotency_key: Annotated[Optional[StrictStr], Field(description="A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.")] = None,
         _request_timeout: Union[
@@ -370,7 +374,7 @@ class SecurityPostureManagementApi:
         Accepts or reopens a finding for the workspace. When accepting a finding (`status: \"ACCEPTED\"`), `statusUpdatedReason` is required. Endpoint Roles: Security Admin.  **Note:** This endpoint is available only for the FSPM Pro package. It is not available for FSPM Basic. 
 
         :param id: Unique identifier of the finding (required)
-        :type id: str
+        :type id: UUID
         :param update_finding_external_request: (required)
         :type update_finding_external_request: UpdateFindingExternalRequest
         :param idempotency_key: A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
@@ -421,6 +425,8 @@ class SecurityPostureManagementApi:
             _operation_id="update_security_finding_by_id",
         )
 
+
+
     def _update_security_finding_by_id_serialize(
         self,
         id,
@@ -439,7 +445,7 @@ class SecurityPostureManagementApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -452,7 +458,7 @@ class SecurityPostureManagementApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if update_finding_external_request is not None:
@@ -460,7 +466,7 @@ class SecurityPostureManagementApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -469,7 +475,7 @@ class SecurityPostureManagementApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -479,7 +485,7 @@ class SecurityPostureManagementApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [

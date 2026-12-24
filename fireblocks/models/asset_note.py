@@ -21,21 +21,24 @@ import json
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List
+from uuid import UUID
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class AssetNote(BaseModel):
     """
     AssetNote
     """ # noqa: E501
-    text: StrictStr = Field(description="Note content")
-    user_id: StrictStr = Field(description="Who updated the note (uuid)", alias="userId")
-    user_name: StrictStr = Field(description="User name", alias="userName")
-    updated_at: datetime = Field(description="ISO Timestamp when last updated", alias="updatedAt")
+    text: StrictStr = Field(description="Note content", json_schema_extra={"examples": ["Pay attention to gas fees"]})
+    user_id: UUID = Field(description="Who updated the note (uuid)", alias="userId", json_schema_extra={"examples": ["056776ab-9efa-4219-9820-9ece0cc4d90d"]})
+    user_name: StrictStr = Field(description="User name", alias="userName", json_schema_extra={"examples": ["Test test"]})
+    updated_at: datetime = Field(description="ISO Timestamp when last updated", alias="updatedAt", json_schema_extra={"examples": ["2025-06-08T19:42:49Z"]})
     __properties: ClassVar[List[str]] = ["text", "userId", "userName", "updatedAt"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +50,7 @@ class AssetNote(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

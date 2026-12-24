@@ -23,17 +23,19 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.utxo_label_failure import UtxoLabelFailure
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class UtxoLabelsErrorResponse(BaseModel):
     """
     Returned when a label request is rejected. The request is all-or-nothing, so no UTXO was labelled.
     """ # noqa: E501
-    message: StrictStr = Field(description="Summary of the rejection. When `failures` is present, it names the identifiers that blocked the request.")
-    failures: Optional[List[UtxoLabelFailure]] = Field(default=None, description="Every identifier that blocked the request, each with its own reason. Identifiers not listed were valid; resend them without the failed ones. Absent when the request itself was invalid (e.g. a malformed label).")
+    message: StrictStr = Field(description="Summary of the rejection. When `failures` is present, it names the identifiers that blocked the request.", json_schema_extra={"examples": ["Cannot label the requested UTXOs: not labellable in its current status: b70701f4-d7b1-4795-a8ee-b09cdb5b850e"]})
+    failures: Optional[List[UtxoLabelFailure]] = Field(default=None, description="Every identifier that blocked the request, each with its own reason. Identifiers not listed were valid; resend them without the failed ones. Absent when the request itself was invalid (e.g. a malformed label).", json_schema_extra={"examples": [[{"identifier": {"txId": "b70701f4-d7b1-4795-a8ee-b09cdb5b850e"}, "reason": "NOT_LABELLABLE", "utxoStatus": "SPENT"}]]})
     __properties: ClassVar[List[str]] = ["message", "failures"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +47,7 @@ class UtxoLabelsErrorResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -75,8 +76,7 @@ class UtxoLabelsErrorResponse(BaseModel):
         _items = []
         if self.failures:
             for _item_failures in self.failures:
-                if _item_failures:
-                    _items.append(_item_failures.to_dict())
+                _items.append(_item_failures.to_dict() if _item_failures is not None else None)
             _dict['failures'] = _items
         return _dict
 

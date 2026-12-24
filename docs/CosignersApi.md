@@ -47,7 +47,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     add_cosigner_request = fireblocks.AddCosignerRequest() # AddCosignerRequest | 
@@ -124,10 +123,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    cosigner_id = '44fcead0-7053-4831-a53a-df7fb90d440f' # str | The unique identifier of the cosigner
+    cosigner_id = UUID('44fcead0-7053-4831-a53a-df7fb90d440f') # UUID | The unique identifier of the cosigner
 
     try:
         # Get cosigner
@@ -145,7 +143,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **cosigner_id** | **str**| The unique identifier of the cosigner | 
+ **cosigner_id** | **UUID**| The unique identifier of the cosigner | 
 
 ### Return type
 
@@ -199,10 +197,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    cosigner_id = '44fcead0-7053-4831-a53a-df7fb90d440f' # str | The unique identifier of the cosigner
+    cosigner_id = UUID('44fcead0-7053-4831-a53a-df7fb90d440f') # UUID | The unique identifier of the cosigner
     api_user_id = '44fcead0-7053-4831-a53a-df7fb90d440f' # str | The unique identifier of the API user
 
     try:
@@ -221,7 +218,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **cosigner_id** | **str**| The unique identifier of the cosigner | 
+ **cosigner_id** | **UUID**| The unique identifier of the cosigner | 
  **api_user_id** | **str**| The unique identifier of the API user | 
 
 ### Return type
@@ -276,10 +273,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    cosigner_id = '44fcead0-7053-4831-a53a-df7fb90d440f' # str | The unique identifier of the cosigner
+    cosigner_id = UUID('44fcead0-7053-4831-a53a-df7fb90d440f') # UUID | The unique identifier of the cosigner
     api_user_id = '44fcead0-7053-4831-a53a-df7fb90d440f' # str | The unique identifier of the API user
     request_id = 'request_id_example' # str | 
 
@@ -299,7 +295,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **cosigner_id** | **str**| The unique identifier of the cosigner | 
+ **cosigner_id** | **UUID**| The unique identifier of the cosigner | 
  **api_user_id** | **str**| The unique identifier of the API user | 
  **request_id** | **str**|  | 
 
@@ -355,11 +351,10 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    cosigner_id = '44fcead0-7053-4831-a53a-df7fb90d440f' # str | The unique identifier of the cosigner
-    order = DESC # str | ASC / DESC ordering (default DESC) (optional) (default to DESC)
+    cosigner_id = UUID('44fcead0-7053-4831-a53a-df7fb90d440f') # UUID | The unique identifier of the cosigner
+    order = 'DESC' # str | ASC / DESC ordering (default DESC) (optional) (default to 'DESC')
     page_cursor = 'page_cursor_example' # str | Cursor of the required page (optional)
     page_size = 10 # float | Maximum number of items in the page (optional) (default to 10)
 
@@ -379,8 +374,8 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **cosigner_id** | **str**| The unique identifier of the cosigner | 
- **order** | **str**| ASC / DESC ordering (default DESC) | [optional] [default to DESC]
+ **cosigner_id** | **UUID**| The unique identifier of the cosigner | 
+ **order** | **str**| ASC / DESC ordering (default DESC) | [optional] [default to &#39;DESC&#39;]
  **page_cursor** | **str**| Cursor of the required page | [optional] 
  **page_size** | **float**| Maximum number of items in the page | [optional] [default to 10]
 
@@ -436,10 +431,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    order = DESC # str | ASC / DESC ordering (default DESC) (optional) (default to DESC)
+    order = 'DESC' # str | ASC / DESC ordering (default DESC) (optional) (default to 'DESC')
     page_cursor = 'page_cursor_example' # str | Cursor of the required page (optional)
     page_size = 10 # float | Maximum number of items in the page (optional) (default to 10)
 
@@ -459,7 +453,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **order** | **str**| ASC / DESC ordering (default DESC) | [optional] [default to DESC]
+ **order** | **str**| ASC / DESC ordering (default DESC) | [optional] [default to &#39;DESC&#39;]
  **page_cursor** | **str**| Cursor of the required page | [optional] 
  **page_size** | **float**| Maximum number of items in the page | [optional] [default to 10]
 
@@ -516,10 +510,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    cosigner_id = '44fcead0-7053-4831-a53a-df7fb90d440f' # str | The unique identifier of the cosigner
+    cosigner_id = UUID('44fcead0-7053-4831-a53a-df7fb90d440f') # UUID | The unique identifier of the cosigner
     api_user_id = '44fcead0-7053-4831-a53a-df7fb90d440f' # str | The unique identifier of the API user
     pair_api_user_request = fireblocks.PairApiUserRequest() # PairApiUserRequest | 
     idempotency_key = 'idempotency_key_example' # str | A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. (optional)
@@ -540,7 +533,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **cosigner_id** | **str**| The unique identifier of the cosigner | 
+ **cosigner_id** | **UUID**| The unique identifier of the cosigner | 
  **api_user_id** | **str**| The unique identifier of the API user | 
  **pair_api_user_request** | [**PairApiUserRequest**](PairApiUserRequest.md)|  | 
  **idempotency_key** | **str**| A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. | [optional] 
@@ -598,10 +591,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    cosigner_id = '44fcead0-7053-4831-a53a-df7fb90d440f' # str | The unique identifier of the cosigner
+    cosigner_id = UUID('44fcead0-7053-4831-a53a-df7fb90d440f') # UUID | The unique identifier of the cosigner
     rename_cosigner = fireblocks.RenameCosigner() # RenameCosigner | 
 
     try:
@@ -620,7 +612,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **cosigner_id** | **str**| The unique identifier of the cosigner | 
+ **cosigner_id** | **UUID**| The unique identifier of the cosigner | 
  **rename_cosigner** | [**RenameCosigner**](RenameCosigner.md)|  | 
 
 ### Return type
@@ -675,10 +667,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    cosigner_id = '44fcead0-7053-4831-a53a-df7fb90d440f' # str | The unique identifier of the cosigner
+    cosigner_id = UUID('44fcead0-7053-4831-a53a-df7fb90d440f') # UUID | The unique identifier of the cosigner
     api_user_id = '44fcead0-7053-4831-a53a-df7fb90d440f' # str | The unique identifier of the API user
 
     try:
@@ -697,7 +688,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **cosigner_id** | **str**| The unique identifier of the cosigner | 
+ **cosigner_id** | **UUID**| The unique identifier of the cosigner | 
  **api_user_id** | **str**| The unique identifier of the API user | 
 
 ### Return type
@@ -753,10 +744,9 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
-    cosigner_id = '44fcead0-7053-4831-a53a-df7fb90d440f' # str | The unique identifier of the cosigner
+    cosigner_id = UUID('44fcead0-7053-4831-a53a-df7fb90d440f') # UUID | The unique identifier of the cosigner
     api_user_id = '44fcead0-7053-4831-a53a-df7fb90d440f' # str | The unique identifier of the API user
     update_callback_handler_request = fireblocks.UpdateCallbackHandlerRequest() # UpdateCallbackHandlerRequest | 
 
@@ -776,7 +766,7 @@ with Fireblocks(configuration) as fireblocks:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **cosigner_id** | **str**| The unique identifier of the cosigner | 
+ **cosigner_id** | **UUID**| The unique identifier of the cosigner | 
  **api_user_id** | **str**| The unique identifier of the API user | 
  **update_callback_handler_request** | [**UpdateCallbackHandlerRequest**](UpdateCallbackHandlerRequest.md)|  | 
 

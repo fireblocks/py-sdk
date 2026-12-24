@@ -23,23 +23,25 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.validator import Validator
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class Provider(BaseModel):
     """
     Provider
     """ # noqa: E501
-    id: StrictStr = Field(description="The ID of the provider")
-    provider_name: StrictStr = Field(description="Name of the provider", alias="providerName")
-    validators: List[Validator] = Field(description="An array of objects that includes chain descriptors and the corresponding fee percentages for validators supported by the provider")
-    icon_url: Optional[StrictStr] = Field(default=None, description="URL to the validator's icon", alias="iconUrl")
-    terms_of_service_url: Optional[StrictStr] = Field(default=None, description="URL to the terms of service", alias="termsOfServiceUrl")
-    is_terms_of_service_approved: StrictBool = Field(description="Indicates whether the terms of service are approved", alias="isTermsOfServiceApproved")
-    is_private: Optional[StrictBool] = Field(default=None, description="Is the provider private, i.e created by the user", alias="isPrivate")
-    is_liquid_staking: StrictBool = Field(description="Is the provider a liquid staking provider", alias="isLiquidStaking")
+    id: StrictStr = Field(description="The ID of the provider", json_schema_extra={"examples": ["kiln"]})
+    provider_name: StrictStr = Field(description="Name of the provider", alias="providerName", json_schema_extra={"examples": ["Kiln"]})
+    validators: List[Validator] = Field(description="An array of objects that includes chain descriptors and the corresponding fee percentages for validators supported by the provider", json_schema_extra={"examples": [[{"chainDescriptor": "ETH", "feePercent": 5}, {"chainDescriptor": "SOL", "feePercent": 7}]]})
+    icon_url: Optional[StrictStr] = Field(default=None, description="URL to the validator's icon", alias="iconUrl", json_schema_extra={"examples": ["https://static.fireblocks.io/staking/validators/kiln_console.png"]})
+    terms_of_service_url: Optional[StrictStr] = Field(default=None, description="URL to the terms of service", alias="termsOfServiceUrl", json_schema_extra={"examples": ["https://www.kiln.fi/terms-and-conditions-for-fireblocks-customers"]})
+    is_terms_of_service_approved: StrictBool = Field(description="Indicates whether the terms of service are approved", alias="isTermsOfServiceApproved", json_schema_extra={"examples": [True]})
+    is_private: Optional[StrictBool] = Field(default=None, description="Is the provider private, i.e created by the user", alias="isPrivate", json_schema_extra={"examples": [True]})
+    is_liquid_staking: StrictBool = Field(description="Is the provider a liquid staking provider", alias="isLiquidStaking", json_schema_extra={"examples": [True]})
     __properties: ClassVar[List[str]] = ["id", "providerName", "validators", "iconUrl", "termsOfServiceUrl", "isTermsOfServiceApproved", "isPrivate", "isLiquidStaking"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -51,8 +53,7 @@ class Provider(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -81,8 +82,7 @@ class Provider(BaseModel):
         _items = []
         if self.validators:
             for _item_validators in self.validators:
-                if _item_validators:
-                    _items.append(_item_validators.to_dict())
+                _items.append(_item_validators.to_dict() if _item_validators is not None else None)
             _dict['validators'] = _items
         return _dict
 

@@ -22,14 +22,15 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class SmartTransferFundDvpTicket(BaseModel):
     """
     SmartTransferFundDvpTicket
     """ # noqa: E501
-    fee: Optional[StrictStr] = Field(default=None, description="Transaction fee")
-    fee_level: Optional[StrictStr] = Field(default=None, description="Transaction fee level.", alias="feeLevel")
-    note: Optional[StrictStr] = Field(default=None, description="Transaction note")
+    fee: Optional[StrictStr] = Field(default=None, description="Transaction fee", json_schema_extra={"examples": ["0.001"]})
+    fee_level: Optional[StrictStr] = Field(default=None, description="Transaction fee level.", alias="feeLevel", json_schema_extra={"examples": ["MEDIUM"]})
+    note: Optional[StrictStr] = Field(default=None, description="Transaction note", json_schema_extra={"examples": ["Transaction note"]})
     __properties: ClassVar[List[str]] = ["fee", "feeLevel", "note"]
 
     @field_validator('fee_level')
@@ -43,7 +44,8 @@ class SmartTransferFundDvpTicket(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -55,8 +57,7 @@ class SmartTransferFundDvpTicket(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

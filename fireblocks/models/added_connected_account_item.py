@@ -23,19 +23,21 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.connected_account_approval_status import ConnectedAccountApprovalStatus
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class AddedConnectedAccountItem(BaseModel):
     """
     AddedConnectedAccountItem
     """ # noqa: E501
-    account_id: StrictStr = Field(description="ID of the created account.", alias="accountId")
-    name: StrictStr = Field(description="Human-readable account name.")
-    parent_account_id: Optional[StrictStr] = Field(default=None, description="Parent account ID — present only for sub-accounts in an NLV2 hierarchy.", alias="parentAccountId")
+    account_id: StrictStr = Field(description="ID of the created account.", alias="accountId", json_schema_extra={"examples": ["acc-789012"]})
+    name: StrictStr = Field(description="Human-readable account name.", json_schema_extra={"examples": ["My Exchange Account"]})
+    parent_account_id: Optional[StrictStr] = Field(default=None, description="Parent account ID — present only for sub-accounts in an NLV2 hierarchy.", alias="parentAccountId", json_schema_extra={"examples": ["acc-parent-001"]})
     status: ConnectedAccountApprovalStatus
     __properties: ClassVar[List[str]] = ["accountId", "name", "parentAccountId", "status"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +49,7 @@ class AddedConnectedAccountItem(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

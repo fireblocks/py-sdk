@@ -22,22 +22,23 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TRLinkPartnerResponse(BaseModel):
     """
     TRLinkPartnerResponse
     """ # noqa: E501
-    id: StrictStr = Field(description="Partner unique identifier")
-    ident: StrictStr = Field(description="Partner identification code")
-    name: StrictStr = Field(description="Partner display name")
-    description: Optional[StrictStr] = Field(default=None, description="Partner description")
-    base_url: StrictStr = Field(description="Partner API base URL", alias="baseUrl")
-    active: StrictBool = Field(description="Whether the partner is active")
-    is_test: StrictBool = Field(description="Whether this is a test/sandbox partner", alias="isTest")
-    __properties: ClassVar[List[str]] = ["id", "ident", "name", "description", "baseUrl", "active", "isTest"]
+    ident: StrictStr = Field(description="Partner identification code", json_schema_extra={"examples": ["notabene"]})
+    name: StrictStr = Field(description="Partner display name", json_schema_extra={"examples": ["Notabene"]})
+    description: Optional[StrictStr] = Field(default=None, description="Partner description", json_schema_extra={"examples": ["Travel Rule compliance provider"]})
+    base_url: StrictStr = Field(description="Partner API base URL", alias="baseUrl", json_schema_extra={"examples": ["https://api.notabene.id"]})
+    active: StrictBool = Field(description="Whether the partner is active", json_schema_extra={"examples": [True]})
+    is_test: StrictBool = Field(description="Whether this is a test/sandbox partner", alias="isTest", json_schema_extra={"examples": [False]})
+    __properties: ClassVar[List[str]] = ["ident", "name", "description", "baseUrl", "active", "isTest"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -49,8 +50,7 @@ class TRLinkPartnerResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -92,7 +92,6 @@ class TRLinkPartnerResponse(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "id": obj.get("id"),
             "ident": obj.get("ident"),
             "name": obj.get("name"),
             "description": obj.get("description"),

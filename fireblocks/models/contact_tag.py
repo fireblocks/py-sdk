@@ -20,26 +20,29 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from fireblocks.models.contact_approval_request import ContactApprovalRequest
 from fireblocks.models.contact_tag_attachment_pending import ContactTagAttachmentPending
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ContactTag(BaseModel):
     """
     A tag attached to the contact, with the display details resolved from the tagging service.
     """ # noqa: E501
-    id: StrictStr = Field(description="The unique identifier of the tag")
-    label: StrictStr = Field(description="The tag label")
-    color: Optional[StrictStr] = Field(default=None, description="The tag color in hex format. Absent when the tag has none.")
-    description: Optional[StrictStr] = Field(default=None, description="Description for the tag. Absent when the tag has none.")
-    is_protected: StrictBool = Field(description="Whether the tag is protected, meaning changes to it and to its attachments are approval-gated.", alias="isProtected")
+    id: UUID = Field(description="The unique identifier of the tag", json_schema_extra={"examples": ["df4c0987-30da-4976-8dcf-bc2dd41ae331"]})
+    label: StrictStr = Field(description="The tag label", json_schema_extra={"examples": ["VIP"]})
+    color: Optional[StrictStr] = Field(default=None, description="The tag color in hex format. Absent when the tag has none.", json_schema_extra={"examples": ["#FF5733"]})
+    description: Optional[StrictStr] = Field(default=None, description="Description for the tag. Absent when the tag has none.", json_schema_extra={"examples": ["Tag for VIP counterparties"]})
+    is_protected: StrictBool = Field(description="Whether the tag is protected, meaning changes to it and to its attachments are approval-gated.", alias="isProtected", json_schema_extra={"examples": [False]})
     pending_approval_request: Optional[ContactApprovalRequest] = Field(alias="pendingApprovalRequest")
     pending_attachment: Optional[ContactTagAttachmentPending] = Field(alias="pendingAttachment")
     __properties: ClassVar[List[str]] = ["id", "label", "color", "description", "isProtected", "pendingApprovalRequest", "pendingAttachment"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -51,8 +54,7 @@ class ContactTag(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

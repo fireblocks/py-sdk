@@ -23,13 +23,14 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class AllowlistMetadata(BaseModel):
     """
     Allowlist-specific metadata
     """ # noqa: E501
-    last_synced_at: Optional[datetime] = Field(default=None, description="ISO 8601 timestamp of last sync with provider", alias="lastSyncedAt")
-    sync_status: Optional[StrictStr] = Field(default=None, description="Status of last sync operation", alias="syncStatus")
+    last_synced_at: Optional[datetime] = Field(default=None, description="ISO 8601 timestamp of last sync with provider", alias="lastSyncedAt", json_schema_extra={"examples": ["2026-05-01T15:30:00Z"]})
+    sync_status: Optional[StrictStr] = Field(default=None, description="Status of last sync operation", alias="syncStatus", json_schema_extra={"examples": ["SUCCESS"]})
     __properties: ClassVar[List[str]] = ["lastSyncedAt", "syncStatus"]
 
     @field_validator('sync_status')
@@ -43,7 +44,8 @@ class AllowlistMetadata(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -55,8 +57,7 @@ class AllowlistMetadata(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

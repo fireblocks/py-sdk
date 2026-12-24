@@ -23,17 +23,19 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ArsConfigResponse(BaseModel):
     """
     ARS (Address Registry Screening) configuration for the tenant: active flag and last update time.
     """ # noqa: E501
-    active: Optional[StrictBool] = Field(default=None, description="Whether ARS is active for the tenant")
-    last_update: Optional[datetime] = Field(default=None, description="Last update timestamp of the configuration", alias="lastUpdate")
+    active: Optional[StrictBool] = Field(default=None, description="Whether ARS is active for the tenant", json_schema_extra={"examples": [True]})
+    last_update: Optional[datetime] = Field(default=None, description="Last update timestamp of the configuration", alias="lastUpdate", json_schema_extra={"examples": ["2026-01-29T12:00:00Z"]})
     __properties: ClassVar[List[str]] = ["active", "lastUpdate"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +47,7 @@ class ArsConfigResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

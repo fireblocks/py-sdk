@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** | Unique identifier for the event | 
+**id** | **UUID** | Unique identifier for the event | 
 **transaction_hash** | **str** | Hash of the transaction that emitted this event | 
 **contract_address** | **str** | Address of the contract that emitted the event | 
 **chain_id** | **int** | Chain ID of the blockchain | 

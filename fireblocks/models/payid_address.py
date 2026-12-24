@@ -23,16 +23,17 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.account_holder_details import AccountHolderDetails
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class PayidAddress(BaseModel):
     """
     PayidAddress
     """ # noqa: E501
     account_holder: AccountHolderDetails = Field(alias="accountHolder")
-    value: StrictStr = Field(description="The PayID identifier (email, phone, ABN, or organization ID)")
-    type: StrictStr = Field(description="The type of PayID being used")
-    bsb: Optional[StrictStr] = Field(default=None, description="Bank State Branch (BSB) number (6 digits, format XXX-XXX)")
-    account_number: Optional[StrictStr] = Field(default=None, description="Australian bank account number", alias="accountNumber")
+    value: StrictStr = Field(description="The PayID identifier (email, phone, ABN, or organization ID)", json_schema_extra={"examples": ["john.williams@email.com"]})
+    type: StrictStr = Field(description="The type of PayID being used", json_schema_extra={"examples": ["EMAIL"]})
+    bsb: Optional[StrictStr] = Field(default=None, description="Bank State Branch (BSB) number (6 digits, format XXX-XXX)", json_schema_extra={"examples": ["123-456"]})
+    account_number: Optional[StrictStr] = Field(default=None, description="Australian bank account number", alias="accountNumber", json_schema_extra={"examples": ["12345678"]})
     __properties: ClassVar[List[str]] = ["accountHolder", "value", "type", "bsb", "accountNumber"]
 
     @field_validator('type')
@@ -43,7 +44,8 @@ class PayidAddress(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -55,8 +57,7 @@ class PayidAddress(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -21,34 +21,37 @@ import json
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from fireblocks.models.decoded_log import DecodedLog
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class OnchainEvent(BaseModel):
     """
     OnchainEvent
     """ # noqa: E501
-    id: StrictStr = Field(description="Unique identifier for the event")
-    transaction_hash: StrictStr = Field(description="Hash of the transaction that emitted this event", alias="transactionHash")
-    contract_address: StrictStr = Field(description="Address of the contract that emitted the event", alias="contractAddress")
-    chain_id: StrictInt = Field(description="Chain ID of the blockchain", alias="chainId")
-    base_asset_id: StrictStr = Field(description="The blockchain base asset identifier", alias="baseAssetId")
-    block_number: StrictInt = Field(description="Block number containing this event", alias="blockNumber")
-    log_index: StrictInt = Field(description="Index of the log within the transaction", alias="logIndex")
-    data: StrictStr = Field(description="Raw (non-indexed) event data")
-    topics0: Optional[StrictStr] = Field(description="First topic of the event log (typically the event signature hash)")
-    topics1: Optional[StrictStr] = Field(description="Second topic of the event log")
-    topics2: Optional[StrictStr] = Field(description="Third topic of the event log")
-    topics3: Optional[StrictStr] = Field(description="Fourth topic of the event log")
-    event_name: Optional[StrictStr] = Field(description="Decoded name of the event (e.g. \"Transfer\", \"Approval\"), if recognized", alias="eventName")
+    id: UUID = Field(description="Unique identifier for the event", json_schema_extra={"examples": ["550e8400-e29b-41d4-a716-446655440000"]})
+    transaction_hash: StrictStr = Field(description="Hash of the transaction that emitted this event", alias="transactionHash", json_schema_extra={"examples": ["0xabcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890"]})
+    contract_address: StrictStr = Field(description="Address of the contract that emitted the event", alias="contractAddress", json_schema_extra={"examples": ["0x1234567890123456789012345678901234567890"]})
+    chain_id: StrictInt = Field(description="Chain ID of the blockchain", alias="chainId", json_schema_extra={"examples": [11155111]})
+    base_asset_id: StrictStr = Field(description="The blockchain base asset identifier", alias="baseAssetId", json_schema_extra={"examples": ["ETH_TEST5"]})
+    block_number: StrictInt = Field(description="Block number containing this event", alias="blockNumber", json_schema_extra={"examples": [12345678]})
+    log_index: StrictInt = Field(description="Index of the log within the transaction", alias="logIndex", json_schema_extra={"examples": [0]})
+    data: StrictStr = Field(description="Raw (non-indexed) event data", json_schema_extra={"examples": ["0x0000000000000000000000000000000000000000000000000de0b6b3a7640000"]})
+    topics0: Optional[StrictStr] = Field(description="First topic of the event log (typically the event signature hash)", json_schema_extra={"examples": ["0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"]})
+    topics1: Optional[StrictStr] = Field(description="Second topic of the event log", json_schema_extra={"examples": ["0x000000000000000000000000abcdef1234567890abcdef1234567890abcdef12"]})
+    topics2: Optional[StrictStr] = Field(description="Third topic of the event log", json_schema_extra={"examples": ["0x0000000000000000000000001234567890123456789012345678901234567890"]})
+    topics3: Optional[StrictStr] = Field(description="Fourth topic of the event log", json_schema_extra={"examples": ["0x0000000000000000000000009876543210987654321098765432109876543210"]})
+    event_name: Optional[StrictStr] = Field(description="Decoded name of the event (e.g. \"Transfer\", \"Approval\"), if recognized", alias="eventName", json_schema_extra={"examples": ["Transfer"]})
     decoded_log: Optional[DecodedLog] = Field(alias="decodedLog")
-    block_timestamp: datetime = Field(description="Timestamp when the block was mined", alias="blockTimestamp")
-    created_at: datetime = Field(description="Timestamp when this record was created", alias="createdAt")
+    block_timestamp: datetime = Field(description="Timestamp when the block was mined", alias="blockTimestamp", json_schema_extra={"examples": ["2025-01-16T15:45:00Z"]})
+    created_at: datetime = Field(description="Timestamp when this record was created", alias="createdAt", json_schema_extra={"examples": ["2025-01-16T15:45:05Z"]})
     __properties: ClassVar[List[str]] = ["id", "transactionHash", "contractAddress", "chainId", "baseAssetId", "blockNumber", "logIndex", "data", "topics0", "topics1", "topics2", "topics3", "eventName", "decodedLog", "blockTimestamp", "createdAt"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -60,8 +63,7 @@ class OnchainEvent(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

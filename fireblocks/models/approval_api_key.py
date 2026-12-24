@@ -23,18 +23,19 @@ from typing import Any, ClassVar, Dict, List
 from fireblocks.models.approval_api_public_key import ApprovalApiPublicKey
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ApprovalApiKey(BaseModel):
     """
     A registered approval API key for an API user.
     """ # noqa: E501
-    id: StrictStr = Field(description="The unique key ID, used to delete the key.")
-    name: StrictStr = Field(description="A human-readable label for the key.")
-    created_at: StrictStr = Field(description="Creation time as epoch time in seconds.", alias="createdAt")
-    last_used_at: StrictStr = Field(description="Last time the key was used to sign, as epoch time in seconds (0 if never used).", alias="lastUsedAt")
+    id: StrictStr = Field(description="The unique key ID, used to delete the key.", json_schema_extra={"examples": ["fab543c0-d6be-414c-aa05-5c6c84269d7a"]})
+    name: StrictStr = Field(description="A human-readable label for the key.", json_schema_extra={"examples": ["primary signing key"]})
+    created_at: StrictStr = Field(description="Creation time as epoch time in seconds.", alias="createdAt", json_schema_extra={"examples": ["1750000000"]})
+    last_used_at: StrictStr = Field(description="Last time the key was used to sign, as epoch time in seconds (0 if never used).", alias="lastUsedAt", json_schema_extra={"examples": ["1750600000"]})
     approval_api_public_key: ApprovalApiPublicKey = Field(alias="approvalApiPublicKey")
-    user_id: StrictStr = Field(description="The ID of the API user who owns this key.", alias="userId")
-    status: StrictStr = Field(description="The state of the key. `APPROVAL_API_KEY_STATUS_PENDING_REGISTRATION` - registered but waiting for approval, cannot sign yet. `APPROVAL_API_KEY_STATUS_ENABLED` - active. `APPROVAL_API_KEY_STATUS_PENDING_DELETION` - removal is waiting for approval, the key stays active until then. `APPROVAL_API_KEY_STATUS_UNSPECIFIED` - unknown.")
+    user_id: StrictStr = Field(description="The ID of the API user who owns this key.", alias="userId", json_schema_extra={"examples": ["8f3c1a2e-4b7d-4c91-a0e5-2d6f8b1c3a94"]})
+    status: StrictStr = Field(description="The state of the key. `APPROVAL_API_KEY_STATUS_PENDING_REGISTRATION` - registered but waiting for approval, cannot sign yet. `APPROVAL_API_KEY_STATUS_ENABLED` - active. `APPROVAL_API_KEY_STATUS_PENDING_DELETION` - removal is waiting for approval, the key stays active until then. `APPROVAL_API_KEY_STATUS_UNSPECIFIED` - unknown.", json_schema_extra={"examples": ["APPROVAL_API_KEY_STATUS_ENABLED"]})
     __properties: ClassVar[List[str]] = ["id", "name", "createdAt", "lastUsedAt", "approvalApiPublicKey", "userId", "status"]
 
     @field_validator('status')
@@ -45,7 +46,8 @@ class ApprovalApiKey(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -57,8 +59,7 @@ class ApprovalApiKey(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

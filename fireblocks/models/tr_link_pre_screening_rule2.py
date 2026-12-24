@@ -25,33 +25,35 @@ from fireblocks.models.tr_link_pre_screening_action2 import TRLinkPreScreeningAc
 from fireblocks.models.tr_link_transaction_direction import TRLinkTransactionDirection
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TRLinkPreScreeningRule2(BaseModel):
     """
     Pre-screening rule that determines if a transaction should be screened
     """ # noqa: E501
-    customer_id: Optional[StrictStr] = Field(default=None, description="Customer identifier", alias="customerId")
+    customer_id: Optional[StrictStr] = Field(default=None, description="Customer identifier", alias="customerId", json_schema_extra={"examples": ["cust_123abc"]})
     direction: Optional[TRLinkTransactionDirection] = None
-    source_type: Optional[StrictStr] = Field(default=None, description="Source entity type", alias="sourceType")
+    source_type: Optional[StrictStr] = Field(default=None, description="Source entity type", alias="sourceType", json_schema_extra={"examples": ["VAULT_ACCOUNT"]})
     source_sub_type: Optional[StrictStr] = Field(default=None, description="Source entity subtype", alias="sourceSubType")
-    source_address: Optional[StrictStr] = Field(default=None, description="Source blockchain address", alias="sourceAddress")
-    dest_type: Optional[StrictStr] = Field(default=None, description="Destination entity type", alias="destType")
+    source_address: Optional[StrictStr] = Field(default=None, description="Source blockchain address", alias="sourceAddress", json_schema_extra={"examples": ["0x1234567890abcdef1234567890abcdef12345678"]})
+    dest_type: Optional[StrictStr] = Field(default=None, description="Destination entity type", alias="destType", json_schema_extra={"examples": ["EXTERNAL_WALLET"]})
     dest_sub_type: Optional[StrictStr] = Field(default=None, description="Destination entity subtype", alias="destSubType")
-    dest_address: Optional[StrictStr] = Field(default=None, description="Destination blockchain address", alias="destAddress")
+    dest_address: Optional[StrictStr] = Field(default=None, description="Destination blockchain address", alias="destAddress", json_schema_extra={"examples": ["0xabcdefabcdefabcdefabcdefabcdefabcdefabcd"]})
     source_id: Optional[StrictStr] = Field(default=None, description="Source identifier", alias="sourceId")
     dest_id: Optional[StrictStr] = Field(default=None, description="Destination identifier", alias="destId")
-    asset: Optional[StrictStr] = Field(default=None, description="Asset or cryptocurrency type")
+    asset: Optional[StrictStr] = Field(default=None, description="Asset or cryptocurrency type", json_schema_extra={"examples": ["BTC"]})
     base_asset: Optional[StrictStr] = Field(default=None, description="Base asset for derivatives", alias="baseAsset")
     amount: Optional[ScreeningPolicyAmount] = None
-    network_protocol: Optional[StrictStr] = Field(default=None, description="Network protocol identifier", alias="networkProtocol")
-    operation: Optional[StrictStr] = Field(default=None, description="Operation type")
-    description: Optional[StrictStr] = Field(default=None, description="Rule description")
-    is_default: Optional[StrictBool] = Field(default=None, description="Whether this is a default rule", alias="isDefault")
+    network_protocol: Optional[StrictStr] = Field(default=None, description="Network protocol identifier", alias="networkProtocol", json_schema_extra={"examples": ["BITCOIN"]})
+    operation: Optional[StrictStr] = Field(default=None, description="Operation type", json_schema_extra={"examples": ["TRANSFER"]})
+    description: Optional[StrictStr] = Field(default=None, description="Rule description", json_schema_extra={"examples": ["Screen large BTC outbound transactions to external wallets"]})
+    is_default: Optional[StrictBool] = Field(default=None, description="Whether this is a default rule", alias="isDefault", json_schema_extra={"examples": [False]})
     action: TRLinkPreScreeningAction2
     __properties: ClassVar[List[str]] = ["customerId", "direction", "sourceType", "sourceSubType", "sourceAddress", "destType", "destSubType", "destAddress", "sourceId", "destId", "asset", "baseAsset", "amount", "networkProtocol", "operation", "description", "isDefault", "action"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -63,8 +65,7 @@ class TRLinkPreScreeningRule2(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

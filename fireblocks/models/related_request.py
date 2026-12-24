@@ -22,15 +22,16 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class RelatedRequest(BaseModel):
     """
     RelatedRequest
     """ # noqa: E501
-    status: StrictStr = Field(description="The status of the request")
-    in_progress: StrictBool = Field(description="Indicates whether there is an ongoing action for this position related to this request", alias="inProgress")
-    amount: StrictStr = Field(description="Amount of tokens")
-    tx_id: StrictStr = Field(description="The transaction ID of the ongoing request", alias="txId")
+    status: StrictStr = Field(description="The status of the request", json_schema_extra={"examples": ["deactivating"]})
+    in_progress: StrictBool = Field(description="Indicates whether there is an ongoing action for this position related to this request", alias="inProgress", json_schema_extra={"examples": [False]})
+    amount: StrictStr = Field(description="Amount of tokens", json_schema_extra={"examples": ["0.05"]})
+    tx_id: StrictStr = Field(description="The transaction ID of the ongoing request", alias="txId", json_schema_extra={"examples": ["c80601f4-d7b1-4795-a8ee-b09cdb5b450c"]})
     __properties: ClassVar[List[str]] = ["status", "inProgress", "amount", "txId"]
 
     @field_validator('status')
@@ -41,7 +42,8 @@ class RelatedRequest(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -53,8 +55,7 @@ class RelatedRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

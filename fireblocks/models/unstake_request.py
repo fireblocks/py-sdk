@@ -23,20 +23,22 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.fee_level import FeeLevel
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class UnstakeRequest(BaseModel):
     """
     UnstakeRequest
     """ # noqa: E501
-    id: StrictStr = Field(description="id of position to unstake")
-    fee: Optional[StrictStr] = Field(default=None, description="Represents the fee for a transaction, which can be specified as a percentage value. Only one of fee/feeLevel is required.")
+    id: StrictStr = Field(description="id of position to unstake", json_schema_extra={"examples": ["b70701f4-d7b1-4795-a8ee-b09cdb5b850d"]})
+    fee: Optional[StrictStr] = Field(default=None, description="Represents the fee for a transaction, which can be specified as a percentage value. Only one of fee/feeLevel is required.", json_schema_extra={"examples": ["7"]})
     fee_level: Optional[FeeLevel] = Field(default=None, alias="feeLevel")
-    tx_note: Optional[StrictStr] = Field(default=None, description="The note to associate with the transactions.", alias="txNote")
-    amount: Optional[StrictStr] = Field(default=None, description="Amount of tokens to unstake. Only supported for liquid staking (Lido) to enable partial unstaking. For other chains, this field is ignored and the entire position will be unstaked. If not provided, the entire position will be unstaked.")
+    tx_note: Optional[StrictStr] = Field(default=None, description="The note to associate with the transactions.", alias="txNote", json_schema_extra={"examples": ["unstake request id b70701f4-d7b1-4795-a8ee-b09cdb5b850d #SOL"]})
+    amount: Optional[StrictStr] = Field(default=None, description="Amount of tokens to unstake. Only supported for liquid staking (Lido) to enable partial unstaking. For other chains, this field is ignored and the entire position will be unstaked. If not provided, the entire position will be unstaked.", json_schema_extra={"examples": ["7"]})
     __properties: ClassVar[List[str]] = ["id", "fee", "feeLevel", "txNote", "amount"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -48,8 +50,7 @@ class UnstakeRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

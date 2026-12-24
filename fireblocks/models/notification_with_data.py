@@ -18,28 +18,31 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from fireblocks.models.notification_status import NotificationStatus
 from fireblocks.models.webhook_event import WebhookEvent
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class NotificationWithData(BaseModel):
     """
     NotificationWithData
     """ # noqa: E501
-    id: StrictStr
-    created_at: StrictInt = Field(description="The creation date of the notification in milliseconds", alias="createdAt")
-    updated_at: StrictInt = Field(description="The date when the notification was updated in milliseconds", alias="updatedAt")
+    id: UUID = Field(json_schema_extra={"examples": ["44fcead0-7053-4831-a53a-df7fb90d440f"]})
+    created_at: StrictInt = Field(description="The creation date of the notification in milliseconds", alias="createdAt", json_schema_extra={"examples": [1625126400000]})
+    updated_at: StrictInt = Field(description="The date when the notification was updated in milliseconds", alias="updatedAt", json_schema_extra={"examples": [1625126400000]})
     status: NotificationStatus
     event_type: WebhookEvent = Field(alias="eventType")
-    resource_id: Optional[StrictStr] = Field(default=None, description="The resource id of the event which the Notification is listen to", alias="resourceId")
+    resource_id: Optional[UUID] = Field(default=None, description="The resource id of the event which the Notification is listen to", alias="resourceId", json_schema_extra={"examples": ["44fcead0-7053-4831-a53a-df7fb90d440f"]})
     data: Optional[Dict[str, Any]] = Field(default=None, description="notification data")
     __properties: ClassVar[List[str]] = ["id", "createdAt", "updatedAt", "status", "eventType", "resourceId", "data"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -51,8 +54,7 @@ class NotificationWithData(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

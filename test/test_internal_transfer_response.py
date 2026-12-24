@@ -38,7 +38,7 @@ class TestInternalTransferResponse(unittest.TestCase):
             return InternalTransferResponse(
                 success = True,
                 id = '',
-                status = 'SUCCESS',
+                status = 0,
                 system_messages = []
             )
         else:

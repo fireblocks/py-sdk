@@ -79,6 +79,13 @@ class TestParameterWithValue(unittest.TestCase):
                             description = 'The name of the token', 
                             internal_type = 'string', 
                             type = 'string', 
+                            components = [
+                                fireblocks.models.parameter.Parameter(
+                                    name = '_name', 
+                                    description = 'The name of the token', 
+                                    internal_type = 'string', 
+                                    type = 'string', )
+                                ], 
                             value = true, 
                             function_value = null, )
                         ], 

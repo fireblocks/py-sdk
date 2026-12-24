@@ -41,6 +41,7 @@ from fireblocks.api.fiat_accounts_api import FiatAccountsApi
 from fireblocks.api.gas_stations_api import GasStationsApi
 from fireblocks.api.genie_api import GenieApi
 from fireblocks.api.internal_wallets_api import InternalWalletsApi
+from fireblocks.api.invest_api import InvestApi
 from fireblocks.api.key_link_api import KeyLinkApi
 from fireblocks.api.keys_api import KeysApi
 from fireblocks.api.nfts_api import NFTsApi
@@ -108,6 +109,7 @@ class Fireblocks:
         self._gas_stations = None
         self._genie = None
         self._internal_wallets = None
+        self._invest = None
         self._key_link = None
         self._keys = None
         self._nfts = None
@@ -300,6 +302,12 @@ class Fireblocks:
         if self._internal_wallets is None:
             self._internal_wallets = InternalWalletsApi(self._api_client)
         return self._internal_wallets
+
+    @property
+    def invest(self) -> InvestApi:
+        if self._invest is None:
+            self._invest = InvestApi(self._api_client)
+        return self._invest
 
     @property
     def key_link(self) -> KeyLinkApi:

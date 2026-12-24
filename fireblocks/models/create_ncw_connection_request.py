@@ -22,16 +22,17 @@ from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, Stric
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CreateNcwConnectionRequest(BaseModel):
     """
     CreateNcwConnectionRequest
     """ # noqa: E501
-    ncw_id: StrictStr = Field(description="The ID of the Non-Custodial Wallet to connect to the dApp.", alias="ncwId")
-    ncw_account_id: Union[StrictFloat, StrictInt] = Field(description="The NCW account ID to connect to the dApp.", alias="ncwAccountId")
-    fee_level: StrictStr = Field(description="The default fee level. Valid values are `MEDIUM` and `HIGH`.", alias="feeLevel")
-    uri: StrictStr = Field(description="The WalletConnect uri provided by the dapp.")
-    chain_ids: Optional[List[StrictStr]] = Field(default=None, description="The IDs of the blockchain networks used in the Web3 connection (Currently required in V1 connections only).", alias="chainIds")
+    ncw_id: StrictStr = Field(description="The ID of the Non-Custodial Wallet to connect to the dApp.", alias="ncwId", json_schema_extra={"examples": ["b8337f1d-bd61-4d6c-afc1-4c9d60aa2132"]})
+    ncw_account_id: Union[StrictFloat, StrictInt] = Field(description="The NCW account ID to connect to the dApp.", alias="ncwAccountId", json_schema_extra={"examples": [1]})
+    fee_level: StrictStr = Field(description="The default fee level. Valid values are `MEDIUM` and `HIGH`.", alias="feeLevel", json_schema_extra={"examples": ["MEDIUM"]})
+    uri: StrictStr = Field(description="The WalletConnect uri provided by the dapp.", json_schema_extra={"examples": ["wc:77752975-906f-48f5-b59f-047826ee947e@1?bridge=https%3A%2F%2F0.bridge.walletconnect.org&key=64be99adc6086b7a729b0ec8c7e1f174927ab92e84f5c6f9527050225344a637"]})
+    chain_ids: Optional[List[StrictStr]] = Field(default=None, description="The IDs of the blockchain networks used in the Web3 connection (Currently required in V1 connections only).", alias="chainIds", json_schema_extra={"examples": [["ETH"]]})
     __properties: ClassVar[List[str]] = ["ncwId", "ncwAccountId", "feeLevel", "uri", "chainIds"]
 
     @field_validator('fee_level')
@@ -42,7 +43,8 @@ class CreateNcwConnectionRequest(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -54,8 +56,7 @@ class CreateNcwConnectionRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

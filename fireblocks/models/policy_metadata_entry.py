@@ -22,19 +22,21 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class PolicyMetadataEntry(BaseModel):
     """
     Policy metadata entry (per policy type)
     """ # noqa: E501
-    edited_by: Optional[StrictStr] = Field(default=None, description="The user ID of the user who last edited the policy", alias="editedBy")
-    edited_at: Optional[StrictStr] = Field(default=None, description="The timestamp of the last edit of the policy", alias="editedAt")
-    published_by: Optional[StrictStr] = Field(default=None, description="The user ID of the user who last published the policy", alias="publishedBy")
-    published_at: Optional[StrictStr] = Field(default=None, description="The timestamp of the last publish of the policy", alias="publishedAt")
+    edited_by: Optional[StrictStr] = Field(default=None, description="The user ID of the user who last edited the policy", alias="editedBy", json_schema_extra={"examples": ["user123"]})
+    edited_at: Optional[StrictStr] = Field(default=None, description="The timestamp of the last edit of the policy", alias="editedAt", json_schema_extra={"examples": ["2024-01-15T10:30:00Z"]})
+    published_by: Optional[StrictStr] = Field(default=None, description="The user ID of the user who last published the policy", alias="publishedBy", json_schema_extra={"examples": ["user456"]})
+    published_at: Optional[StrictStr] = Field(default=None, description="The timestamp of the last publish of the policy", alias="publishedAt", json_schema_extra={"examples": ["2024-01-15T11:00:00Z"]})
     __properties: ClassVar[List[str]] = ["editedBy", "editedAt", "publishedBy", "publishedAt"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class PolicyMetadataEntry(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

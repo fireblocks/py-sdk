@@ -21,19 +21,21 @@ import json
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class SecurityFinding(BaseModel):
     """
     A single FSPM finding
     """ # noqa: E501
-    id: Optional[StrictStr] = Field(default=None, description="Unique identifier of the finding")
-    status: Optional[StrictStr] = Field(default=None, description="Current status of the finding")
-    severity: Optional[StrictStr] = Field(default=None, description="Severity level of the finding")
-    category: Optional[StrictStr] = Field(default=None, description="Category of the finding")
-    created_at: Optional[datetime] = Field(default=None, description="When the finding was first detected", alias="createdAt")
-    title: Optional[StrictStr] = Field(default=None, description="Human-readable title of the finding")
+    id: Optional[UUID] = Field(default=None, description="Unique identifier of the finding", json_schema_extra={"examples": ["d7ca6101-a65e-4a9c-b6c1-b8bd697e0cd2"]})
+    status: Optional[StrictStr] = Field(default=None, description="Current status of the finding", json_schema_extra={"examples": ["OPEN"]})
+    severity: Optional[StrictStr] = Field(default=None, description="Severity level of the finding", json_schema_extra={"examples": ["HIGH"]})
+    category: Optional[StrictStr] = Field(default=None, description="Category of the finding", json_schema_extra={"examples": ["USER_MANAGEMENT"]})
+    created_at: Optional[datetime] = Field(default=None, description="When the finding was first detected", alias="createdAt", json_schema_extra={"examples": ["2026-07-28T11:37:05Z"]})
+    title: Optional[StrictStr] = Field(default=None, description="Human-readable title of the finding", json_schema_extra={"examples": ["API co-signer configured without a callback URL"]})
     __properties: ClassVar[List[str]] = ["id", "status", "severity", "category", "createdAt", "title"]
 
     @field_validator('status')
@@ -67,7 +69,8 @@ class SecurityFinding(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -79,8 +82,7 @@ class SecurityFinding(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

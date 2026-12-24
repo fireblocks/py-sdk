@@ -1,5 +1,3 @@
-# coding: utf-8
-
 """
     Fireblocks API
 
@@ -12,6 +10,7 @@
     Do not edit the class manually.
 """  # noqa: E501
 
+
 import warnings
 from concurrent.futures import Future
 from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
@@ -21,6 +20,7 @@ from typing_extensions import Annotated
 from pydantic import Field, StrictStr, field_validator
 from typing import List, Optional
 from typing_extensions import Annotated
+from uuid import UUID
 from fireblocks.models.attach_detach_utxo_labels_request import AttachDetachUtxoLabelsRequest
 from fireblocks.models.attach_detach_utxo_labels_response import AttachDetachUtxoLabelsResponse
 from fireblocks.models.list_utxos_response import ListUtxosResponse
@@ -108,6 +108,8 @@ class UTXOManagementApi:
             _operation_id="get_utxo_selection_config",
         )
 
+
+
     def _get_utxo_selection_config_serialize(
         self,
         _request_auth,
@@ -123,7 +125,7 @@ class UTXOManagementApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -138,7 +140,7 @@ class UTXOManagementApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -183,7 +185,7 @@ class UTXOManagementApi:
         include_statuses: Annotated[Optional[List[StrictStr]], Field(description="Filter by UTXO statuses to include.")] = None,
         address: Annotated[Optional[StrictStr], Field(description="Filter by address")] = None,
         tx_hash: Annotated[Optional[StrictStr], Field(description="Filter by the on-chain hash of the transaction that created the UTXOs. Returns all UTXOs originating from that transaction.")] = None,
-        tx_id: Annotated[Optional[StrictStr], Field(description="Filter by the Fireblocks transaction ID that created the UTXOs.")] = None,
+        tx_id: Annotated[Optional[UUID], Field(description="Filter by the Fireblocks transaction ID that created the UTXOs.")] = None,
         min_amount: Annotated[Optional[StrictStr], Field(description="Minimum amount filter")] = None,
         max_amount: Annotated[Optional[StrictStr], Field(description="Maximum amount filter")] = None,
         _request_timeout: Union[
@@ -228,7 +230,7 @@ class UTXOManagementApi:
         :param tx_hash: Filter by the on-chain hash of the transaction that created the UTXOs. Returns all UTXOs originating from that transaction.
         :type tx_hash: str
         :param tx_id: Filter by the Fireblocks transaction ID that created the UTXOs.
-        :type tx_id: str
+        :type tx_id: UUID
         :param min_amount: Minimum amount filter
         :type min_amount: str
         :param max_amount: Maximum amount filter
@@ -292,6 +294,8 @@ class UTXOManagementApi:
             _operation_id="get_utxos",
         )
 
+
+
     def _get_utxos_serialize(
         self,
         vault_account_id,
@@ -326,7 +330,7 @@ class UTXOManagementApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -397,7 +401,7 @@ class UTXOManagementApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -499,6 +503,8 @@ class UTXOManagementApi:
             _operation_id="get_vault_asset_utxo_selection_config",
         )
 
+
+
     def _get_vault_asset_utxo_selection_config_serialize(
         self,
         vault_account_id,
@@ -516,7 +522,7 @@ class UTXOManagementApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -535,7 +541,7 @@ class UTXOManagementApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -646,6 +652,8 @@ class UTXOManagementApi:
             _operation_id="update_utxo_labels",
         )
 
+
+
     def _update_utxo_labels_serialize(
         self,
         vault_account_id,
@@ -665,7 +673,7 @@ class UTXOManagementApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -680,7 +688,7 @@ class UTXOManagementApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if attach_detach_utxo_labels_request is not None:
@@ -688,7 +696,7 @@ class UTXOManagementApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -697,7 +705,7 @@ class UTXOManagementApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -707,7 +715,7 @@ class UTXOManagementApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -801,6 +809,8 @@ class UTXOManagementApi:
             _operation_id="upsert_utxo_selection_config",
         )
 
+
+
     def _upsert_utxo_selection_config_serialize(
         self,
         upsert_utxo_selection_config_request,
@@ -818,7 +828,7 @@ class UTXOManagementApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -829,7 +839,7 @@ class UTXOManagementApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if upsert_utxo_selection_config_request is not None:
@@ -837,7 +847,7 @@ class UTXOManagementApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -846,7 +856,7 @@ class UTXOManagementApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -856,7 +866,7 @@ class UTXOManagementApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -960,6 +970,8 @@ class UTXOManagementApi:
             _operation_id="upsert_vault_asset_utxo_selection_config",
         )
 
+
+
     def _upsert_vault_asset_utxo_selection_config_serialize(
         self,
         vault_account_id,
@@ -979,7 +991,7 @@ class UTXOManagementApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -994,7 +1006,7 @@ class UTXOManagementApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if upsert_utxo_selection_config_request is not None:
@@ -1002,7 +1014,7 @@ class UTXOManagementApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1011,7 +1023,7 @@ class UTXOManagementApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -1021,7 +1033,7 @@ class UTXOManagementApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [

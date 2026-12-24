@@ -23,23 +23,24 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from fireblocks.models.blockchain_declared_properties import BlockchainDeclaredProperties
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class Blockchain(BaseModel):
     """
     Blockchain entity
     """ # noqa: E501
-    id: StrictStr = Field(description="Unique blockchain identifier.")
-    blockchain_state: StrictStr = Field(description="Current lifecycle state of the blockchain.", alias="blockchainState")
+    id: StrictStr = Field(description="Unique blockchain identifier.", json_schema_extra={"examples": ["f47ac10b-58cc-4372-a567-0e02b2c3d479"]})
+    blockchain_state: StrictStr = Field(description="Current lifecycle state of the blockchain.", alias="blockchainState", json_schema_extra={"examples": ["BLOCKCHAIN_STATE_ACTIVATED"]})
     declared_properties: BlockchainDeclaredProperties = Field(alias="declaredProperties")
-    created_at_utc: Union[StrictFloat, StrictInt] = Field(description="Creation timestamp (epoch milliseconds, UTC).", alias="createdAtUtc")
-    updated_at_utc: Union[StrictFloat, StrictInt] = Field(description="Last update timestamp (epoch milliseconds, UTC).", alias="updatedAtUtc")
-    validation_session_id: Optional[StrictStr] = Field(default=None, description="Validation session data (optional - only present if validation session exists)", alias="validationSessionId")
-    validation_status: Optional[StrictStr] = Field(default=None, description="Status of the latest validation session.", alias="validationStatus")
-    validation_created_at_utc: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Validation session creation timestamp (epoch milliseconds, UTC).", alias="validationCreatedAtUtc")
-    validation_updated_at_utc: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Validation session last update timestamp (epoch milliseconds, UTC).", alias="validationUpdatedAtUtc")
-    validation_completed_at_utc: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Validation session completion timestamp (epoch milliseconds, UTC).", alias="validationCompletedAtUtc")
-    validation_failure_reasons: List[StrictStr] = Field(description="Reasons the latest validation failed, if any.", alias="validationFailureReasons")
-    failed_step: Optional[StrictStr] = Field(default=None, description="Business step at which the activation flow failed. Absent when no failure has been recorded.", alias="failedStep")
+    created_at_utc: Union[StrictFloat, StrictInt] = Field(description="Creation timestamp (epoch milliseconds, UTC).", alias="createdAtUtc", json_schema_extra={"examples": [1700000000000]})
+    updated_at_utc: Union[StrictFloat, StrictInt] = Field(description="Last update timestamp (epoch milliseconds, UTC).", alias="updatedAtUtc", json_schema_extra={"examples": [1700000000000]})
+    validation_session_id: Optional[StrictStr] = Field(default=None, description="Validation session data (optional - only present if validation session exists)", alias="validationSessionId", json_schema_extra={"examples": ["f47ac10b-58cc-4372-a567-0e02b2c3d479"]})
+    validation_status: Optional[StrictStr] = Field(default=None, description="Status of the latest validation session.", alias="validationStatus", json_schema_extra={"examples": ["VALIDATION_STATUS_SUCCEEDED"]})
+    validation_created_at_utc: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Validation session creation timestamp (epoch milliseconds, UTC).", alias="validationCreatedAtUtc", json_schema_extra={"examples": [1700000000000]})
+    validation_updated_at_utc: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Validation session last update timestamp (epoch milliseconds, UTC).", alias="validationUpdatedAtUtc", json_schema_extra={"examples": [1700000000000]})
+    validation_completed_at_utc: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Validation session completion timestamp (epoch milliseconds, UTC).", alias="validationCompletedAtUtc", json_schema_extra={"examples": [1700000000000]})
+    validation_failure_reasons: List[StrictStr] = Field(description="Reasons the latest validation failed, if any.", alias="validationFailureReasons", json_schema_extra={"examples": [["RPC endpoint unreachable"]]})
+    failed_step: Optional[StrictStr] = Field(default=None, description="Business step at which the activation flow failed. Absent when no failure has been recorded.", alias="failedStep", json_schema_extra={"examples": ["FAILED_STEP_CONFIGURATION"]})
     __properties: ClassVar[List[str]] = ["id", "blockchainState", "declaredProperties", "createdAtUtc", "updatedAtUtc", "validationSessionId", "validationStatus", "validationCreatedAtUtc", "validationUpdatedAtUtc", "validationCompletedAtUtc", "validationFailureReasons", "failedStep"]
 
     @field_validator('blockchain_state')
@@ -70,7 +71,8 @@ class Blockchain(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -82,8 +84,7 @@ class Blockchain(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

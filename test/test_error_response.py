@@ -36,13 +36,13 @@ class TestErrorResponse(unittest.TestCase):
         model = ErrorResponse()
         if include_optional:
             return ErrorResponse(
-                error = fireblocks.models.error_response_error.ErrorResponse_error(
+                error = fireblocks.models.error_response_error.ErrorResponseError(
                     type = 'INTERNAL', 
                     message = '', )
             )
         else:
             return ErrorResponse(
-                error = fireblocks.models.error_response_error.ErrorResponse_error(
+                error = fireblocks.models.error_response_error.ErrorResponseError(
                     type = 'INTERNAL', 
                     message = '', ),
         )

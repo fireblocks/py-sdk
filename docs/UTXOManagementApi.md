@@ -42,7 +42,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
 
@@ -113,7 +112,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     vault_account_id = 'vault_account_id_example' # str | The ID of the vault account
@@ -128,7 +126,7 @@ with Fireblocks(configuration) as fireblocks:
     include_statuses = ['[\"AVAILABLE\",\"PENDING\"]'] # List[str] | Filter by UTXO statuses to include. (optional)
     address = '1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa' # str | Filter by address (optional)
     tx_hash = '0000000000000000000a1b2c3d4e5f60718293a4b5c6d7e8f900112233445566' # str | Filter by the on-chain hash of the transaction that created the UTXOs. Returns all UTXOs originating from that transaction. (optional)
-    tx_id = 'f47ac10b-58cc-4372-a567-0e02b2c3d479' # str | Filter by the Fireblocks transaction ID that created the UTXOs. (optional)
+    tx_id = UUID('f47ac10b-58cc-4372-a567-0e02b2c3d479') # UUID | Filter by the Fireblocks transaction ID that created the UTXOs. (optional)
     min_amount = '0.001' # str | Minimum amount filter (optional)
     max_amount = '1.0' # str | Maximum amount filter (optional)
 
@@ -160,7 +158,7 @@ Name | Type | Description  | Notes
  **include_statuses** | [**List[str]**](str.md)| Filter by UTXO statuses to include. | [optional] 
  **address** | **str**| Filter by address | [optional] 
  **tx_hash** | **str**| Filter by the on-chain hash of the transaction that created the UTXOs. Returns all UTXOs originating from that transaction. | [optional] 
- **tx_id** | **str**| Filter by the Fireblocks transaction ID that created the UTXOs. | [optional] 
+ **tx_id** | **UUID**| Filter by the Fireblocks transaction ID that created the UTXOs. | [optional] 
  **min_amount** | **str**| Minimum amount filter | [optional] 
  **max_amount** | **str**| Maximum amount filter | [optional] 
 
@@ -215,7 +213,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
@@ -313,7 +310,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     vault_account_id = 'vault_account_id_example' # str | The ID of the vault account
@@ -396,7 +392,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     upsert_utxo_selection_config_request = fireblocks.UpsertUtxoSelectionConfigRequest() # UpsertUtxoSelectionConfigRequest | 
@@ -473,7 +468,6 @@ configuration = ClientConfiguration(
         secret_key=secret_key_value,
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
-
 
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:

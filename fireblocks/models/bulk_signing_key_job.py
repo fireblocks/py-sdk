@@ -22,21 +22,22 @@ from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, Stric
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class BulkSigningKeyJob(BaseModel):
     """
     BulkSigningKeyJob
     """ # noqa: E501
-    job_id: StrictStr = Field(description="Id of the registration job.", alias="jobId")
-    status: StrictStr = Field(description="QUEUED means the job is waiting for another bulk registration to finish, since only a limited number run at once. IN_PROGRESS means it is running. COMPLETED means every submitted key is present in the workspace. FAILED means the request was refused before any key was registered, so `reason` has to be acted on before resubmitting is worth anything. INCOMPLETE means some keys are not registered; resubmitting the same request retries exactly those, and `reason` says whether that is likely to help -- keys not registered because of a transient failure will succeed, a key whose certificate or proof was rejected will be rejected again.")
-    total: Union[StrictFloat, StrictInt] = Field(description="Keys in the submitted request.")
-    created: Union[StrictFloat, StrictInt] = Field(description="Keys registered by this job.")
-    already_registered: Union[StrictFloat, StrictInt] = Field(description="Keys already present in the workspace, recognized and skipped.", alias="alreadyRegistered")
-    failed: Union[StrictFloat, StrictInt] = Field(description="Keys rejected. See `reason`.")
+    job_id: StrictStr = Field(description="Id of the registration job.", alias="jobId", json_schema_extra={"examples": ["46a92767-5f93-4a46-9eed-f012196bb4fc"]})
+    status: StrictStr = Field(description="QUEUED means the job is waiting for another bulk registration to finish, since only a limited number run at once. IN_PROGRESS means it is running. COMPLETED means every submitted key is present in the workspace. FAILED means the request was refused before any key was registered, so `reason` has to be acted on before resubmitting is worth anything. INCOMPLETE means some keys are not registered; resubmitting the same request retries exactly those, and `reason` says whether that is likely to help -- keys not registered because of a transient failure will succeed, a key whose certificate or proof was rejected will be rejected again.", json_schema_extra={"examples": ["COMPLETED"]})
+    total: Union[StrictFloat, StrictInt] = Field(description="Keys in the submitted request.", json_schema_extra={"examples": [10000]})
+    created: Union[StrictFloat, StrictInt] = Field(description="Keys registered by this job.", json_schema_extra={"examples": [5700]})
+    already_registered: Union[StrictFloat, StrictInt] = Field(description="Keys already present in the workspace, recognized and skipped.", alias="alreadyRegistered", json_schema_extra={"examples": [4300]})
+    failed: Union[StrictFloat, StrictInt] = Field(description="Keys rejected. See `reason`.", json_schema_extra={"examples": [0]})
     reason: Optional[StrictStr] = Field(default=None, description="Free text describing what went wrong. Null while the job is healthy.")
-    file_hash: Optional[StrictStr] = Field(default=None, description="Hex digest over the submitted keys. Two jobs sharing a digest were the same set of keys, which makes a sequence of resubmissions recognizable.", alias="fileHash")
-    created_at: Union[StrictFloat, StrictInt] = Field(description="Creation date (timestamp) in milliseconds.", alias="createdAt")
-    updated_at: Union[StrictFloat, StrictInt] = Field(description="Last progress update (timestamp) in milliseconds.", alias="updatedAt")
+    file_hash: Optional[StrictStr] = Field(default=None, description="Hex digest over the submitted keys. Two jobs sharing a digest were the same set of keys, which makes a sequence of resubmissions recognizable.", alias="fileHash", json_schema_extra={"examples": ["2fbd1d6db47ea4d7599c81a30b6f31ff6728661c842414d4510718e109253d98"]})
+    created_at: Union[StrictFloat, StrictInt] = Field(description="Creation date (timestamp) in milliseconds.", alias="createdAt", json_schema_extra={"examples": [124757537]})
+    updated_at: Union[StrictFloat, StrictInt] = Field(description="Last progress update (timestamp) in milliseconds.", alias="updatedAt", json_schema_extra={"examples": [124757537]})
     __properties: ClassVar[List[str]] = ["jobId", "status", "total", "created", "alreadyRegistered", "failed", "reason", "fileHash", "createdAt", "updatedAt"]
 
     @field_validator('status')
@@ -47,7 +48,8 @@ class BulkSigningKeyJob(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -59,8 +61,7 @@ class BulkSigningKeyJob(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

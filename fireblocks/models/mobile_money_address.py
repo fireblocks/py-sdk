@@ -25,13 +25,14 @@ from fireblocks.models.account_holder_details import AccountHolderDetails
 from fireblocks.models.payment_redirect import PaymentRedirect
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class MobileMoneyAddress(BaseModel):
     """
     MobileMoneyAddress
     """ # noqa: E501
     account_holder: AccountHolderDetails = Field(alias="accountHolder")
-    mobile_phone_number: Annotated[str, Field(strict=True)] = Field(description="Mobile phone number in E.164 format", alias="mobilePhoneNumber")
+    mobile_phone_number: Annotated[str, Field(strict=True)] = Field(description="Mobile phone number in E.164 format", alias="mobilePhoneNumber", json_schema_extra={"examples": ["+14155551234"]})
     provider: StrictStr = Field(description="Mobile money provider")
     beneficiary_document_id: Optional[StrictStr] = Field(default=None, description="Beneficiary document identification (may be required)", alias="beneficiaryDocumentId")
     beneficiary_relationship: Optional[StrictStr] = Field(default=None, description="Relationship to beneficiary for AML purposes", alias="beneficiaryRelationship")
@@ -39,10 +40,10 @@ class MobileMoneyAddress(BaseModel):
     payment_redirect: Optional[PaymentRedirect] = Field(default=None, alias="paymentRedirect")
     __properties: ClassVar[List[str]] = ["accountHolder", "mobilePhoneNumber", "provider", "beneficiaryDocumentId", "beneficiaryRelationship", "successPaymentInstructionRedirectUrl", "paymentRedirect"]
 
-    @field_validator('mobile_phone_number')
+    @field_validator('mobile_phone_number', mode="before")
     def mobile_phone_number_validate_regular_expression(cls, value):
         """Validates the regular expression"""
-        if not re.match(r"^\+[1-9]\d{1,14}$", value):
+        if isinstance(value, str) and not re.match(r"^\+[1-9]\d{1,14}$", value):
             raise ValueError(r"must validate the regular expression /^\+[1-9]\d{1,14}$/")
         return value
 
@@ -54,7 +55,8 @@ class MobileMoneyAddress(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -66,8 +68,7 @@ class MobileMoneyAddress(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

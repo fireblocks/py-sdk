@@ -21,22 +21,25 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from uuid import UUID
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TrustProofOfAddressRequest(BaseModel):
     """
     Request to create a cryptographic proof of address ownership for TRUST network compliance
     """ # noqa: E501
-    vault_account_id: StrictStr = Field(description="The ID of the vault account.", alias="vaultAccountId")
-    asset: StrictStr = Field(description="The asset identifier for which proof of address is being created.")
-    prefix: Annotated[str, Field(min_length=1, strict=True, max_length=255)] = Field(description="The prefix to be used for signing messages.")
-    trust_uuid: StrictStr = Field(description="A unique identifier (UUID) obtained from TRUST (CreateAddressOwnership)", alias="trustUuid")
-    address: Optional[Annotated[str, Field(strict=True, max_length=255)]] = Field(default=None, description="Optional non-default (derived) address of the vault account to prove. Supported for UTXO assets only (`BTC`, `BTC_TEST`). The address must belong to the vault account for the given asset. Both SegWit and Legacy address forms are accepted. When omitted, the proof is created for the default (index 0) address of the vault account. ")
+    vault_account_id: StrictStr = Field(description="The ID of the vault account.", alias="vaultAccountId", json_schema_extra={"examples": ["0"]})
+    asset: StrictStr = Field(description="The asset identifier for which proof of address is being created.", json_schema_extra={"examples": ["ETH"]})
+    prefix: Annotated[str, Field(min_length=1, strict=True, max_length=255)] = Field(description="The prefix to be used for signing messages.", json_schema_extra={"examples": ["trust_verification"]})
+    trust_uuid: UUID = Field(description="A unique identifier (UUID) obtained from TRUST (CreateAddressOwnership)", alias="trustUuid", json_schema_extra={"examples": ["550e8400-e29b-41d4-a716-446655440000"]})
+    address: Optional[Annotated[str, Field(strict=True, max_length=255)]] = Field(default=None, description="Optional non-default (derived) address of the vault account to prove. Supported for UTXO assets only (`BTC`, `BTC_TEST`). The address must belong to the vault account for the given asset. Both SegWit and Legacy address forms are accepted. When omitted, the proof is created for the default (index 0) address of the vault account. ", json_schema_extra={"examples": ["bc1qexampleexampleexampleexampleexampleexample"]})
     __properties: ClassVar[List[str]] = ["vaultAccountId", "asset", "prefix", "trustUuid", "address"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -48,8 +51,7 @@ class TrustProofOfAddressRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

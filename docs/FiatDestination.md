@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **type** | **str** |  | 
-**address** | [**PesonetAddress**](PesonetAddress.md) |  | 
+**address** | [**FedwireAddress**](FedwireAddress.md) |  | 
 **reference_id** | **str** | Optional payment reference | [optional] 
 
 ## Example

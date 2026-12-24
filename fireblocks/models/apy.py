@@ -22,19 +22,21 @@ from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class Apy(BaseModel):
     """
     Apy
     """ # noqa: E501
-    native: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="APY in native format (before fees), as a percentage (e.g. 4.25 means 4.25%, not 0.0425).")
-    gross: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Gross APY before fees, as a percentage (e.g. 4.25 means 4.25%, not 0.0425).")
-    net: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Net APY after fees, as a percentage (e.g. 4.25 means 4.25%, not 0.0425).")
-    supply_incentive_apy: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Additional incentive APY from reward programs (e.g. Merkl rewards on Aave), as a percentage. Only present when the opportunity has active incentives.", alias="supplyIncentiveApy")
+    native: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="APY in native format (before fees), as a percentage (e.g. 4.25 means 4.25%, not 0.0425).", json_schema_extra={"examples": [4.25]})
+    gross: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Gross APY before fees, as a percentage (e.g. 4.25 means 4.25%, not 0.0425).", json_schema_extra={"examples": [4.4]})
+    net: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Net APY after fees, as a percentage (e.g. 4.25 means 4.25%, not 0.0425).", json_schema_extra={"examples": [4.05]})
+    supply_incentive_apy: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Additional incentive APY from reward programs (e.g. Merkl rewards on Aave), as a percentage. Only present when the opportunity has active incentives.", alias="supplyIncentiveApy", json_schema_extra={"examples": [0.5]})
     __properties: ClassVar[List[str]] = ["native", "gross", "net", "supplyIncentiveApy"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class Apy(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -22,18 +22,20 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TRLinkManualDecisionDestinationDetail(BaseModel):
     """
     Per-destination result of the manual decision
     """ # noqa: E501
-    destination_screening_id: StrictStr = Field(description="Destination screening record ID", alias="destinationScreeningId")
-    applied: StrictBool = Field(description="Whether the decision was applied to this destination")
-    skip_reason: Optional[StrictStr] = Field(default=None, description="Reason when applied is false. Common values: deferred apply (destination could not be updated immediately), already applied, status changed, trmId exists, destination not found.", alias="skipReason")
+    destination_screening_id: StrictStr = Field(description="Destination screening record ID", alias="destinationScreeningId", json_schema_extra={"examples": ["3fa85f64-5717-4562-b3fc-2c963f66afa6"]})
+    applied: StrictBool = Field(description="Whether the decision was applied to this destination", json_schema_extra={"examples": [True]})
+    skip_reason: Optional[StrictStr] = Field(default=None, description="Reason when applied is false. Common values: deferred apply (destination could not be updated immediately), already applied, status changed, trmId exists, destination not found.", alias="skipReason", json_schema_extra={"examples": ["deferred apply"]})
     __properties: ClassVar[List[str]] = ["destinationScreeningId", "applied", "skipReason"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +47,7 @@ class TRLinkManualDecisionDestinationDetail(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

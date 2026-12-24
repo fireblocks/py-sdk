@@ -36,14 +36,14 @@ class TestSmartTransferStatistic(unittest.TestCase):
         model = SmartTransferStatistic()
         if include_optional:
             return SmartTransferStatistic(
-                inflow = fireblocks.models.smart_transfer_statistic_inflow.SmartTransferStatistic_inflow(
+                inflow = fireblocks.models.smart_transfer_statistic_inflow.SmartTransferStatisticInflow(
                     coins = [
                         fireblocks.models.smart_transfer_coin_statistic.SmartTransferCoinStatistic(
                             asset = 'BTC', 
                             amount = '15', )
                         ], 
                     ticket_count = 4, ),
-                outflow = fireblocks.models.smart_transfer_statistic_outflow.SmartTransferStatistic_outflow(
+                outflow = fireblocks.models.smart_transfer_statistic_outflow.SmartTransferStatisticOutflow(
                     coins = [
                         fireblocks.models.smart_transfer_coin_statistic.SmartTransferCoinStatistic(
                             asset = 'BTC', 
@@ -55,14 +55,14 @@ class TestSmartTransferStatistic(unittest.TestCase):
             )
         else:
             return SmartTransferStatistic(
-                inflow = fireblocks.models.smart_transfer_statistic_inflow.SmartTransferStatistic_inflow(
+                inflow = fireblocks.models.smart_transfer_statistic_inflow.SmartTransferStatisticInflow(
                     coins = [
                         fireblocks.models.smart_transfer_coin_statistic.SmartTransferCoinStatistic(
                             asset = 'BTC', 
                             amount = '15', )
                         ], 
                     ticket_count = 4, ),
-                outflow = fireblocks.models.smart_transfer_statistic_outflow.SmartTransferStatistic_outflow(
+                outflow = fireblocks.models.smart_transfer_statistic_outflow.SmartTransferStatisticOutflow(
                     coins = [
                         fireblocks.models.smart_transfer_coin_statistic.SmartTransferCoinStatistic(
                             asset = 'BTC', 

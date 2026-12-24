@@ -18,28 +18,31 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from uuid import UUID
 from fireblocks.models.webhook_event import WebhookEvent
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class UpdateWebhookRequest(BaseModel):
     """
     UpdateWebhookRequest
     """ # noqa: E501
-    url: Optional[Annotated[str, Field(min_length=1, strict=True)]] = Field(default=None, description="The url of the webhook where notifications will be sent. URL must be valid, unique and https.")
-    description: Optional[Annotated[str, Field(min_length=1, strict=True)]] = Field(default=None, description="description of the webhook of what it is used for.should not contain special characters.")
-    events: Optional[List[WebhookEvent]] = Field(default=None, description="The events that the webhook will be subscribed to")
-    enabled: Optional[StrictBool] = Field(default=None, description="The status of the webhook")
-    webhook_mtls_id: Optional[StrictStr] = Field(default=None, description="The id of the mTLS configuration this webhook presents when delivering, from `/v1/webhooks_settings/mtls`. Several webhooks may share one configuration, so replacing its certificate covers all of them at once. Send `null` to stop using mTLS for this webhook. Requires advanced webhook controls to be enabled for the workspace (`403` otherwise), except to detach. An unknown id, or one belonging to another workspace, is a `404`.", alias="webhookMtlsId")
-    webhook_oauth_id: Optional[StrictStr] = Field(default=None, description="The id of the OAuth credentials this webhook authenticates with, from `/v1/webhooks_settings/oauth`. Several webhooks may share one credential set, so rotating its client secret covers all of them at once. Send `null` to stop using OAuth for this webhook. When the webhook has OAuth credentials, Fireblocks sends its own `Authorization` header (the bearer token), and a custom `Authorization` header from the attached set is not sent. Requires advanced webhook controls to be enabled for the workspace (`403` otherwise), except to detach. An unknown id, or one belonging to another workspace, is a `404`.", alias="webhookOauthId")
-    webhook_custom_headers_id: Optional[StrictStr] = Field(default=None, description="The id of the set of custom HTTP headers sent with this webhook's notifications, from `/v1/webhooks_settings/custom_headers`. Several webhooks, and OAuth credentials, may share one set, so changing it covers all of them at once. Validated when the set is created or changed; attaching checks only that it exists in your workspace. Send `null` to stop sending custom headers with this webhook. Replaces the inline `customHeaders` field, which is now refused with a `400`, so use `webhookCustomHeadersId`. Requires advanced webhook controls to be enabled for the workspace (`403` otherwise), except to detach. An unknown id, or one belonging to another workspace, is a `404`.", alias="webhookCustomHeadersId")
+    url: Optional[Annotated[str, Field(min_length=1, strict=True)]] = Field(default=None, description="The url of the webhook where notifications will be sent. URL must be valid, unique and https.", json_schema_extra={"examples": ["https://example.com/webhook"]})
+    description: Optional[Annotated[str, Field(min_length=1, strict=True)]] = Field(default=None, description="description of the webhook of what it is used for.should not contain special characters.", json_schema_extra={"examples": ["This webhook is used for transactions notifications"]})
+    events: Optional[List[WebhookEvent]] = Field(default=None, description="The events that the webhook will be subscribed to", json_schema_extra={"examples": [["transaction.created", "transaction.status.updated"]]})
+    enabled: Optional[StrictBool] = Field(default=None, description="The status of the webhook", json_schema_extra={"examples": [False]})
+    webhook_mtls_id: Optional[UUID] = Field(default=None, description="The id of the mTLS configuration this webhook presents when delivering, from `/v1/webhooks_settings/mtls`. Several webhooks may share one configuration, so replacing its certificate covers all of them at once. Send `null` to stop using mTLS for this webhook. Requires advanced webhook controls to be enabled for the workspace (`403` otherwise), except to detach. An unknown id, or one belonging to another workspace, is a `404`.", alias="webhookMtlsId", json_schema_extra={"examples": ["6f1b7c62-0f2e-4f1a-9a5e-9f2b1c3d4e5f"]})
+    webhook_oauth_id: Optional[UUID] = Field(default=None, description="The id of the OAuth credentials this webhook authenticates with, from `/v1/webhooks_settings/oauth`. Several webhooks may share one credential set, so rotating its client secret covers all of them at once. Send `null` to stop using OAuth for this webhook. When the webhook has OAuth credentials, Fireblocks sends its own `Authorization` header (the bearer token), and a custom `Authorization` header from the attached set is not sent. Requires advanced webhook controls to be enabled for the workspace (`403` otherwise), except to detach. An unknown id, or one belonging to another workspace, is a `404`.", alias="webhookOauthId", json_schema_extra={"examples": ["123e4567-e89b-12d3-a456-426614174000"]})
+    webhook_custom_headers_id: Optional[UUID] = Field(default=None, description="The id of the set of custom HTTP headers sent with this webhook's notifications, from `/v1/webhooks_settings/custom_headers`. Several webhooks, and OAuth credentials, may share one set, so changing it covers all of them at once. Validated when the set is created or changed; attaching checks only that it exists in your workspace. Send `null` to stop sending custom headers with this webhook. Replaces the inline `customHeaders` field, which is now refused with a `400`, so use `webhookCustomHeadersId`. Requires advanced webhook controls to be enabled for the workspace (`403` otherwise), except to detach. An unknown id, or one belonging to another workspace, is a `404`.", alias="webhookCustomHeadersId", json_schema_extra={"examples": ["6f1b7c62-0f2e-4f1a-9a5e-9f2b1c3d4e5f"]})
     __properties: ClassVar[List[str]] = ["url", "description", "events", "enabled", "webhookMtlsId", "webhookOauthId", "webhookCustomHeadersId"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -51,8 +54,7 @@ class UpdateWebhookRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

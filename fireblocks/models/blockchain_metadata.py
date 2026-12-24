@@ -25,19 +25,21 @@ from fireblocks.models.blockchain_explorer import BlockchainExplorer
 from fireblocks.models.blockchain_media import BlockchainMedia
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class BlockchainMetadata(BaseModel):
     """
     BlockchainMetadata
     """ # noqa: E501
     scope: AssetScope
-    deprecated: StrictBool = Field(description="Is blockchain deprecated")
+    deprecated: StrictBool = Field(description="Is blockchain deprecated", json_schema_extra={"examples": [False]})
     media: Optional[List[BlockchainMedia]] = Field(default=None, description="Blockchain’s media")
     explorer: Optional[BlockchainExplorer] = None
     __properties: ClassVar[List[str]] = ["scope", "deprecated", "media", "explorer"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -49,8 +51,7 @@ class BlockchainMetadata(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -79,8 +80,7 @@ class BlockchainMetadata(BaseModel):
         _items = []
         if self.media:
             for _item_media in self.media:
-                if _item_media:
-                    _items.append(_item_media.to_dict())
+                _items.append(_item_media.to_dict() if _item_media is not None else None)
             _dict['media'] = _items
         # override the default output from pydantic by calling `to_dict()` of explorer
         if self.explorer:

@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **timestamp** | **str** | Unix timestamp in seconds when the event occurred, encoded as a string. | 
 **event_type** | [**AuditEventTypeEnum**](AuditEventTypeEnum.md) |  | 
-**data** | **bytearray** | The event payload, JSON serialised and then base64 encoded. Its shape depends on &#x60;eventType&#x60; — decode it to read the event. | 
+**data** | **bytes** | The event payload, JSON serialised and then base64 encoded. Its shape depends on &#x60;eventType&#x60; — decode it to read the event. | 
 
 ## Example
 

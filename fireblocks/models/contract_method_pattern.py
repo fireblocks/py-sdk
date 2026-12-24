@@ -30,7 +30,7 @@ class ContractMethodPattern(BaseModel):
     ContractMethodPattern
     """
     # data type: str
-    oneof_schema_1_validator: Optional[StrictStr] = Field(default=None, description="All methods allowed")
+    oneof_schema_1_validator: Optional[StrictStr] = Field(default=None, description="All methods allowed", json_schema_extra={"examples": ["*"]})
     # data type: ContractMethodConfig
     oneof_schema_2_validator: Optional[ContractMethodConfig] = None
     actual_instance: Optional[Union[ContractMethodConfig, str]] = None

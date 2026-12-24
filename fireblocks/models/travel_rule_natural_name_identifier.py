@@ -22,18 +22,20 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TravelRuleNaturalNameIdentifier(BaseModel):
     """
     TravelRuleNaturalNameIdentifier
     """ # noqa: E501
-    primary_identifier: Optional[StrictStr] = Field(default=None, description="The primary identifier of the name. The value must be encrypted.", alias="primaryIdentifier")
-    secondary_identifier: Optional[StrictStr] = Field(default=None, description="The secondary identifier of the name. The value must be encrypted.", alias="secondaryIdentifier")
-    name_identifier_type: Optional[StrictStr] = Field(default=None, description="The type of the name identifier. The value must be encrypted. The value must be one of the following: [LEGL, DBA, TRAD, NICK, ALIA, MAID, FORM, PREV, BORN, OTHR].", alias="nameIdentifierType")
+    primary_identifier: Optional[StrictStr] = Field(default=None, description="The primary identifier of the name. The value must be encrypted.", alias="primaryIdentifier", json_schema_extra={"examples": ["QmP6wx8bx3SVNG3hd3SZKnS5pDjUan4y9H1VtyRqu7tsAv"]})
+    secondary_identifier: Optional[StrictStr] = Field(default=None, description="The secondary identifier of the name. The value must be encrypted.", alias="secondaryIdentifier", json_schema_extra={"examples": ["QmP6wx8bx3SVNG3hd3SZKnS5pDjUan4y9H1VtyRqu7tsAv"]})
+    name_identifier_type: Optional[StrictStr] = Field(default=None, description="The type of the name identifier. The value must be encrypted. The value must be one of the following: [LEGL, DBA, TRAD, NICK, ALIA, MAID, FORM, PREV, BORN, OTHR].", alias="nameIdentifierType", json_schema_extra={"examples": ["QmP6wx8bx3SVNG3hd3SZKnS5pDjUan4y9H1VtyRqu7tsAv"]})
     __properties: ClassVar[List[str]] = ["primaryIdentifier", "secondaryIdentifier", "nameIdentifierType"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +47,7 @@ class TravelRuleNaturalNameIdentifier(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

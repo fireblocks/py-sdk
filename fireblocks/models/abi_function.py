@@ -23,14 +23,15 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.parameter import Parameter
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class AbiFunction(BaseModel):
     """
     AbiFunction
     """ # noqa: E501
-    name: Optional[StrictStr] = Field(default=None, description="The name of the contract function as it appears in the ABI")
-    state_mutability: Optional[StrictStr] = Field(default=None, description="The state mutability of the contract function as it appears in the ABI", alias="stateMutability")
-    type: StrictStr = Field(description="The type of the function")
+    name: Optional[StrictStr] = Field(default=None, description="The name of the contract function as it appears in the ABI", json_schema_extra={"examples": ["mint"]})
+    state_mutability: Optional[StrictStr] = Field(default=None, description="The state mutability of the contract function as it appears in the ABI", alias="stateMutability", json_schema_extra={"examples": ["pure"]})
+    type: StrictStr = Field(description="The type of the function", json_schema_extra={"examples": ["constructor"]})
     inputs: Optional[List[Parameter]] = Field(default=None, description="The parameters that this function/constructor posses")
     outputs: Optional[List[Parameter]] = Field(default=None, description="The parameters that this 'read' function returns")
     description: Optional[StrictStr] = Field(default=None, description="The documentation of this function (if has any)")
@@ -54,7 +55,8 @@ class AbiFunction(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -66,8 +68,7 @@ class AbiFunction(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -96,15 +97,13 @@ class AbiFunction(BaseModel):
         _items = []
         if self.inputs:
             for _item_inputs in self.inputs:
-                if _item_inputs:
-                    _items.append(_item_inputs.to_dict())
+                _items.append(_item_inputs.to_dict() if _item_inputs is not None else None)
             _dict['inputs'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in outputs (list)
         _items = []
         if self.outputs:
             for _item_outputs in self.outputs:
-                if _item_outputs:
-                    _items.append(_item_outputs.to_dict())
+                _items.append(_item_outputs.to_dict() if _item_outputs is not None else None)
             _dict['outputs'] = _items
         return _dict
 

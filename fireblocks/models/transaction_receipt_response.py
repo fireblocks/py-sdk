@@ -23,29 +23,31 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.tx_log import TxLog
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TransactionReceiptResponse(BaseModel):
     """
     TransactionReceiptResponse
     """ # noqa: E501
-    block_hash: StrictStr = Field(description="The block hash", alias="blockHash")
-    block_number: StrictInt = Field(description="The block number", alias="blockNumber")
-    contract_address: Optional[StrictStr] = Field(default=None, description="The address of deployed contract", alias="contractAddress")
-    cumulative_gas_used: StrictInt = Field(description="The cumulative gas used in the transaction", alias="cumulativeGasUsed")
-    effective_gas_price: StrictInt = Field(description="The effective gas price", alias="effectiveGasPrice")
-    var_from: StrictStr = Field(description="Sender address", alias="from")
-    gas_used: StrictInt = Field(description="Gas used by the transaction", alias="gasUsed")
+    block_hash: StrictStr = Field(description="The block hash", alias="blockHash", json_schema_extra={"examples": ["0x6e3c92a3d96f96e46b7f39c30244edb6e8e0f4b65d3846c9f8287f9dd5d1a3d2"]})
+    block_number: StrictInt = Field(description="The block number", alias="blockNumber", json_schema_extra={"examples": [123456]})
+    contract_address: Optional[StrictStr] = Field(default=None, description="The address of deployed contract", alias="contractAddress", json_schema_extra={"examples": ["0xC2c4e1Db41F0bB97996D0eD0542D2170d146FB66"]})
+    cumulative_gas_used: StrictInt = Field(description="The cumulative gas used in the transaction", alias="cumulativeGasUsed", json_schema_extra={"examples": [21000]})
+    effective_gas_price: StrictInt = Field(description="The effective gas price", alias="effectiveGasPrice", json_schema_extra={"examples": [1000000000]})
+    var_from: StrictStr = Field(description="Sender address", alias="from", json_schema_extra={"examples": ["0xa7D9ddBE1f17865597Fbd27ec712455208B6b76D"]})
+    gas_used: StrictInt = Field(description="Gas used by the transaction", alias="gasUsed", json_schema_extra={"examples": [21000]})
     logs: List[TxLog] = Field(description="Array of transaction logs")
-    logs_bloom: StrictStr = Field(description="Logs bloom filter", alias="logsBloom")
-    status: StrictInt = Field(description="Transaction status (1 for success, 0 for failure)")
-    to: Optional[StrictStr] = Field(default=None, description="Recipient address")
-    transaction_hash: StrictStr = Field(description="The transaction hash", alias="transactionHash")
-    transaction_index: StrictInt = Field(description="Transaction index in the block", alias="transactionIndex")
-    type: StrictStr = Field(description="Type of transaction")
+    logs_bloom: StrictStr = Field(description="Logs bloom filter", alias="logsBloom", json_schema_extra={"examples": ["0x0000000000000000000000000000000000000000000000000000000000000000"]})
+    status: StrictInt = Field(description="Transaction status (1 for success, 0 for failure)", json_schema_extra={"examples": [1]})
+    to: Optional[StrictStr] = Field(default=None, description="Recipient address", json_schema_extra={"examples": ["0x1eC4a8bB9bB9Afa24f79cC2e1423cD00B6cFf50"]})
+    transaction_hash: StrictStr = Field(description="The transaction hash", alias="transactionHash", json_schema_extra={"examples": ["0x5a3b7f4b2c9e4a0b1f8a12c8e5f1d0e2a6b4c9d1f7e2b1a2b3c4d5e6f7a8b9c"]})
+    transaction_index: StrictInt = Field(description="Transaction index in the block", alias="transactionIndex", json_schema_extra={"examples": [3]})
+    type: StrictStr = Field(description="Type of transaction", json_schema_extra={"examples": ["0x2"]})
     __properties: ClassVar[List[str]] = ["blockHash", "blockNumber", "contractAddress", "cumulativeGasUsed", "effectiveGasPrice", "from", "gasUsed", "logs", "logsBloom", "status", "to", "transactionHash", "transactionIndex", "type"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -57,8 +59,7 @@ class TransactionReceiptResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -87,8 +88,7 @@ class TransactionReceiptResponse(BaseModel):
         _items = []
         if self.logs:
             for _item_logs in self.logs:
-                if _item_logs:
-                    _items.append(_item_logs.to_dict())
+                _items.append(_item_logs.to_dict() if _item_logs is not None else None)
             _dict['logs'] = _items
         # set to None if contract_address (nullable) is None
         # and model_fields_set contains the field

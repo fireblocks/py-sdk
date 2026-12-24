@@ -22,25 +22,27 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ActiveContractCreatedEvent(BaseModel):
     """
     The event that created the contract.
     """ # noqa: E501
-    contract_id: StrictStr = Field(description="The Canton contract id.", alias="contractId")
-    template_id: StrictStr = Field(description="The template of the contract, in package-id form as the ledger reports it.", alias="templateId")
-    package_name: StrictStr = Field(description="The package name of the template.", alias="packageName")
-    create_argument: Dict[str, Any] = Field(description="Free-form contract create arguments. The shape depends on the template.", alias="createArgument")
-    signatories: List[StrictStr] = Field(description="The signatory parties of the contract.")
-    observers: List[StrictStr] = Field(description="The observer parties of the contract.")
-    witness_parties: List[StrictStr] = Field(description="The parties that see the contract.", alias="witnessParties")
-    created_at: StrictStr = Field(description="When the contract was created.", alias="createdAt")
-    created_event_blob: Optional[StrictStr] = Field(default=None, description="Base64 blob for disclosing the contract. Only present when `includeCreatedEventBlob` is true on the matching filter.", alias="createdEventBlob")
-    interface_views: Optional[List[Dict[str, Any]]] = Field(default=None, description="Interface views. Only present for an `InterfaceFilter` with `includeInterfaceView`.", alias="interfaceViews")
+    contract_id: StrictStr = Field(description="The Canton contract id.", alias="contractId", json_schema_extra={"examples": ["00a1b2c3-placeholder-contract-id"]})
+    template_id: StrictStr = Field(description="The template of the contract, in package-id form as the ledger reports it.", alias="templateId", json_schema_extra={"examples": ["00placeholderpackageid:MyModule:MyTemplate"]})
+    package_name: StrictStr = Field(description="The package name of the template.", alias="packageName", json_schema_extra={"examples": ["my-package"]})
+    create_argument: Dict[str, Any] = Field(description="Free-form contract create arguments. The shape depends on the template.", alias="createArgument", json_schema_extra={"examples": [{"owner": "placeholder-party", "amount": "1000000.0000000001"}]})
+    signatories: List[StrictStr] = Field(description="The signatory parties of the contract.", json_schema_extra={"examples": [["placeholder-vault-party"]]})
+    observers: List[StrictStr] = Field(description="The observer parties of the contract.", json_schema_extra={"examples": [[]]})
+    witness_parties: List[StrictStr] = Field(description="The parties that see the contract.", alias="witnessParties", json_schema_extra={"examples": [["placeholder-vault-party"]]})
+    created_at: StrictStr = Field(description="When the contract was created.", alias="createdAt", json_schema_extra={"examples": ["2026-01-01T00:00:00.000000Z"]})
+    created_event_blob: Optional[StrictStr] = Field(default=None, description="Base64 blob for disclosing the contract. Only present when `includeCreatedEventBlob` is true on the matching filter.", alias="createdEventBlob", json_schema_extra={"examples": ["cGxhY2Vob2xkZXI="]})
+    interface_views: Optional[List[Dict[str, Any]]] = Field(default=None, description="Interface views. Only present for an `InterfaceFilter` with `includeInterfaceView`.", alias="interfaceViews", json_schema_extra={"examples": [[]]})
     __properties: ClassVar[List[str]] = ["contractId", "templateId", "packageName", "createArgument", "signatories", "observers", "witnessParties", "createdAt", "createdEventBlob", "interfaceViews"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -52,8 +54,7 @@ class ActiveContractCreatedEvent(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

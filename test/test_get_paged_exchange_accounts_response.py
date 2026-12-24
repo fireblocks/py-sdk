@@ -60,12 +60,26 @@ class TestGetPagedExchangeAccountsResponse(unittest.TestCase):
                         success = True, 
                         trading_accounts = [
                             fireblocks.models.exchange_trading_account.ExchangeTradingAccount(
-                                name = '', )
+                                type = '', 
+                                name = '', 
+                                assets = [
+                                    fireblocks.models.exchange_asset.ExchangeAsset(
+                                        id = '', 
+                                        balance = '', 
+                                        locked_amount = '', 
+                                        total = '', 
+                                        available = '', 
+                                        credit = '', 
+                                        asset_id = '2306088f-97ed-4293-8d28-8ab627f272d7', 
+                                        provider_symbol = 'BTC', 
+                                        asset_symbol = 'BTC', 
+                                        asset_legacy_id = 'BTC', )
+                                    ], )
                             ], 
                         is_subaccount = True, 
                         main_account_id = '', )
                     ],
-                paging = fireblocks.models.get_paged_exchange_accounts_response_paging.GetPagedExchangeAccountsResponse_paging(
+                paging = fireblocks.models.get_paged_exchange_accounts_response_paging.GetPagedExchangeAccountsResponsePaging(
                     after = '', 
                     before = '', ),
                 prev_url = '',
@@ -95,7 +109,21 @@ class TestGetPagedExchangeAccountsResponse(unittest.TestCase):
                         success = True, 
                         trading_accounts = [
                             fireblocks.models.exchange_trading_account.ExchangeTradingAccount(
-                                name = '', )
+                                type = '', 
+                                name = '', 
+                                assets = [
+                                    fireblocks.models.exchange_asset.ExchangeAsset(
+                                        id = '', 
+                                        balance = '', 
+                                        locked_amount = '', 
+                                        total = '', 
+                                        available = '', 
+                                        credit = '', 
+                                        asset_id = '2306088f-97ed-4293-8d28-8ab627f272d7', 
+                                        provider_symbol = 'BTC', 
+                                        asset_symbol = 'BTC', 
+                                        asset_legacy_id = 'BTC', )
+                                    ], )
                             ], 
                         is_subaccount = True, 
                         main_account_id = '', )

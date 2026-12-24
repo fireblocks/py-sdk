@@ -23,18 +23,20 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.legal_entity_registration import LegalEntityRegistration
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ListLegalEntitiesResponse(BaseModel):
     """
     Paginated response containing a list of legal entity registrations
     """ # noqa: E501
-    total: Optional[StrictInt] = Field(default=None, description="Total number of legal entity registrations (optional)")
+    total: Optional[StrictInt] = Field(default=None, description="Total number of legal entity registrations (optional)", json_schema_extra={"examples": [5]})
     data: List[LegalEntityRegistration] = Field(description="Legal entity registrations for the current page")
-    next: Optional[StrictStr] = Field(default=None, description="Cursor to pass as `pageCursor` to retrieve the next page")
+    next: Optional[StrictStr] = Field(default=None, description="Cursor to pass as `pageCursor` to retrieve the next page", json_schema_extra={"examples": ["eyJpZCI6IjEyMyJ9"]})
     __properties: ClassVar[List[str]] = ["total", "data", "next"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class ListLegalEntitiesResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -76,8 +77,7 @@ class ListLegalEntitiesResponse(BaseModel):
         _items = []
         if self.data:
             for _item_data in self.data:
-                if _item_data:
-                    _items.append(_item_data.to_dict())
+                _items.append(_item_data.to_dict() if _item_data is not None else None)
             _dict['data'] = _items
         return _dict
 

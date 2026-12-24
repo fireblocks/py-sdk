@@ -20,21 +20,24 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ComplianceRequirement(BaseModel):
     """
     A compliance requirement associated with a finding
     """ # noqa: E501
-    id: StrictStr = Field(description="Identifier of the compliance requirement")
-    standard: StrictStr = Field(description="The compliance standard this requirement belongs to")
-    criteria: StrictStr = Field(description="The specific criteria within the compliance standard")
-    description: Optional[StrictStr] = Field(default=None, description="Human-readable description of the requirement, omitted if not available")
+    id: UUID = Field(description="Identifier of the compliance requirement", json_schema_extra={"examples": ["19894318-338e-4304-848f-9388d140e703"]})
+    standard: StrictStr = Field(description="The compliance standard this requirement belongs to", json_schema_extra={"examples": ["SOC 2"]})
+    criteria: StrictStr = Field(description="The specific criteria within the compliance standard", json_schema_extra={"examples": ["CC7.1"]})
+    description: Optional[StrictStr] = Field(default=None, description="Human-readable description of the requirement, omitted if not available", json_schema_extra={"examples": ["Continuous monitoring and configuration baselines"]})
     __properties: ClassVar[List[str]] = ["id", "standard", "criteria", "description"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +49,7 @@ class ComplianceRequirement(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

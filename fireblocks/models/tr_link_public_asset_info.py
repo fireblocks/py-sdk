@@ -22,22 +22,24 @@ from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, Stric
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TRLinkPublicAssetInfo(BaseModel):
     """
     Public asset information with limited properties for API consumption
     """ # noqa: E501
-    id: StrictStr = Field(description="The unique ID of the asset (e.g., Fireblocks asset ID)")
-    name: StrictStr = Field(description="The name of the asset")
-    type: StrictStr = Field(description="The type of the asset (e.g., BASE_ASSET, ERC20)")
-    contract_address: StrictStr = Field(description="The contract address of the asset (for tokenized assets)", alias="contractAddress")
-    native_asset: StrictStr = Field(description="The native asset of the network (e.g., ETH for ERC20 tokens)", alias="nativeAsset")
-    decimals: Union[StrictFloat, StrictInt] = Field(description="The number of decimal places for the asset")
-    issuer_address: Optional[StrictStr] = Field(default=None, description="The issuer address of the asset (optional)", alias="issuerAddress")
+    id: StrictStr = Field(description="The unique ID of the asset (e.g., Fireblocks asset ID)", json_schema_extra={"examples": ["USDC_ETH"]})
+    name: StrictStr = Field(description="The name of the asset", json_schema_extra={"examples": ["USD Coin"]})
+    type: StrictStr = Field(description="The type of the asset (e.g., BASE_ASSET, ERC20)", json_schema_extra={"examples": ["ERC20"]})
+    contract_address: StrictStr = Field(description="The contract address of the asset (for tokenized assets)", alias="contractAddress", json_schema_extra={"examples": ["0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"]})
+    native_asset: StrictStr = Field(description="The native asset of the network (e.g., ETH for ERC20 tokens)", alias="nativeAsset", json_schema_extra={"examples": ["ETH"]})
+    decimals: Union[StrictFloat, StrictInt] = Field(description="The number of decimal places for the asset", json_schema_extra={"examples": [6]})
+    issuer_address: Optional[StrictStr] = Field(default=None, description="The issuer address of the asset (optional)", alias="issuerAddress", json_schema_extra={"examples": ["0x1234567890abcdef1234567890abcdef12345678"]})
     __properties: ClassVar[List[str]] = ["id", "name", "type", "contractAddress", "nativeAsset", "decimals", "issuerAddress"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -49,8 +51,7 @@ class TRLinkPublicAssetInfo(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

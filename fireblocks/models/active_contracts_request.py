@@ -24,20 +24,21 @@ from typing_extensions import Annotated
 from fireblocks.models.active_contracts_request_payload import ActiveContractsRequestPayload
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ActiveContractsRequest(BaseModel):
     """
     Which vault account and blockchain to read, and the Canton filter to apply.
     """ # noqa: E501
-    vault_account_id: Annotated[str, Field(strict=True)] = Field(description="The vault account whose Canton wallet is read.", alias="vaultAccountId")
-    blockchain_id: StrictStr = Field(description="The blockchain the vault account's Canton party is connected to.", alias="blockchainId")
+    vault_account_id: Annotated[str, Field(strict=True)] = Field(description="The vault account whose Canton wallet is read.", alias="vaultAccountId", json_schema_extra={"examples": ["12"]})
+    blockchain_id: StrictStr = Field(description="The blockchain the vault account's Canton party is connected to.", alias="blockchainId", json_schema_extra={"examples": ["CANTON"]})
     payload: ActiveContractsRequestPayload
     __properties: ClassVar[List[str]] = ["vaultAccountId", "blockchainId", "payload"]
 
-    @field_validator('vault_account_id')
+    @field_validator('vault_account_id', mode="before")
     def vault_account_id_validate_regular_expression(cls, value):
         """Validates the regular expression"""
-        if not re.match(r"^[0-9]+$", value):
+        if isinstance(value, str) and not re.match(r"^[0-9]+$", value):
             raise ValueError(r"must validate the regular expression /^[0-9]+$/")
         return value
 
@@ -49,7 +50,8 @@ class ActiveContractsRequest(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -61,8 +63,7 @@ class ActiveContractsRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

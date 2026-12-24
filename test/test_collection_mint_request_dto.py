@@ -41,18 +41,8 @@ class TestCollectionMintRequestDto(unittest.TestCase):
                 token_id = '1',
                 amount = '1',
                 metadata_uri = 'ipfs://QmP4P6f7mDHzikhdwLBVSCxCPEgmjwcWSVBHbtSyfBYzBC',
-                metadata = fireblocks.models.collection_token_metadata_dto.CollectionTokenMetadataDto(
-                    name = 'DigitalArtTokens', 
-                    description = 'Digital representation of a piece of art', 
-                    image = 'https://some_domain.com/image_filepath', 
-                    animation_url = 'https://some_domain.com/gif_filepath', 
-                    external_url = 'https://some_domain.com/blob_filepath', 
-                    attributes = [
-                        fireblocks.models.collection_token_metadata_attribute_dto.CollectionTokenMetadataAttributeDto(
-                            trait_type = 'project_start', 
-                            value = '30102000', 
-                            display_type = 'date', )
-                        ], ),
+                metadata = {"name":"MYTOKEN","description":"description of MYTOKEN"},
+                external_tx_id = '0192e4f5-924e-7bb9-8e5b-c748270feb38',
                 external_id = '0192e4f5-924e-7bb9-8e5b-c748270feb38'
             )
         else:

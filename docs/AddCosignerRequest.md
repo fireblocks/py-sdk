@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**api_user_id** | **str** | The id of the API user to be paired with the cosigner | 
+**api_user_id** | **UUID** | The id of the API user to be paired with the cosigner | 
 **name** | **str** | The name of the cosigner | 
 **existing_cosigner** | **bool** | Whether the cosigner already exists in another workspace | [optional] [default to False]
 

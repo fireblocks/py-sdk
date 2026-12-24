@@ -26,21 +26,23 @@ from fireblocks.models.screening_outcome_enum import ScreeningOutcomeEnum
 from fireblocks.models.step_result import StepResult
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class GetScreeningResultResponse(BaseModel):
     """
     The current status, outcome, per-step results, and audit log for a screening.
     """ # noqa: E501
-    screening_id: StrictStr = Field(description="Identifier of the screening being queried.", alias="screeningId")
-    workflow_id: StrictStr = Field(description="Identifier of the workflow that produced this screening.", alias="workflowId")
+    screening_id: StrictStr = Field(description="Identifier of the screening being queried.", alias="screeningId", json_schema_extra={"examples": ["a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d"]})
+    workflow_id: StrictStr = Field(description="Identifier of the workflow that produced this screening.", alias="workflowId", json_schema_extra={"examples": ["b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e"]})
     screening_status: ComplianceScreeningStatusEnum = Field(alias="screeningStatus")
     outcome: Optional[ScreeningOutcomeEnum] = None
-    steps: List[StepResult] = Field(description="Flat step list.")
-    audit_log: List[AuditLogEntry] = Field(description="Append-only audit trail for this screening.", alias="auditLog")
+    steps: List[StepResult] = Field(description="Flat step list.", json_schema_extra={"examples": [[]]})
+    audit_log: List[AuditLogEntry] = Field(description="Append-only audit trail for this screening.", alias="auditLog", json_schema_extra={"examples": [[]]})
     __properties: ClassVar[List[str]] = ["screeningId", "workflowId", "screeningStatus", "outcome", "steps", "auditLog"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -52,8 +54,7 @@ class GetScreeningResultResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -82,15 +83,13 @@ class GetScreeningResultResponse(BaseModel):
         _items = []
         if self.steps:
             for _item_steps in self.steps:
-                if _item_steps:
-                    _items.append(_item_steps.to_dict())
+                _items.append(_item_steps.to_dict() if _item_steps is not None else None)
             _dict['steps'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in audit_log (list)
         _items = []
         if self.audit_log:
             for _item_audit_log in self.audit_log:
-                if _item_audit_log:
-                    _items.append(_item_audit_log.to_dict())
+                _items.append(_item_audit_log.to_dict() if _item_audit_log is not None else None)
             _dict['auditLog'] = _items
         # set to None if outcome (nullable) is None
         # and model_fields_set contains the field

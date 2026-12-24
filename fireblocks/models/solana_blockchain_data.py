@@ -23,18 +23,20 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from fireblocks.models.solana_rewards_breakdown import SolanaRewardsBreakdown
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class SolanaBlockchainData(BaseModel):
     """
     Additional fields per blockchain - can be empty or missing if not initialized or no additional info exists. The type depends on the chainDescriptor value. For Solana (SOL), stake account address. For Ethereum (ETH), an empty object is returned as no specific data is available.
     """ # noqa: E501
-    stake_account_address: StrictStr = Field(description="The stake account address matching the stakeAccountId.", alias="stakeAccountAddress")
-    stake_account_derivation_change_value: Union[StrictFloat, StrictInt] = Field(description="The value of the change level in the BIP32 path which was used to derive the stake account address.", alias="stakeAccountDerivationChangeValue")
+    stake_account_address: StrictStr = Field(description="The stake account address matching the stakeAccountId.", alias="stakeAccountAddress", json_schema_extra={"examples": ["3Ru67FyzMTcdENmmRL4Eve4dtPd6AdpuypR21q5EQCdq"]})
+    stake_account_derivation_change_value: Union[StrictFloat, StrictInt] = Field(description="The value of the change level in the BIP32 path which was used to derive the stake account address.", alias="stakeAccountDerivationChangeValue", json_schema_extra={"examples": [7]})
     rewards_breakdown: Optional[SolanaRewardsBreakdown] = Field(default=None, alias="rewardsBreakdown")
     __properties: ClassVar[List[str]] = ["stakeAccountAddress", "stakeAccountDerivationChangeValue", "rewardsBreakdown"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class SolanaBlockchainData(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

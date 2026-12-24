@@ -33,8 +33,8 @@ class TestVaultsApi(unittest.TestCase):
         """
         pass
 
-    def test_activate_usdc_gateway_wallet_beta(self) -> None:
-        """Test case for activate_usdc_gateway_wallet_beta
+    def test_activate_usdc_gateway_wallet(self) -> None:
+        """Test case for activate_usdc_gateway_wallet
 
         Activate a USDC Gateway wallet
         """
@@ -96,15 +96,15 @@ class TestVaultsApi(unittest.TestCase):
         """
         pass
 
-    def test_deactivate_usdc_gateway_wallet_beta(self) -> None:
-        """Test case for deactivate_usdc_gateway_wallet_beta
+    def test_deactivate_usdc_gateway_wallet(self) -> None:
+        """Test case for deactivate_usdc_gateway_wallet
 
         Deactivate a USDC Gateway wallet
         """
         pass
 
-    def test_disable_usdc_gateway_deposit_automation_schedule_beta(self) -> None:
-        """Test case for disable_usdc_gateway_deposit_automation_schedule_beta
+    def test_disable_usdc_gateway_deposit_automation_schedule(self) -> None:
+        """Test case for disable_usdc_gateway_deposit_automation_schedule
 
         Stop a USDC Gateway deposit automation's schedule
         """
@@ -187,15 +187,15 @@ class TestVaultsApi(unittest.TestCase):
         """
         pass
 
-    def test_get_usdc_gateway_deposit_automation_beta(self) -> None:
-        """Test case for get_usdc_gateway_deposit_automation_beta
+    def test_get_usdc_gateway_deposit_automation(self) -> None:
+        """Test case for get_usdc_gateway_deposit_automation
 
         Read the USDC Gateway deposit automations for a vault account
         """
         pass
 
-    def test_get_usdc_gateway_wallet_info_beta(self) -> None:
-        """Test case for get_usdc_gateway_wallet_info_beta
+    def test_get_usdc_gateway_wallet_info(self) -> None:
+        """Test case for get_usdc_gateway_wallet_info
 
         Get USDC Gateway wallet info
         """
@@ -278,8 +278,8 @@ class TestVaultsApi(unittest.TestCase):
         """
         pass
 
-    def test_set_usdc_gateway_deposit_automation_beta(self) -> None:
-        """Test case for set_usdc_gateway_deposit_automation_beta
+    def test_set_usdc_gateway_deposit_automation(self) -> None:
+        """Test case for set_usdc_gateway_deposit_automation
 
         Set up a USDC Gateway deposit automation for a vault account
         """
@@ -320,8 +320,8 @@ class TestVaultsApi(unittest.TestCase):
         """
         pass
 
-    def test_update_usdc_gateway_deposit_automation_beta(self) -> None:
-        """Test case for update_usdc_gateway_deposit_automation_beta
+    def test_update_usdc_gateway_deposit_automation(self) -> None:
+        """Test case for update_usdc_gateway_deposit_automation
 
         Change a USDC Gateway deposit automation
         """

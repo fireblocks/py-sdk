@@ -23,17 +23,18 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.parameter_with_value import ParameterWithValue
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ContractDeployRequest(BaseModel):
     """
     ContractDeployRequest
     """ # noqa: E501
-    asset_id: StrictStr = Field(description="The base asset identifier of the blockchain you want to deploy to", alias="assetId")
-    vault_account_id: StrictStr = Field(description="The vault account id you wish to deploy from", alias="vaultAccountId")
-    constructor_parameters: Optional[List[ParameterWithValue]] = Field(default=None, description="The constructor parameters of this contract", alias="constructorParameters")
-    use_gasless: Optional[StrictBool] = Field(default=None, description="Indicates whether the token should be created in a gasless manner, utilizing the ERC-2771 standard. When set to true, the transaction will be relayed by a designated relayer. The workspace must be configured to use Fireblocks gasless relay.", alias="useGasless")
-    fee: Optional[StrictStr] = Field(default=None, description="Max fee amount for the write function transaction. interchangeable with the 'feeLevel' field")
-    fee_level: Optional[StrictStr] = Field(default=None, description="Fee level for the write function transaction. interchangeable with the 'fee' field", alias="feeLevel")
+    asset_id: StrictStr = Field(description="The base asset identifier of the blockchain you want to deploy to", alias="assetId", json_schema_extra={"examples": ["ETH_TEST5"]})
+    vault_account_id: StrictStr = Field(description="The vault account id you wish to deploy from", alias="vaultAccountId", json_schema_extra={"examples": ["0"]})
+    constructor_parameters: Optional[List[ParameterWithValue]] = Field(default=None, description="The constructor parameters of this contract", alias="constructorParameters", json_schema_extra={"examples": [[{"internalType": "string", "name": "name_", "type": "string", "value": "TokenName"}, {"internalType": "string", "name": "symbol_", "type": "string", "value": "TokenSymbol"}]]})
+    use_gasless: Optional[StrictBool] = Field(default=None, description="Indicates whether the token should be created in a gasless manner, utilizing the ERC-2771 standard. When set to true, the transaction will be relayed by a designated relayer. The workspace must be configured to use Fireblocks gasless relay.", alias="useGasless", json_schema_extra={"examples": [False]})
+    fee: Optional[StrictStr] = Field(default=None, description="Max fee amount for the write function transaction. interchangeable with the 'feeLevel' field", json_schema_extra={"examples": ["2000"]})
+    fee_level: Optional[StrictStr] = Field(default=None, description="Fee level for the write function transaction. interchangeable with the 'fee' field", alias="feeLevel", json_schema_extra={"examples": ["MEDIUM"]})
     __properties: ClassVar[List[str]] = ["assetId", "vaultAccountId", "constructorParameters", "useGasless", "fee", "feeLevel"]
 
     @field_validator('fee_level')
@@ -47,7 +48,8 @@ class ContractDeployRequest(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -59,8 +61,7 @@ class ContractDeployRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -89,8 +90,7 @@ class ContractDeployRequest(BaseModel):
         _items = []
         if self.constructor_parameters:
             for _item_constructor_parameters in self.constructor_parameters:
-                if _item_constructor_parameters:
-                    _items.append(_item_constructor_parameters.to_dict())
+                _items.append(_item_constructor_parameters.to_dict() if _item_constructor_parameters is not None else None)
             _dict['constructorParameters'] = _items
         return _dict
 

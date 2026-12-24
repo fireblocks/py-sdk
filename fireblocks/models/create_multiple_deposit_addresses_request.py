@@ -22,21 +22,23 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CreateMultipleDepositAddressesRequest(BaseModel):
     """
     CreateMultipleDepositAddressesRequest
     """ # noqa: E501
-    vault_account_id: StrictInt = Field(description="Existing Vault account ID to add deposit addresses to", alias="vaultAccountId")
-    asset_id: StrictStr = Field(description="asset ID", alias="assetId")
-    count: StrictInt = Field(description="Count of deposit addresses to issue")
-    descriptions: Optional[List[StrictStr]] = Field(default=None, description="Desctiptions of the newly created addresses")
-    vault_account_to_copy_desc_from: Optional[StrictInt] = Field(default=None, description="Existing Vault Account ID to copy deposit addresses descriptions from in case no descriptions were provided", alias="vaultAccountToCopyDescFrom")
-    vault_account_to_copy_desc_from_index: Optional[StrictInt] = Field(default=None, description="Existing length within the vault account to copy deposit addresses descriptions from", alias="vaultAccountToCopyDescFromIndex")
+    vault_account_id: StrictInt = Field(description="Existing Vault account ID to add deposit addresses to", alias="vaultAccountId", json_schema_extra={"examples": [5]})
+    asset_id: StrictStr = Field(description="asset ID", alias="assetId", json_schema_extra={"examples": ["ADA"]})
+    count: StrictInt = Field(description="Count of deposit addresses to issue", json_schema_extra={"examples": [10]})
+    descriptions: Optional[List[StrictStr]] = Field(default=None, description="Desctiptions of the newly created addresses", json_schema_extra={"examples": [["First address", "Second address", "df4c0987-30da-4976-8dcf-bc2dd41ae331"]]})
+    vault_account_to_copy_desc_from: Optional[StrictInt] = Field(default=None, description="Existing Vault Account ID to copy deposit addresses descriptions from in case no descriptions were provided", alias="vaultAccountToCopyDescFrom", json_schema_extra={"examples": [0]})
+    vault_account_to_copy_desc_from_index: Optional[StrictInt] = Field(default=None, description="Existing length within the vault account to copy deposit addresses descriptions from", alias="vaultAccountToCopyDescFromIndex", json_schema_extra={"examples": [1000]})
     __properties: ClassVar[List[str]] = ["vaultAccountId", "assetId", "count", "descriptions", "vaultAccountToCopyDescFrom", "vaultAccountToCopyDescFromIndex"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -48,8 +50,7 @@ class CreateMultipleDepositAddressesRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

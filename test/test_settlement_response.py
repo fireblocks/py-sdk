@@ -39,7 +39,7 @@ class TestSettlementResponse(unittest.TestCase):
                 id = '',
                 initiator = '',
                 exchange_reply = '',
-                fireblocks_initiated_transactions = None,
+                fireblocks_initiated_transactions = { },
                 exchange_requested_transactions = fireblocks.models.exchange_settlement_transactions_response.ExchangeSettlementTransactionsResponse(
                     to_exchange = [
                         fireblocks.models.to_exchange_transaction.ToExchangeTransaction(

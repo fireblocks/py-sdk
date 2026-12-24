@@ -24,19 +24,21 @@ from fireblocks.models.allowlist_entry import AllowlistEntry
 from fireblocks.models.allowlist_metadata import AllowlistMetadata
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class AllowlistResponse(BaseModel):
     """
     AllowlistResponse
     """ # noqa: E501
-    data: List[AllowlistEntry] = Field(description="Array of allowlist entries")
+    data: List[AllowlistEntry] = Field(description="Array of allowlist entries", json_schema_extra={"examples": [[{"id": "550e8400-e29b-41d4-a716-446655440000", "address": "0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb", "assets": ["BTC", "ETH"], "networks": ["ETHEREUM", "POLYGON"], "label": "Coinbase Hot Wallet", "status": "ACTIVE", "addedAt": "2024-01-15T10:30:00Z", "providerReferenceId": "CB-SAMPLE-001"}]]})
     metadata: Optional[AllowlistMetadata] = None
-    total: StrictInt = Field(description="Total number of allowlist entries")
-    next: Optional[StrictStr] = Field(default=None, description="Cursor for the next page of results, if available")
+    total: StrictInt = Field(description="Total number of allowlist entries", json_schema_extra={"examples": [42]})
+    next: Optional[StrictStr] = Field(default=None, description="Cursor for the next page of results, if available", json_schema_extra={"examples": ["eyJsYXN0SWQiOiJlbnRyeS0wMDQifQ=="]})
     __properties: ClassVar[List[str]] = ["data", "metadata", "total", "next"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -48,8 +50,7 @@ class AllowlistResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -78,8 +79,7 @@ class AllowlistResponse(BaseModel):
         _items = []
         if self.data:
             for _item_data in self.data:
-                if _item_data:
-                    _items.append(_item_data.to_dict())
+                _items.append(_item_data.to_dict() if _item_data is not None else None)
             _dict['data'] = _items
         # override the default output from pydantic by calling `to_dict()` of metadata
         if self.metadata:

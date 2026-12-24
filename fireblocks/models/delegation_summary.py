@@ -23,6 +23,7 @@ from typing import Any, ClassVar, Dict, List
 from fireblocks.models.amount_and_chain_descriptor import AmountAndChainDescriptor
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class DelegationSummary(BaseModel):
     """
@@ -35,7 +36,8 @@ class DelegationSummary(BaseModel):
     __properties: ClassVar[List[str]] = ["active", "inactive", "rewardsAmount", "totalStaked"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +49,7 @@ class DelegationSummary(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -77,29 +78,25 @@ class DelegationSummary(BaseModel):
         _items = []
         if self.active:
             for _item_active in self.active:
-                if _item_active:
-                    _items.append(_item_active.to_dict())
+                _items.append(_item_active.to_dict() if _item_active is not None else None)
             _dict['active'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in inactive (list)
         _items = []
         if self.inactive:
             for _item_inactive in self.inactive:
-                if _item_inactive:
-                    _items.append(_item_inactive.to_dict())
+                _items.append(_item_inactive.to_dict() if _item_inactive is not None else None)
             _dict['inactive'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in rewards_amount (list)
         _items = []
         if self.rewards_amount:
             for _item_rewards_amount in self.rewards_amount:
-                if _item_rewards_amount:
-                    _items.append(_item_rewards_amount.to_dict())
+                _items.append(_item_rewards_amount.to_dict() if _item_rewards_amount is not None else None)
             _dict['rewardsAmount'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in total_staked (list)
         _items = []
         if self.total_staked:
             for _item_total_staked in self.total_staked:
-                if _item_total_staked:
-                    _items.append(_item_total_staked.to_dict())
+                _items.append(_item_total_staked.to_dict() if _item_total_staked is not None else None)
             _dict['totalStaked'] = _items
         return _dict
 

@@ -23,17 +23,19 @@ from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ActiveContractsTemplateFilterValue(BaseModel):
     """
     ActiveContractsTemplateFilterValue
     """ # noqa: E501
-    template_id: Annotated[str, Field(min_length=1, strict=True)] = Field(description="The template, as `#package-name:Module:Entity`.", alias="templateId")
-    include_created_event_blob: Optional[StrictBool] = Field(default=False, description="Return `createdEventBlob` on each contract.", alias="includeCreatedEventBlob")
+    template_id: Annotated[str, Field(min_length=1, strict=True)] = Field(description="The template, as `#package-name:Module:Entity`.", alias="templateId", json_schema_extra={"examples": ["#my-package:MyModule:MyTemplate"]})
+    include_created_event_blob: Optional[StrictBool] = Field(default=False, description="Return `createdEventBlob` on each contract.", alias="includeCreatedEventBlob", json_schema_extra={"examples": [False]})
     __properties: ClassVar[List[str]] = ["templateId", "includeCreatedEventBlob"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +47,7 @@ class ActiveContractsTemplateFilterValue(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -23,16 +23,18 @@ from typing import Any, ClassVar, Dict, List
 from fireblocks.models.active_contract_entry import ActiveContractEntry
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ActiveContractsResponse(BaseModel):
     """
     The active contracts at the current ledger end. Not paged, and no ledger offset is returned.
     """ # noqa: E501
-    active_contracts: List[ActiveContractEntry] = Field(description="The active contracts that match the filter, at most 1000 and about 3 MiB in total. Empty when nothing matched. When more match, the request is a 400 instead: narrow the filter.", alias="activeContracts")
+    active_contracts: List[ActiveContractEntry] = Field(description="The active contracts that match the filter, at most 1000 and about 3 MiB in total. Empty when nothing matched. When more match, the request is a 400 instead: narrow the filter.", alias="activeContracts", json_schema_extra={"examples": [[]]})
     __properties: ClassVar[List[str]] = ["activeContracts"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -44,8 +46,7 @@ class ActiveContractsResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -74,8 +75,7 @@ class ActiveContractsResponse(BaseModel):
         _items = []
         if self.active_contracts:
             for _item_active_contracts in self.active_contracts:
-                if _item_active_contracts:
-                    _items.append(_item_active_contracts.to_dict())
+                _items.append(_item_active_contracts.to_dict() if _item_active_contracts is not None else None)
             _dict['activeContracts'] = _items
         return _dict
 

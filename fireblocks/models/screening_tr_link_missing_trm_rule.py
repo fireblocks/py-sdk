@@ -28,35 +28,37 @@ from fireblocks.models.transfer_peer_type_enum2 import TransferPeerTypeEnum2
 from fireblocks.models.travel_rule_direction_enum import TravelRuleDirectionEnum
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ScreeningTRLinkMissingTrmRule(BaseModel):
     """
     TRLink missing TRM rule definition
     """ # noqa: E501
-    customer_id: Optional[StrictStr] = Field(default=None, description="Reference to TRLinkCustomer.id", alias="customerId")
+    customer_id: Optional[StrictStr] = Field(default=None, description="Reference to TRLinkCustomer.id", alias="customerId", json_schema_extra={"examples": ["3fa85f64-5717-4562-b3fc-2c963f66afa6"]})
     direction: Optional[TravelRuleDirectionEnum] = None
     source_type: Optional[TransferPeerTypeEnum2] = Field(default=None, alias="sourceType")
     source_sub_type: Optional[TransferPeerSubTypeEnum] = Field(default=None, alias="sourceSubType")
-    source_address: Optional[StrictStr] = Field(default=None, description="Source address", alias="sourceAddress")
+    source_address: Optional[StrictStr] = Field(default=None, description="Source address", alias="sourceAddress", json_schema_extra={"examples": ["1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa"]})
     dest_type: Optional[TransferPeerTypeEnum2] = Field(default=None, alias="destType")
     dest_sub_type: Optional[TransferPeerSubTypeEnum] = Field(default=None, alias="destSubType")
-    dest_address: Optional[StrictStr] = Field(default=None, description="Destination address", alias="destAddress")
-    source_id: Optional[StrictStr] = Field(default=None, description="Source ID", alias="sourceId")
-    dest_id: Optional[StrictStr] = Field(default=None, description="Destination ID", alias="destId")
-    asset: Optional[StrictStr] = Field(default=None, description="Asset symbol")
-    base_asset: Optional[StrictStr] = Field(default=None, description="Base asset symbol", alias="baseAsset")
+    dest_address: Optional[StrictStr] = Field(default=None, description="Destination address", alias="destAddress", json_schema_extra={"examples": ["1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa"]})
+    source_id: Optional[StrictStr] = Field(default=None, description="Source ID", alias="sourceId", json_schema_extra={"examples": ["1"]})
+    dest_id: Optional[StrictStr] = Field(default=None, description="Destination ID", alias="destId", json_schema_extra={"examples": ["1"]})
+    asset: Optional[StrictStr] = Field(default=None, description="Asset symbol", json_schema_extra={"examples": ["BTC"]})
+    base_asset: Optional[StrictStr] = Field(default=None, description="Base asset symbol", alias="baseAsset", json_schema_extra={"examples": ["USD"]})
     amount: Optional[ScreeningTRLinkAmount] = None
-    network_protocol: Optional[StrictStr] = Field(default=None, description="Network protocol", alias="networkProtocol")
+    network_protocol: Optional[StrictStr] = Field(default=None, description="Network protocol", alias="networkProtocol", json_schema_extra={"examples": ["BITCOIN"]})
     operation: Optional[TransactionOperationEnum] = None
-    description: Optional[StrictStr] = Field(default=None, description="Rule description")
+    description: Optional[StrictStr] = Field(default=None, description="Rule description", json_schema_extra={"examples": ["Rule for high-value BTC transfers"]})
     is_default: Optional[StrictBool] = Field(default=False, description="Whether this is a default rule", alias="isDefault")
-    valid_before: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Rule expires once this many seconds have elapsed since the wait/screening step started", alias="validBefore")
-    valid_after: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Rule applies only after this many seconds have elapsed since the wait/screening step started", alias="validAfter")
+    valid_before: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Rule expires once this many seconds have elapsed since the wait/screening step started", alias="validBefore", json_schema_extra={"examples": [1800]})
+    valid_after: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Rule applies only after this many seconds have elapsed since the wait/screening step started", alias="validAfter", json_schema_extra={"examples": [1800]})
     action: TRLinkMissingTrmActionEnum
     __properties: ClassVar[List[str]] = ["customerId", "direction", "sourceType", "sourceSubType", "sourceAddress", "destType", "destSubType", "destAddress", "sourceId", "destId", "asset", "baseAsset", "amount", "networkProtocol", "operation", "description", "isDefault", "validBefore", "validAfter", "action"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -68,8 +70,7 @@ class ScreeningTRLinkMissingTrmRule(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

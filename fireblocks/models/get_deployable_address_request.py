@@ -20,22 +20,25 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List
+from uuid import UUID
 from fireblocks.models.parameter_with_value import ParameterWithValue
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class GetDeployableAddressRequest(BaseModel):
     """
     Request body for calculating deterministic address
     """ # noqa: E501
-    chain_descriptor: StrictStr = Field(description="The base asset identifier of the blockchain (legacyId) to calculate deterministic address", alias="chainDescriptor")
-    template_id: StrictStr = Field(description="The template identifier", alias="templateId")
-    init_params: List[ParameterWithValue] = Field(description="The deploy function parameters and values of the contract template", alias="initParams")
-    salt: StrictStr = Field(description="The salt to calculate the deterministic address. Must be a number between 0 and 2^256 -1, for it to fit in the bytes32 parameter")
+    chain_descriptor: StrictStr = Field(description="The base asset identifier of the blockchain (legacyId) to calculate deterministic address", alias="chainDescriptor", json_schema_extra={"examples": ["ETH"]})
+    template_id: UUID = Field(description="The template identifier", alias="templateId", json_schema_extra={"examples": ["b70701f4-d7b1-4795-a8ee-b09cdb5b850d"]})
+    init_params: List[ParameterWithValue] = Field(description="The deploy function parameters and values of the contract template", alias="initParams", json_schema_extra={"examples": [[{"internalType": "string", "name": "name", "type": "string", "value": "name"}, {"internalType": "string", "name": "symbol", "type": "string", "value": "symbol"}, {"components": [{"internalType": "bool", "name": "_isMintable", "type": "bool"}], "internalType": "struct MyStruct", "value": [{"internalType": "bool", "name": "_isMintable", "type": "bool", "value": False}]}]]})
+    salt: StrictStr = Field(description="The salt to calculate the deterministic address. Must be a number between 0 and 2^256 -1, for it to fit in the bytes32 parameter", json_schema_extra={"examples": ["123456789"]})
     __properties: ClassVar[List[str]] = ["chainDescriptor", "templateId", "initParams", "salt"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +50,7 @@ class GetDeployableAddressRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -77,8 +79,7 @@ class GetDeployableAddressRequest(BaseModel):
         _items = []
         if self.init_params:
             for _item_init_params in self.init_params:
-                if _item_init_params:
-                    _items.append(_item_init_params.to_dict())
+                _items.append(_item_init_params.to_dict() if _item_init_params is not None else None)
             _dict['initParams'] = _items
         return _dict
 

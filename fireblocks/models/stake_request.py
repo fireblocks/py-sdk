@@ -24,24 +24,26 @@ from fireblocks.models.fee_level import FeeLevel
 from fireblocks.models.staking_provider import StakingProvider
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class StakeRequest(BaseModel):
     """
     StakeRequest
     """ # noqa: E501
-    vault_account_id: StrictStr = Field(description="The Fireblocks vault account ID that will source the funds for staking.", alias="vaultAccountId")
+    vault_account_id: StrictStr = Field(description="The Fireblocks vault account ID that will source the funds for staking.", alias="vaultAccountId", json_schema_extra={"examples": ["22"]})
     provider_id: StakingProvider = Field(alias="providerId")
-    stake_amount: StrictStr = Field(description="The amount of tokens to stake. The amount may be truncated to match the chain's decimal precision requirements.", alias="stakeAmount")
-    tx_note: Optional[StrictStr] = Field(default=None, description="Optional note or comment to associate with the stake transaction. This note will be included in transaction records and can be used for tracking or audit purposes.", alias="txNote")
-    fee: Optional[StrictStr] = Field(default=None, description="Optional transaction fee. Controls the priority and cost of the blockchain transaction. Only one of 'fee' or 'feeLevel' should be provided; if both are specified, 'feeLevel' takes precedence.")
+    stake_amount: StrictStr = Field(description="The amount of tokens to stake. The amount may be truncated to match the chain's decimal precision requirements.", alias="stakeAmount", json_schema_extra={"examples": ["32"]})
+    tx_note: Optional[StrictStr] = Field(default=None, description="Optional note or comment to associate with the stake transaction. This note will be included in transaction records and can be used for tracking or audit purposes.", alias="txNote", json_schema_extra={"examples": ["stake request of 32ETH created on 02.04.23"]})
+    fee: Optional[StrictStr] = Field(default=None, description="Optional transaction fee. Controls the priority and cost of the blockchain transaction. Only one of 'fee' or 'feeLevel' should be provided; if both are specified, 'feeLevel' takes precedence.", json_schema_extra={"examples": ["7"]})
     fee_level: Optional[FeeLevel] = Field(default=None, alias="feeLevel")
-    chain_descriptor: Optional[StrictStr] = Field(default=None, description="Protocol identifier for the staking operation", alias="chainDescriptor")
-    id: Optional[StrictStr] = Field(default=None, description="Applies only to Ethereum compounding validator staking (Pectra/EIP-7251). The ID of an existing staking position to add additional stake to. When provided, adds stake to the specified position instead of creating a new one. Requires 'isCompoundingValidator' to be true.")
-    is_compounding_validator: Optional[StrictBool] = Field(default=None, description="Applies only to Ethereum staking. Indicates whether to use a compounding validator (see Pectra/EIP-7251). When true, creates a position that supports adding additional stake via the 'id' parameter. If not provided, defaults to false and a legacy (non-compounding) validator will be used.", alias="isCompoundingValidator")
+    chain_descriptor: Optional[StrictStr] = Field(default=None, description="Protocol identifier for the staking operation", alias="chainDescriptor", json_schema_extra={"examples": ["ETH"]})
+    id: Optional[StrictStr] = Field(default=None, description="Applies only to Ethereum compounding validator staking (Pectra/EIP-7251). The ID of an existing staking position to add additional stake to. When provided, adds stake to the specified position instead of creating a new one. Requires 'isCompoundingValidator' to be true.", json_schema_extra={"examples": ["b70701f4-d7b1-4795-a8ee-b09cdb5b850d"]})
+    is_compounding_validator: Optional[StrictBool] = Field(default=None, description="Applies only to Ethereum staking. Indicates whether to use a compounding validator (see Pectra/EIP-7251). When true, creates a position that supports adding additional stake via the 'id' parameter. If not provided, defaults to false and a legacy (non-compounding) validator will be used.", alias="isCompoundingValidator", json_schema_extra={"examples": [True]})
     __properties: ClassVar[List[str]] = ["vaultAccountId", "providerId", "stakeAmount", "txNote", "fee", "feeLevel", "chainDescriptor", "id", "isCompoundingValidator"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -53,8 +55,7 @@ class StakeRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

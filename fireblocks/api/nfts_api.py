@@ -1,5 +1,3 @@
-# coding: utf-8
-
 """
     Fireblocks API
 
@@ -12,6 +10,7 @@
     Do not edit the class manually.
 """  # noqa: E501
 
+
 import warnings
 from concurrent.futures import Future
 from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
@@ -21,6 +20,7 @@ from typing_extensions import Annotated
 from pydantic import Field, StrictStr, field_validator
 from typing import List, Optional, Union
 from typing_extensions import Annotated
+from uuid import UUID
 from fireblocks.models.get_nfts_response import GetNFTsResponse
 from fireblocks.models.get_ownership_tokens_response import GetOwnershipTokensResponse
 from fireblocks.models.list_owned_collections_response import ListOwnedCollectionsResponse
@@ -115,6 +115,8 @@ class NFTsApi:
             _operation_id="get_nft",
         )
 
+
+
     def _get_nft_serialize(
         self,
         id,
@@ -131,7 +133,7 @@ class NFTsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -148,7 +150,7 @@ class NFTsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -260,6 +262,8 @@ class NFTsApi:
             _operation_id="get_nfts",
         )
 
+
+
     def _get_nfts_serialize(
         self,
         ids,
@@ -281,7 +285,7 @@ class NFTsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -316,7 +320,7 @@ class NFTsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -463,6 +467,8 @@ class NFTsApi:
             _operation_id="get_ownership_tokens",
         )
 
+
+
     def _get_ownership_tokens_serialize(
         self,
         blockchain_descriptor,
@@ -493,7 +499,7 @@ class NFTsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -564,7 +570,7 @@ class NFTsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -687,6 +693,8 @@ class NFTsApi:
             _operation_id="list_owned_collections",
         )
 
+
+
     def _list_owned_collections_serialize(
         self,
         ncw_id,
@@ -711,7 +719,7 @@ class NFTsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -758,7 +766,7 @@ class NFTsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -885,6 +893,8 @@ class NFTsApi:
             _operation_id="list_owned_tokens",
         )
 
+
+
     def _list_owned_tokens_serialize(
         self,
         ncw_id,
@@ -910,7 +920,7 @@ class NFTsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -961,7 +971,7 @@ class NFTsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -995,7 +1005,7 @@ class NFTsApi:
     def refresh_nft_metadata(
         self,
         id: Annotated[StrictStr, Field(description="NFT ID")],
-        x_end_user_wallet_id: Annotated[Optional[StrictStr], Field(description="Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.")] = None,
+        x_end_user_wallet_id: Annotated[Optional[UUID], Field(description="Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.")] = None,
         idempotency_key: Annotated[Optional[StrictStr], Field(description="A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.")] = None,
         _request_timeout: Union[
             None,
@@ -1017,7 +1027,7 @@ class NFTsApi:
         :param id: NFT ID (required)
         :type id: str
         :param x_end_user_wallet_id: Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.
-        :type x_end_user_wallet_id: str
+        :type x_end_user_wallet_id: UUID
         :param idempotency_key: A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
@@ -1065,6 +1075,8 @@ class NFTsApi:
             _operation_id="refresh_nft_metadata",
         )
 
+
+
     def _refresh_nft_metadata_serialize(
         self,
         id,
@@ -1083,7 +1095,7 @@ class NFTsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1096,9 +1108,9 @@ class NFTsApi:
         # process the query parameters
         # process the header parameters
         if x_end_user_wallet_id is not None:
-            _header_params['X-End-User-Wallet-Id'] = x_end_user_wallet_id
+            self.api_client._set_header(_header_params, 'X-End-User-Wallet-Id', x_end_user_wallet_id)
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
 
@@ -1202,6 +1214,8 @@ class NFTsApi:
             _operation_id="update_ownership_tokens",
         )
 
+
+
     def _update_ownership_tokens_serialize(
         self,
         blockchain_descriptor,
@@ -1220,7 +1234,7 @@ class NFTsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1239,7 +1253,7 @@ class NFTsApi:
             
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
 
@@ -1273,7 +1287,7 @@ class NFTsApi:
         self,
         id: Annotated[StrictStr, Field(description="NFT ID")],
         update_token_ownership_status_dto: UpdateTokenOwnershipStatusDto,
-        x_end_user_wallet_id: Annotated[Optional[StrictStr], Field(description="Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.")] = None,
+        x_end_user_wallet_id: Annotated[Optional[UUID], Field(description="Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.")] = None,
         idempotency_key: Annotated[Optional[StrictStr], Field(description="A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.")] = None,
         _request_timeout: Union[
             None,
@@ -1297,7 +1311,7 @@ class NFTsApi:
         :param update_token_ownership_status_dto: (required)
         :type update_token_ownership_status_dto: UpdateTokenOwnershipStatusDto
         :param x_end_user_wallet_id: Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.
-        :type x_end_user_wallet_id: str
+        :type x_end_user_wallet_id: UUID
         :param idempotency_key: A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
@@ -1346,6 +1360,8 @@ class NFTsApi:
             _operation_id="update_token_ownership_status",
         )
 
+
+
     def _update_token_ownership_status_serialize(
         self,
         id,
@@ -1365,7 +1381,7 @@ class NFTsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1378,9 +1394,9 @@ class NFTsApi:
         # process the query parameters
         # process the header parameters
         if x_end_user_wallet_id is not None:
-            _header_params['X-End-User-Wallet-Id'] = x_end_user_wallet_id
+            self.api_client._set_header(_header_params, 'X-End-User-Wallet-Id', x_end_user_wallet_id)
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if update_token_ownership_status_dto is not None:
@@ -1390,7 +1406,7 @@ class NFTsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -1400,7 +1416,7 @@ class NFTsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -1428,7 +1444,7 @@ class NFTsApi:
     def update_tokens_ownership_spam(
         self,
         token_ownership_spam_update_payload: List[TokenOwnershipSpamUpdatePayload],
-        x_end_user_wallet_id: Annotated[Optional[StrictStr], Field(description="Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.")] = None,
+        x_end_user_wallet_id: Annotated[Optional[UUID], Field(description="Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.")] = None,
         idempotency_key: Annotated[Optional[StrictStr], Field(description="A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.")] = None,
         _request_timeout: Union[
             None,
@@ -1450,7 +1466,7 @@ class NFTsApi:
         :param token_ownership_spam_update_payload: (required)
         :type token_ownership_spam_update_payload: List[TokenOwnershipSpamUpdatePayload]
         :param x_end_user_wallet_id: Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.
-        :type x_end_user_wallet_id: str
+        :type x_end_user_wallet_id: UUID
         :param idempotency_key: A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
@@ -1499,6 +1515,8 @@ class NFTsApi:
             _operation_id="update_tokens_ownership_spam",
         )
 
+
+
     def _update_tokens_ownership_spam_serialize(
         self,
         token_ownership_spam_update_payload,
@@ -1518,7 +1536,7 @@ class NFTsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1529,9 +1547,9 @@ class NFTsApi:
         # process the query parameters
         # process the header parameters
         if x_end_user_wallet_id is not None:
-            _header_params['X-End-User-Wallet-Id'] = x_end_user_wallet_id
+            self.api_client._set_header(_header_params, 'X-End-User-Wallet-Id', x_end_user_wallet_id)
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if token_ownership_spam_update_payload is not None:
@@ -1541,7 +1559,7 @@ class NFTsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -1551,7 +1569,7 @@ class NFTsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -1579,7 +1597,7 @@ class NFTsApi:
     def update_tokens_ownership_status(
         self,
         token_ownership_status_update_payload: List[TokenOwnershipStatusUpdatePayload],
-        x_end_user_wallet_id: Annotated[Optional[StrictStr], Field(description="Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.")] = None,
+        x_end_user_wallet_id: Annotated[Optional[UUID], Field(description="Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.")] = None,
         idempotency_key: Annotated[Optional[StrictStr], Field(description="A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.")] = None,
         _request_timeout: Union[
             None,
@@ -1601,7 +1619,7 @@ class NFTsApi:
         :param token_ownership_status_update_payload: (required)
         :type token_ownership_status_update_payload: List[TokenOwnershipStatusUpdatePayload]
         :param x_end_user_wallet_id: Unique ID of the End-User wallet to the API request. Required for end-user wallet operations.
-        :type x_end_user_wallet_id: str
+        :type x_end_user_wallet_id: UUID
         :param idempotency_key: A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
@@ -1650,6 +1668,8 @@ class NFTsApi:
             _operation_id="update_tokens_ownership_status",
         )
 
+
+
     def _update_tokens_ownership_status_serialize(
         self,
         token_ownership_status_update_payload,
@@ -1669,7 +1689,7 @@ class NFTsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1680,9 +1700,9 @@ class NFTsApi:
         # process the query parameters
         # process the header parameters
         if x_end_user_wallet_id is not None:
-            _header_params['X-End-User-Wallet-Id'] = x_end_user_wallet_id
+            self.api_client._set_header(_header_params, 'X-End-User-Wallet-Id', x_end_user_wallet_id)
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if token_ownership_status_update_payload is not None:
@@ -1692,7 +1712,7 @@ class NFTsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -1702,7 +1722,7 @@ class NFTsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [

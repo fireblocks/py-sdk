@@ -23,6 +23,7 @@ from typing import Any, ClassVar, Dict, List
 from fireblocks.models.screening_verdict import ScreeningVerdict
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ScreeningOperationExecutionOutput(BaseModel):
     """
@@ -32,7 +33,8 @@ class ScreeningOperationExecutionOutput(BaseModel):
     __properties: ClassVar[List[str]] = ["verdicts"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -44,8 +46,7 @@ class ScreeningOperationExecutionOutput(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -74,8 +75,7 @@ class ScreeningOperationExecutionOutput(BaseModel):
         _items = []
         if self.verdicts:
             for _item_verdicts in self.verdicts:
-                if _item_verdicts:
-                    _items.append(_item_verdicts.to_dict())
+                _items.append(_item_verdicts.to_dict() if _item_verdicts is not None else None)
             _dict['verdicts'] = _items
         return _dict
 

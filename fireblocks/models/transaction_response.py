@@ -42,6 +42,7 @@ from fireblocks.models.transaction_response_contract_call_decoded_data import Tr
 from fireblocks.models.transaction_response_destination import TransactionResponseDestination
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TransactionResponse(BaseModel):
     """
@@ -55,7 +56,7 @@ class TransactionResponse(BaseModel):
     operation: Optional[GetTransactionOperation] = None
     note: Optional[StrictStr] = Field(default=None, description="Custom note, not sent to the blockchain, that describes the transaction at your Fireblocks workspace.")
     asset_id: Optional[StrictStr] = Field(default=None, description="The ID of the asset to transfer for `TRANSFER`, `MINT`, `BURN`, `ENABLE_ASSET`, or `STAKE` operations. [See the list of supported assets and their IDs on Fireblocks](https://developers.fireblocks.com/reference/get_supported-assets).", alias="assetId")
-    asset_type: Optional[StrictStr] = Field(default=None, description="Type classification of the asset", alias="assetType")
+    asset_type: Optional[StrictStr] = Field(default=None, description="Type classification of the asset", alias="assetType", json_schema_extra={"examples": ["ERC20"]})
     source: Optional[SourceTransferPeerPathResponse] = None
     source_address: Optional[StrictStr] = Field(default=None, description="For account based assets only, the source address of the transaction. **Note:** If the status is `CONFIRMING`, `COMPLETED`, or has been `CONFIRMING`; then moved forward to `FAILED` or `REJECTED`, then this parameter will contain the source address. In any other case, this parameter will be empty.", alias="sourceAddress")
     tag: Optional[StrictStr] = Field(default=None, description="Source address tag for XRP, used as memo for EOS/XLM, or Bank Transfer Description for the fiat provider BLINC (by BCB Group).")
@@ -65,31 +66,31 @@ class TransactionResponse(BaseModel):
     destination_address_description: Optional[StrictStr] = Field(default=None, description="Description of the address.", alias="destinationAddressDescription")
     destination_tag: Optional[StrictStr] = Field(default=None, description="Destination address tag for XRP, used as memo for EOS/XLM, or Bank Transfer Description for the fiat provider BLINC (by BCB Group).", alias="destinationTag")
     contract_call_decoded_data: Optional[TransactionResponseContractCallDecodedData] = Field(default=None, alias="contractCallDecodedData")
-    program_call_decoded_data: Optional[List[ProgramCallDecodedDataItem]] = Field(default=None, description="Decoded instruction list for `PROGRAM_CALL` (Solana) operations. Each entry represents one instruction in the transaction, in execution order. Fireblocks-injected instructions (e.g. `AdvanceNonceAccount`, `ComputeBudget`) appear first, followed by the original dApp instructions.", alias="programCallDecodedData")
+    program_call_decoded_data: Optional[List[ProgramCallDecodedDataItem]] = Field(default=None, description="Decoded instruction list for `PROGRAM_CALL` (Solana) operations. Each entry represents one instruction in the transaction, in execution order. Fireblocks-injected instructions (e.g. `AdvanceNonceAccount`, `ComputeBudget`) appear first, followed by the original dApp instructions.", alias="programCallDecodedData", json_schema_extra={"examples": [[{"programId": "11111111111111111111111111111111", "programName": "SystemProgram", "instructionData": {"name": "transferSol", "args": {"lamports": 1000000}}}]]})
     amount_info: Optional[AmountInfo] = Field(default=None, alias="amountInfo")
     treat_as_gross_amount: Optional[StrictBool] = Field(default=None, description="For transactions initiated via this Fireblocks workspace, when set to `true`, the fee is deducted from the requested amount.  **Note**: This parameter can only be considered if a transaction's asset is a base asset, such as ETH or MATIC. If the asset can't be used for transaction fees, like USDC, this parameter is ignored and the fee is deducted from the relevant base asset wallet in the source account.", alias="treatAsGrossAmount")
     fee_info: Optional[FeeInfo] = Field(default=None, alias="feeInfo")
     fee_currency: Optional[StrictStr] = Field(default=None, description="The asset which was withdrawn to pay the transaction fee, for example ETH for EVM-based blockchains, BTC for Tether Omni.", alias="feeCurrency")
-    requested_fee_currency: Optional[StrictStr] = Field(default=None, description="The fee-paying asset requested at transaction creation via the `feeCurrency` field, if any.", alias="requestedFeeCurrency")
+    requested_fee_currency: Optional[StrictStr] = Field(default=None, description="The fee-paying asset requested at transaction creation via the `feeCurrency` field, if any.", alias="requestedFeeCurrency", json_schema_extra={"examples": ["PATH_USD"]})
     canton_details: Optional[CantonDetails] = Field(default=None, alias="cantonDetails")
     network_records: Optional[List[NetworkRecord]] = Field(default=None, description="In case a single transaction resulted with multiple transfers, for example a result of a contract call, then this parameter specifies each transfer that took place on the blockchain. In case of a single transfer transaction, this parameter is empty.", alias="networkRecords")
     created_at: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The transaction’s creation date and time, in unix timestamp.", alias="createdAt")
     last_updated: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The transaction’s last update date and time, in unix timestamp.", alias="lastUpdated")
-    expires_at: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The transaction’s expiration date and time, in unix timestamp. Only returned for transactions that have an expiration set.", alias="expiresAt")
+    expires_at: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The transaction’s expiration date and time, in unix timestamp. Only returned for transactions that have an expiration set.", alias="expiresAt", json_schema_extra={"examples": [1735689600000]})
     created_by: Optional[StrictStr] = Field(default=None, description="User ID of the initiator of the transaction.", alias="createdBy")
     signed_by: Optional[List[StrictStr]] = Field(default=None, description="User ID’s of the signers of the transaction.", alias="signedBy")
     rejected_by: Optional[StrictStr] = Field(default=None, description="User ID of the user that rejected the transaction (in case it was rejected).", alias="rejectedBy")
     authorization_info: Optional[AuthorizationInfo] = Field(default=None, alias="authorizationInfo")
     exchange_tx_id: Optional[StrictStr] = Field(default=None, description="If the transaction originated from an exchange, this is the ID of this transaction at the exchange.", alias="exchangeTxId")
     customer_ref_id: Optional[StrictStr] = Field(default=None, description="The ID for AML providers to associate the owner of funds with transactions.", alias="customerRefId")
-    travel_rule_message_id: Optional[StrictStr] = Field(default=None, description="The ID of the travel rule message from any travel rule provider. Used for  travel rule supporting functionality to associate transactions with existing  travel rule messages.", alias="travelRuleMessageId")
+    travel_rule_message_id: Optional[StrictStr] = Field(default=None, description="The ID of the travel rule message from any travel rule provider. Used for  travel rule supporting functionality to associate transactions with existing  travel rule messages.", alias="travelRuleMessageId", json_schema_extra={"examples": ["trm_12345678-1234-1234-1234-123456789012"]})
     aml_screening_result: Optional[AmlScreeningResult] = Field(default=None, alias="amlScreeningResult")
     compliance_results: Optional[ComplianceResults] = Field(default=None, alias="complianceResults")
-    not_broadcast_by_fireblocks: Optional[StrictBool] = Field(default=None, description="Indicates the transaction was not broadcast by Fireblocks", alias="notBroadcastByFireblocks")
-    dapp_url: Optional[StrictStr] = Field(default=None, description="DApp URL for Web3 transactions", alias="dappUrl")
-    gas_limit: Optional[StrictStr] = Field(default=None, description="Gas limit for EVM-based blockchain transactions", alias="gasLimit")
-    blockchain_index: Optional[StrictStr] = Field(default=None, description="Blockchain-specific index or identifier for the transaction", alias="blockchainIndex")
-    paid_rent: Optional[StrictStr] = Field(default=None, description="Solana rent payment amount", alias="paidRent")
+    not_broadcast_by_fireblocks: Optional[StrictBool] = Field(default=None, description="Indicates the transaction was not broadcast by Fireblocks", alias="notBroadcastByFireblocks", json_schema_extra={"examples": [False]})
+    dapp_url: Optional[StrictStr] = Field(default=None, description="DApp URL for Web3 transactions", alias="dappUrl", json_schema_extra={"examples": ["https://app.uniswap.org"]})
+    gas_limit: Optional[StrictStr] = Field(default=None, description="Gas limit for EVM-based blockchain transactions", alias="gasLimit", json_schema_extra={"examples": ["21000"]})
+    blockchain_index: Optional[StrictStr] = Field(default=None, description="Blockchain-specific index or identifier for the transaction", alias="blockchainIndex", json_schema_extra={"examples": ["1.1.1"]})
+    paid_rent: Optional[StrictStr] = Field(default=None, description="Solana rent payment amount", alias="paidRent", json_schema_extra={"examples": ["0.00203928"]})
     extra_parameters: Optional[ExtraParameters] = Field(default=None, alias="extraParameters")
     signed_messages: Optional[List[SignedMessage]] = Field(default=None, alias="signedMessages")
     num_of_confirmations: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The number of confirmations of the transaction. The number will increase until the transaction will be considered completed according to the confirmation policy.", alias="numOfConfirmations")
@@ -109,8 +110,8 @@ class TransactionResponse(BaseModel):
     network_fee: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The fee paid to the network. Deprecated - please use the `feeInfo` field for accuracy.", alias="networkFee")
     error_description: Optional[StrictStr] = Field(default=None, description="The transaction's revert reason. This field will be returned when  `subStatus` =  'SMART_CONTRACT_EXECUTION_FAILED'.", alias="errorDescription")
     replaced_tx_hash: Optional[StrictStr] = Field(default=None, description="if the transaction is a replace by fee (RBF) transaction, this is the hash of the transsaction that was replaced", alias="replacedTxHash")
-    nonce: Optional[StrictStr] = Field(default=None, description="blockchain nonce for the transaction")
-    blockchain_info: Optional[Dict[str, Any]] = Field(default=None, description="A JSON used to store additional data that is blockchain-specific.  **TON (Early Access).** For TON transfers the object contains:  | Field | Description | | --- | --- | | `tonTransferType` | `NATIVE` for a TON transfer, `JETTON` for a token transfer. | | `hashes` | Hex hashes of the transfer: `externalIncoming`, and either `tonTransfer` (native) or `jettonTransfer` (Jetton). | | `messageContent` | The message body (comment) of the transfer, as a base64 string. | | `isFeeExcess` | `true` only on the transaction that records the excess TON returned by a Jetton transfer to one of your wallets other than the sender. That transaction is a plain native transfer to the wallet, its top-level `feeInfo` has only a `recipient` struct, like any regular recipient. Omitted otherwise. | | `feeBreakdowns` | The fee details of the wallets of your workspace in the transfer: one entry per wallet. Available when the feature is enabled for your workspace. The totals of each wallet are in the top-level `feeInfo` of the transaction, in its `sender` and `recipient` structs (`feesDeducted`, `valueCredited`). |  All amounts inside `feeBreakdowns` are integer strings in **nanoTON** (1 TON = 1,000,000,000 nanoTON), unlike the top-level `feeInfo`, which is in TON.  Each entry of `feeBreakdowns` contains:  | Field | Description | | --- | --- | | `role` | `SENDER` or `RECIPIENT`: the role of the wallet in the transfer. | | `address` | The wallet, as `raw` and `userFriendly` addresses. | | `txHash` | The hash of the wallet's own on-chain transaction. Omitted for a Jetton `recipient` with no transaction of its own (see below). | | `feeBreakdown.totalOutMsgsForwardFees` | The sum of the forwarding fees of the messages sent by the wallet's transaction. | | `feeBreakdown.chainReported` | The fee components reported by the blockchain for the wallet's transaction: `totalFees`, `storageFees`, `gasFees`, `actionFees` and `forwardFees`, and, when applicable, `importFee`, `bounceFees` and `actionFine`. `totalFees` is the sum of `storageFees`, `importFee`, `gasFees`, `actionFees` and `bounceFees`. | | `feeBreakdown.fundingSpent` | The rest of the sender's loss beyond the fees in this entry: for a Jetton `sender`, the TON the wallet attached to fund the token wallets and did not get back; for a wallet that sends through a second transaction of its own (a Highload wallet), also the fees of that transaction. For the same wallet, `feeInfo.<role>.feesDeducted` = `totalFees` + `totalOutMsgsForwardFees` + `fundingSpent` (`fundingSpent` is 0 when absent), converted from nanoTON to TON. |  A Jetton transfer sent without a forward amount sends the recipient no notification, so the recipient wallet has no transaction and pays nothing: its entry has no `txHash`, all its figures are `\"0\"` and `feeInfo.recipient.feesDeducted` is `\"0.000000000\"`. An amount that could not be established from on-chain data is reported as no entry and no struct in `feeInfo` for that role.  Only the wallets that belong to the notified workspace appear in `feeBreakdowns`. A transfer between two wallets of your own workspace is a single transaction and carries an entry for each wallet (tell them apart by `role`), and the top-level `feeInfo` has both a `sender` and a `recipient` struct.  `blockchainInfo` is kept to 2,048 characters. When a very long message pushes a TON transfer over that, the optional details are dropped to make it fit: `feeBreakdowns` go first when the message fits without them, `messageContent` goes when the breakdowns fit without it, and both go when neither does. The `hashes`, `tonTransferType`, `isFeeExcess` and the top-level `feeInfo` are always kept.  Example of a Jetton transfer sent from one of your wallets (addresses and hashes are placeholders):  ```json {   \"tonTransferType\": \"JETTON\",   \"hashes\": {     \"externalIncoming\": \"0000000000000000000000000000000000000000000000000000000000000001\",     \"jettonTransfer\": \"0000000000000000000000000000000000000000000000000000000000000002\"   },   \"messageContent\": \"te6cckEBAQEAAgAAAEysuc0=\",   \"feeBreakdowns\": [     {       \"address\": {         \"raw\": \"0:0000000000000000000000000000000000000000000000000000000000000003\",         \"userFriendly\": \"0QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"       },       \"txHash\": \"0000000000000000000000000000000000000000000000000000000000000004\",       \"feeBreakdown\": {         \"totalOutMsgsForwardFees\": \"86046\",         \"chainReported\": {           \"totalFees\": \"475291\",           \"storageFees\": \"1\",           \"gasFees\": \"220534\",           \"actionFees\": \"43022\",           \"forwardFees\": \"129068\",           \"importFee\": \"211734\"         },         \"fundingSpent\": \"17125078\"       }     }   ] } ```", alias="blockchainInfo")
+    nonce: Optional[StrictStr] = Field(default=None, description="blockchain nonce for the transaction", json_schema_extra={"examples": ["11228"]})
+    blockchain_info: Optional[Dict[str, Any]] = Field(default=None, description="A JSON used to store additional data that is blockchain-specific.  **TON (Early Access).** For TON transfers the object contains:  | Field | Description | | --- | --- | | `tonTransferType` | `NATIVE` for a TON transfer, `JETTON` for a token transfer. | | `hashes` | Hex hashes of the transfer: `externalIncoming`, and either `tonTransfer` (native) or `jettonTransfer` (Jetton). | | `messageContent` | The message body (comment) of the transfer, as a base64 string. | | `isFeeExcess` | `true` only on the transaction that records the excess TON returned by a Jetton transfer to one of your wallets other than the sender. That transaction is a plain native transfer to the wallet, its top-level `feeInfo` has only a `recipient` struct, like any regular recipient. Omitted otherwise. | | `feeBreakdowns` | The fee details of the wallets of your workspace in the transfer: one entry per wallet. Available when the feature is enabled for your workspace. The totals of each wallet are in the top-level `feeInfo` of the transaction, in its `sender` and `recipient` structs (`feesDeducted`, `valueCredited`). |  All amounts inside `feeBreakdowns` are integer strings in **nanoTON** (1 TON = 1,000,000,000 nanoTON), unlike the top-level `feeInfo`, which is in TON.  Each entry of `feeBreakdowns` contains:  | Field | Description | | --- | --- | | `role` | `SENDER` or `RECIPIENT`: the role of the wallet in the transfer. | | `address` | The wallet, as `raw` and `userFriendly` addresses. | | `txHash` | The hash of the wallet's own on-chain transaction. Omitted for a Jetton `recipient` with no transaction of its own (see below). | | `feeBreakdown.totalOutMsgsForwardFees` | The sum of the forwarding fees of the messages sent by the wallet's transaction. | | `feeBreakdown.chainReported` | The fee components reported by the blockchain for the wallet's transaction: `totalFees`, `storageFees`, `gasFees`, `actionFees` and `forwardFees`, and, when applicable, `importFee`, `bounceFees` and `actionFine`. `totalFees` is the sum of `storageFees`, `importFee`, `gasFees`, `actionFees` and `bounceFees`. | | `feeBreakdown.fundingSpent` | The rest of the sender's loss beyond the fees in this entry: for a Jetton `sender`, the TON the wallet attached to fund the token wallets and did not get back; for a wallet that sends through a second transaction of its own (a Highload wallet), also the fees of that transaction. For the same wallet, `feeInfo.<role>.feesDeducted` = `totalFees` + `totalOutMsgsForwardFees` + `fundingSpent` (`fundingSpent` is 0 when absent), converted from nanoTON to TON. |  A Jetton transfer sent without a forward amount sends the recipient no notification, so the recipient wallet has no transaction and pays nothing: its entry has no `txHash`, all its figures are `\"0\"` and `feeInfo.recipient.feesDeducted` is `\"0.000000000\"`. An amount that could not be established from on-chain data is reported as no entry and no struct in `feeInfo` for that role.  Only the wallets that belong to the notified workspace appear in `feeBreakdowns`. A transfer between two wallets of your own workspace is a single transaction and carries an entry for each wallet (tell them apart by `role`), and the top-level `feeInfo` has both a `sender` and a `recipient` struct.  `blockchainInfo` is kept to 2,048 characters. When a very long message pushes a TON transfer over that, the optional details are dropped to make it fit: `feeBreakdowns` go first when the message fits without them, `messageContent` goes when the breakdowns fit without it, and both go when neither does. The `hashes`, `tonTransferType`, `isFeeExcess` and the top-level `feeInfo` are always kept.  Example of a Jetton transfer sent from one of your wallets (addresses and hashes are placeholders):  ```json {   \"tonTransferType\": \"JETTON\",   \"hashes\": {     \"externalIncoming\": \"0000000000000000000000000000000000000000000000000000000000000001\",     \"jettonTransfer\": \"0000000000000000000000000000000000000000000000000000000000000002\"   },   \"messageContent\": \"te6cckEBAQEAAgAAAEysuc0=\",   \"feeBreakdowns\": [     {       \"address\": {         \"raw\": \"0:0000000000000000000000000000000000000000000000000000000000000003\",         \"userFriendly\": \"0QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"       },       \"txHash\": \"0000000000000000000000000000000000000000000000000000000000000004\",       \"feeBreakdown\": {         \"totalOutMsgsForwardFees\": \"86046\",         \"chainReported\": {           \"totalFees\": \"475291\",           \"storageFees\": \"1\",           \"gasFees\": \"220534\",           \"actionFees\": \"43022\",           \"forwardFees\": \"129068\",           \"importFee\": \"211734\"         },         \"fundingSpent\": \"17125078\"       }     }   ] } ```", alias="blockchainInfo", json_schema_extra={"examples": [{"evmTransferType": "NATIVE"}]})
     __properties: ClassVar[List[str]] = ["id", "externalTxId", "status", "subStatus", "txHash", "operation", "note", "assetId", "assetType", "source", "sourceAddress", "tag", "destination", "destinations", "destinationAddress", "destinationAddressDescription", "destinationTag", "contractCallDecodedData", "programCallDecodedData", "amountInfo", "treatAsGrossAmount", "feeInfo", "feeCurrency", "requestedFeeCurrency", "cantonDetails", "networkRecords", "createdAt", "lastUpdated", "expiresAt", "createdBy", "signedBy", "rejectedBy", "authorizationInfo", "exchangeTxId", "customerRefId", "travelRuleMessageId", "amlScreeningResult", "complianceResults", "notBroadcastByFireblocks", "dappUrl", "gasLimit", "blockchainIndex", "paidRent", "extraParameters", "signedMessages", "numOfConfirmations", "blockInfo", "index", "rewardInfo", "feePayerInfo", "gaslessInfo", "systemMessages", "addressType", "requestedAmount", "amount", "netAmount", "amountUSD", "serviceFee", "fee", "networkFee", "errorDescription", "replacedTxHash", "nonce", "blockchainInfo"]
 
     @field_validator('address_type')
@@ -124,7 +125,8 @@ class TransactionResponse(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -136,8 +138,7 @@ class TransactionResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -172,8 +173,7 @@ class TransactionResponse(BaseModel):
         _items = []
         if self.destinations:
             for _item_destinations in self.destinations:
-                if _item_destinations:
-                    _items.append(_item_destinations.to_dict())
+                _items.append(_item_destinations.to_dict() if _item_destinations is not None else None)
             _dict['destinations'] = _items
         # override the default output from pydantic by calling `to_dict()` of contract_call_decoded_data
         if self.contract_call_decoded_data:
@@ -182,8 +182,7 @@ class TransactionResponse(BaseModel):
         _items = []
         if self.program_call_decoded_data:
             for _item_program_call_decoded_data in self.program_call_decoded_data:
-                if _item_program_call_decoded_data:
-                    _items.append(_item_program_call_decoded_data.to_dict())
+                _items.append(_item_program_call_decoded_data.to_dict() if _item_program_call_decoded_data is not None else None)
             _dict['programCallDecodedData'] = _items
         # override the default output from pydantic by calling `to_dict()` of amount_info
         if self.amount_info:
@@ -198,8 +197,7 @@ class TransactionResponse(BaseModel):
         _items = []
         if self.network_records:
             for _item_network_records in self.network_records:
-                if _item_network_records:
-                    _items.append(_item_network_records.to_dict())
+                _items.append(_item_network_records.to_dict() if _item_network_records is not None else None)
             _dict['networkRecords'] = _items
         # override the default output from pydantic by calling `to_dict()` of authorization_info
         if self.authorization_info:
@@ -217,8 +215,7 @@ class TransactionResponse(BaseModel):
         _items = []
         if self.signed_messages:
             for _item_signed_messages in self.signed_messages:
-                if _item_signed_messages:
-                    _items.append(_item_signed_messages.to_dict())
+                _items.append(_item_signed_messages.to_dict() if _item_signed_messages is not None else None)
             _dict['signedMessages'] = _items
         # override the default output from pydantic by calling `to_dict()` of block_info
         if self.block_info:
@@ -236,8 +233,7 @@ class TransactionResponse(BaseModel):
         _items = []
         if self.system_messages:
             for _item_system_messages in self.system_messages:
-                if _item_system_messages:
-                    _items.append(_item_system_messages.to_dict())
+                _items.append(_item_system_messages.to_dict() if _item_system_messages is not None else None)
             _dict['systemMessages'] = _items
         # set to None if amount_usd (nullable) is None
         # and model_fields_set contains the field

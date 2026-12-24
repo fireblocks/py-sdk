@@ -39,7 +39,7 @@ class TestConversionOperationExecutionParams(unittest.TestCase):
         if include_optional:
             return ConversionOperationExecutionParams(
                 config_operation_id = '',
-                execution_params = fireblocks.models.conversion_operation_execution_params_execution_params.ConversionOperationExecutionParams_executionParams(
+                execution_params = fireblocks.models.conversion_operation_execution_params_execution_params.ConversionOperationExecutionParamsExecutionParams(
                     amount = '', 
                     account_id = '', 
                     src_asset_id = '', 

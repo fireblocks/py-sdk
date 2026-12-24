@@ -1,5 +1,3 @@
-# coding: utf-8
-
 """
     Fireblocks API
 
@@ -12,6 +10,7 @@
     Do not edit the class manually.
 """  # noqa: E501
 
+
 import warnings
 from concurrent.futures import Future
 from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
@@ -21,6 +20,7 @@ from typing_extensions import Annotated
 from pydantic import Field, StrictStr
 from typing import List, Optional
 from typing_extensions import Annotated
+from uuid import UUID
 from fireblocks.models.tr_link_api_paged_response import TRLinkAPIPagedResponse
 from fireblocks.models.tr_link_assess_travel_rule_request import TRLinkAssessTravelRuleRequest
 from fireblocks.models.tr_link_assess_travel_rule_response import TRLinkAssessTravelRuleResponse
@@ -72,7 +72,7 @@ class TRLinkApi:
     @validate_call
     def assess_tr_link_travel_rule_requirement(
         self,
-        customer_integration_id: Annotated[StrictStr, Field(description="Customer integration unique identifier")],
+        customer_integration_id: Annotated[UUID, Field(description="Customer integration unique identifier")],
         tr_link_assess_travel_rule_request: TRLinkAssessTravelRuleRequest,
         idempotency_key: Annotated[Optional[StrictStr], Field(description="A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.")] = None,
         _request_timeout: Union[
@@ -93,7 +93,7 @@ class TRLinkApi:
         Assesses travel rule requirement for a transaction by validating stored credentials and determining whether Travel Rule compliance is required based on amount, jurisdiction, and partner thresholds.
 
         :param customer_integration_id: Customer integration unique identifier (required)
-        :type customer_integration_id: str
+        :type customer_integration_id: UUID
         :param tr_link_assess_travel_rule_request: (required)
         :type tr_link_assess_travel_rule_request: TRLinkAssessTravelRuleRequest
         :param idempotency_key: A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
@@ -144,6 +144,8 @@ class TRLinkApi:
             _operation_id="assess_tr_link_travel_rule_requirement",
         )
 
+
+
     def _assess_tr_link_travel_rule_requirement_serialize(
         self,
         customer_integration_id,
@@ -162,7 +164,7 @@ class TRLinkApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -175,7 +177,7 @@ class TRLinkApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if tr_link_assess_travel_rule_request is not None:
@@ -183,7 +185,7 @@ class TRLinkApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -192,7 +194,7 @@ class TRLinkApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -202,7 +204,7 @@ class TRLinkApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -229,7 +231,7 @@ class TRLinkApi:
     @validate_call
     def cancel_tr_link_trm(
         self,
-        customer_integration_id: Annotated[StrictStr, Field(description="Customer integration unique identifier")],
+        customer_integration_id: Annotated[UUID, Field(description="Customer integration unique identifier")],
         trm_id: Annotated[StrictStr, Field(description="Travel Rule Message unique identifier")],
         tr_link_cancel_trm_request: TRLinkCancelTrmRequest,
         idempotency_key: Annotated[Optional[StrictStr], Field(description="A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.")] = None,
@@ -251,7 +253,7 @@ class TRLinkApi:
         Cancels a travel rule message. The TRM status will be updated to cancelled and the partner will be notified.
 
         :param customer_integration_id: Customer integration unique identifier (required)
-        :type customer_integration_id: str
+        :type customer_integration_id: UUID
         :param trm_id: Travel Rule Message unique identifier (required)
         :type trm_id: str
         :param tr_link_cancel_trm_request: (required)
@@ -306,6 +308,8 @@ class TRLinkApi:
             _operation_id="cancel_tr_link_trm",
         )
 
+
+
     def _cancel_tr_link_trm_serialize(
         self,
         customer_integration_id,
@@ -325,7 +329,7 @@ class TRLinkApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -340,7 +344,7 @@ class TRLinkApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if tr_link_cancel_trm_request is not None:
@@ -348,7 +352,7 @@ class TRLinkApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -357,7 +361,7 @@ class TRLinkApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -367,7 +371,7 @@ class TRLinkApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -394,7 +398,7 @@ class TRLinkApi:
     @validate_call
     def connect_tr_link_integration(
         self,
-        customer_integration_id: Annotated[StrictStr, Field(description="Customer integration unique identifier")],
+        customer_integration_id: Annotated[UUID, Field(description="Customer integration unique identifier")],
         tr_link_connect_integration_request: TRLinkConnectIntegrationRequest,
         idempotency_key: Annotated[Optional[StrictStr], Field(description="A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.")] = None,
         _request_timeout: Union[
@@ -415,7 +419,7 @@ class TRLinkApi:
         Connects a customer integration by providing API credentials. Stores encrypted credentials and enables the integration for use.
 
         :param customer_integration_id: Customer integration unique identifier (required)
-        :type customer_integration_id: str
+        :type customer_integration_id: UUID
         :param tr_link_connect_integration_request: (required)
         :type tr_link_connect_integration_request: TRLinkConnectIntegrationRequest
         :param idempotency_key: A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
@@ -466,6 +470,8 @@ class TRLinkApi:
             _operation_id="connect_tr_link_integration",
         )
 
+
+
     def _connect_tr_link_integration_serialize(
         self,
         customer_integration_id,
@@ -484,7 +490,7 @@ class TRLinkApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -497,7 +503,7 @@ class TRLinkApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if tr_link_connect_integration_request is not None:
@@ -505,7 +511,7 @@ class TRLinkApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -514,7 +520,7 @@ class TRLinkApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -524,7 +530,7 @@ class TRLinkApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -618,6 +624,8 @@ class TRLinkApi:
             _operation_id="create_tr_link_customer",
         )
 
+
+
     def _create_tr_link_customer_serialize(
         self,
         tr_link_create_customer_request,
@@ -635,7 +643,7 @@ class TRLinkApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -646,7 +654,7 @@ class TRLinkApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if tr_link_create_customer_request is not None:
@@ -654,7 +662,7 @@ class TRLinkApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -663,7 +671,7 @@ class TRLinkApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -673,7 +681,7 @@ class TRLinkApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -767,6 +775,8 @@ class TRLinkApi:
             _operation_id="create_tr_link_integration",
         )
 
+
+
     def _create_tr_link_integration_serialize(
         self,
         tr_link_create_integration_request,
@@ -784,7 +794,7 @@ class TRLinkApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -795,7 +805,7 @@ class TRLinkApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if tr_link_create_integration_request is not None:
@@ -803,7 +813,7 @@ class TRLinkApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -812,7 +822,7 @@ class TRLinkApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -822,7 +832,7 @@ class TRLinkApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -849,8 +859,8 @@ class TRLinkApi:
     @validate_call
     def create_tr_link_manual_decision(
         self,
-        customer_integration_id: Annotated[StrictStr, Field(description="Customer integration unique identifier")],
-        tx_id: Annotated[StrictStr, Field(description="Fireblocks transaction unique identifier")],
+        customer_integration_id: Annotated[UUID, Field(description="Customer integration unique identifier")],
+        tx_id: Annotated[UUID, Field(description="Fireblocks transaction unique identifier")],
         tr_link_manual_decision_request: TRLinkManualDecisionRequest,
         idempotency_key: Annotated[Optional[StrictStr], Field(description="A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.")] = None,
         _request_timeout: Union[
@@ -871,9 +881,9 @@ class TRLinkApi:
         Accept or reject destinations waiting for a Travel Rule message (missing TRM), without waiting for a TRP webhook or the missing-TRM policy timeout. You can submit before a destination enters the missing-TRM wait; if it can't be updated immediately, the decision is applied on the next processing attempt instead (status ACCEPTED). Check `status` in the response to see whether the decision has been applied.
 
         :param customer_integration_id: Customer integration unique identifier (required)
-        :type customer_integration_id: str
+        :type customer_integration_id: UUID
         :param tx_id: Fireblocks transaction unique identifier (required)
-        :type tx_id: str
+        :type tx_id: UUID
         :param tr_link_manual_decision_request: (required)
         :type tr_link_manual_decision_request: TRLinkManualDecisionRequest
         :param idempotency_key: A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
@@ -929,6 +939,8 @@ class TRLinkApi:
             _operation_id="create_tr_link_manual_decision",
         )
 
+
+
     def _create_tr_link_manual_decision_serialize(
         self,
         customer_integration_id,
@@ -948,7 +960,7 @@ class TRLinkApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -963,7 +975,7 @@ class TRLinkApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if tr_link_manual_decision_request is not None:
@@ -971,7 +983,7 @@ class TRLinkApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -980,7 +992,7 @@ class TRLinkApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -990,7 +1002,7 @@ class TRLinkApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -1017,7 +1029,7 @@ class TRLinkApi:
     @validate_call
     def create_tr_link_trm(
         self,
-        customer_integration_id: Annotated[StrictStr, Field(description="Customer integration unique identifier")],
+        customer_integration_id: Annotated[UUID, Field(description="Customer integration unique identifier")],
         tr_link_create_trm_request: TRLinkCreateTrmRequest,
         idempotency_key: Annotated[Optional[StrictStr], Field(description="A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.")] = None,
         _request_timeout: Union[
@@ -1038,7 +1050,7 @@ class TRLinkApi:
         Creates a new travel rule message with IVMS101-compliant PII data. Encrypts sensitive originator and beneficiary information before sending to partner.
 
         :param customer_integration_id: Customer integration unique identifier (required)
-        :type customer_integration_id: str
+        :type customer_integration_id: UUID
         :param tr_link_create_trm_request: (required)
         :type tr_link_create_trm_request: TRLinkCreateTrmRequest
         :param idempotency_key: A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
@@ -1089,6 +1101,8 @@ class TRLinkApi:
             _operation_id="create_tr_link_trm",
         )
 
+
+
     def _create_tr_link_trm_serialize(
         self,
         customer_integration_id,
@@ -1107,7 +1121,7 @@ class TRLinkApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1120,7 +1134,7 @@ class TRLinkApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if tr_link_create_trm_request is not None:
@@ -1128,7 +1142,7 @@ class TRLinkApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1137,7 +1151,7 @@ class TRLinkApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -1147,7 +1161,7 @@ class TRLinkApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -1174,7 +1188,7 @@ class TRLinkApi:
     @validate_call
     def delete_tr_link_customer(
         self,
-        customer_id: Annotated[StrictStr, Field(description="Customer unique identifier")],
+        customer_id: Annotated[UUID, Field(description="Customer unique identifier")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1193,7 +1207,7 @@ class TRLinkApi:
         Deletes a customer and all associated integrations. This action cannot be undone.
 
         :param customer_id: Customer unique identifier (required)
-        :type customer_id: str
+        :type customer_id: UUID
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1238,6 +1252,8 @@ class TRLinkApi:
             _operation_id="delete_tr_link_customer",
         )
 
+
+
     def _delete_tr_link_customer_serialize(
         self,
         customer_id,
@@ -1254,7 +1270,7 @@ class TRLinkApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1271,7 +1287,7 @@ class TRLinkApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1304,7 +1320,7 @@ class TRLinkApi:
     @validate_call
     def disconnect_tr_link_integration(
         self,
-        customer_integration_id: Annotated[StrictStr, Field(description="Customer integration unique identifier")],
+        customer_integration_id: Annotated[UUID, Field(description="Customer integration unique identifier")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1323,7 +1339,7 @@ class TRLinkApi:
         Disconnects the integration for the authenticated workspace (tenant): removes stored credentials and deletes this tenant's integration record. The operation is scoped to the caller's tenant; it does not remove partner-side state for other workspaces that reuse the same logical customer integration. The record cannot be recovered after delete.
 
         :param customer_integration_id: Customer integration unique identifier (required)
-        :type customer_integration_id: str
+        :type customer_integration_id: UUID
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1368,6 +1384,8 @@ class TRLinkApi:
             _operation_id="disconnect_tr_link_integration",
         )
 
+
+
     def _disconnect_tr_link_integration_serialize(
         self,
         customer_integration_id,
@@ -1384,7 +1402,7 @@ class TRLinkApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1401,7 +1419,7 @@ class TRLinkApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1434,7 +1452,7 @@ class TRLinkApi:
     @validate_call
     def get_tr_link_customer_by_id(
         self,
-        customer_id: Annotated[StrictStr, Field(description="Customer unique identifier")],
+        customer_id: Annotated[UUID, Field(description="Customer unique identifier")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1453,7 +1471,7 @@ class TRLinkApi:
         Retrieves detailed information about a specific customer by their unique identifier.
 
         :param customer_id: Customer unique identifier (required)
-        :type customer_id: str
+        :type customer_id: UUID
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1498,6 +1516,8 @@ class TRLinkApi:
             _operation_id="get_tr_link_customer_by_id",
         )
 
+
+
     def _get_tr_link_customer_by_id_serialize(
         self,
         customer_id,
@@ -1514,7 +1534,7 @@ class TRLinkApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1531,7 +1551,7 @@ class TRLinkApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1564,8 +1584,8 @@ class TRLinkApi:
     @validate_call
     def get_tr_link_customer_integration_by_id(
         self,
-        customer_id: Annotated[StrictStr, Field(description="Customer unique identifier")],
-        customer_integration_id: Annotated[StrictStr, Field(description="Customer integration unique identifier")],
+        customer_id: Annotated[UUID, Field(description="Customer unique identifier")],
+        customer_integration_id: Annotated[UUID, Field(description="Customer integration unique identifier")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1584,9 +1604,9 @@ class TRLinkApi:
         Retrieves detailed information about a specific customer integration.
 
         :param customer_id: Customer unique identifier (required)
-        :type customer_id: str
+        :type customer_id: UUID
         :param customer_integration_id: Customer integration unique identifier (required)
-        :type customer_integration_id: str
+        :type customer_integration_id: UUID
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1633,6 +1653,8 @@ class TRLinkApi:
             _operation_id="get_tr_link_customer_integration_by_id",
         )
 
+
+
     def _get_tr_link_customer_integration_by_id_serialize(
         self,
         customer_id,
@@ -1650,7 +1672,7 @@ class TRLinkApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1669,7 +1691,7 @@ class TRLinkApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1702,7 +1724,7 @@ class TRLinkApi:
     @validate_call
     def get_tr_link_customer_integrations(
         self,
-        customer_id: Annotated[StrictStr, Field(description="Customer unique identifier")],
+        customer_id: Annotated[UUID, Field(description="Customer unique identifier")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1721,7 +1743,7 @@ class TRLinkApi:
         Retrieves all TRSupport integrations for a specific customer. Returns a list of partner integrations configured for Travel Rule compliance.
 
         :param customer_id: Customer unique identifier (required)
-        :type customer_id: str
+        :type customer_id: UUID
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1766,6 +1788,8 @@ class TRLinkApi:
             _operation_id="get_tr_link_customer_integrations",
         )
 
+
+
     def _get_tr_link_customer_integrations_serialize(
         self,
         customer_id,
@@ -1782,7 +1806,7 @@ class TRLinkApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1799,7 +1823,7 @@ class TRLinkApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1891,6 +1915,8 @@ class TRLinkApi:
             _operation_id="get_tr_link_customers",
         )
 
+
+
     def _get_tr_link_customers_serialize(
         self,
         _request_auth,
@@ -1906,7 +1932,7 @@ class TRLinkApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1921,7 +1947,7 @@ class TRLinkApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1954,7 +1980,7 @@ class TRLinkApi:
     @validate_call
     def get_tr_link_integration_public_key(
         self,
-        customer_integration_id: Annotated[StrictStr, Field(description="Customer integration unique identifier")],
+        customer_integration_id: Annotated[UUID, Field(description="Customer integration unique identifier")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1973,7 +1999,7 @@ class TRLinkApi:
         Retrieves the partner's public key in JWK format for encrypting PII data in Travel Rule Messages. Use this key to encrypt sensitive originator and beneficiary information before sending Travel Rule messages.
 
         :param customer_integration_id: Customer integration unique identifier (required)
-        :type customer_integration_id: str
+        :type customer_integration_id: UUID
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2018,6 +2044,8 @@ class TRLinkApi:
             _operation_id="get_tr_link_integration_public_key",
         )
 
+
+
     def _get_tr_link_integration_public_key_serialize(
         self,
         customer_integration_id,
@@ -2034,7 +2062,7 @@ class TRLinkApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2051,7 +2079,7 @@ class TRLinkApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2084,8 +2112,8 @@ class TRLinkApi:
     @validate_call
     def get_tr_link_manual_decision(
         self,
-        customer_integration_id: Annotated[StrictStr, Field(description="Customer integration unique identifier")],
-        tx_id: Annotated[StrictStr, Field(description="Fireblocks transaction unique identifier")],
+        customer_integration_id: Annotated[UUID, Field(description="Customer integration unique identifier")],
+        tx_id: Annotated[UUID, Field(description="Fireblocks transaction unique identifier")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2104,9 +2132,9 @@ class TRLinkApi:
         Returns the current manual missing-TRM decision for a transaction. Use to follow a decision that is not yet applied, or to check status at any time.
 
         :param customer_integration_id: Customer integration unique identifier (required)
-        :type customer_integration_id: str
+        :type customer_integration_id: UUID
         :param tx_id: Fireblocks transaction unique identifier (required)
-        :type tx_id: str
+        :type tx_id: UUID
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2154,6 +2182,8 @@ class TRLinkApi:
             _operation_id="get_tr_link_manual_decision",
         )
 
+
+
     def _get_tr_link_manual_decision_serialize(
         self,
         customer_integration_id,
@@ -2171,7 +2201,7 @@ class TRLinkApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2190,7 +2220,7 @@ class TRLinkApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2282,6 +2312,8 @@ class TRLinkApi:
             _operation_id="get_tr_link_partners",
         )
 
+
+
     def _get_tr_link_partners_serialize(
         self,
         _request_auth,
@@ -2297,7 +2329,7 @@ class TRLinkApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2312,7 +2344,7 @@ class TRLinkApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2404,6 +2436,8 @@ class TRLinkApi:
             _operation_id="get_tr_link_policy",
         )
 
+
+
     def _get_tr_link_policy_serialize(
         self,
         _request_auth,
@@ -2419,7 +2453,7 @@ class TRLinkApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2434,7 +2468,7 @@ class TRLinkApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2467,7 +2501,7 @@ class TRLinkApi:
     @validate_call
     def get_tr_link_supported_asset(
         self,
-        customer_integration_id: Annotated[StrictStr, Field(description="Customer integration unique identifier")],
+        customer_integration_id: Annotated[UUID, Field(description="Customer integration unique identifier")],
         asset_id: Annotated[StrictStr, Field(description="Fireblocks asset ID")],
         _request_timeout: Union[
             None,
@@ -2487,7 +2521,7 @@ class TRLinkApi:
         Retrieves detailed information about a specific asset by its Fireblocks asset ID. Returns the transformed Fireblocks asset data, raw partner response, and support status.
 
         :param customer_integration_id: Customer integration unique identifier (required)
-        :type customer_integration_id: str
+        :type customer_integration_id: UUID
         :param asset_id: Fireblocks asset ID (required)
         :type asset_id: str
         :param _request_timeout: timeout setting for this request. If one
@@ -2536,6 +2570,8 @@ class TRLinkApi:
             _operation_id="get_tr_link_supported_asset",
         )
 
+
+
     def _get_tr_link_supported_asset_serialize(
         self,
         customer_integration_id,
@@ -2553,7 +2589,7 @@ class TRLinkApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2572,7 +2608,7 @@ class TRLinkApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2605,7 +2641,7 @@ class TRLinkApi:
     @validate_call
     def get_tr_link_trm_by_id(
         self,
-        customer_integration_id: Annotated[StrictStr, Field(description="Customer integration unique identifier")],
+        customer_integration_id: Annotated[UUID, Field(description="Customer integration unique identifier")],
         trm_id: Annotated[StrictStr, Field(description="Travel Rule Message unique identifier")],
         _request_timeout: Union[
             None,
@@ -2625,7 +2661,7 @@ class TRLinkApi:
         Retrieves a Travel Rule Message by its unique identifier from the partner provider. Returns full TRM details including status, IVMS101 data, and transaction information.
 
         :param customer_integration_id: Customer integration unique identifier (required)
-        :type customer_integration_id: str
+        :type customer_integration_id: UUID
         :param trm_id: Travel Rule Message unique identifier (required)
         :type trm_id: str
         :param _request_timeout: timeout setting for this request. If one
@@ -2674,6 +2710,8 @@ class TRLinkApi:
             _operation_id="get_tr_link_trm_by_id",
         )
 
+
+
     def _get_tr_link_trm_by_id_serialize(
         self,
         customer_integration_id,
@@ -2691,7 +2729,7 @@ class TRLinkApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2710,7 +2748,7 @@ class TRLinkApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2743,7 +2781,7 @@ class TRLinkApi:
     @validate_call
     def get_tr_link_trm_required_actions(
         self,
-        customer_integration_id: Annotated[StrictStr, Field(description="Customer integration unique identifier")],
+        customer_integration_id: Annotated[UUID, Field(description="Customer integration unique identifier")],
         trm_id: Annotated[StrictStr, Field(description="Travel Rule Message unique identifier")],
         _request_timeout: Union[
             None,
@@ -2763,7 +2801,7 @@ class TRLinkApi:
         Retrieves the list of required actions (e.g., PII fields) needed to process the Travel Rule Message.
 
         :param customer_integration_id: Customer integration unique identifier (required)
-        :type customer_integration_id: str
+        :type customer_integration_id: UUID
         :param trm_id: Travel Rule Message unique identifier (required)
         :type trm_id: str
         :param _request_timeout: timeout setting for this request. If one
@@ -2812,6 +2850,8 @@ class TRLinkApi:
             _operation_id="get_tr_link_trm_required_actions",
         )
 
+
+
     def _get_tr_link_trm_required_actions_serialize(
         self,
         customer_integration_id,
@@ -2829,7 +2869,7 @@ class TRLinkApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2848,7 +2888,7 @@ class TRLinkApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2881,7 +2921,7 @@ class TRLinkApi:
     @validate_call
     def get_tr_link_vasp_by_id(
         self,
-        customer_integration_id: Annotated[StrictStr, Field(description="Customer integration unique identifier")],
+        customer_integration_id: Annotated[UUID, Field(description="Customer integration unique identifier")],
         vasp_id: Annotated[StrictStr, Field(description="VASP unique identifier (DID format)")],
         _request_timeout: Union[
             None,
@@ -2901,7 +2941,7 @@ class TRLinkApi:
         Retrieves detailed information about a specific VASP by its unique identifier. Returns VASP details including public key if available.
 
         :param customer_integration_id: Customer integration unique identifier (required)
-        :type customer_integration_id: str
+        :type customer_integration_id: UUID
         :param vasp_id: VASP unique identifier (DID format) (required)
         :type vasp_id: str
         :param _request_timeout: timeout setting for this request. If one
@@ -2950,6 +2990,8 @@ class TRLinkApi:
             _operation_id="get_tr_link_vasp_by_id",
         )
 
+
+
     def _get_tr_link_vasp_by_id_serialize(
         self,
         customer_integration_id,
@@ -2967,7 +3009,7 @@ class TRLinkApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2986,7 +3028,7 @@ class TRLinkApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3019,7 +3061,7 @@ class TRLinkApi:
     @validate_call
     def list_tr_link_supported_assets(
         self,
-        customer_integration_id: Annotated[StrictStr, Field(description="Customer integration unique identifier")],
+        customer_integration_id: Annotated[UUID, Field(description="Customer integration unique identifier")],
         page_size: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of results per page (max 100)")] = None,
         page_cursor: Annotated[Optional[StrictStr], Field(description="Cursor for pagination (from previous response)")] = None,
         _request_timeout: Union[
@@ -3040,7 +3082,7 @@ class TRLinkApi:
         Retrieves a paginated list of assets supported by the partner integration. Includes a flag indicating whether the partner can handle assets not explicitly listed. Supports cursor-based pagination.
 
         :param customer_integration_id: Customer integration unique identifier (required)
-        :type customer_integration_id: str
+        :type customer_integration_id: UUID
         :param page_size: Number of results per page (max 100)
         :type page_size: int
         :param page_cursor: Cursor for pagination (from previous response)
@@ -3091,6 +3133,8 @@ class TRLinkApi:
             _operation_id="list_tr_link_supported_assets",
         )
 
+
+
     def _list_tr_link_supported_assets_serialize(
         self,
         customer_integration_id,
@@ -3109,7 +3153,7 @@ class TRLinkApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3134,7 +3178,7 @@ class TRLinkApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3167,7 +3211,7 @@ class TRLinkApi:
     @validate_call
     def list_tr_link_vasps(
         self,
-        customer_integration_id: Annotated[StrictStr, Field(description="Customer integration unique identifier")],
+        customer_integration_id: Annotated[UUID, Field(description="Customer integration unique identifier")],
         page_size: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of results per page (max 100)")] = None,
         page_cursor: Annotated[Optional[StrictStr], Field(description="Cursor for pagination (from previous response)")] = None,
         _request_timeout: Union[
@@ -3188,7 +3232,7 @@ class TRLinkApi:
         Retrieves a paginated list of VASPs (Virtual Asset Service Providers) available through the partner integration. Supports cursor-based pagination.
 
         :param customer_integration_id: Customer integration unique identifier (required)
-        :type customer_integration_id: str
+        :type customer_integration_id: UUID
         :param page_size: Number of results per page (max 100)
         :type page_size: int
         :param page_cursor: Cursor for pagination (from previous response)
@@ -3239,6 +3283,8 @@ class TRLinkApi:
             _operation_id="list_tr_link_vasps",
         )
 
+
+
     def _list_tr_link_vasps_serialize(
         self,
         customer_integration_id,
@@ -3257,7 +3303,7 @@ class TRLinkApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3282,7 +3328,7 @@ class TRLinkApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3315,7 +3361,7 @@ class TRLinkApi:
     @validate_call
     def redirect_tr_link_trm(
         self,
-        customer_integration_id: Annotated[StrictStr, Field(description="Customer integration unique identifier")],
+        customer_integration_id: Annotated[UUID, Field(description="Customer integration unique identifier")],
         trm_id: Annotated[StrictStr, Field(description="Travel Rule Message unique identifier")],
         tr_link_redirect_trm_request: TRLinkRedirectTrmRequest,
         idempotency_key: Annotated[Optional[StrictStr], Field(description="A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.")] = None,
@@ -3337,7 +3383,7 @@ class TRLinkApi:
         Redirects a Travel Rule Message to a subsidiary VASP. This operation requires the partner to support nested VASPs functionality.
 
         :param customer_integration_id: Customer integration unique identifier (required)
-        :type customer_integration_id: str
+        :type customer_integration_id: UUID
         :param trm_id: Travel Rule Message unique identifier (required)
         :type trm_id: str
         :param tr_link_redirect_trm_request: (required)
@@ -3392,6 +3438,8 @@ class TRLinkApi:
             _operation_id="redirect_tr_link_trm",
         )
 
+
+
     def _redirect_tr_link_trm_serialize(
         self,
         customer_integration_id,
@@ -3411,7 +3459,7 @@ class TRLinkApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3426,7 +3474,7 @@ class TRLinkApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if tr_link_redirect_trm_request is not None:
@@ -3434,7 +3482,7 @@ class TRLinkApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3443,7 +3491,7 @@ class TRLinkApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -3453,7 +3501,7 @@ class TRLinkApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -3480,7 +3528,7 @@ class TRLinkApi:
     @validate_call
     def resolve_action_tr_link_trm(
         self,
-        customer_integration_id: Annotated[StrictStr, Field(description="Customer integration unique identifier")],
+        customer_integration_id: Annotated[UUID, Field(description="Customer integration unique identifier")],
         trm_id: Annotated[StrictStr, Field(description="Travel Rule Message unique identifier")],
         tr_link_resolve_action_request: TRLinkResolveActionRequest,
         idempotency_key: Annotated[Optional[StrictStr], Field(description="A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.")] = None,
@@ -3502,7 +3550,7 @@ class TRLinkApi:
         Submits required data (e.g., beneficiary PII) to resolve a pending Travel Rule Message action.
 
         :param customer_integration_id: Customer integration unique identifier (required)
-        :type customer_integration_id: str
+        :type customer_integration_id: UUID
         :param trm_id: Travel Rule Message unique identifier (required)
         :type trm_id: str
         :param tr_link_resolve_action_request: (required)
@@ -3557,6 +3605,8 @@ class TRLinkApi:
             _operation_id="resolve_action_tr_link_trm",
         )
 
+
+
     def _resolve_action_tr_link_trm_serialize(
         self,
         customer_integration_id,
@@ -3576,7 +3626,7 @@ class TRLinkApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3591,7 +3641,7 @@ class TRLinkApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if tr_link_resolve_action_request is not None:
@@ -3599,7 +3649,7 @@ class TRLinkApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3608,7 +3658,7 @@ class TRLinkApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -3618,7 +3668,7 @@ class TRLinkApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -3645,7 +3695,7 @@ class TRLinkApi:
     @validate_call
     def set_tr_link_destination_travel_rule_message_id(
         self,
-        tx_id: Annotated[StrictStr, Field(description="Fireblocks transaction unique identifier")],
+        tx_id: Annotated[UUID, Field(description="Fireblocks transaction unique identifier")],
         tr_link_set_destination_travel_rule_message_id_request: TRLinkSetDestinationTravelRuleMessageIdRequest,
         idempotency_key: Annotated[Optional[StrictStr], Field(description="A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.")] = None,
         _request_timeout: Union[
@@ -3666,7 +3716,7 @@ class TRLinkApi:
         Associates a Travel Rule Message ID with a specific destination in a multi-destination Fireblocks transaction. Matches destinations by amount and peer path.
 
         :param tx_id: Fireblocks transaction unique identifier (required)
-        :type tx_id: str
+        :type tx_id: UUID
         :param tr_link_set_destination_travel_rule_message_id_request: (required)
         :type tr_link_set_destination_travel_rule_message_id_request: TRLinkSetDestinationTravelRuleMessageIdRequest
         :param idempotency_key: A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
@@ -3717,6 +3767,8 @@ class TRLinkApi:
             _operation_id="set_tr_link_destination_travel_rule_message_id",
         )
 
+
+
     def _set_tr_link_destination_travel_rule_message_id_serialize(
         self,
         tx_id,
@@ -3735,7 +3787,7 @@ class TRLinkApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3748,7 +3800,7 @@ class TRLinkApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if tr_link_set_destination_travel_rule_message_id_request is not None:
@@ -3756,7 +3808,7 @@ class TRLinkApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3765,7 +3817,7 @@ class TRLinkApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -3775,7 +3827,7 @@ class TRLinkApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -3802,7 +3854,7 @@ class TRLinkApi:
     @validate_call
     def set_tr_link_transaction_travel_rule_message_id(
         self,
-        tx_id: Annotated[StrictStr, Field(description="Fireblocks transaction unique identifier")],
+        tx_id: Annotated[UUID, Field(description="Fireblocks transaction unique identifier")],
         tr_link_set_transaction_travel_rule_message_id_request: TRLinkSetTransactionTravelRuleMessageIdRequest,
         idempotency_key: Annotated[Optional[StrictStr], Field(description="A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.")] = None,
         _request_timeout: Union[
@@ -3823,7 +3875,7 @@ class TRLinkApi:
         Associates a Travel Rule Message ID with a Fireblocks transaction. This links the TRM compliance data to the blockchain transaction.
 
         :param tx_id: Fireblocks transaction unique identifier (required)
-        :type tx_id: str
+        :type tx_id: UUID
         :param tr_link_set_transaction_travel_rule_message_id_request: (required)
         :type tr_link_set_transaction_travel_rule_message_id_request: TRLinkSetTransactionTravelRuleMessageIdRequest
         :param idempotency_key: A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
@@ -3874,6 +3926,8 @@ class TRLinkApi:
             _operation_id="set_tr_link_transaction_travel_rule_message_id",
         )
 
+
+
     def _set_tr_link_transaction_travel_rule_message_id_serialize(
         self,
         tx_id,
@@ -3892,7 +3946,7 @@ class TRLinkApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3905,7 +3959,7 @@ class TRLinkApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if tr_link_set_transaction_travel_rule_message_id_request is not None:
@@ -3913,7 +3967,7 @@ class TRLinkApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3922,7 +3976,7 @@ class TRLinkApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -3932,7 +3986,7 @@ class TRLinkApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -3959,7 +4013,7 @@ class TRLinkApi:
     @validate_call
     def test_tr_link_integration_connection(
         self,
-        customer_integration_id: Annotated[StrictStr, Field(description="Customer integration unique identifier")],
+        customer_integration_id: Annotated[UUID, Field(description="Customer integration unique identifier")],
         idempotency_key: Annotated[Optional[StrictStr], Field(description="A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.")] = None,
         _request_timeout: Union[
             None,
@@ -3979,7 +4033,7 @@ class TRLinkApi:
         Tests the connection to a customer integration by validating stored credentials and attempting communication with the Travel Rule partner. Returns connection status and any error messages.
 
         :param customer_integration_id: Customer integration unique identifier (required)
-        :type customer_integration_id: str
+        :type customer_integration_id: UUID
         :param idempotency_key: A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
@@ -4027,6 +4081,8 @@ class TRLinkApi:
             _operation_id="test_tr_link_integration_connection",
         )
 
+
+
     def _test_tr_link_integration_connection_serialize(
         self,
         customer_integration_id,
@@ -4044,7 +4100,7 @@ class TRLinkApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -4057,13 +4113,13 @@ class TRLinkApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -4096,7 +4152,7 @@ class TRLinkApi:
     @validate_call
     def update_tr_link_customer(
         self,
-        customer_id: Annotated[StrictStr, Field(description="Customer unique identifier")],
+        customer_id: Annotated[UUID, Field(description="Customer unique identifier")],
         tr_link_update_customer_request: TRLinkUpdateCustomerRequest,
         idempotency_key: Annotated[Optional[StrictStr], Field(description="A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.")] = None,
         _request_timeout: Union[
@@ -4117,7 +4173,7 @@ class TRLinkApi:
         Updates an existing customer's information. All fields are optional - only provided fields will be updated.
 
         :param customer_id: Customer unique identifier (required)
-        :type customer_id: str
+        :type customer_id: UUID
         :param tr_link_update_customer_request: (required)
         :type tr_link_update_customer_request: TRLinkUpdateCustomerRequest
         :param idempotency_key: A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
@@ -4168,6 +4224,8 @@ class TRLinkApi:
             _operation_id="update_tr_link_customer",
         )
 
+
+
     def _update_tr_link_customer_serialize(
         self,
         customer_id,
@@ -4186,7 +4244,7 @@ class TRLinkApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -4199,7 +4257,7 @@ class TRLinkApi:
         # process the query parameters
         # process the header parameters
         if idempotency_key is not None:
-            _header_params['Idempotency-Key'] = idempotency_key
+            self.api_client._set_header(_header_params, 'Idempotency-Key', idempotency_key)
         # process the form parameters
         # process the body parameter
         if tr_link_update_customer_request is not None:
@@ -4207,7 +4265,7 @@ class TRLinkApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -4216,7 +4274,7 @@ class TRLinkApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -4226,7 +4284,7 @@ class TRLinkApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [

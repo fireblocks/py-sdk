@@ -23,16 +23,18 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.rule import Rule
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class RuleSet(BaseModel):
     """
     An ordered set of rules. Rules are evaluated top to bottom, and the first one that matches wins.
     """ # noqa: E501
-    rules: Optional[List[Optional[Rule]]] = Field(default=None, description="Ordered rule list, evaluated top to bottom; the first match wins.")
+    rules: Optional[List[Optional[Rule]]] = Field(default=None, description="Ordered rule list, evaluated top to bottom; the first match wins.", json_schema_extra={"examples": [[{"ruleId": "f47ac10b-58cc-4372-a567-0e02b2c3d479", "conditions": [{"field": "blockchain", "operator": "EQUALS", "value": "ETH"}], "ruleAction": "SCREEN", "order": 0}]]})
     __properties: ClassVar[List[str]] = ["rules"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -44,8 +46,7 @@ class RuleSet(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -74,8 +75,7 @@ class RuleSet(BaseModel):
         _items = []
         if self.rules:
             for _item_rules in self.rules:
-                if _item_rules:
-                    _items.append(_item_rules.to_dict())
+                _items.append(_item_rules.to_dict() if _item_rules is not None else None)
             _dict['rules'] = _items
         return _dict
 

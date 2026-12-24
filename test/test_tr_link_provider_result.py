@@ -36,7 +36,7 @@ class TestTRLinkProviderResult(unittest.TestCase):
         model = TRLinkProviderResult()
         if include_optional:
             return TRLinkProviderResult(
-                provider_response = None
+                provider_response = { }
             )
         else:
             return TRLinkProviderResult(

@@ -24,20 +24,22 @@ from typing_extensions import Annotated
 from fireblocks.models.players import Players
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class MpcKey(BaseModel):
     """
     MpcKey
     """ # noqa: E501
-    key_id: Annotated[str, Field(min_length=36, strict=True, max_length=36)] = Field(alias="keyId")
-    user_id: Annotated[str, Field(min_length=36, strict=True, max_length=36)] = Field(description="The user id that owns the key", alias="userId")
-    algorithm: Union[StrictFloat, StrictInt] = Field(description="The algorithm of the key")
+    key_id: Annotated[str, Field(min_length=36, strict=True, max_length=36)] = Field(alias="keyId", json_schema_extra={"examples": ["743f82cf-b526-4148-afb1-cd71f1dfee10"]})
+    user_id: Annotated[str, Field(min_length=36, strict=True, max_length=36)] = Field(description="The user id that owns the key", alias="userId", json_schema_extra={"examples": ["da084d02-d446-413e-b4ce-1e3256517dfd"]})
+    algorithm: Union[StrictFloat, StrictInt] = Field(description="The algorithm of the key", json_schema_extra={"examples": [201]})
     players: List[Players] = Field(description="The players that are associated with the key")
-    last_preprocessed_index: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = Field(default=None, description="The last index used on this key", alias="lastPreprocessedIndex")
+    last_preprocessed_index: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = Field(default=None, description="The last index used on this key", alias="lastPreprocessedIndex", json_schema_extra={"examples": [6]})
     __properties: ClassVar[List[str]] = ["keyId", "userId", "algorithm", "players", "lastPreprocessedIndex"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -49,8 +51,7 @@ class MpcKey(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -79,8 +80,7 @@ class MpcKey(BaseModel):
         _items = []
         if self.players:
             for _item_players in self.players:
-                if _item_players:
-                    _items.append(_item_players.to_dict())
+                _items.append(_item_players.to_dict() if _item_players is not None else None)
             _dict['players'] = _items
         return _dict
 

@@ -23,26 +23,28 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.transfer_direction_enum import TransferDirectionEnum
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ScreeningPayload(BaseModel):
     """
     The subject of the screening. Which fields are required depends on the operation and on the connectors configured on the workflow's step.
     """ # noqa: E501
-    blockchain: Optional[StrictStr] = Field(default=None, description="The blockchain network of the asset being screened.")
-    asset: Optional[StrictStr] = Field(default=None, description="The asset identifier being screened.")
-    asset_amount: Optional[StrictStr] = Field(default=None, description="The amount of the asset involved in the transaction, as a string.", alias="assetAmount")
-    usd_value: Optional[StrictStr] = Field(default=None, description="The USD value of the transaction amount, as a string.", alias="usdValue")
-    customer_ref_id: Optional[StrictStr] = Field(default=None, description="Customer-provided reference identifier for tracking.", alias="customerRefId")
-    external_id: Optional[StrictStr] = Field(default=None, description="External identifier for the screening (provider-specific).", alias="externalId")
-    address: Optional[StrictStr] = Field(default=None, description="The blockchain address to screen. Used for the `ADDRESS_SCREENING` operation.")
+    blockchain: Optional[StrictStr] = Field(default=None, description="The blockchain network of the asset being screened.", json_schema_extra={"examples": ["ETH"]})
+    asset: Optional[StrictStr] = Field(default=None, description="The asset identifier being screened.", json_schema_extra={"examples": ["ETH"]})
+    asset_amount: Optional[StrictStr] = Field(default=None, description="The amount of the asset involved in the transaction, as a string.", alias="assetAmount", json_schema_extra={"examples": ["1.5"]})
+    usd_value: Optional[StrictStr] = Field(default=None, description="The USD value of the transaction amount, as a string.", alias="usdValue", json_schema_extra={"examples": ["3000.00"]})
+    customer_ref_id: Optional[StrictStr] = Field(default=None, description="Customer-provided reference identifier for tracking.", alias="customerRefId", json_schema_extra={"examples": ["customer_ref_789"]})
+    external_id: Optional[StrictStr] = Field(default=None, description="External identifier for the screening (provider-specific).", alias="externalId", json_schema_extra={"examples": ["aml_screening_12345"]})
+    address: Optional[StrictStr] = Field(default=None, description="The blockchain address to screen. Used for the `ADDRESS_SCREENING` operation.", json_schema_extra={"examples": ["0x9876543210fedcba9876543210fedcba98765432"]})
     direction: Optional[TransferDirectionEnum] = None
-    source_address: Optional[List[StrictStr]] = Field(default=None, description="The source blockchain address(es) of the transaction.", alias="sourceAddress")
-    destination_address: Optional[List[StrictStr]] = Field(default=None, description="The destination blockchain address(es) of the transaction.", alias="destinationAddress")
-    tx_hash: Optional[StrictStr] = Field(default=None, description="The transaction hash on the blockchain.", alias="txHash")
+    source_address: Optional[List[StrictStr]] = Field(default=None, description="The source blockchain address(es) of the transaction.", alias="sourceAddress", json_schema_extra={"examples": [["0x9876543210fedcba9876543210fedcba98765432"]]})
+    destination_address: Optional[List[StrictStr]] = Field(default=None, description="The destination blockchain address(es) of the transaction.", alias="destinationAddress", json_schema_extra={"examples": [["0x1234567890abcdef1234567890abcdef12345678"]]})
+    tx_hash: Optional[StrictStr] = Field(default=None, description="The transaction hash on the blockchain.", alias="txHash", json_schema_extra={"examples": ["0xabc123..."]})
     __properties: ClassVar[List[str]] = ["blockchain", "asset", "assetAmount", "usdValue", "customerRefId", "externalId", "address", "direction", "sourceAddress", "destinationAddress", "txHash"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -54,8 +56,7 @@ class ScreeningPayload(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

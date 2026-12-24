@@ -22,18 +22,20 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TravelRuleVASPExternalEntityRegistration(BaseModel):
     """
     The registration state of the VASP as reported by an external registry.
     """ # noqa: E501
-    status: Optional[StrictStr] = Field(default=None, description="The registration status at the external registry, for example `ISSUED`, `LAPSED` or `RETIRED`. The value set is defined by the registry, not by Fireblocks.")
-    next_renewal_date: Optional[StrictStr] = Field(default=None, description="The date the registration is next due for renewal at the external registry.", alias="nextRenewalDate")
-    corroboration_level: Optional[StrictStr] = Field(default=None, description="The level to which the registry has corroborated the entity data, for example `FULLY_CORROBORATED`. The value set is defined by the registry, not by Fireblocks.", alias="corroborationLevel")
+    status: Optional[StrictStr] = Field(default=None, description="The registration status at the external registry, for example `ISSUED`, `LAPSED` or `RETIRED`. The value set is defined by the registry, not by Fireblocks.", json_schema_extra={"examples": ["ISSUED"]})
+    next_renewal_date: Optional[StrictStr] = Field(default=None, description="The date the registration is next due for renewal at the external registry.", alias="nextRenewalDate", json_schema_extra={"examples": ["2026-05-19T12:41:57Z"]})
+    corroboration_level: Optional[StrictStr] = Field(default=None, description="The level to which the registry has corroborated the entity data, for example `FULLY_CORROBORATED`. The value set is defined by the registry, not by Fireblocks.", alias="corroborationLevel", json_schema_extra={"examples": ["FULLY_CORROBORATED"]})
     __properties: ClassVar[List[str]] = ["status", "nextRenewalDate", "corroborationLevel"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +47,7 @@ class TravelRuleVASPExternalEntityRegistration(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

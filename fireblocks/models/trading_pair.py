@@ -26,50 +26,52 @@ from fireblocks.models.trading_pair_side import TradingPairSide
 from fireblocks.models.transfer_rail import TransferRail
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TradingPair(BaseModel):
     """
     A supported base/quote asset pair for a provider, optionally scoped to a specific connected account, for a given trading side (BUY/SELL, or `BOTH`), with the transfer rails and amount limits that apply to it. `baseAssetId` / `quoteAssetId` may be the wildcard `*`, meaning any asset on `baseChain` / `quoteChain`; such a row is not expanded.  **Aggregated results:** when `aggregateBy` is set, an aggregated field carries `~` (\"some\") if the group spans more than one distinct value, and the real value if it spans exactly one. Fields that can carry `~`: `providerId`, `accountId`, `baseAssetId`, `baseChain`, `quoteAssetId`, `quoteChain`. Provider-specific pair identifiers (such as `providerPairId`) are absent. `min` is the smallest and `max` the largest across the group, and absent if any row in the group has none (no limit).
     """ # noqa: E501
-    provider_id: Annotated[str, Field(min_length=1, strict=True)] = Field(description="The provider that supports this pair.", alias="providerId")
-    account_id: Optional[StrictStr] = Field(default=None, description="The connected account the pair is scoped to. Absent for direct-access providers, and for provider-level pairs that describe what a provider supports before any account is connected. Its absence therefore does not imply the provider is direct-access.", alias="accountId")
-    base_asset_id: Annotated[str, Field(min_length=1, strict=True)] = Field(description="Fireblocks asset ID of the base asset, or `*` for any asset on `baseChain`. A `*` value always comes with `baseChain` set.", alias="baseAssetId")
-    quote_asset_id: Annotated[str, Field(min_length=1, strict=True)] = Field(description="Fireblocks asset ID of the quote asset, or `*` for any asset on `quoteChain`. A `*` value always comes with `quoteChain` set.", alias="quoteAssetId")
-    base_symbol: Optional[Annotated[str, Field(min_length=1, strict=True)]] = Field(default=None, description="Display symbol of the base asset, for readability when `baseAssetId` is not self-explanatory (a privately listed asset or a UUID). `*` when `baseAssetId` is `*`. Absent when the asset could not be resolved. Informational only, not an identifier.", alias="baseSymbol")
-    quote_symbol: Optional[Annotated[str, Field(min_length=1, strict=True)]] = Field(default=None, description="Display symbol of the quote asset, for readability when `quoteAssetId` is not self-explanatory (a privately listed asset or a UUID). `*` when `quoteAssetId` is `*`. Absent when the asset could not be resolved. Informational only, not an identifier.", alias="quoteSymbol")
-    base_chain: Optional[Annotated[str, Field(min_length=1, strict=True)]] = Field(default=None, description="Blockchain `legacyId` of the base asset (e.g. `ETH`, `BASECHAIN_ETH`, `ETH-AETH`, `SOL`). Set for leaf crypto assets; absent for fiat and virtual assets.", alias="baseChain")
-    quote_chain: Optional[Annotated[str, Field(min_length=1, strict=True)]] = Field(default=None, description="Blockchain `legacyId` of the quote asset (e.g. `ETH`, `BASECHAIN_ETH`, `ETH-AETH`, `SOL`). Set for leaf crypto assets; absent for fiat and virtual assets.", alias="quoteChain")
+    provider_id: Annotated[str, Field(min_length=1, strict=True)] = Field(description="The provider that supports this pair.", alias="providerId", json_schema_extra={"examples": ["ACME"]})
+    account_id: Optional[StrictStr] = Field(default=None, description="The connected account the pair is scoped to. Absent for direct-access providers, and for provider-level pairs that describe what a provider supports before any account is connected. Its absence therefore does not imply the provider is direct-access.", alias="accountId", json_schema_extra={"examples": ["7f1a2b3c-9d4e-4a5b-8c6d-1e2f3a4b5c6d"]})
+    base_asset_id: Annotated[str, Field(min_length=1, strict=True)] = Field(description="Fireblocks asset ID of the base asset, or `*` for any asset on `baseChain`. A `*` value always comes with `baseChain` set.", alias="baseAssetId", json_schema_extra={"examples": ["ETH"]})
+    quote_asset_id: Annotated[str, Field(min_length=1, strict=True)] = Field(description="Fireblocks asset ID of the quote asset, or `*` for any asset on `quoteChain`. A `*` value always comes with `quoteChain` set.", alias="quoteAssetId", json_schema_extra={"examples": ["USDC"]})
+    base_symbol: Optional[Annotated[str, Field(min_length=1, strict=True)]] = Field(default=None, description="Display symbol of the base asset, for readability when `baseAssetId` is not self-explanatory (a privately listed asset or a UUID). `*` when `baseAssetId` is `*`. Absent when the asset could not be resolved. Informational only, not an identifier.", alias="baseSymbol", json_schema_extra={"examples": ["ETH"]})
+    quote_symbol: Optional[Annotated[str, Field(min_length=1, strict=True)]] = Field(default=None, description="Display symbol of the quote asset, for readability when `quoteAssetId` is not self-explanatory (a privately listed asset or a UUID). `*` when `quoteAssetId` is `*`. Absent when the asset could not be resolved. Informational only, not an identifier.", alias="quoteSymbol", json_schema_extra={"examples": ["USDC"]})
+    base_chain: Optional[Annotated[str, Field(min_length=1, strict=True)]] = Field(default=None, description="Blockchain `legacyId` of the base asset (e.g. `ETH`, `BASECHAIN_ETH`, `ETH-AETH`, `SOL`). Set for leaf crypto assets; absent for fiat and virtual assets.", alias="baseChain", json_schema_extra={"examples": ["ETH"]})
+    quote_chain: Optional[Annotated[str, Field(min_length=1, strict=True)]] = Field(default=None, description="Blockchain `legacyId` of the quote asset (e.g. `ETH`, `BASECHAIN_ETH`, `ETH-AETH`, `SOL`). Set for leaf crypto assets; absent for fiat and virtual assets.", alias="quoteChain", json_schema_extra={"examples": ["ETH"]})
     side: TradingPairSide
     trade_class: TradeClass = Field(alias="tradeClass")
     base_asset_rail: Optional[TransferRail] = Field(default=None, alias="baseAssetRail")
     quote_asset_rail: Optional[TransferRail] = Field(default=None, alias="quoteAssetRail")
-    prefunded: Optional[StrictBool] = Field(default=None, description="Whether the provider requires the funds to be prefunded on the provider account before the order can execute.")
-    min: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Minimum amount of the base asset for this pair/side, as a decimal string.")
-    max: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Maximum amount of the base asset for this pair/side, as a decimal string.")
+    prefunded: Optional[StrictBool] = Field(default=None, description="Whether the provider requires the funds to be prefunded on the provider account before the order can execute.", json_schema_extra={"examples": [False]})
+    min: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Minimum amount of the base asset for this pair/side, as a decimal string.", json_schema_extra={"examples": ["0.01"]})
+    max: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Maximum amount of the base asset for this pair/side, as a decimal string.", json_schema_extra={"examples": ["100"]})
     __properties: ClassVar[List[str]] = ["providerId", "accountId", "baseAssetId", "quoteAssetId", "baseSymbol", "quoteSymbol", "baseChain", "quoteChain", "side", "tradeClass", "baseAssetRail", "quoteAssetRail", "prefunded", "min", "max"]
 
-    @field_validator('min')
+    @field_validator('min', mode="before")
     def min_validate_regular_expression(cls, value):
         """Validates the regular expression"""
         if value is None:
             return value
 
-        if not re.match(r"^\d+(\.\d+)?$", value):
+        if isinstance(value, str) and not re.match(r"^\d+(\.\d+)?$", value):
             raise ValueError(r"must validate the regular expression /^\d+(\.\d+)?$/")
         return value
 
-    @field_validator('max')
+    @field_validator('max', mode="before")
     def max_validate_regular_expression(cls, value):
         """Validates the regular expression"""
         if value is None:
             return value
 
-        if not re.match(r"^\d+(\.\d+)?$", value):
+        if isinstance(value, str) and not re.match(r"^\d+(\.\d+)?$", value):
             raise ValueError(r"must validate the regular expression /^\d+(\.\d+)?$/")
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -81,8 +83,7 @@ class TradingPair(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

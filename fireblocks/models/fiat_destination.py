@@ -22,6 +22,7 @@ from fireblocks.models.ach_destination import AchDestination
 from fireblocks.models.chaps_destination import ChapsDestination
 from fireblocks.models.cips_destination import CipsDestination
 from fireblocks.models.european_sepa_destination import EuropeanSEPADestination
+from fireblocks.models.fedwire_destination import FedwireDestination
 from fireblocks.models.fps_hk_destination import FpsHkDestination
 from fireblocks.models.fps_uk_destination import FpsUkDestination
 from fireblocks.models.iban_destination import IbanDestination
@@ -42,7 +43,7 @@ from pydantic import StrictStr, Field
 from typing import Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
-FIATDESTINATION_ONE_OF_SCHEMAS = ["AchDestination", "ChapsDestination", "CipsDestination", "EuropeanSEPADestination", "FpsHkDestination", "FpsUkDestination", "IbanDestination", "InstaPayDestination", "InteracDestination", "InternalTransferDestination", "LocalBankTransferAfricaDestination", "MobileMoneyDestination", "NequiDestination", "PayidDestination", "PesonetDestination", "PixDestination", "SEPADestination", "SpeiDestination", "SwiftDestination", "USWireDestination"]
+FIATDESTINATION_ONE_OF_SCHEMAS = ["AchDestination", "ChapsDestination", "CipsDestination", "EuropeanSEPADestination", "FedwireDestination", "FpsHkDestination", "FpsUkDestination", "IbanDestination", "InstaPayDestination", "InteracDestination", "InternalTransferDestination", "LocalBankTransferAfricaDestination", "MobileMoneyDestination", "NequiDestination", "PayidDestination", "PesonetDestination", "PixDestination", "SEPADestination", "SpeiDestination", "SwiftDestination", "USWireDestination"]
 
 class FiatDestination(BaseModel):
     """
@@ -88,8 +89,10 @@ class FiatDestination(BaseModel):
     oneof_schema_19_validator: Optional[InstaPayDestination] = None
     # data type: PesonetDestination
     oneof_schema_20_validator: Optional[PesonetDestination] = None
-    actual_instance: Optional[Union[AchDestination, ChapsDestination, CipsDestination, EuropeanSEPADestination, FpsHkDestination, FpsUkDestination, IbanDestination, InstaPayDestination, InteracDestination, InternalTransferDestination, LocalBankTransferAfricaDestination, MobileMoneyDestination, NequiDestination, PayidDestination, PesonetDestination, PixDestination, SEPADestination, SpeiDestination, SwiftDestination, USWireDestination]] = None
-    one_of_schemas: Set[str] = { "AchDestination", "ChapsDestination", "CipsDestination", "EuropeanSEPADestination", "FpsHkDestination", "FpsUkDestination", "IbanDestination", "InstaPayDestination", "InteracDestination", "InternalTransferDestination", "LocalBankTransferAfricaDestination", "MobileMoneyDestination", "NequiDestination", "PayidDestination", "PesonetDestination", "PixDestination", "SEPADestination", "SpeiDestination", "SwiftDestination", "USWireDestination" }
+    # data type: FedwireDestination
+    oneof_schema_21_validator: Optional[FedwireDestination] = None
+    actual_instance: Optional[Union[AchDestination, ChapsDestination, CipsDestination, EuropeanSEPADestination, FedwireDestination, FpsHkDestination, FpsUkDestination, IbanDestination, InstaPayDestination, InteracDestination, InternalTransferDestination, LocalBankTransferAfricaDestination, MobileMoneyDestination, NequiDestination, PayidDestination, PesonetDestination, PixDestination, SEPADestination, SpeiDestination, SwiftDestination, USWireDestination]] = None
+    one_of_schemas: Set[str] = { "AchDestination", "ChapsDestination", "CipsDestination", "EuropeanSEPADestination", "FedwireDestination", "FpsHkDestination", "FpsUkDestination", "IbanDestination", "InstaPayDestination", "InteracDestination", "InternalTransferDestination", "LocalBankTransferAfricaDestination", "MobileMoneyDestination", "NequiDestination", "PayidDestination", "PesonetDestination", "PixDestination", "SEPADestination", "SpeiDestination", "SwiftDestination", "USWireDestination" }
 
     model_config = ConfigDict(
         validate_assignment=True,
@@ -212,12 +215,17 @@ class FiatDestination(BaseModel):
             error_messages.append(f"Error! Input type `{type(v)}` is not `PesonetDestination`")
         else:
             match += 1
+        # validate data type: FedwireDestination
+        if not isinstance(v, FedwireDestination):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `FedwireDestination`")
+        else:
+            match += 1
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when setting `actual_instance` in FiatDestination with oneOf schemas: AchDestination, ChapsDestination, CipsDestination, EuropeanSEPADestination, FpsHkDestination, FpsUkDestination, IbanDestination, InstaPayDestination, InteracDestination, InternalTransferDestination, LocalBankTransferAfricaDestination, MobileMoneyDestination, NequiDestination, PayidDestination, PesonetDestination, PixDestination, SEPADestination, SpeiDestination, SwiftDestination, USWireDestination. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when setting `actual_instance` in FiatDestination with oneOf schemas: AchDestination, ChapsDestination, CipsDestination, EuropeanSEPADestination, FedwireDestination, FpsHkDestination, FpsUkDestination, IbanDestination, InstaPayDestination, InteracDestination, InternalTransferDestination, LocalBankTransferAfricaDestination, MobileMoneyDestination, NequiDestination, PayidDestination, PesonetDestination, PixDestination, SEPADestination, SpeiDestination, SwiftDestination, USWireDestination. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when setting `actual_instance` in FiatDestination with oneOf schemas: AchDestination, ChapsDestination, CipsDestination, EuropeanSEPADestination, FpsHkDestination, FpsUkDestination, IbanDestination, InstaPayDestination, InteracDestination, InternalTransferDestination, LocalBankTransferAfricaDestination, MobileMoneyDestination, NequiDestination, PayidDestination, PesonetDestination, PixDestination, SEPADestination, SpeiDestination, SwiftDestination, USWireDestination. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when setting `actual_instance` in FiatDestination with oneOf schemas: AchDestination, ChapsDestination, CipsDestination, EuropeanSEPADestination, FedwireDestination, FpsHkDestination, FpsUkDestination, IbanDestination, InstaPayDestination, InteracDestination, InternalTransferDestination, LocalBankTransferAfricaDestination, MobileMoneyDestination, NequiDestination, PayidDestination, PesonetDestination, PixDestination, SEPADestination, SpeiDestination, SwiftDestination, USWireDestination. Details: " + ", ".join(error_messages))
         else:
             return v
 
@@ -352,13 +360,19 @@ class FiatDestination(BaseModel):
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
+        # deserialize data into FedwireDestination
+        try:
+            instance.actual_instance = FedwireDestination.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
 
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when deserializing the JSON string into FiatDestination with oneOf schemas: AchDestination, ChapsDestination, CipsDestination, EuropeanSEPADestination, FpsHkDestination, FpsUkDestination, IbanDestination, InstaPayDestination, InteracDestination, InternalTransferDestination, LocalBankTransferAfricaDestination, MobileMoneyDestination, NequiDestination, PayidDestination, PesonetDestination, PixDestination, SEPADestination, SpeiDestination, SwiftDestination, USWireDestination. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when deserializing the JSON string into FiatDestination with oneOf schemas: AchDestination, ChapsDestination, CipsDestination, EuropeanSEPADestination, FedwireDestination, FpsHkDestination, FpsUkDestination, IbanDestination, InstaPayDestination, InteracDestination, InternalTransferDestination, LocalBankTransferAfricaDestination, MobileMoneyDestination, NequiDestination, PayidDestination, PesonetDestination, PixDestination, SEPADestination, SpeiDestination, SwiftDestination, USWireDestination. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when deserializing the JSON string into FiatDestination with oneOf schemas: AchDestination, ChapsDestination, CipsDestination, EuropeanSEPADestination, FpsHkDestination, FpsUkDestination, IbanDestination, InstaPayDestination, InteracDestination, InternalTransferDestination, LocalBankTransferAfricaDestination, MobileMoneyDestination, NequiDestination, PayidDestination, PesonetDestination, PixDestination, SEPADestination, SpeiDestination, SwiftDestination, USWireDestination. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when deserializing the JSON string into FiatDestination with oneOf schemas: AchDestination, ChapsDestination, CipsDestination, EuropeanSEPADestination, FedwireDestination, FpsHkDestination, FpsUkDestination, IbanDestination, InstaPayDestination, InteracDestination, InternalTransferDestination, LocalBankTransferAfricaDestination, MobileMoneyDestination, NequiDestination, PayidDestination, PesonetDestination, PixDestination, SEPADestination, SpeiDestination, SwiftDestination, USWireDestination. Details: " + ", ".join(error_messages))
         else:
             return instance
 
@@ -372,7 +386,7 @@ class FiatDestination(BaseModel):
         else:
             return json.dumps(self.actual_instance)
 
-    def to_dict(self) -> Optional[Union[Dict[str, Any], AchDestination, ChapsDestination, CipsDestination, EuropeanSEPADestination, FpsHkDestination, FpsUkDestination, IbanDestination, InstaPayDestination, InteracDestination, InternalTransferDestination, LocalBankTransferAfricaDestination, MobileMoneyDestination, NequiDestination, PayidDestination, PesonetDestination, PixDestination, SEPADestination, SpeiDestination, SwiftDestination, USWireDestination]]:
+    def to_dict(self) -> Optional[Union[Dict[str, Any], AchDestination, ChapsDestination, CipsDestination, EuropeanSEPADestination, FedwireDestination, FpsHkDestination, FpsUkDestination, IbanDestination, InstaPayDestination, InteracDestination, InternalTransferDestination, LocalBankTransferAfricaDestination, MobileMoneyDestination, NequiDestination, PayidDestination, PesonetDestination, PixDestination, SEPADestination, SpeiDestination, SwiftDestination, USWireDestination]]:
         """Returns the dict representation of the actual instance"""
         if self.actual_instance is None:
             return None

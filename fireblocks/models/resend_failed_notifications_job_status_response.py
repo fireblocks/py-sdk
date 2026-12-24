@@ -22,15 +22,16 @@ from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, Stric
 from typing import Any, ClassVar, Dict, List, Union
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ResendFailedNotificationsJobStatusResponse(BaseModel):
     """
     ResendFailedNotificationsJobStatusResponse
     """ # noqa: E501
-    job_id: StrictStr = Field(description="Bulk resend job ID", alias="jobId")
-    status: StrictStr = Field(description="Bulk resend job status")
-    processed: Union[StrictFloat, StrictInt] = Field(description="Number of notifications processed")
-    total: Union[StrictFloat, StrictInt] = Field(description="Total number of notifications to process")
+    job_id: StrictStr = Field(description="Bulk resend job ID", alias="jobId", json_schema_extra={"examples": ["123e4567-e89b-12d3-a456-426614174000"]})
+    status: StrictStr = Field(description="Bulk resend job status", json_schema_extra={"examples": ["COMPLETED"]})
+    processed: Union[StrictFloat, StrictInt] = Field(description="Number of notifications processed", json_schema_extra={"examples": [100]})
+    total: Union[StrictFloat, StrictInt] = Field(description="Total number of notifications to process", json_schema_extra={"examples": [1000]})
     __properties: ClassVar[List[str]] = ["jobId", "status", "processed", "total"]
 
     @field_validator('status')
@@ -41,7 +42,8 @@ class ResendFailedNotificationsJobStatusResponse(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -53,8 +55,7 @@ class ResendFailedNotificationsJobStatusResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -22,18 +22,19 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TravelRuleValidateTransactionResponse(BaseModel):
     """
     TravelRuleValidateTransactionResponse
     """ # noqa: E501
-    is_valid: StrictBool = Field(description="\"isValid\" will tell you if you have collected all the information needed for the travel rule data transfer. Once this field = \"true\", you can move on to the next step which is to transfer the front-end information to your back-end and perform Travel Rule Transaction create", alias="isValid")
-    type: StrictStr = Field(description="\"type\" will tell you if the virtual asset value converted to FIAT value of the withdrawal request is above (=TRAVELRULE) or below (=BELOW_THRESHOLD) the threshold in your jurisdiction. If it is to an unhosted wallet which does not require travel rule information to be sent and only collected, it will say NON_CUSTODIAL.")
-    beneficiary_address_type: StrictStr = Field(description="\"beneficiaryAddressType\" will tell you if your blockchain analytics provider or internal address book has been able to identify the wallet address.", alias="beneficiaryAddressType")
-    address_source: StrictStr = Field(description="\"addressSource\" will tell you if the address was found in your internal address book or identified by the blockchain analytics provider.", alias="addressSource")
-    beneficiary_vas_pdid: StrictStr = Field(description="The VASP DID of the beneficiary VASP", alias="beneficiaryVASPdid")
-    beneficiary_vas_pname: StrictStr = Field(description="\"beneficiaryVASPname\" will tell you the name of the VASP that has been identified as the owner of the wallet address. This name is used in a subsequent call to get its DID.", alias="beneficiaryVASPname")
-    warnings: List[StrictStr] = Field(description="\"errors/warnings\" will tell you what information about the beneficiary you need to collect from the sender.")
+    is_valid: StrictBool = Field(description="\"isValid\" will tell you if you have collected all the information needed for the travel rule data transfer. Once this field = \"true\", you can move on to the next step which is to transfer the front-end information to your back-end and perform Travel Rule Transaction create", alias="isValid", json_schema_extra={"examples": [True]})
+    type: StrictStr = Field(description="\"type\" will tell you if the virtual asset value converted to FIAT value of the withdrawal request is above (=TRAVELRULE) or below (=BELOW_THRESHOLD) the threshold in your jurisdiction. If it is to an unhosted wallet which does not require travel rule information to be sent and only collected, it will say NON_CUSTODIAL.", json_schema_extra={"examples": ["TRAVELRULE"]})
+    beneficiary_address_type: StrictStr = Field(description="\"beneficiaryAddressType\" will tell you if your blockchain analytics provider or internal address book has been able to identify the wallet address.", alias="beneficiaryAddressType", json_schema_extra={"examples": ["UNKNOWN"]})
+    address_source: StrictStr = Field(description="\"addressSource\" will tell you if the address was found in your internal address book or identified by the blockchain analytics provider.", alias="addressSource", json_schema_extra={"examples": ["UNKNOWN"]})
+    beneficiary_vas_pdid: StrictStr = Field(description="The VASP DID of the beneficiary VASP", alias="beneficiaryVASPdid", json_schema_extra={"examples": ["did:ethr:0x46a7ed5813ce735387df2bfb245bd7722e0de992"]})
+    beneficiary_vas_pname: StrictStr = Field(description="\"beneficiaryVASPname\" will tell you the name of the VASP that has been identified as the owner of the wallet address. This name is used in a subsequent call to get its DID.", alias="beneficiaryVASPname", json_schema_extra={"examples": ["Fireblocks"]})
+    warnings: List[StrictStr] = Field(description="\"errors/warnings\" will tell you what information about the beneficiary you need to collect from the sender.", json_schema_extra={"examples": [["optional-beneficiaryAccountNumber"]]})
     __properties: ClassVar[List[str]] = ["isValid", "type", "beneficiaryAddressType", "addressSource", "beneficiaryVASPdid", "beneficiaryVASPname", "warnings"]
 
     @field_validator('beneficiary_address_type')
@@ -51,7 +52,8 @@ class TravelRuleValidateTransactionResponse(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -63,8 +65,7 @@ class TravelRuleValidateTransactionResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

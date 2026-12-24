@@ -22,17 +22,19 @@ from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, Stric
 from typing import Any, ClassVar, Dict, List, Union
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class SetAssetPriceRequest(BaseModel):
     """
     SetAssetPriceRequest
     """ # noqa: E501
-    currency: StrictStr = Field(description="Currency (according to ISO 4217 currency codes)")
-    price: Union[StrictFloat, StrictInt] = Field(description="Price in currency")
+    currency: StrictStr = Field(description="Currency (according to ISO 4217 currency codes)", json_schema_extra={"examples": ["USD"]})
+    price: Union[StrictFloat, StrictInt] = Field(description="Price in currency", json_schema_extra={"examples": [3100]})
     __properties: ClassVar[List[str]] = ["currency", "price"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -44,8 +46,7 @@ class SetAssetPriceRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **type** | **str** | The transfer rail type for the destination | 
-**address** | [**PesonetAddress**](PesonetAddress.md) |  | 
+**address** | [**FedwireAddress**](FedwireAddress.md) |  | 
 **reference_id** | **str** |  | [optional] 
 
 ## Example

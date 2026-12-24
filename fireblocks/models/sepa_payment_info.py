@@ -22,27 +22,28 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class SepaPaymentInfo(BaseModel):
     """
     SEPA payment information for European Single Euro Payments Area transfers
     """ # noqa: E501
-    rail: StrictStr = Field(description="The payment rail type for SEPA transfers")
-    addressing_system: StrictStr = Field(description="The addressing system used for SEPA transfers", alias="addressingSystem")
-    account_holder_given_name: StrictStr = Field(description="The given name (first name) of the account holder", alias="accountHolderGivenName")
-    account_holder_surname: StrictStr = Field(description="The surname (last name) of the account holder", alias="accountHolderSurname")
-    account_holder_country: Optional[StrictStr] = Field(default=None, description="The country where the account holder resides (ISO 3166-1 alpha-2 code)", alias="accountHolderCountry")
-    account_holder_postal_code: Optional[StrictStr] = Field(default=None, description="The postal code of the account holder's address", alias="accountHolderPostalCode")
-    account_holder_city: Optional[StrictStr] = Field(default=None, description="The city where the account holder resides", alias="accountHolderCity")
-    account_holder_address: Optional[StrictStr] = Field(default=None, description="The address of the account holder", alias="accountHolderAddress")
-    iban: StrictStr = Field(description="The International Bank Account Number (IBAN)")
-    country: StrictStr = Field(description="The country for the transfer (ISO 3166-1 alpha-2 code)")
-    bic: Optional[StrictStr] = Field(default=None, description="The Bank Identifier Code (BIC/SWIFT code)")
-    bank_name: Optional[StrictStr] = Field(default=None, description="The name of the bank", alias="bankName")
-    bank_branch: Optional[StrictStr] = Field(default=None, description="The bank branch information", alias="bankBranch")
-    bank_address: Optional[StrictStr] = Field(default=None, description="The address of the bank", alias="bankAddress")
-    purpose_code: Optional[StrictStr] = Field(default=None, description="The purpose code for the transfer", alias="purposeCode")
-    tax_id: Optional[StrictStr] = Field(default=None, description="The tax identification number", alias="taxId")
+    rail: StrictStr = Field(description="The payment rail type for SEPA transfers", json_schema_extra={"examples": ["SEPA"]})
+    addressing_system: StrictStr = Field(description="The addressing system used for SEPA transfers", alias="addressingSystem", json_schema_extra={"examples": ["IBAN"]})
+    account_holder_given_name: StrictStr = Field(description="The given name (first name) of the account holder", alias="accountHolderGivenName", json_schema_extra={"examples": ["Marie"]})
+    account_holder_surname: StrictStr = Field(description="The surname (last name) of the account holder", alias="accountHolderSurname", json_schema_extra={"examples": ["Dupont"]})
+    account_holder_country: Optional[StrictStr] = Field(default=None, description="The country where the account holder resides (ISO 3166-1 alpha-2 code)", alias="accountHolderCountry", json_schema_extra={"examples": ["FR"]})
+    account_holder_postal_code: Optional[StrictStr] = Field(default=None, description="The postal code of the account holder's address", alias="accountHolderPostalCode", json_schema_extra={"examples": ["75001"]})
+    account_holder_city: Optional[StrictStr] = Field(default=None, description="The city where the account holder resides", alias="accountHolderCity", json_schema_extra={"examples": ["Paris"]})
+    account_holder_address: Optional[StrictStr] = Field(default=None, description="The address of the account holder", alias="accountHolderAddress", json_schema_extra={"examples": ["123 Rue de la Paix"]})
+    iban: StrictStr = Field(description="The International Bank Account Number (IBAN)", json_schema_extra={"examples": ["FR1420041010050500013M02606"]})
+    country: StrictStr = Field(description="The country for the transfer (ISO 3166-1 alpha-2 code)", json_schema_extra={"examples": ["FR"]})
+    bic: Optional[StrictStr] = Field(default=None, description="The Bank Identifier Code (BIC/SWIFT code)", json_schema_extra={"examples": ["BNPAFRPP"]})
+    bank_name: Optional[StrictStr] = Field(default=None, description="The name of the bank", alias="bankName", json_schema_extra={"examples": ["BNP Paribas"]})
+    bank_branch: Optional[StrictStr] = Field(default=None, description="The bank branch information", alias="bankBranch", json_schema_extra={"examples": ["Paris Central"]})
+    bank_address: Optional[StrictStr] = Field(default=None, description="The address of the bank", alias="bankAddress", json_schema_extra={"examples": ["16 Boulevard des Italiens, 75009 Paris"]})
+    purpose_code: Optional[StrictStr] = Field(default=None, description="The purpose code for the transfer", alias="purposeCode", json_schema_extra={"examples": ["SALA"]})
+    tax_id: Optional[StrictStr] = Field(default=None, description="The tax identification number", alias="taxId", json_schema_extra={"examples": ["1234567890123"]})
     __properties: ClassVar[List[str]] = ["rail", "addressingSystem", "accountHolderGivenName", "accountHolderSurname", "accountHolderCountry", "accountHolderPostalCode", "accountHolderCity", "accountHolderAddress", "iban", "country", "bic", "bankName", "bankBranch", "bankAddress", "purposeCode", "taxId"]
 
     @field_validator('rail')
@@ -60,7 +61,8 @@ class SepaPaymentInfo(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -72,8 +74,7 @@ class SepaPaymentInfo(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

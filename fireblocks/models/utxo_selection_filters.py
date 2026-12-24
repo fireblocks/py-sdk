@@ -22,21 +22,23 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class UtxoSelectionFilters(BaseModel):
     """
     Narrow the UTXO candidate pool. All specified filters are AND-ed together. 
     """ # noqa: E501
-    include_all_labels: Optional[List[StrictStr]] = Field(default=None, description="Only include UTXOs that have ALL of these labels.", alias="includeAllLabels")
-    include_any_labels: Optional[List[StrictStr]] = Field(default=None, description="Only include UTXOs that have at least one of these labels.", alias="includeAnyLabels")
-    exclude_any_labels: Optional[List[StrictStr]] = Field(default=None, description="Exclude UTXOs that have any of these labels.", alias="excludeAnyLabels")
-    address: Optional[StrictStr] = Field(default=None, description="Only include UTXOs from this specific address.")
-    min_amount: Optional[StrictStr] = Field(default=None, description="Minimum UTXO amount in the asset's base unit (e.g., BTC).", alias="minAmount")
-    max_amount: Optional[StrictStr] = Field(default=None, description="Maximum UTXO amount in the asset's base unit (e.g., BTC).", alias="maxAmount")
+    include_all_labels: Optional[List[StrictStr]] = Field(default=None, description="Only include UTXOs that have ALL of these labels.", alias="includeAllLabels", json_schema_extra={"examples": [["cold-storage"]]})
+    include_any_labels: Optional[List[StrictStr]] = Field(default=None, description="Only include UTXOs that have at least one of these labels.", alias="includeAnyLabels", json_schema_extra={"examples": [["vip", "high-value"]]})
+    exclude_any_labels: Optional[List[StrictStr]] = Field(default=None, description="Exclude UTXOs that have any of these labels.", alias="excludeAnyLabels", json_schema_extra={"examples": [["deprecated"]]})
+    address: Optional[StrictStr] = Field(default=None, description="Only include UTXOs from this specific address.", json_schema_extra={"examples": ["1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa"]})
+    min_amount: Optional[StrictStr] = Field(default=None, description="Minimum UTXO amount in the asset's base unit (e.g., BTC).", alias="minAmount", json_schema_extra={"examples": ["0.001"]})
+    max_amount: Optional[StrictStr] = Field(default=None, description="Maximum UTXO amount in the asset's base unit (e.g., BTC).", alias="maxAmount", json_schema_extra={"examples": ["9.999"]})
     __properties: ClassVar[List[str]] = ["includeAllLabels", "includeAnyLabels", "excludeAnyLabels", "address", "minAmount", "maxAmount"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -48,8 +50,7 @@ class UtxoSelectionFilters(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

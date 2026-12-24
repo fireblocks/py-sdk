@@ -23,27 +23,29 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from fireblocks.models.travel_rule_address import TravelRuleAddress
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TravelRuleValidateTransactionRequest(BaseModel):
     """
     TravelRuleValidateTransactionRequest
     """ # noqa: E501
-    transaction_asset: StrictStr = Field(description="Transaction asset symbol (BTC,ETH)", alias="transactionAsset")
-    destination: StrictStr = Field(description="Transaction destination address")
-    transaction_amount: StrictStr = Field(description="Transaction amount in the transaction asset", alias="transactionAmount")
-    transaction_asset_decimals: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Number of decimals in the transaction asset. This is used to convert the transaction amount to the smallest unit of the asset", alias="transactionAssetDecimals")
-    originator_vas_pdid: StrictStr = Field(description="This is the identifier assigned to your VASP", alias="originatorVASPdid")
-    originator_equals_beneficiary: StrictBool = Field(description="\"True\" if the originator and beneficiary is the same person and you therefore do not need to collect any information. \"False\" if it is a third-party transfer.", alias="originatorEqualsBeneficiary")
-    travel_rule_behavior: Optional[StrictBool] = Field(default=None, description="This will also check if the transaction is a TRAVEL_RULE in the beneficiary VASP's jurisdiction", alias="travelRuleBehavior")
-    beneficiary_vas_pdid: Optional[StrictStr] = Field(default=None, description="This is the identifier assigned to the VASP the funds are being sent to", alias="beneficiaryVASPdid")
-    beneficiary_vas_pname: Optional[StrictStr] = Field(default=None, description="Beneficiary VASP name", alias="beneficiaryVASPname")
-    beneficiary_name: Optional[StrictStr] = Field(default=None, description="Beneficiary  name", alias="beneficiaryName")
-    beneficiary_account_number: Optional[StrictStr] = Field(default=None, description="Beneficiary  name", alias="beneficiaryAccountNumber")
+    transaction_asset: StrictStr = Field(description="Transaction asset symbol (BTC,ETH)", alias="transactionAsset", json_schema_extra={"examples": ["BTC"]})
+    destination: StrictStr = Field(description="Transaction destination address", json_schema_extra={"examples": ["bc1qxy2kgdygjrsqtzq2n0yrf1234p83kkfjhx0wlh"]})
+    transaction_amount: StrictStr = Field(description="Transaction amount in the transaction asset", alias="transactionAmount", json_schema_extra={"examples": ["10"]})
+    transaction_asset_decimals: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Number of decimals in the transaction asset. This is used to convert the transaction amount to the smallest unit of the asset", alias="transactionAssetDecimals", json_schema_extra={"examples": [8]})
+    originator_vas_pdid: StrictStr = Field(description="This is the identifier assigned to your VASP", alias="originatorVASPdid", json_schema_extra={"examples": ["did:ethr:0x44957e75d6ce4a5bf37aae117da86422c848f7c2"]})
+    originator_equals_beneficiary: StrictBool = Field(description="\"True\" if the originator and beneficiary is the same person and you therefore do not need to collect any information. \"False\" if it is a third-party transfer.", alias="originatorEqualsBeneficiary", json_schema_extra={"examples": [False]})
+    travel_rule_behavior: Optional[StrictBool] = Field(default=None, description="This will also check if the transaction is a TRAVEL_RULE in the beneficiary VASP's jurisdiction", alias="travelRuleBehavior", json_schema_extra={"examples": [True]})
+    beneficiary_vas_pdid: Optional[StrictStr] = Field(default=None, description="This is the identifier assigned to the VASP the funds are being sent to", alias="beneficiaryVASPdid", json_schema_extra={"examples": ["did:ethr:0x46a7ed5813ce735387df2bfb245bd7722e0de992"]})
+    beneficiary_vas_pname: Optional[StrictStr] = Field(default=None, description="Beneficiary VASP name", alias="beneficiaryVASPname", json_schema_extra={"examples": ["HelloCrypto"]})
+    beneficiary_name: Optional[StrictStr] = Field(default=None, description="Beneficiary  name", alias="beneficiaryName", json_schema_extra={"examples": ["John Doe"]})
+    beneficiary_account_number: Optional[StrictStr] = Field(default=None, description="Beneficiary  name", alias="beneficiaryAccountNumber", json_schema_extra={"examples": ["1234-1234-1234-12234"]})
     beneficiary_address: Optional[TravelRuleAddress] = Field(default=None, alias="beneficiaryAddress")
     __properties: ClassVar[List[str]] = ["transactionAsset", "destination", "transactionAmount", "transactionAssetDecimals", "originatorVASPdid", "originatorEqualsBeneficiary", "travelRuleBehavior", "beneficiaryVASPdid", "beneficiaryVASPname", "beneficiaryName", "beneficiaryAccountNumber", "beneficiaryAddress"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -55,8 +57,7 @@ class TravelRuleValidateTransactionRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

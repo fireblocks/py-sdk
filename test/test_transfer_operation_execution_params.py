@@ -39,7 +39,7 @@ class TestTransferOperationExecutionParams(unittest.TestCase):
         if include_optional:
             return TransferOperationExecutionParams(
                 config_operation_id = '',
-                execution_params = fireblocks.models.transfer_operation_execution_params_execution_params.TransferOperationExecutionParams_executionParams(
+                execution_params = fireblocks.models.transfer_operation_execution_params_execution_params.TransferOperationExecutionParamsExecutionParams(
                     amount = '', 
                     asset_id = '', 
                     source = fireblocks.models.account.Account(

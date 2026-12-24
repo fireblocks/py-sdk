@@ -27,33 +27,34 @@ from fireblocks.models.tempo_transfer_source import TempoTransferSource
 from fireblocks.models.transaction_configurations import TransactionConfigurations
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CreateTempoTransferRequest(BaseModel):
     """
     Request body for creating a Tempo transfer transaction.
     """ # noqa: E501
-    note: Optional[StrictStr] = Field(default=None, description="A custom note that can be associated with the transaction.")
-    external_tx_id: Optional[StrictStr] = Field(default=None, description="Unique ID provided by the customer, used to identify the transaction.", alias="externalTxId")
-    fee_currency: Optional[StrictStr] = Field(default=None, description="The asset ID used to pay the transaction fee, if different from assetId. Maps to FeeParams.feeCurrency. Must be a valid fee token for `assetId` (e.g. a TIP-20 gas token for the base asset); an invalid pairing surfaces as 400 INVALID_FEE_CURRENCY_PARAM.", alias="feeCurrency")
-    asset_id: StrictStr = Field(description="The ID of the asset to transfer. Must be a non-deprecated asset supported on a Tempo-eligible blockchain; an unknown, deprecated, or unsupported asset surfaces as 400 UNSUPPORTED_ASSET.", alias="assetId")
+    note: Optional[StrictStr] = Field(default=None, description="A custom note that can be associated with the transaction.", json_schema_extra={"examples": ["Created via API"]})
+    external_tx_id: Optional[StrictStr] = Field(default=None, description="Unique ID provided by the customer, used to identify the transaction.", alias="externalTxId", json_schema_extra={"examples": ["unique-id-123"]})
+    fee_currency: Optional[StrictStr] = Field(default=None, description="The asset ID used to pay the transaction fee, if different from assetId. Maps to FeeParams.feeCurrency. Must be a valid fee token for `assetId` (e.g. a TIP-20 gas token for the base asset); an invalid pairing surfaces as 400 INVALID_FEE_CURRENCY_PARAM.", alias="feeCurrency", json_schema_extra={"examples": ["PATHUSD_TEMPO_54V8"]})
+    asset_id: StrictStr = Field(description="The ID of the asset to transfer. Must be a non-deprecated asset supported on a Tempo-eligible blockchain; an unknown, deprecated, or unsupported asset surfaces as 400 UNSUPPORTED_ASSET.", alias="assetId", json_schema_extra={"examples": ["PATHUSD_TEMPO_54V8"]})
     source: TempoTransferSource
     destination: Optional[TempoTransferDestination] = None
-    amount: Optional[StrictStr] = Field(default=None, description="The amount to transfer, as a numeric string. Required when `destination` is set; must be omitted when `destinations` is set (each entry carries its own amount instead).")
-    treat_as_gross_amount: Optional[StrictBool] = Field(default=None, description="If true, the specified amount includes the fee (fee is deducted from amount).", alias="treatAsGrossAmount")
-    fee_level: Optional[StrictStr] = Field(default=None, description="The fee level to use, mutually exclusive with an explicit custom fee.", alias="feeLevel")
-    travel_rule_message: Optional[StrictStr] = Field(default=None, description="Early availability. An opaque travel-rule payload.", alias="travelRuleMessage")
-    travel_rule_message_id: Optional[StrictStr] = Field(default=None, description="Early availability. An identifier of a TravelRule message, already sent to the TravelRule provider.", alias="travelRuleMessageId")
-    use_gasless: Optional[StrictBool] = Field(default=None, description="Opt in to fee-payer-sponsored (gasless) transfer.", alias="useGasless")
+    amount: Optional[StrictStr] = Field(default=None, description="The amount to transfer, as a numeric string. Required when `destination` is set; must be omitted when `destinations` is set (each entry carries its own amount instead).", json_schema_extra={"examples": ["0.01"]})
+    treat_as_gross_amount: Optional[StrictBool] = Field(default=None, description="If true, the specified amount includes the fee (fee is deducted from amount).", alias="treatAsGrossAmount", json_schema_extra={"examples": [False]})
+    fee_level: Optional[StrictStr] = Field(default=None, description="The fee level to use, mutually exclusive with an explicit custom fee.", alias="feeLevel", json_schema_extra={"examples": ["MEDIUM"]})
+    travel_rule_message: Optional[StrictStr] = Field(default=None, description="Early availability. An opaque travel-rule payload.", alias="travelRuleMessage", json_schema_extra={"examples": ["{}"]})
+    travel_rule_message_id: Optional[StrictStr] = Field(default=None, description="Early availability. An identifier of a TravelRule message, already sent to the TravelRule provider.", alias="travelRuleMessageId", json_schema_extra={"examples": ["trm_12345678-1234-1234-1234-123456789012"]})
+    use_gasless: Optional[StrictBool] = Field(default=None, description="Opt in to fee-payer-sponsored (gasless) transfer.", alias="useGasless", json_schema_extra={"examples": [True]})
     configurations: Optional[TransactionConfigurations] = None
-    max_fee_per_gas: Optional[StrictStr] = Field(default=None, description="The maximum total fee per gas the sender is willing to pay, in wei.", alias="maxFeePerGas")
-    max_priority_fee_per_gas: Optional[StrictStr] = Field(default=None, description="The maximum priority fee (tip) per gas the sender is willing to pay, in wei.", alias="maxPriorityFeePerGas")
-    destinations: Optional[List[TempoTransferDestinationItem]] = Field(default=None, description="Multiple destinations for a single transfer. Mutually exclusive with `destination`.")
-    fail_on_low_fee: Optional[StrictBool] = Field(default=None, description="Early availability. If true, fail the transaction rather than sending it with a low fee.", alias="failOnLowFee")
-    gas_limit: Optional[StrictStr] = Field(default=None, description="The gas limit for the transaction.", alias="gasLimit")
-    replace_tx_by_hash: Optional[StrictStr] = Field(default=None, description="Early availability. The hash of the EVM transaction to replace (RBF).", alias="replaceTxByHash")
-    fee_payer_account_id: Optional[StrictStr] = Field(default=None, description="Vault account ID of the fee payer sponsoring this transfer.", alias="feePayerAccountId")
-    nonce_strategy: Optional[StrictStr] = Field(default=None, description="Tempo's 2-dimensional nonce strategy: `SEQUENTIAL` runs under a single nonce lane (lane 0); `USER_DEFINED_LANE` runs in parallel under a specified lane (1–16), and requires `nonceLane`; `EXPIRING` marks the transaction with an expiry of up to 5 minutes (Tempo-defined) and does not use `nonceLane`.", alias="nonceStrategy")
-    nonce_lane: Optional[Annotated[int, Field(le=16, strict=True, ge=1)]] = Field(default=None, description="The nonce lane to use, 1–16. Required and only meaningful when nonceStrategy is USER_DEFINED_LANE; not used for SEQUENTIAL or EXPIRING.", alias="nonceLane")
+    max_fee_per_gas: Optional[StrictStr] = Field(default=None, description="The maximum total fee per gas the sender is willing to pay, in wei.", alias="maxFeePerGas", json_schema_extra={"examples": ["50"]})
+    max_priority_fee_per_gas: Optional[StrictStr] = Field(default=None, description="The maximum priority fee (tip) per gas the sender is willing to pay, in wei.", alias="maxPriorityFeePerGas", json_schema_extra={"examples": ["2"]})
+    destinations: Optional[List[TempoTransferDestinationItem]] = Field(default=None, description="Multiple destinations for a single transfer. Mutually exclusive with `destination`.", json_schema_extra={"examples": [[{"destination": {"type": "VAULT_ACCOUNT", "id": "2"}, "amount": "0.01"}]]})
+    fail_on_low_fee: Optional[StrictBool] = Field(default=None, description="Early availability. If true, fail the transaction rather than sending it with a low fee.", alias="failOnLowFee", json_schema_extra={"examples": [False]})
+    gas_limit: Optional[StrictStr] = Field(default=None, description="The gas limit for the transaction.", alias="gasLimit", json_schema_extra={"examples": ["21000"]})
+    replace_tx_by_hash: Optional[StrictStr] = Field(default=None, description="Early availability. The hash of the EVM transaction to replace (RBF).", alias="replaceTxByHash", json_schema_extra={"examples": ["0x9fc76417374aa880d4449a1f7f31ec597f00b1f6f3dd2d66f4c9c6c445836d8"]})
+    fee_payer_account_id: Optional[StrictStr] = Field(default=None, description="Vault account ID of the fee payer sponsoring this transfer.", alias="feePayerAccountId", json_schema_extra={"examples": ["3"]})
+    nonce_strategy: Optional[StrictStr] = Field(default=None, description="Tempo's 2-dimensional nonce strategy: `SEQUENTIAL` runs under a single nonce lane (lane 0); `USER_DEFINED_LANE` runs in parallel under a specified lane (1–16), and requires `nonceLane`; `EXPIRING` marks the transaction with an expiry of up to 5 minutes (Tempo-defined) and does not use `nonceLane`.", alias="nonceStrategy", json_schema_extra={"examples": ["SEQUENTIAL"]})
+    nonce_lane: Optional[Annotated[int, Field(le=16, strict=True, ge=1)]] = Field(default=None, description="The nonce lane to use, 1–16. Required and only meaningful when nonceStrategy is USER_DEFINED_LANE; not used for SEQUENTIAL or EXPIRING.", alias="nonceLane", json_schema_extra={"examples": [1]})
     __properties: ClassVar[List[str]] = ["note", "externalTxId", "feeCurrency", "assetId", "source", "destination", "amount", "treatAsGrossAmount", "feeLevel", "travelRuleMessage", "travelRuleMessageId", "useGasless", "configurations", "maxFeePerGas", "maxPriorityFeePerGas", "destinations", "failOnLowFee", "gasLimit", "replaceTxByHash", "feePayerAccountId", "nonceStrategy", "nonceLane"]
 
     @field_validator('fee_level')
@@ -77,7 +78,8 @@ class CreateTempoTransferRequest(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -89,8 +91,7 @@ class CreateTempoTransferRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -128,8 +129,7 @@ class CreateTempoTransferRequest(BaseModel):
         _items = []
         if self.destinations:
             for _item_destinations in self.destinations:
-                if _item_destinations:
-                    _items.append(_item_destinations.to_dict())
+                _items.append(_item_destinations.to_dict() if _item_destinations is not None else None)
             _dict['destinations'] = _items
         return _dict
 

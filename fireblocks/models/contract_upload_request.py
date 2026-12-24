@@ -25,21 +25,22 @@ from fireblocks.models.contract_attributes import ContractAttributes
 from fireblocks.models.contract_doc import ContractDoc
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ContractUploadRequest(BaseModel):
     """
     ContractUploadRequest
     """ # noqa: E501
-    name: StrictStr = Field(description="The name of the contract template")
-    description: StrictStr = Field(description="A short description of the contract template")
-    long_description: Optional[StrictStr] = Field(default=None, description="A full description of the contract template. May contain   to break the lines", alias="longDescription")
+    name: StrictStr = Field(description="The name of the contract template", json_schema_extra={"examples": ["My Contract"]})
+    description: StrictStr = Field(description="A short description of the contract template", json_schema_extra={"examples": ["an ERC20 implementation"]})
+    long_description: Optional[StrictStr] = Field(default=None, description="A full description of the contract template. May contain   to break the lines", alias="longDescription", json_schema_extra={"examples": ["a full ERC20 implementation, containing the following:\n\n - mint\n - burn\n"]})
     bytecode: StrictStr = Field(description="The compiled artifact of this smart contract. Used for deployment of this contract template")
     sourcecode: Optional[StrictStr] = Field(default=None, description="The source code of the contract. Optional.")
-    type: StrictStr = Field(description="The type of the contract template")
+    type: StrictStr = Field(description="The type of the contract template", json_schema_extra={"examples": ["FUNGIBLE_TOKEN"]})
     docs: Optional[ContractDoc] = Field(default=None, description="A `natspec` compliant documentation json. Can be retrieved from the output json after compilation")
-    abi: List[AbiFunction] = Field(description="The abi of the contract template. Necessary for displaying and for after deployment encoding")
+    abi: List[AbiFunction] = Field(description="The abi of the contract template. Necessary for displaying and for after deployment encoding", json_schema_extra={"examples": [[{"inputs": [{"internalType": "address", "name": "implementation", "type": "address"}, {"internalType": "bytes", "name": "_data", "type": "bytes"}], "stateMutability": "payable", "type": "constructor"}]]})
     attributes: Optional[ContractAttributes] = Field(default=None, description="The attributes related to this contract template. It will be displayed in the tokenization page")
-    protocol: Optional[StrictStr] = Field(default=None, description="The protocol that the template will be used for")
+    protocol: Optional[StrictStr] = Field(default=None, description="The protocol that the template will be used for", json_schema_extra={"examples": ["ETH"]})
     __properties: ClassVar[List[str]] = ["name", "description", "longDescription", "bytecode", "sourcecode", "type", "docs", "abi", "attributes", "protocol"]
 
     @field_validator('type')
@@ -60,7 +61,8 @@ class ContractUploadRequest(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -72,8 +74,7 @@ class ContractUploadRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -105,8 +106,7 @@ class ContractUploadRequest(BaseModel):
         _items = []
         if self.abi:
             for _item_abi in self.abi:
-                if _item_abi:
-                    _items.append(_item_abi.to_dict())
+                _items.append(_item_abi.to_dict() if _item_abi is not None else None)
             _dict['abi'] = _items
         # override the default output from pydantic by calling `to_dict()` of attributes
         if self.attributes:

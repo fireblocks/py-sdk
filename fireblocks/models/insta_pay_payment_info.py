@@ -22,17 +22,18 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class InstaPayPaymentInfo(BaseModel):
     """
     InstaPay payment information for Philippine instant payment transfers (PHP)
     """ # noqa: E501
-    rail: StrictStr = Field(description="The payment rail type for InstaPay transfers")
-    addressing_system: StrictStr = Field(description="The addressing system used for InstaPay transfers", alias="addressingSystem")
-    account_holder_given_name: StrictStr = Field(description="The given name (first name) of the account holder", alias="accountHolderGivenName")
-    account_holder_surname: StrictStr = Field(description="The surname (last name) of the account holder", alias="accountHolderSurname")
-    account_number: StrictStr = Field(description="Recipient bank account or wallet number", alias="accountNumber")
-    bank_name: StrictStr = Field(description="Name of the recipient's bank or wallet (e.g. BDO, BPI, GCash, Maya)", alias="bankName")
+    rail: StrictStr = Field(description="The payment rail type for InstaPay transfers", json_schema_extra={"examples": ["INSTA_PAY"]})
+    addressing_system: StrictStr = Field(description="The addressing system used for InstaPay transfers", alias="addressingSystem", json_schema_extra={"examples": ["INSTA_PAY"]})
+    account_holder_given_name: StrictStr = Field(description="The given name (first name) of the account holder", alias="accountHolderGivenName", json_schema_extra={"examples": ["Juan"]})
+    account_holder_surname: StrictStr = Field(description="The surname (last name) of the account holder", alias="accountHolderSurname", json_schema_extra={"examples": ["Dela Cruz"]})
+    account_number: StrictStr = Field(description="Recipient bank account or wallet number", alias="accountNumber", json_schema_extra={"examples": ["001234567890"]})
+    bank_name: StrictStr = Field(description="Name of the recipient's bank or wallet (e.g. BDO, BPI, GCash, Maya)", alias="bankName", json_schema_extra={"examples": ["BDO Unibank"]})
     __properties: ClassVar[List[str]] = ["rail", "addressingSystem", "accountHolderGivenName", "accountHolderSurname", "accountNumber", "bankName"]
 
     @field_validator('rail')
@@ -50,7 +51,8 @@ class InstaPayPaymentInfo(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -62,8 +64,7 @@ class InstaPayPaymentInfo(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

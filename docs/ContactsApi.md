@@ -44,7 +44,6 @@ configuration = ClientConfiguration(
         base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
 )
 
-
 # Enter a context with an instance of the API client
 with Fireblocks(configuration) as fireblocks:
     page_cursor = 'bmFtZS1BU0M=~QWNtZSBDb3Jw:NA==' # str | Cursor indicating the page position. Omit to fetch the first page. (optional)
@@ -52,13 +51,13 @@ with Fireblocks(configuration) as fireblocks:
     include_total = False # bool | Return the total count of matching contacts alongside the page. Counting is opt-in because it costs an extra pass over the filtered set; `total` is omitted from the response unless this is `true`. (optional) (default to False)
     name = 'acme' # str | Filter by a case-insensitive substring of the contact name (optional)
     types = ['[\"COUNTERPARTY\"]'] # List[str] | Filter by one or more contact types (optional)
-    container_id = '11111111-1111-1111-1111-111111111111' # str | Filter by the container holding the contact (optional)
+    container_id = UUID('11111111-1111-1111-1111-111111111111') # UUID | Filter by the container holding the contact (optional)
     archived = False # bool | Return only archived contacts instead of live ones (optional) (default to False)
     access_control = 'WHITELIST' # str | Filter by the access control applied to the contact (optional)
-    include_tag_ids = ['[\"df4c0987-30da-4976-8dcf-bc2dd41ae331\"]'] # List[str] | List of tag IDs to include. Contacts with any of these tags will be included (optional)
-    exclude_tag_ids = ['[\"df4c0987-30da-4976-8dcf-bc2dd41ae331\"]'] # List[str] | List of tag IDs to exclude. Contacts with any of these tags will be filtered out (optional)
-    sort_by = name # str | The field to sort by (optional) (default to name)
-    order = ASC # str | The sort direction (optional) (default to ASC)
+    include_tag_ids = [["df4c0987-30da-4976-8dcf-bc2dd41ae331"]] # List[UUID] | List of tag IDs to include. Contacts with any of these tags will be included (optional)
+    exclude_tag_ids = [["df4c0987-30da-4976-8dcf-bc2dd41ae331"]] # List[UUID] | List of tag IDs to exclude. Contacts with any of these tags will be filtered out (optional)
+    sort_by = 'name' # str | The field to sort by (optional) (default to 'name')
+    order = 'ASC' # str | The sort direction (optional) (default to 'ASC')
 
     try:
         # List contacts
@@ -81,13 +80,13 @@ Name | Type | Description  | Notes
  **include_total** | **bool**| Return the total count of matching contacts alongside the page. Counting is opt-in because it costs an extra pass over the filtered set; &#x60;total&#x60; is omitted from the response unless this is &#x60;true&#x60;. | [optional] [default to False]
  **name** | **str**| Filter by a case-insensitive substring of the contact name | [optional] 
  **types** | [**List[str]**](str.md)| Filter by one or more contact types | [optional] 
- **container_id** | **str**| Filter by the container holding the contact | [optional] 
+ **container_id** | **UUID**| Filter by the container holding the contact | [optional] 
  **archived** | **bool**| Return only archived contacts instead of live ones | [optional] [default to False]
  **access_control** | **str**| Filter by the access control applied to the contact | [optional] 
- **include_tag_ids** | [**List[str]**](str.md)| List of tag IDs to include. Contacts with any of these tags will be included | [optional] 
- **exclude_tag_ids** | [**List[str]**](str.md)| List of tag IDs to exclude. Contacts with any of these tags will be filtered out | [optional] 
- **sort_by** | **str**| The field to sort by | [optional] [default to name]
- **order** | **str**| The sort direction | [optional] [default to ASC]
+ **include_tag_ids** | [**List[UUID]**](UUID.md)| List of tag IDs to include. Contacts with any of these tags will be included | [optional] 
+ **exclude_tag_ids** | [**List[UUID]**](UUID.md)| List of tag IDs to exclude. Contacts with any of these tags will be filtered out | [optional] 
+ **sort_by** | **str**| The field to sort by | [optional] [default to &#39;name&#39;]
+ **order** | **str**| The sort direction | [optional] [default to &#39;ASC&#39;]
 
 ### Return type
 

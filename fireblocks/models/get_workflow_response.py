@@ -24,22 +24,24 @@ from fireblocks.models.step_config import StepConfig
 from fireblocks.models.workflow_status_enum import WorkflowStatusEnum
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class GetWorkflowResponse(BaseModel):
     """
     A workflow's current definition, including its steps and each step's rule sets.  A workflow is the configuration a screening runs against: an ordered list of steps, each backed by one connector. It must be `ACTIVE` before a screening will accept it — `DRAFT` is the editing state, so a screening never runs against a half-finished configuration.
     """ # noqa: E501
-    workflow_id: StrictStr = Field(description="Unique identifier of the workflow.", alias="workflowId")
-    template_id: Optional[StrictStr] = Field(default=None, description="The template this workflow was provisioned from, if any.", alias="templateId")
+    workflow_id: StrictStr = Field(description="Unique identifier of the workflow.", alias="workflowId", json_schema_extra={"examples": ["f47ac10b-58cc-4372-a567-0e02b2c3d479"]})
+    template_id: Optional[StrictStr] = Field(default=None, description="The template this workflow was provisioned from, if any.", alias="templateId", json_schema_extra={"examples": ["m1-kyt-workflow"]})
     status: WorkflowStatusEnum
-    title: StrictStr = Field(description="User-facing display name for the workflow.")
-    description: Optional[StrictStr] = Field(default=None, description="User-facing free-text description of the workflow's purpose.")
-    created_at: StrictStr = Field(description="Unix timestamp in seconds when the workflow was provisioned, encoded as a string.", alias="createdAt")
-    steps: List[StepConfig] = Field(description="Flat list — one step per connector.")
+    title: StrictStr = Field(description="User-facing display name for the workflow.", json_schema_extra={"examples": ["KYT Screening - EU Customers"]})
+    description: Optional[StrictStr] = Field(default=None, description="User-facing free-text description of the workflow's purpose.", json_schema_extra={"examples": ["Screens EU customer addresses against KYT risk providers."]})
+    created_at: StrictStr = Field(description="Unix timestamp in seconds when the workflow was provisioned, encoded as a string.", alias="createdAt", json_schema_extra={"examples": ["1735689600"]})
+    steps: List[StepConfig] = Field(description="Flat list — one step per connector.", json_schema_extra={"examples": [[{"stepId": "f47ac10b-58cc-4372-a567-0e02b2c3d479", "connectorId": "kyt_trmlabs", "operations": [], "order": 0}]]})
     __properties: ClassVar[List[str]] = ["workflowId", "templateId", "status", "title", "description", "createdAt", "steps"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -51,8 +53,7 @@ class GetWorkflowResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -81,8 +82,7 @@ class GetWorkflowResponse(BaseModel):
         _items = []
         if self.steps:
             for _item_steps in self.steps:
-                if _item_steps:
-                    _items.append(_item_steps.to_dict())
+                _items.append(_item_steps.to_dict() if _item_steps is not None else None)
             _dict['steps'] = _items
         # set to None if template_id (nullable) is None
         # and model_fields_set contains the field

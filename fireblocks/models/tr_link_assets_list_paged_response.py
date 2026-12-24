@@ -24,6 +24,7 @@ from fireblocks.models.tr_link_paging import TRLinkPaging
 from fireblocks.models.tr_link_public_asset_info import TRLinkPublicAssetInfo
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TRLinkAssetsListPagedResponse(BaseModel):
     """
@@ -31,12 +32,13 @@ class TRLinkAssetsListPagedResponse(BaseModel):
     """ # noqa: E501
     data: List[TRLinkPublicAssetInfo] = Field(description="List of supported assets")
     paging: Optional[TRLinkPaging] = None
-    partner_can_handle_any_asset: StrictBool = Field(description="Whether partner can handle any asset (not just explicitly listed ones)", alias="partnerCanHandleAnyAsset")
-    note: StrictStr = Field(description="Note about asset support capabilities")
+    partner_can_handle_any_asset: StrictBool = Field(description="Whether partner can handle any asset (not just explicitly listed ones)", alias="partnerCanHandleAnyAsset", json_schema_extra={"examples": [True]})
+    note: StrictStr = Field(description="Note about asset support capabilities", json_schema_extra={"examples": ["Partner can handle assets beyond those explicitly listed"]})
     __properties: ClassVar[List[str]] = ["data", "paging", "partnerCanHandleAnyAsset", "note"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -48,8 +50,7 @@ class TRLinkAssetsListPagedResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -78,8 +79,7 @@ class TRLinkAssetsListPagedResponse(BaseModel):
         _items = []
         if self.data:
             for _item_data in self.data:
-                if _item_data:
-                    _items.append(_item_data.to_dict())
+                _items.append(_item_data.to_dict() if _item_data is not None else None)
             _dict['data'] = _items
         # override the default output from pydantic by calling `to_dict()` of paging
         if self.paging:

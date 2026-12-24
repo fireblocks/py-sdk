@@ -27,6 +27,7 @@ from fireblocks.models.tr_link_registration_result_full_payload import TRLinkReg
 from fireblocks.models.tr_link_result_full_payload import TRLinkResultFullPayload
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ComplianceResultFullPayload(BaseModel):
     """
@@ -42,7 +43,8 @@ class ComplianceResultFullPayload(BaseModel):
     __properties: ClassVar[List[str]] = ["aml", "tr", "amlList", "status", "amlRegistration", "trlinkRegistration", "trlinkDestinations"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -54,8 +56,7 @@ class ComplianceResultFullPayload(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -90,8 +91,7 @@ class ComplianceResultFullPayload(BaseModel):
         _items = []
         if self.aml_list:
             for _item_aml_list in self.aml_list:
-                if _item_aml_list:
-                    _items.append(_item_aml_list.to_dict())
+                _items.append(_item_aml_list.to_dict() if _item_aml_list is not None else None)
             _dict['amlList'] = _items
         # override the default output from pydantic by calling `to_dict()` of aml_registration
         if self.aml_registration:
@@ -103,8 +103,7 @@ class ComplianceResultFullPayload(BaseModel):
         _items = []
         if self.trlink_destinations:
             for _item_trlink_destinations in self.trlink_destinations:
-                if _item_trlink_destinations:
-                    _items.append(_item_trlink_destinations.to_dict())
+                _items.append(_item_trlink_destinations.to_dict() if _item_trlink_destinations is not None else None)
             _dict['trlinkDestinations'] = _items
         return _dict
 

@@ -26,23 +26,25 @@ from fireblocks.models.asset_note import AssetNote
 from fireblocks.models.asset_scope import AssetScope
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class AssetDetailsMetadata(BaseModel):
     """
     AssetDetailsMetadata
     """ # noqa: E501
     scope: AssetScope
-    verified: StrictBool = Field(description="Is asset verified by Fireblocks")
-    deprecated: StrictBool = Field(description="Is asset deprecated")
-    deprecation_referral_id: Optional[StrictStr] = Field(default=None, description="New asset ID replacement", alias="deprecationReferralId")
-    website: Optional[StrictStr] = Field(default=None, description="Vendor’s website")
+    verified: StrictBool = Field(description="Is asset verified by Fireblocks", json_schema_extra={"examples": [False]})
+    deprecated: StrictBool = Field(description="Is asset deprecated", json_schema_extra={"examples": [False]})
+    deprecation_referral_id: Optional[StrictStr] = Field(default=None, description="New asset ID replacement", alias="deprecationReferralId", json_schema_extra={"examples": ["056776ab-9efa-4219-9820-9ece0cc4d90d"]})
+    website: Optional[StrictStr] = Field(default=None, description="Vendor’s website", json_schema_extra={"examples": ["https://example.org"]})
     media: Optional[List[AssetMedia]] = Field(default=None, description="Asset’s media")
     note: Optional[AssetNote] = None
     features: Optional[List[AssetFeature]] = Field(default=None, description="Asset features")
     __properties: ClassVar[List[str]] = ["scope", "verified", "deprecated", "deprecationReferralId", "website", "media", "note", "features"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -54,8 +56,7 @@ class AssetDetailsMetadata(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -84,8 +85,7 @@ class AssetDetailsMetadata(BaseModel):
         _items = []
         if self.media:
             for _item_media in self.media:
-                if _item_media:
-                    _items.append(_item_media.to_dict())
+                _items.append(_item_media.to_dict() if _item_media is not None else None)
             _dict['media'] = _items
         # override the default output from pydantic by calling `to_dict()` of note
         if self.note:

@@ -23,18 +23,20 @@ from typing import Any, ClassVar, Dict, List
 from fireblocks.models.role_grantee import RoleGrantee
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class RoleDetails(BaseModel):
     """
     RoleDetails
     """ # noqa: E501
-    role_hash: StrictStr = Field(description="The role hash identifier", alias="roleHash")
-    description: StrictStr = Field(description="Human-readable description of the role")
-    accounts: List[RoleGrantee] = Field(description="List of accounts that have been granted this role")
+    role_hash: StrictStr = Field(description="The role hash identifier", alias="roleHash", json_schema_extra={"examples": ["0x0000000000000000000000000000000000000000000000000000000000000000"]})
+    description: StrictStr = Field(description="Human-readable description of the role", json_schema_extra={"examples": ["DEFAULT_ADMIN_ROLE"]})
+    accounts: List[RoleGrantee] = Field(description="List of accounts that have been granted this role", json_schema_extra={"examples": [[{"accountAddress": "0xC2c4e1Db41F0bB97996D0eD0542D2170d146FB66", "dateOfGrant": "2024-07-01T00:00:00.000Z"}]]})
     __properties: ClassVar[List[str]] = ["roleHash", "description", "accounts"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class RoleDetails(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -76,8 +77,7 @@ class RoleDetails(BaseModel):
         _items = []
         if self.accounts:
             for _item_accounts in self.accounts:
-                if _item_accounts:
-                    _items.append(_item_accounts.to_dict())
+                _items.append(_item_accounts.to_dict() if _item_accounts is not None else None)
             _dict['accounts'] = _items
         return _dict
 

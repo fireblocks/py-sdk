@@ -22,6 +22,7 @@ from fireblocks.models.aba_payment_info import AbaPaymentInfo
 from fireblocks.models.ach_payment_info import AchPaymentInfo
 from fireblocks.models.chaps_payment_info import ChapsPaymentInfo
 from fireblocks.models.cips_payment_info import CipsPaymentInfo
+from fireblocks.models.fedwire_payment_info import FedwirePaymentInfo
 from fireblocks.models.fps_hk_payment_info import FpsHkPaymentInfo
 from fireblocks.models.fps_uk_payment_info import FpsUkPaymentInfo
 from fireblocks.models.iban_payment_info import IbanPaymentInfo
@@ -41,7 +42,7 @@ from pydantic import StrictStr, Field
 from typing import Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
-ADDITIONALINFOREQUESTADDITIONALINFO_ONE_OF_SCHEMAS = ["AbaPaymentInfo", "AchPaymentInfo", "ChapsPaymentInfo", "CipsPaymentInfo", "FpsHkPaymentInfo", "FpsUkPaymentInfo", "IbanPaymentInfo", "InstaPayPaymentInfo", "InteracPaymentInfo", "LbtPaymentInfo", "MomoPaymentInfo", "NequiPaymentInfo", "PayidPaymentInfo", "PesonetPaymentInfo", "PixPaymentInfo", "SepaPaymentInfo", "SpeiAdvancedPaymentInfo", "SpeiBasicPaymentInfo", "UsWirePaymentInfo"]
+ADDITIONALINFOREQUESTADDITIONALINFO_ONE_OF_SCHEMAS = ["AbaPaymentInfo", "AchPaymentInfo", "ChapsPaymentInfo", "CipsPaymentInfo", "FedwirePaymentInfo", "FpsHkPaymentInfo", "FpsUkPaymentInfo", "IbanPaymentInfo", "InstaPayPaymentInfo", "InteracPaymentInfo", "LbtPaymentInfo", "MomoPaymentInfo", "NequiPaymentInfo", "PayidPaymentInfo", "PesonetPaymentInfo", "PixPaymentInfo", "SepaPaymentInfo", "SpeiAdvancedPaymentInfo", "SpeiBasicPaymentInfo", "UsWirePaymentInfo"]
 
 class AdditionalInfoRequestAdditionalInfo(BaseModel):
     """
@@ -63,30 +64,32 @@ class AdditionalInfoRequestAdditionalInfo(BaseModel):
     oneof_schema_7_validator: Optional[AchPaymentInfo] = None
     # data type: UsWirePaymentInfo
     oneof_schema_8_validator: Optional[UsWirePaymentInfo] = None
+    # data type: FedwirePaymentInfo
+    oneof_schema_9_validator: Optional[FedwirePaymentInfo] = None
     # data type: MomoPaymentInfo
-    oneof_schema_9_validator: Optional[MomoPaymentInfo] = None
+    oneof_schema_10_validator: Optional[MomoPaymentInfo] = None
     # data type: LbtPaymentInfo
-    oneof_schema_10_validator: Optional[LbtPaymentInfo] = None
+    oneof_schema_11_validator: Optional[LbtPaymentInfo] = None
     # data type: InteracPaymentInfo
-    oneof_schema_11_validator: Optional[InteracPaymentInfo] = None
+    oneof_schema_12_validator: Optional[InteracPaymentInfo] = None
     # data type: PayidPaymentInfo
-    oneof_schema_12_validator: Optional[PayidPaymentInfo] = None
+    oneof_schema_13_validator: Optional[PayidPaymentInfo] = None
     # data type: ChapsPaymentInfo
-    oneof_schema_13_validator: Optional[ChapsPaymentInfo] = None
+    oneof_schema_14_validator: Optional[ChapsPaymentInfo] = None
     # data type: CipsPaymentInfo
-    oneof_schema_14_validator: Optional[CipsPaymentInfo] = None
+    oneof_schema_15_validator: Optional[CipsPaymentInfo] = None
     # data type: NequiPaymentInfo
-    oneof_schema_15_validator: Optional[NequiPaymentInfo] = None
+    oneof_schema_16_validator: Optional[NequiPaymentInfo] = None
     # data type: FpsUkPaymentInfo
-    oneof_schema_16_validator: Optional[FpsUkPaymentInfo] = None
+    oneof_schema_17_validator: Optional[FpsUkPaymentInfo] = None
     # data type: FpsHkPaymentInfo
-    oneof_schema_17_validator: Optional[FpsHkPaymentInfo] = None
+    oneof_schema_18_validator: Optional[FpsHkPaymentInfo] = None
     # data type: InstaPayPaymentInfo
-    oneof_schema_18_validator: Optional[InstaPayPaymentInfo] = None
+    oneof_schema_19_validator: Optional[InstaPayPaymentInfo] = None
     # data type: PesonetPaymentInfo
-    oneof_schema_19_validator: Optional[PesonetPaymentInfo] = None
-    actual_instance: Optional[Union[AbaPaymentInfo, AchPaymentInfo, ChapsPaymentInfo, CipsPaymentInfo, FpsHkPaymentInfo, FpsUkPaymentInfo, IbanPaymentInfo, InstaPayPaymentInfo, InteracPaymentInfo, LbtPaymentInfo, MomoPaymentInfo, NequiPaymentInfo, PayidPaymentInfo, PesonetPaymentInfo, PixPaymentInfo, SepaPaymentInfo, SpeiAdvancedPaymentInfo, SpeiBasicPaymentInfo, UsWirePaymentInfo]] = None
-    one_of_schemas: Set[str] = { "AbaPaymentInfo", "AchPaymentInfo", "ChapsPaymentInfo", "CipsPaymentInfo", "FpsHkPaymentInfo", "FpsUkPaymentInfo", "IbanPaymentInfo", "InstaPayPaymentInfo", "InteracPaymentInfo", "LbtPaymentInfo", "MomoPaymentInfo", "NequiPaymentInfo", "PayidPaymentInfo", "PesonetPaymentInfo", "PixPaymentInfo", "SepaPaymentInfo", "SpeiAdvancedPaymentInfo", "SpeiBasicPaymentInfo", "UsWirePaymentInfo" }
+    oneof_schema_20_validator: Optional[PesonetPaymentInfo] = None
+    actual_instance: Optional[Union[AbaPaymentInfo, AchPaymentInfo, ChapsPaymentInfo, CipsPaymentInfo, FedwirePaymentInfo, FpsHkPaymentInfo, FpsUkPaymentInfo, IbanPaymentInfo, InstaPayPaymentInfo, InteracPaymentInfo, LbtPaymentInfo, MomoPaymentInfo, NequiPaymentInfo, PayidPaymentInfo, PesonetPaymentInfo, PixPaymentInfo, SepaPaymentInfo, SpeiAdvancedPaymentInfo, SpeiBasicPaymentInfo, UsWirePaymentInfo]] = None
+    one_of_schemas: Set[str] = { "AbaPaymentInfo", "AchPaymentInfo", "ChapsPaymentInfo", "CipsPaymentInfo", "FedwirePaymentInfo", "FpsHkPaymentInfo", "FpsUkPaymentInfo", "IbanPaymentInfo", "InstaPayPaymentInfo", "InteracPaymentInfo", "LbtPaymentInfo", "MomoPaymentInfo", "NequiPaymentInfo", "PayidPaymentInfo", "PesonetPaymentInfo", "PixPaymentInfo", "SepaPaymentInfo", "SpeiAdvancedPaymentInfo", "SpeiBasicPaymentInfo", "UsWirePaymentInfo" }
 
     model_config = ConfigDict(
         validate_assignment=True,
@@ -149,6 +152,11 @@ class AdditionalInfoRequestAdditionalInfo(BaseModel):
             error_messages.append(f"Error! Input type `{type(v)}` is not `UsWirePaymentInfo`")
         else:
             match += 1
+        # validate data type: FedwirePaymentInfo
+        if not isinstance(v, FedwirePaymentInfo):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `FedwirePaymentInfo`")
+        else:
+            match += 1
         # validate data type: MomoPaymentInfo
         if not isinstance(v, MomoPaymentInfo):
             error_messages.append(f"Error! Input type `{type(v)}` is not `MomoPaymentInfo`")
@@ -206,10 +214,10 @@ class AdditionalInfoRequestAdditionalInfo(BaseModel):
             match += 1
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when setting `actual_instance` in AdditionalInfoRequestAdditionalInfo with oneOf schemas: AbaPaymentInfo, AchPaymentInfo, ChapsPaymentInfo, CipsPaymentInfo, FpsHkPaymentInfo, FpsUkPaymentInfo, IbanPaymentInfo, InstaPayPaymentInfo, InteracPaymentInfo, LbtPaymentInfo, MomoPaymentInfo, NequiPaymentInfo, PayidPaymentInfo, PesonetPaymentInfo, PixPaymentInfo, SepaPaymentInfo, SpeiAdvancedPaymentInfo, SpeiBasicPaymentInfo, UsWirePaymentInfo. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when setting `actual_instance` in AdditionalInfoRequestAdditionalInfo with oneOf schemas: AbaPaymentInfo, AchPaymentInfo, ChapsPaymentInfo, CipsPaymentInfo, FedwirePaymentInfo, FpsHkPaymentInfo, FpsUkPaymentInfo, IbanPaymentInfo, InstaPayPaymentInfo, InteracPaymentInfo, LbtPaymentInfo, MomoPaymentInfo, NequiPaymentInfo, PayidPaymentInfo, PesonetPaymentInfo, PixPaymentInfo, SepaPaymentInfo, SpeiAdvancedPaymentInfo, SpeiBasicPaymentInfo, UsWirePaymentInfo. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when setting `actual_instance` in AdditionalInfoRequestAdditionalInfo with oneOf schemas: AbaPaymentInfo, AchPaymentInfo, ChapsPaymentInfo, CipsPaymentInfo, FpsHkPaymentInfo, FpsUkPaymentInfo, IbanPaymentInfo, InstaPayPaymentInfo, InteracPaymentInfo, LbtPaymentInfo, MomoPaymentInfo, NequiPaymentInfo, PayidPaymentInfo, PesonetPaymentInfo, PixPaymentInfo, SepaPaymentInfo, SpeiAdvancedPaymentInfo, SpeiBasicPaymentInfo, UsWirePaymentInfo. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when setting `actual_instance` in AdditionalInfoRequestAdditionalInfo with oneOf schemas: AbaPaymentInfo, AchPaymentInfo, ChapsPaymentInfo, CipsPaymentInfo, FedwirePaymentInfo, FpsHkPaymentInfo, FpsUkPaymentInfo, IbanPaymentInfo, InstaPayPaymentInfo, InteracPaymentInfo, LbtPaymentInfo, MomoPaymentInfo, NequiPaymentInfo, PayidPaymentInfo, PesonetPaymentInfo, PixPaymentInfo, SepaPaymentInfo, SpeiAdvancedPaymentInfo, SpeiBasicPaymentInfo, UsWirePaymentInfo. Details: " + ", ".join(error_messages))
         else:
             return v
 
@@ -269,6 +277,12 @@ class AdditionalInfoRequestAdditionalInfo(BaseModel):
         # deserialize data into UsWirePaymentInfo
         try:
             instance.actual_instance = UsWirePaymentInfo.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into FedwirePaymentInfo
+        try:
+            instance.actual_instance = FedwirePaymentInfo.from_json(json_str)
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
@@ -341,10 +355,10 @@ class AdditionalInfoRequestAdditionalInfo(BaseModel):
 
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when deserializing the JSON string into AdditionalInfoRequestAdditionalInfo with oneOf schemas: AbaPaymentInfo, AchPaymentInfo, ChapsPaymentInfo, CipsPaymentInfo, FpsHkPaymentInfo, FpsUkPaymentInfo, IbanPaymentInfo, InstaPayPaymentInfo, InteracPaymentInfo, LbtPaymentInfo, MomoPaymentInfo, NequiPaymentInfo, PayidPaymentInfo, PesonetPaymentInfo, PixPaymentInfo, SepaPaymentInfo, SpeiAdvancedPaymentInfo, SpeiBasicPaymentInfo, UsWirePaymentInfo. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when deserializing the JSON string into AdditionalInfoRequestAdditionalInfo with oneOf schemas: AbaPaymentInfo, AchPaymentInfo, ChapsPaymentInfo, CipsPaymentInfo, FedwirePaymentInfo, FpsHkPaymentInfo, FpsUkPaymentInfo, IbanPaymentInfo, InstaPayPaymentInfo, InteracPaymentInfo, LbtPaymentInfo, MomoPaymentInfo, NequiPaymentInfo, PayidPaymentInfo, PesonetPaymentInfo, PixPaymentInfo, SepaPaymentInfo, SpeiAdvancedPaymentInfo, SpeiBasicPaymentInfo, UsWirePaymentInfo. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when deserializing the JSON string into AdditionalInfoRequestAdditionalInfo with oneOf schemas: AbaPaymentInfo, AchPaymentInfo, ChapsPaymentInfo, CipsPaymentInfo, FpsHkPaymentInfo, FpsUkPaymentInfo, IbanPaymentInfo, InstaPayPaymentInfo, InteracPaymentInfo, LbtPaymentInfo, MomoPaymentInfo, NequiPaymentInfo, PayidPaymentInfo, PesonetPaymentInfo, PixPaymentInfo, SepaPaymentInfo, SpeiAdvancedPaymentInfo, SpeiBasicPaymentInfo, UsWirePaymentInfo. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when deserializing the JSON string into AdditionalInfoRequestAdditionalInfo with oneOf schemas: AbaPaymentInfo, AchPaymentInfo, ChapsPaymentInfo, CipsPaymentInfo, FedwirePaymentInfo, FpsHkPaymentInfo, FpsUkPaymentInfo, IbanPaymentInfo, InstaPayPaymentInfo, InteracPaymentInfo, LbtPaymentInfo, MomoPaymentInfo, NequiPaymentInfo, PayidPaymentInfo, PesonetPaymentInfo, PixPaymentInfo, SepaPaymentInfo, SpeiAdvancedPaymentInfo, SpeiBasicPaymentInfo, UsWirePaymentInfo. Details: " + ", ".join(error_messages))
         else:
             return instance
 
@@ -358,7 +372,7 @@ class AdditionalInfoRequestAdditionalInfo(BaseModel):
         else:
             return json.dumps(self.actual_instance)
 
-    def to_dict(self) -> Optional[Union[Dict[str, Any], AbaPaymentInfo, AchPaymentInfo, ChapsPaymentInfo, CipsPaymentInfo, FpsHkPaymentInfo, FpsUkPaymentInfo, IbanPaymentInfo, InstaPayPaymentInfo, InteracPaymentInfo, LbtPaymentInfo, MomoPaymentInfo, NequiPaymentInfo, PayidPaymentInfo, PesonetPaymentInfo, PixPaymentInfo, SepaPaymentInfo, SpeiAdvancedPaymentInfo, SpeiBasicPaymentInfo, UsWirePaymentInfo]]:
+    def to_dict(self) -> Optional[Union[Dict[str, Any], AbaPaymentInfo, AchPaymentInfo, ChapsPaymentInfo, CipsPaymentInfo, FedwirePaymentInfo, FpsHkPaymentInfo, FpsUkPaymentInfo, IbanPaymentInfo, InstaPayPaymentInfo, InteracPaymentInfo, LbtPaymentInfo, MomoPaymentInfo, NequiPaymentInfo, PayidPaymentInfo, PesonetPaymentInfo, PixPaymentInfo, SepaPaymentInfo, SpeiAdvancedPaymentInfo, SpeiBasicPaymentInfo, UsWirePaymentInfo]]:
         """Returns the dict representation of the actual instance"""
         if self.actual_instance is None:
             return None

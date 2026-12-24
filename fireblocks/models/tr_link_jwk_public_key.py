@@ -22,16 +22,17 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TRLinkJwkPublicKey(BaseModel):
     """
     JSON Web Key (JWK) format public key
     """ # noqa: E501
-    kty: StrictStr = Field(description="Key type")
-    e: StrictStr = Field(description="RSA public exponent")
-    use: StrictStr = Field(description="Public key use (encryption)")
-    kid: StrictStr = Field(description="Key ID")
-    n: StrictStr = Field(description="RSA modulus")
+    kty: StrictStr = Field(description="Key type", json_schema_extra={"examples": ["RSA"]})
+    e: StrictStr = Field(description="RSA public exponent", json_schema_extra={"examples": ["AQAB"]})
+    use: StrictStr = Field(description="Public key use (encryption)", json_schema_extra={"examples": ["enc"]})
+    kid: StrictStr = Field(description="Key ID", json_schema_extra={"examples": ["key-12345"]})
+    n: StrictStr = Field(description="RSA modulus", json_schema_extra={"examples": ["xGOr-H7A..."]})
     __properties: ClassVar[List[str]] = ["kty", "e", "use", "kid", "n"]
 
     @field_validator('kty')
@@ -49,7 +50,8 @@ class TRLinkJwkPublicKey(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -61,8 +63,7 @@ class TRLinkJwkPublicKey(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

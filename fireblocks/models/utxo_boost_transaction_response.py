@@ -22,19 +22,20 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class UtxoBoostTransactionResponse(BaseModel):
     """
     The outcome of a boost. Returned with 200 when the boost was created and with 400 when it was refused; boostStatus says which, and a refusal carries the figures needed to retry.
     """ # noqa: E501
-    boost_status: StrictStr = Field(description="UTXO_BOOST_STATUS_SUCCESS when the child transaction was created; any other value is a refusal. UTXO_BOOST_STATUS_FEE_EXCEEDS_MAX_FEE: the fee would be above the maxFee you sent. UTXO_BOOST_STATUS_FEE_RATE_EXCEEDS_CAP: the child's own fee rate would be above the limit the network node accepts. UTXO_BOOST_STATUS_FEE_EXCEEDS_SYSTEM_CAP: the total fee would be above the maximum Fireblocks allows for one boost, whatever maxFee says. UTXO_BOOST_STATUS_FAILED: any other refusal, including the child transfer itself being refused (balance, policy, address, with the reason in transferStatus) and internal problems that give you nothing to act on. UTXO_BOOST_STATUS_CHAIN_TOO_LONG can be retried, with a new Idempotency-Key, once some of the chain confirms.", alias="boostStatus")
-    transfer_status: Optional[StrictStr] = Field(default=None, description="The transfer status of the child transaction, with the same values POST /transactions uses, e.g. SUCCESS.", alias="transferStatus")
-    tx_id: StrictStr = Field(description="The ID of the new child transaction that carries the fee when one was created; otherwise the transaction that was asked about.", alias="txId")
-    tx_status: Optional[StrictStr] = Field(default=None, description="The status of the child transaction when one was created.", alias="txStatus")
-    actual_boosted_tx_id: Optional[StrictStr] = Field(default=None, description="The transaction the child was actually attached to. A child can only attach at the end of a chain, so if the target already had unconfirmed descendants this is the last of them, and the boost pays for all of them.", alias="actualBoostedTxId")
-    error_description: Optional[StrictStr] = Field(default=None, description="Why the boost was refused.", alias="errorDescription")
-    required_fee: Optional[StrictStr] = Field(default=None, description="The fee the boost would have needed, in satoshi. Set when maxFee was too low, so the request can be repeated with that value. Also set when the maximum we allow, or the vault's funds, were the limit; raising maxFee does not help then.", alias="requiredFee")
-    current_fee_rate: Optional[StrictStr] = Field(default=None, description="What the unconfirmed chain already pays, in satoshi per vbyte. Set when the requested rate did not exceed it.", alias="currentFeeRate")
+    boost_status: StrictStr = Field(description="UTXO_BOOST_STATUS_SUCCESS when the child transaction was created; any other value is a refusal. UTXO_BOOST_STATUS_FEE_EXCEEDS_MAX_FEE: the fee would be above the maxFee you sent. UTXO_BOOST_STATUS_FEE_RATE_EXCEEDS_CAP: the child's own fee rate would be above the limit the network node accepts. UTXO_BOOST_STATUS_FEE_EXCEEDS_SYSTEM_CAP: the total fee would be above the maximum Fireblocks allows for one boost, whatever maxFee says. UTXO_BOOST_STATUS_FAILED: any other refusal, including the child transfer itself being refused (balance, policy, address, with the reason in transferStatus) and internal problems that give you nothing to act on. UTXO_BOOST_STATUS_CHAIN_TOO_LONG can be retried, with a new Idempotency-Key, once some of the chain confirms.", alias="boostStatus", json_schema_extra={"examples": ["UTXO_BOOST_STATUS_SUCCESS"]})
+    transfer_status: Optional[StrictStr] = Field(default=None, description="The transfer status of the child transaction, with the same values POST /transactions uses, e.g. SUCCESS.", alias="transferStatus", json_schema_extra={"examples": ["SUCCESS"]})
+    tx_id: StrictStr = Field(description="The ID of the new child transaction that carries the fee when one was created; otherwise the transaction that was asked about.", alias="txId", json_schema_extra={"examples": ["3b0d6a52-9f1c-4f55-8d3a-6c3d7a1e9b10"]})
+    tx_status: Optional[StrictStr] = Field(default=None, description="The status of the child transaction when one was created.", alias="txStatus", json_schema_extra={"examples": ["SUBMITTED"]})
+    actual_boosted_tx_id: Optional[StrictStr] = Field(default=None, description="The transaction the child was actually attached to. A child can only attach at the end of a chain, so if the target already had unconfirmed descendants this is the last of them, and the boost pays for all of them.", alias="actualBoostedTxId", json_schema_extra={"examples": ["7c1f9d3e-0a64-4f0e-8c0b-41b0a7f0b2aa"]})
+    error_description: Optional[StrictStr] = Field(default=None, description="Why the boost was refused.", alias="errorDescription", json_schema_extra={"examples": ["Boost needs 90000 sat, above the requested ceiling of 50000 sat"]})
+    required_fee: Optional[StrictStr] = Field(default=None, description="The fee the boost would have needed, in satoshi. Set when maxFee was too low, so the request can be repeated with that value. Also set when the maximum we allow, or the vault's funds, were the limit; raising maxFee does not help then.", alias="requiredFee", json_schema_extra={"examples": ["90000"]})
+    current_fee_rate: Optional[StrictStr] = Field(default=None, description="What the unconfirmed chain already pays, in satoshi per vbyte. Set when the requested rate did not exceed it.", alias="currentFeeRate", json_schema_extra={"examples": ["40.5"]})
     __properties: ClassVar[List[str]] = ["boostStatus", "transferStatus", "txId", "txStatus", "actualBoostedTxId", "errorDescription", "requiredFee", "currentFeeRate"]
 
     @field_validator('boost_status')
@@ -45,7 +46,8 @@ class UtxoBoostTransactionResponse(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -57,8 +59,7 @@ class UtxoBoostTransactionResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

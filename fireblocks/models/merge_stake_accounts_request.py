@@ -20,23 +20,26 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from fireblocks.models.fee_level import FeeLevel
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class MergeStakeAccountsRequest(BaseModel):
     """
     MergeStakeAccountsRequest
     """ # noqa: E501
-    source_id: StrictStr = Field(description="Id of the source position to merge from", alias="sourceId")
-    destination_id: StrictStr = Field(description="Id of the destination position to merge into", alias="destinationId")
-    fee: Optional[StrictStr] = Field(default=None, description="Represents the fee for a transaction, which can be specified as a percentage value. Only one of fee/feeLevel is required.")
+    source_id: UUID = Field(description="Id of the source position to merge from", alias="sourceId", json_schema_extra={"examples": ["b70701f4-d7b1-4795-a8ee-b09cdb5b850d"]})
+    destination_id: UUID = Field(description="Id of the destination position to merge into", alias="destinationId")
+    fee: Optional[StrictStr] = Field(default=None, description="Represents the fee for a transaction, which can be specified as a percentage value. Only one of fee/feeLevel is required.", json_schema_extra={"examples": ["7"]})
     fee_level: Optional[FeeLevel] = Field(default=None, alias="feeLevel")
-    tx_note: Optional[StrictStr] = Field(default=None, description="The note to associate with the merge transaction.", alias="txNote")
+    tx_note: Optional[StrictStr] = Field(default=None, description="The note to associate with the merge transaction.", alias="txNote", json_schema_extra={"examples": ["Merging stake for optimization"]})
     __properties: ClassVar[List[str]] = ["sourceId", "destinationId", "fee", "feeLevel", "txNote"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -48,8 +51,7 @@ class MergeStakeAccountsRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

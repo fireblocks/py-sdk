@@ -23,17 +23,19 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class AccessRegistryAddressItem(BaseModel):
     """
     AccessRegistryAddressItem
     """ # noqa: E501
-    address: StrictStr = Field(description="The address that was added to the access registry")
-    date_added: datetime = Field(description="The date when the address was added to the access registry", alias="dateAdded")
+    address: StrictStr = Field(description="The address that was added to the access registry", json_schema_extra={"examples": ["0xC2c4e1Db41F0bB97996D0eD0542D2170d146FB66"]})
+    date_added: datetime = Field(description="The date when the address was added to the access registry", alias="dateAdded", json_schema_extra={"examples": ["2024-07-01T00:00:00Z"]})
     __properties: ClassVar[List[str]] = ["address", "dateAdded"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +47,7 @@ class AccessRegistryAddressItem(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

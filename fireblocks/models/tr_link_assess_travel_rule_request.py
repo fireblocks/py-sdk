@@ -20,33 +20,36 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from fireblocks.models.tr_link_destination_transfer_peer_path import TRLinkDestinationTransferPeerPath
 from fireblocks.models.tr_link_source_transfer_peer_path import TRLinkSourceTransferPeerPath
 from fireblocks.models.tr_link_transaction_direction import TRLinkTransactionDirection
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TRLinkAssessTravelRuleRequest(BaseModel):
     """
     Request to assess whether Travel Rule compliance is required for a transaction
     """ # noqa: E501
-    tx_id: Optional[StrictStr] = Field(default=None, description="Fireblocks transaction ID (optional) - RECOMMENDED for inbound transactions", alias="txId")
-    amount: Optional[StrictStr] = Field(default=None, description="Transaction amount (required when txId not provided)")
-    amount_usd: Optional[StrictStr] = Field(default=None, description="Transaction amount in USD (optional)", alias="amountUSD")
+    tx_id: Optional[UUID] = Field(default=None, description="Fireblocks transaction ID (optional) - RECOMMENDED for inbound transactions", alias="txId", json_schema_extra={"examples": ["550e8400-e29b-41d4-a716-446655440000"]})
+    amount: Optional[StrictStr] = Field(default=None, description="Transaction amount (required when txId not provided)", json_schema_extra={"examples": ["1000"]})
+    amount_usd: Optional[StrictStr] = Field(default=None, description="Transaction amount in USD (optional)", alias="amountUSD", json_schema_extra={"examples": ["1000.50"]})
     destination: Optional[TRLinkDestinationTransferPeerPath] = None
-    dest_address: Optional[StrictStr] = Field(default=None, description="Destination address (optional)", alias="destAddress")
-    dest_tag: Optional[StrictStr] = Field(default=None, description="Destination tag (optional)", alias="destTag")
+    dest_address: Optional[StrictStr] = Field(default=None, description="Destination address (optional)", alias="destAddress", json_schema_extra={"examples": ["0x8d12A197cB00D4747a1fe03395095ce2A5CC6819"]})
+    dest_tag: Optional[StrictStr] = Field(default=None, description="Destination tag (optional)", alias="destTag", json_schema_extra={"examples": ["1234567890"]})
     source: Optional[TRLinkSourceTransferPeerPath] = None
-    src_address: Optional[StrictStr] = Field(default=None, description="Source address (optional)", alias="srcAddress")
-    asset_id: Optional[StrictStr] = Field(default=None, description="Asset identifier (e.g., ETH, BTC, USDC)", alias="assetId")
+    src_address: Optional[StrictStr] = Field(default=None, description="Source address (optional)", alias="srcAddress", json_schema_extra={"examples": ["0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb"]})
+    asset_id: Optional[StrictStr] = Field(default=None, description="Asset identifier (e.g., ETH, BTC, USDC)", alias="assetId", json_schema_extra={"examples": ["USDT_ERC20"]})
     direction: Optional[TRLinkTransactionDirection] = None
-    tx_hash: Optional[StrictStr] = Field(default=None, description="Transaction hash (optional)", alias="txHash")
-    originator_vasp_id: Optional[StrictStr] = Field(default=None, description="Originator VASP identifier - required for inbound transactions", alias="originatorVaspId")
-    beneficiary_vasp_id: Optional[StrictStr] = Field(default=None, description="Beneficiary VASP identifier - required for outbound transactions", alias="beneficiaryVaspId")
+    tx_hash: Optional[StrictStr] = Field(default=None, description="Transaction hash (optional)", alias="txHash", json_schema_extra={"examples": ["0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef"]})
+    originator_vasp_id: Optional[StrictStr] = Field(default=None, description="Originator VASP identifier - required for inbound transactions", alias="originatorVaspId", json_schema_extra={"examples": ["did:ethr:0x1234567890abcdef"]})
+    beneficiary_vasp_id: Optional[StrictStr] = Field(default=None, description="Beneficiary VASP identifier - required for outbound transactions", alias="beneficiaryVaspId", json_schema_extra={"examples": ["did:ethr:0xfedcba0987654321"]})
     __properties: ClassVar[List[str]] = ["txId", "amount", "amountUSD", "destination", "destAddress", "destTag", "source", "srcAddress", "assetId", "direction", "txHash", "originatorVaspId", "beneficiaryVaspId"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -58,8 +61,7 @@ class TRLinkAssessTravelRuleRequest(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

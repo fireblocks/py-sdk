@@ -26,6 +26,7 @@ from fireblocks.models.side import Side
 from fireblocks.models.transfer_rail import TransferRail
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class RateOffer(BaseModel):
     """
@@ -36,15 +37,15 @@ class RateOffer(BaseModel):
     base_asset_rail: Optional[TransferRail] = Field(default=None, alias="baseAssetRail")
     quote_asset_id: StrictStr = Field(description="The target asset identifier", alias="quoteAssetId")
     quote_asset_rail: Optional[TransferRail] = Field(default=None, alias="quoteAssetRail")
-    rate: Annotated[str, Field(strict=True)] = Field(description="The indicative exchange rate — the number of units of the quote asset that equal 1 unit of the base asset. For example, if base is BTC and quote is USD, a rate of 75000 means 1 BTC = 75,000 USD.")
+    rate: Annotated[str, Field(strict=True)] = Field(description="The indicative exchange rate — the number of units of the quote asset that equal 1 unit of the base asset. For example, if base is BTC and quote is USD, a rate of 75000 means 1 BTC = 75,000 USD.", json_schema_extra={"examples": ["1.2345"]})
     side: Optional[Side] = None
-    offer_type: StrictStr = Field(description="The type of offer — RATE for indicative pricing.", alias="offerType")
+    offer_type: StrictStr = Field(description="The type of offer — RATE for indicative pricing.", alias="offerType", json_schema_extra={"examples": ["RATE"]})
     __properties: ClassVar[List[str]] = ["via", "baseAssetId", "baseAssetRail", "quoteAssetId", "quoteAssetRail", "rate", "side", "offerType"]
 
-    @field_validator('rate')
+    @field_validator('rate', mode="before")
     def rate_validate_regular_expression(cls, value):
         """Validates the regular expression"""
-        if not re.match(r"^\d+(\.\d+)?$", value):
+        if isinstance(value, str) and not re.match(r"^\d+(\.\d+)?$", value):
             raise ValueError(r"must validate the regular expression /^\d+(\.\d+)?$/")
         return value
 
@@ -56,7 +57,8 @@ class RateOffer(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -68,8 +70,7 @@ class RateOffer(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -22,19 +22,21 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TRLinkTransferPeerPath(BaseModel):
     """
     Transfer peer path for destination matching
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description="Peer type")
-    id: Optional[StrictStr] = Field(default=None, description="Peer ID")
-    sub_type: Optional[StrictStr] = Field(default=None, description="Peer subtype", alias="subType")
-    address: Optional[StrictStr] = Field(default=None, description="Peer address")
+    type: Optional[StrictStr] = Field(default=None, description="Peer type", json_schema_extra={"examples": ["VAULT_ACCOUNT"]})
+    id: Optional[StrictStr] = Field(default=None, description="Peer ID", json_schema_extra={"examples": ["12"]})
+    sub_type: Optional[StrictStr] = Field(default=None, description="Peer subtype", alias="subType", json_schema_extra={"examples": ["0"]})
+    address: Optional[StrictStr] = Field(default=None, description="Peer address", json_schema_extra={"examples": ["0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb"]})
     __properties: ClassVar[List[str]] = ["type", "id", "subType", "address"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class TRLinkTransferPeerPath(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

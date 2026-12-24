@@ -23,6 +23,7 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.account_holder_details import AccountHolderDetails
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class PixAddress(BaseModel):
     """
@@ -33,8 +34,8 @@ class PixAddress(BaseModel):
     key_type: StrictStr = Field(alias="keyType")
     bank_name: Optional[StrictStr] = Field(default=None, alias="bankName")
     bank_code: Optional[StrictStr] = Field(default=None, alias="bankCode")
-    qr_code: Optional[StrictStr] = Field(default=None, description="The QR code to be used for the transfer", alias="qrCode")
-    expiration_date: Optional[StrictStr] = Field(default=None, description="The expiration date of the QR code", alias="expirationDate")
+    qr_code: Optional[StrictStr] = Field(default=None, description="The QR code to be used for the transfer", alias="qrCode", json_schema_extra={"examples": ["qr_code_number"]})
+    expiration_date: Optional[StrictStr] = Field(default=None, description="The expiration date of the QR code", alias="expirationDate", json_schema_extra={"examples": ["2025-01-15T12:00:00Z"]})
     __properties: ClassVar[List[str]] = ["accountHolder", "pixKey", "keyType", "bankName", "bankCode", "qrCode", "expirationDate"]
 
     @field_validator('key_type')
@@ -45,7 +46,8 @@ class PixAddress(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -57,8 +59,7 @@ class PixAddress(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

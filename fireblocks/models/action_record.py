@@ -22,17 +22,18 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ActionRecord(BaseModel):
     """
     One row in the lending action execution sequence.
     """ # noqa: E501
-    action_type: StrictStr = Field(description="Kind of step in the lending sequence.", alias="actionType")
-    status: StrictStr = Field(description="Step lifecycle status.")
-    tx_id: Optional[StrictStr] = Field(default=None, description="Fireblocks transaction id when applicable (unset when NOT_STARTED).", alias="txId")
-    tx_hash: Optional[StrictStr] = Field(default=None, description="On-chain transaction hash when applicable (unset when NOT_STARTED).", alias="txHash")
+    action_type: StrictStr = Field(description="Kind of step in the lending sequence.", alias="actionType", json_schema_extra={"examples": ["APPROVE"]})
+    status: StrictStr = Field(description="Step lifecycle status.", json_schema_extra={"examples": ["COMPLETED"]})
+    tx_id: Optional[StrictStr] = Field(default=None, description="Fireblocks transaction id when applicable (unset when NOT_STARTED).", alias="txId", json_schema_extra={"examples": ["tx_abc123def456"]})
+    tx_hash: Optional[StrictStr] = Field(default=None, description="On-chain transaction hash when applicable (unset when NOT_STARTED).", alias="txHash", json_schema_extra={"examples": ["0x1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b"]})
     error_message: Optional[StrictStr] = Field(default=None, description="Error detail when the step failed.", alias="errorMessage")
-    updated_at: StrictStr = Field(description="Last update time (ISO-8601); may be empty when status is NOT_STARTED.", alias="updatedAt")
+    updated_at: StrictStr = Field(description="Last update time (ISO-8601); may be empty when status is NOT_STARTED.", alias="updatedAt", json_schema_extra={"examples": ["2025-03-20T08:30:00Z"]})
     __properties: ClassVar[List[str]] = ["actionType", "status", "txId", "txHash", "errorMessage", "updatedAt"]
 
     @field_validator('action_type')
@@ -50,7 +51,8 @@ class ActionRecord(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -62,8 +64,7 @@ class ActionRecord(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -22,14 +22,15 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_v
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class PublicKeyInformation(BaseModel):
     """
     PublicKeyInformation
     """ # noqa: E501
     algorithm: Optional[StrictStr] = Field(default=None, description="Elliptic Curve")
-    derivation_path: Optional[List[StrictInt]] = Field(default=None, description="BIP44 derivation path", alias="derivationPath")
-    public_key: Optional[StrictStr] = Field(default=None, description="Compressed/Uncompressed public key value in hex representation", alias="publicKey")
+    derivation_path: Optional[List[StrictInt]] = Field(default=None, description="BIP44 derivation path", alias="derivationPath", json_schema_extra={"examples": [[44, 0, 0, 0, 0]]})
+    public_key: Optional[StrictStr] = Field(default=None, description="Compressed/Uncompressed public key value in hex representation", alias="publicKey", json_schema_extra={"examples": ["1044c36403c1802818b472398f546a43a0d91569d5583a6e807c3825b155c7bd"]})
     __properties: ClassVar[List[str]] = ["algorithm", "derivationPath", "publicKey"]
 
     @field_validator('algorithm')
@@ -43,7 +44,8 @@ class PublicKeyInformation(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -55,8 +57,7 @@ class PublicKeyInformation(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

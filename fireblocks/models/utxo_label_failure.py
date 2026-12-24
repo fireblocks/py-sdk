@@ -23,14 +23,15 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.utxo_identifier import UtxoIdentifier
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class UtxoLabelFailure(BaseModel):
     """
     A requested identifier that blocked the label request, with the reason it could not be labelled.
     """ # noqa: E501
     identifier: UtxoIdentifier = Field(description="The identifier exactly as it was sent in the request.")
-    reason: StrictStr = Field(description="Why the identifier could not be labelled: - `NOT_FOUND` — no UTXO for it in this vault and asset. Retrying can work once it is indexed. - `NOT_LABELLABLE` — the UTXO exists but can no longer be labelled (spent, or removed; for a transaction ID, every output). Retrying will not help.")
-    utxo_status: Optional[StrictStr] = Field(default=None, description="The UTXO status behind the reason, when one explains it. With `NOT_FOUND`, `REMOVED` means the UTXO was removed within the last hour and may still reappear; if it does not, the same request returns `NOT_LABELLABLE` after about an hour.", alias="utxoStatus")
+    reason: StrictStr = Field(description="Why the identifier could not be labelled: - `NOT_FOUND` — no UTXO for it in this vault and asset. Retrying can work once it is indexed. - `NOT_LABELLABLE` — the UTXO exists but can no longer be labelled (spent, or removed; for a transaction ID, every output). Retrying will not help.", json_schema_extra={"examples": ["NOT_LABELLABLE"]})
+    utxo_status: Optional[StrictStr] = Field(default=None, description="The UTXO status behind the reason, when one explains it. With `NOT_FOUND`, `REMOVED` means the UTXO was removed within the last hour and may still reappear; if it does not, the same request returns `NOT_LABELLABLE` after about an hour.", alias="utxoStatus", json_schema_extra={"examples": ["SPENT"]})
     __properties: ClassVar[List[str]] = ["identifier", "reason", "utxoStatus"]
 
     @field_validator('reason')
@@ -51,7 +52,8 @@ class UtxoLabelFailure(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -63,8 +65,7 @@ class UtxoLabelFailure(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

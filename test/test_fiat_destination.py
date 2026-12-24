@@ -37,19 +37,21 @@ class TestFiatDestination(unittest.TestCase):
         if include_optional:
             return FiatDestination(
                 type = 'IBAN',
-                address = fireblocks.models.pesonet_address.PesonetAddress(
+                address = fireblocks.models.fedwire_address.FedwireAddress(
                     account_holder = {"name":"John Smith","city":"New York","country":"US","subdivision":"NY","address":"123 Wall Street, Apt 4B","postalCode":"10005"}, 
-                    bank_name = 'BPI', 
-                    account_number = '001234567890', ),
+                    bank_name = 'Chase Bank', 
+                    bank_account_number = '1234567890', 
+                    routing_number = '021000021', ),
                 reference_id = 'INV-2024-0001'
             )
         else:
             return FiatDestination(
                 type = 'IBAN',
-                address = fireblocks.models.pesonet_address.PesonetAddress(
+                address = fireblocks.models.fedwire_address.FedwireAddress(
                     account_holder = {"name":"John Smith","city":"New York","country":"US","subdivision":"NY","address":"123 Wall Street, Apt 4B","postalCode":"10005"}, 
-                    bank_name = 'BPI', 
-                    account_number = '001234567890', ),
+                    bank_name = 'Chase Bank', 
+                    bank_account_number = '1234567890', 
+                    routing_number = '021000021', ),
         )
         """
 

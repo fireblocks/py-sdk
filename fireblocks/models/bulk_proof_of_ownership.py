@@ -23,17 +23,19 @@ from typing import Any, ClassVar, Dict, List
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class BulkProofOfOwnership(BaseModel):
     """
     Proof that the customer holds the private key. Required for every key, unlike the single key endpoint: bulk registration has no interactive step in which a proof can arrive later.
     """ # noqa: E501
-    message: Annotated[str, Field(min_length=64, strict=True, max_length=2048)] = Field(description="The message to be signed by the key as proof of ownership. 64 to 1024 bytes in hexadecimal format.")
-    signature: Annotated[str, Field(min_length=128, strict=True, max_length=128)] = Field(description="The signature of the message. 64 bytes in hexadecimal format.")
+    message: Annotated[str, Field(min_length=64, strict=True, max_length=2048)] = Field(description="The message to be signed by the key as proof of ownership. 64 to 1024 bytes in hexadecimal format.", json_schema_extra={"examples": ["46697265626c6f636b737c50726f6f66206f66204f776e6572736869702e2e2e"]})
+    signature: Annotated[str, Field(min_length=128, strict=True, max_length=128)] = Field(description="The signature of the message. 64 bytes in hexadecimal format.", json_schema_extra={"examples": ["67bf2628888b677a249c694fe03c90bcb160de5b1c0ad9a6bbd6ab5f3f7c1f9d0a2e4c6b8d0f2a4c6e8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a0c2e4b6d8f0a2c4"]})
     __properties: ClassVar[List[str]] = ["message", "signature"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +47,7 @@ class BulkProofOfOwnership(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

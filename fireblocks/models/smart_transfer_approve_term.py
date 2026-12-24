@@ -22,17 +22,18 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class SmartTransferApproveTerm(BaseModel):
     """
     SmartTransferApproveTerm
     """ # noqa: E501
-    asset: StrictStr = Field(description="Asset name")
-    amount: StrictStr = Field(description="Amount")
-    src_id: StrictStr = Field(description="Id of the vault that is used as the source of the asset.", alias="srcId")
-    fee: Optional[StrictStr] = Field(default=None, description="Transaction fee")
-    fee_level: Optional[StrictStr] = Field(default=None, description="Transaction fee level.", alias="feeLevel")
-    note: Optional[StrictStr] = Field(default=None, description="Transaction note")
+    asset: StrictStr = Field(description="Asset name", json_schema_extra={"examples": ["USDC"]})
+    amount: StrictStr = Field(description="Amount", json_schema_extra={"examples": ["133.789161216184"]})
+    src_id: StrictStr = Field(description="Id of the vault that is used as the source of the asset.", alias="srcId", json_schema_extra={"examples": ["2"]})
+    fee: Optional[StrictStr] = Field(default=None, description="Transaction fee", json_schema_extra={"examples": ["0.001"]})
+    fee_level: Optional[StrictStr] = Field(default=None, description="Transaction fee level.", alias="feeLevel", json_schema_extra={"examples": ["MEDIUM"]})
+    note: Optional[StrictStr] = Field(default=None, description="Transaction note", json_schema_extra={"examples": ["Transaction note"]})
     __properties: ClassVar[List[str]] = ["asset", "amount", "srcId", "fee", "feeLevel", "note"]
 
     @field_validator('fee_level')
@@ -46,7 +47,8 @@ class SmartTransferApproveTerm(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -58,8 +60,7 @@ class SmartTransferApproveTerm(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

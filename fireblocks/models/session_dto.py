@@ -24,19 +24,20 @@ from typing import Any, ClassVar, Dict, List, Union
 from fireblocks.models.session_metadata import SessionMetadata
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class SessionDTO(BaseModel):
     """
     SessionDTO
     """ # noqa: E501
-    id: StrictStr = Field(description="Id of the connection")
+    id: StrictStr = Field(description="Id of the connection", json_schema_extra={"examples": ["4e9e7051-f3b2-48e9-8ee6-b12492552657"]})
     user_id: StrictStr = Field(description="Id of the user that created the connection", alias="userId")
     session_metadata: SessionMetadata = Field(description="Metadata of the connection (provided by the dapp)", alias="sessionMetadata")
-    vault_account_id: Union[StrictFloat, StrictInt] = Field(description="The vault to connect", alias="vaultAccountId")
-    fee_level: StrictStr = Field(description="The default fee level", alias="feeLevel")
-    chain_ids: List[StrictStr] = Field(description="The chains approved for the connection", alias="chainIds")
-    connection_type: StrictStr = Field(description="The connection's type", alias="connectionType")
-    connection_method: StrictStr = Field(description="The method through which the connection was established", alias="connectionMethod")
+    vault_account_id: Union[StrictFloat, StrictInt] = Field(description="The vault to connect", alias="vaultAccountId", json_schema_extra={"examples": [1]})
+    fee_level: StrictStr = Field(description="The default fee level", alias="feeLevel", json_schema_extra={"examples": ["MEDIUM"]})
+    chain_ids: List[StrictStr] = Field(description="The chains approved for the connection", alias="chainIds", json_schema_extra={"examples": [["ETH", "ETH_TEST", "SOL"]]})
+    connection_type: StrictStr = Field(description="The connection's type", alias="connectionType", json_schema_extra={"examples": ["WalletConnect"]})
+    connection_method: StrictStr = Field(description="The method through which the connection was established", alias="connectionMethod", json_schema_extra={"examples": ["API"]})
     creation_date: datetime = Field(description="Timestamp of the session's creation", alias="creationDate")
     __properties: ClassVar[List[str]] = ["id", "userId", "sessionMetadata", "vaultAccountId", "feeLevel", "chainIds", "connectionType", "connectionMethod", "creationDate"]
 
@@ -62,7 +63,8 @@ class SessionDTO(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -74,8 +76,7 @@ class SessionDTO(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

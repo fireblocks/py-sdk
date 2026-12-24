@@ -23,14 +23,15 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.cips_address import CipsAddress
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CipsDestination(BaseModel):
     """
     CipsDestination
     """ # noqa: E501
-    type: StrictStr = Field(description="The transfer rail type for the destination")
+    type: StrictStr = Field(description="The transfer rail type for the destination", json_schema_extra={"examples": ["CIPS"]})
     address: CipsAddress
-    reference_id: Optional[StrictStr] = Field(default=None, description="Optional payment reference", alias="referenceId")
+    reference_id: Optional[StrictStr] = Field(default=None, description="Optional payment reference", alias="referenceId", json_schema_extra={"examples": ["INV-2024-0001"]})
     __properties: ClassVar[List[str]] = ["type", "address", "referenceId"]
 
     @field_validator('type')
@@ -41,7 +42,8 @@ class CipsDestination(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -53,8 +55,7 @@ class CipsDestination(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

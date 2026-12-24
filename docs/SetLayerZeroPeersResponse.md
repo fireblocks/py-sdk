@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**txn_ids** | **List[str]** | Array of fireblocks transaction IDs, each corresponding to an on-chain transaction to set peers | 
+**txn_ids** | **List[UUID]** | Array of fireblocks transaction IDs, each corresponding to an on-chain transaction to set peers | 
 
 ## Example
 

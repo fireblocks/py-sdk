@@ -26,6 +26,7 @@ from fireblocks.api.fiat_accounts_api import FiatAccountsApi
 from fireblocks.api.gas_stations_api import GasStationsApi
 from fireblocks.api.genie_api import GenieApi
 from fireblocks.api.internal_wallets_api import InternalWalletsApi
+from fireblocks.api.invest_api import InvestApi
 from fireblocks.api.key_link_api import KeyLinkApi
 from fireblocks.api.keys_api import KeysApi
 from fireblocks.api.nfts_api import NFTsApi

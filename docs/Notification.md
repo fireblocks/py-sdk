@@ -5,12 +5,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** | The id of the Notification | 
+**id** | **UUID** | The id of the Notification | 
 **created_at** | **int** | The creation date of the notification in milliseconds | 
 **updated_at** | **int** | The date when the notification was updated in milliseconds | 
 **status** | [**NotificationStatus**](NotificationStatus.md) |  | 
 **event_type** | [**WebhookEvent**](WebhookEvent.md) |  | 
-**resource_id** | **str** | The resource id of the event which the Notification is listen to | [optional] 
+**resource_id** | **UUID** | The resource id of the event which the Notification is listen to | [optional] 
 
 ## Example
 

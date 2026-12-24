@@ -6,7 +6,7 @@ Request body for verifying an Address Registry Proof of Ownership export.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**export_id** | **str** | Export id from create / the PDF. | 
+**export_id** | **UUID** | Export id from create / the PDF. | 
 **verification_hash** | **str** | Verification hash from create / the PDF (exact match required). | 
 **address** | **str** | Address from the PDF (exact UTF-8 match to the stored export). | 
 **expires_at** | **str** | Optional but recommended: the PDF&#39;s \&quot;Online verification available until\&quot; date (&#x60;YYYY-MM-DD&#x60;), which speeds up the lookup. A wrong value yields &#x60;valid: false&#x60; even if the export exists — copy it exactly from the PDF, or omit it. | [optional] 

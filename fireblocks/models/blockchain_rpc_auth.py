@@ -22,17 +22,18 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class BlockchainRpcAuth(BaseModel):
     """
     Discriminated RPC auth payload. Sent on create/update so backend can distinguish \"no auth\" from \"field unchanged\" on PUT updates. Credential values are stored inside declaredProperties and fetched at activation time; they are deliberately not carried through workflow context.
     """ # noqa: E501
-    type: StrictStr = Field(description="Authentication scheme used when calling the RPC endpoint.")
-    username: Optional[StrictStr] = Field(default=None, description="Username for RPC_AUTH_BASIC authentication.")
-    password: Optional[StrictStr] = Field(default=None, description="Password for RPC_AUTH_BASIC authentication.")
-    token: Optional[StrictStr] = Field(default=None, description="Bearer token for RPC_AUTH_BEARER authentication.")
-    header_name: Optional[StrictStr] = Field(default=None, description="Header name for RPC_AUTH_CUSTOM_HEADER authentication.", alias="headerName")
-    header_value: Optional[StrictStr] = Field(default=None, description="Header value for RPC_AUTH_CUSTOM_HEADER authentication.", alias="headerValue")
+    type: StrictStr = Field(description="Authentication scheme used when calling the RPC endpoint.", json_schema_extra={"examples": ["RPC_AUTH_BASIC"]})
+    username: Optional[StrictStr] = Field(default=None, description="Username for RPC_AUTH_BASIC authentication.", json_schema_extra={"examples": ["rpc_user"]})
+    password: Optional[StrictStr] = Field(default=None, description="Password for RPC_AUTH_BASIC authentication.", json_schema_extra={"examples": ["my-password"]})
+    token: Optional[StrictStr] = Field(default=None, description="Bearer token for RPC_AUTH_BEARER authentication.", json_schema_extra={"examples": ["my-bearer-token"]})
+    header_name: Optional[StrictStr] = Field(default=None, description="Header name for RPC_AUTH_CUSTOM_HEADER authentication.", alias="headerName", json_schema_extra={"examples": ["X-Custom-Auth"]})
+    header_value: Optional[StrictStr] = Field(default=None, description="Header value for RPC_AUTH_CUSTOM_HEADER authentication.", alias="headerValue", json_schema_extra={"examples": ["my-header-value"]})
     __properties: ClassVar[List[str]] = ["type", "username", "password", "token", "headerName", "headerValue"]
 
     @field_validator('type')
@@ -43,7 +44,8 @@ class BlockchainRpcAuth(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -55,8 +57,7 @@ class BlockchainRpcAuth(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

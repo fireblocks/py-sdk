@@ -58,6 +58,7 @@ class TestPolicyRule(unittest.TestCase):
                         fireblocks.models.account_identifier.AccountIdentifier(
                             type = 'VAULT', 
                             id = 'account123', 
+                            sub_type = 'INTERNAL', 
                             address = '0x123...', )
                         ], 
                     tags = [
@@ -81,6 +82,7 @@ class TestPolicyRule(unittest.TestCase):
                         fireblocks.models.account_identifier.AccountIdentifier(
                             type = 'VAULT', 
                             id = 'account123', 
+                            sub_type = 'INTERNAL', 
                             address = '0x123...', )
                         ], 
                     tags = [
@@ -170,6 +172,7 @@ class TestPolicyRule(unittest.TestCase):
                         fireblocks.models.account_identifier.AccountIdentifier(
                             type = 'VAULT', 
                             id = 'account123', 
+                            sub_type = 'INTERNAL', 
                             address = '0x123...', )
                         ], 
                     tags = [

@@ -25,20 +25,22 @@ from fireblocks.models.travel_rule_direction_enum import TravelRuleDirectionEnum
 from fireblocks.models.travel_rule_verdict_enum import TravelRuleVerdictEnum
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ScreeningTravelRuleResult(BaseModel):
     """
     Deprecated: This field is not currently returned in the API response. Detailed Travel Rule screening result containing provider-specific data. Contains Travel Rule specific information like verified status, rule type, and actions. 
     """ # noqa: E501
     direction: Optional[TravelRuleDirectionEnum] = None
-    is_verified: Optional[StrictBool] = Field(default=None, description="Whether the travel rule information was verified", alias="isVerified")
+    is_verified: Optional[StrictBool] = Field(default=None, description="Whether the travel rule information was verified", alias="isVerified", json_schema_extra={"examples": [True]})
     action: Optional[TravelRuleVerdictEnum] = None
     provider_response: Optional[Dict[str, Any]] = Field(default=None, description="Complete response from the travel rule provider. This is a dynamic object that varies significantly between different travel rule providers (NOTABENE etc.). Each provider has their own proprietary response format and schema.  Examples of provider-specific structures: - NOTABENE: Contains VASP information, PII data, protocol-specific fields  The structure is provider-dependent and cannot be standardized as each vendor implements their own proprietary data models and response formats. ", alias="providerResponse")
     matched_rule: Optional[ScreeningTravelRuleMatchedRule] = Field(default=None, alias="matchedRule")
     __properties: ClassVar[List[str]] = ["direction", "isVerified", "action", "providerResponse", "matchedRule"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -50,8 +52,7 @@ class ScreeningTravelRuleResult(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

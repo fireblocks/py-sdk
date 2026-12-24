@@ -23,18 +23,20 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.contact import Contact
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ContactsPagedResponse(BaseModel):
     """
     ContactsPagedResponse
     """ # noqa: E501
-    data: List[Contact] = Field(description="The page of contacts")
-    next: Optional[StrictStr] = Field(default=None, description="Cursor to the next page; absent when the current page is the last. Opaque, and bound to the sort that minted it — replay it unchanged and keep sortBy/order steady across pages.")
-    total: Optional[StrictInt] = Field(default=None, description="The number of contacts matching the filters, ignoring pagination. Present only when the request passed `includeTotal=true`; the key is absent otherwise.")
+    data: List[Contact] = Field(description="The page of contacts", json_schema_extra={"examples": [[{"id": "2f78ac4f-c409-4c56-9553-bc603fc0c932", "name": "Acme Corp", "type": "COUNTERPARTY", "accessControl": "WHITELIST", "notes": "Primary OTC desk", "externalRefId": "crm-4471", "containerId": "11111111-1111-1111-1111-111111111111", "updatedAt": "2026-08-06T12:00:00.000Z", "tags": [{"id": "df4c0987-30da-4976-8dcf-bc2dd41ae331", "label": "VIP", "color": "#FF5733", "description": "Tag for VIP counterparties", "isProtected": False}]}]]})
+    next: Optional[StrictStr] = Field(default=None, description="Cursor to the next page; absent when the current page is the last. Opaque, and bound to the sort that minted it — replay it unchanged and keep sortBy/order steady across pages.", json_schema_extra={"examples": ["bmFtZS1BU0M=~QWNtZSBDb3Jw:NA=="]})
+    total: Optional[StrictInt] = Field(default=None, description="The number of contacts matching the filters, ignoring pagination. Present only when the request passed `includeTotal=true`; the key is absent otherwise.", json_schema_extra={"examples": [42]})
     __properties: ClassVar[List[str]] = ["data", "next", "total"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class ContactsPagedResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -76,8 +77,7 @@ class ContactsPagedResponse(BaseModel):
         _items = []
         if self.data:
             for _item_data in self.data:
-                if _item_data:
-                    _items.append(_item_data.to_dict())
+                _items.append(_item_data.to_dict() if _item_data is not None else None)
             _dict['data'] = _items
         return _dict
 

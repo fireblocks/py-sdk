@@ -20,22 +20,25 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CreateMultipleVaultAccountsJobStatus(BaseModel):
     """
     CreateMultipleVaultAccountsJobStatus
     """ # noqa: E501
-    status: StrictStr = Field(description="Status of the job. Possible values - Success, In Progress, Error, Pending Approval, Canceled")
-    vault_accounts: Optional[Dict[str, Dict[str, StrictStr]]] = Field(default=None, description="Mapping between VaultAccountId to a mapping of asset to address, and the vault account name", alias="vaultAccounts")
-    tag_ids: Optional[List[StrictStr]] = Field(default=None, description="List of tag IDs successfully attached to each of the created vault accounts", alias="tagIds")
-    error_message: Optional[StrictStr] = Field(default=None, alias="errorMessage")
-    approval_request_id: Optional[StrictStr] = Field(default=None, description="Approval request ID if the job has protected tags to attach to the vault accounts", alias="approvalRequestId")
+    status: StrictStr = Field(description="Status of the job. Possible values - Success, In Progress, Error, Pending Approval, Canceled", json_schema_extra={"examples": ["Success"]})
+    vault_accounts: Optional[Dict[str, Dict[str, StrictStr]]] = Field(default=None, description="Mapping between VaultAccountId to a mapping of asset to address, and the vault account name", alias="vaultAccounts", json_schema_extra={"examples": [{"0": {"BTC_TEST": "bcrt1qs0zzqytuw49w2jqkmfhzgdh2lylzde2uw4zncz", "ETH_TEST": "0x460395Edb2338023c6f137259C6e20B6C37dDE95", "name": "My Vault Account"}}]})
+    tag_ids: Optional[List[UUID]] = Field(default=None, description="List of tag IDs successfully attached to each of the created vault accounts", alias="tagIds", json_schema_extra={"examples": [["a1b2c3d4-e5f6-7890-abcd-ef1234567890", "b2c3d4e5-f6a7-8901-bcde-f12345678901"]]})
+    error_message: Optional[StrictStr] = Field(default=None, alias="errorMessage", json_schema_extra={"examples": ["Asset not supported"]})
+    approval_request_id: Optional[StrictStr] = Field(default=None, description="Approval request ID if the job has protected tags to attach to the vault accounts", alias="approvalRequestId", json_schema_extra={"examples": ["12345"]})
     __properties: ClassVar[List[str]] = ["status", "vaultAccounts", "tagIds", "errorMessage", "approvalRequestId"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +50,7 @@ class CreateMultipleVaultAccountsJobStatus(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

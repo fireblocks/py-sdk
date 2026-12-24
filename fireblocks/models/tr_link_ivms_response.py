@@ -22,18 +22,20 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TRLinkIvmsResponse(BaseModel):
     """
     IVMS101 data in response format
     """ # noqa: E501
-    version: StrictStr = Field(description="IVMS101 version")
-    data: StrictStr = Field(description="Base64 encoded IVMS101 data containing originator and beneficiary information")
-    filled_fields: List[StrictStr] = Field(description="List of fields that are filled in the IVMS101 data", alias="filledFields")
+    version: StrictStr = Field(description="IVMS101 version", json_schema_extra={"examples": ["1.0"]})
+    data: StrictStr = Field(description="Base64 encoded IVMS101 data containing originator and beneficiary information", json_schema_extra={"examples": ["eyJvcmlnaW5hdG9yIjp7Im5hbWUiOiJKb2huIERvZSIsImFkZHJlc3MiOiIxMjMgTWFpbiBTdCJ9LCJiZW5lZmljaWFyeSI6eyJuYW1lIjoiSmFuZSBTbWl0aCIsImFkZHJlc3MiOiI0NTYgRWxtIFN0In19"]})
+    filled_fields: List[StrictStr] = Field(description="List of fields that are filled in the IVMS101 data", alias="filledFields", json_schema_extra={"examples": [["originator.name", "originator.address", "beneficiary.name", "beneficiary.address"]]})
     __properties: ClassVar[List[str]] = ["version", "data", "filledFields"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +47,7 @@ class TRLinkIvmsResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

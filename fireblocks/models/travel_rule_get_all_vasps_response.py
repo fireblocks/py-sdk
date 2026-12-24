@@ -23,18 +23,20 @@ from typing import Any, ClassVar, Dict, List, Optional
 from fireblocks.models.travel_rule_vasp import TravelRuleVASP
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TravelRuleGetAllVASPsResponse(BaseModel):
     """
     TravelRuleGetAllVASPsResponse
     """ # noqa: E501
     data: List[TravelRuleVASP] = Field(description="An array of VASP objects, referencing the TravelRuleVASP schema.")
-    total: Optional[StrictInt] = Field(default=None, description="The total number of VASPs.")
-    next: Optional[StrictStr] = Field(default=None, description="The URL for the next page of results.")
+    total: Optional[StrictInt] = Field(default=None, description="The total number of VASPs.", json_schema_extra={"examples": [2]})
+    next: Optional[StrictStr] = Field(default=None, description="The URL for the next page of results.", json_schema_extra={"examples": ["eJ0eXAiOiJKV1QiLCJhbGcOiJIUzI1NiJ9"]})
     __properties: ClassVar[List[str]] = ["data", "total", "next"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class TravelRuleGetAllVASPsResponse(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -76,8 +77,7 @@ class TravelRuleGetAllVASPsResponse(BaseModel):
         _items = []
         if self.data:
             for _item_data in self.data:
-                if _item_data:
-                    _items.append(_item_data.to_dict())
+                _items.append(_item_data.to_dict() if _item_data is not None else None)
             _dict['data'] = _items
         # set to None if next (nullable) is None
         # and model_fields_set contains the field

@@ -9,6 +9,7 @@ Method | HTTP request | Description
 [**get_cosigner_api_user**](CosignersApi.md#get_cosigner_api_user) | **GET** /cosigners/{cosignerId}/api_users/{apiUserId} | Get API user
 [**get_cosigner_api_user_request_status**](CosignersApi.md#get_cosigner_api_user_request_status) | **GET** /cosigners/{cosignerId}/api_users/{apiUserId}/{requestId} | Get API user request status
 [**get_cosigner_api_users**](CosignersApi.md#get_cosigner_api_users) | **GET** /cosigners/{cosignerId}/api_users | Get all API users
+[**get_cosigner_version**](CosignersApi.md#get_cosigner_version) | **GET** /cosigners/{cosignerId}/version | Get cosigner version
 [**get_cosigners**](CosignersApi.md#get_cosigners) | **GET** /cosigners | Get all cosigners
 [**pair_cosigner_api_user**](CosignersApi.md#pair_cosigner_api_user) | **PUT** /cosigners/{cosignerId}/api_users/{apiUserId} | Pair API user
 [**rename_cosigner**](CosignersApi.md#rename_cosigner) | **PATCH** /cosigners/{cosignerId} | Rename cosigner
@@ -397,6 +398,84 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | A paginated response containing CosignerApiUser objects |  * X-Request-ID -  <br>  |
+**0** | Error Response |  * X-Request-ID -  <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_cosigner_version**
+> CosignerVersion get_cosigner_version(cosigner_id)
+
+Get cosigner version
+
+Get the version a cosigner runs, whether a newer version is available, and the installer of the newest version.
+`current` is `null` when the version the cosigner runs is not known, for example when it has not reported one yet.
+To find out whether a cosigner is up to date, check that `upgradeAvailable` is `false`; `null` means that it cannot be told.
+Versions are compared by name, as numbers: `2026.10.31` is newer than `2026.9.16`, and any date-named version is newer than a plain version number such as `3.7.1`. `upgradeAvailable` is `true` only when the name of `latest` is newer than the name of `current`.
+Endpoint Permission: Owner, Admin, Non-Signing Admin.
+
+### Example
+
+
+```python
+from fireblocks.models.cosigner_version import CosignerVersion
+from fireblocks.client import Fireblocks
+from fireblocks.client_configuration import ClientConfiguration
+from fireblocks.exceptions import ApiException
+from fireblocks.base_path import BasePath
+from pprint import pprint
+
+# load the secret key content from a file
+with open('your_secret_key_file_path', 'r') as file:
+    secret_key_value = file.read()
+
+# build the configuration
+configuration = ClientConfiguration(
+        api_key="your_api_key",
+        secret_key=secret_key_value,
+        base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
+)
+
+# Enter a context with an instance of the API client
+with Fireblocks(configuration) as fireblocks:
+    cosigner_id = UUID('44fcead0-7053-4831-a53a-df7fb90d440f') # UUID | The unique identifier of the cosigner
+
+    try:
+        # Get cosigner version
+        api_response = fireblocks.cosigners.get_cosigner_version(cosigner_id).result()
+        print("The response of CosignersApi->get_cosigner_version:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling CosignersApi->get_cosigner_version: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **cosigner_id** | **UUID**| The unique identifier of the cosigner | 
+
+### Return type
+
+[**CosignerVersion**](CosignerVersion.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The version of the cosigner |  * X-Request-ID -  <br>  |
+**404** | No cosigner with the given ID exists. |  -  |
 **0** | Error Response |  * X-Request-ID -  <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

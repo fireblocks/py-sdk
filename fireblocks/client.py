@@ -62,6 +62,7 @@ from fireblocks.api.tempo_api import TempoApi
 from fireblocks.api.tokenization_api import TokenizationApi
 from fireblocks.api.trading_api import TradingApi
 from fireblocks.api.transactions_api import TransactionsApi
+from fireblocks.api.transfer_orchestrator_api import TransferOrchestratorApi
 from fireblocks.api.travel_rule_api import TravelRuleApi
 from fireblocks.api.utxo_management_api import UTXOManagementApi
 from fireblocks.api.user_groups_api import UserGroupsApi
@@ -130,6 +131,7 @@ class Fireblocks:
         self._tokenization = None
         self._trading = None
         self._transactions = None
+        self._transfer_orchestrator = None
         self._travel_rule = None
         self._utxo_management = None
         self._user_groups = None
@@ -430,6 +432,12 @@ class Fireblocks:
         if self._transactions is None:
             self._transactions = TransactionsApi(self._api_client)
         return self._transactions
+
+    @property
+    def transfer_orchestrator(self) -> TransferOrchestratorApi:
+        if self._transfer_orchestrator is None:
+            self._transfer_orchestrator = TransferOrchestratorApi(self._api_client)
+        return self._transfer_orchestrator
 
     @property
     def travel_rule(self) -> TravelRuleApi:

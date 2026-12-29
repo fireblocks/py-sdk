@@ -47,6 +47,7 @@ from fireblocks.api.tempo_api import TempoApi
 from fireblocks.api.tokenization_api import TokenizationApi
 from fireblocks.api.trading_api import TradingApi
 from fireblocks.api.transactions_api import TransactionsApi
+from fireblocks.api.transfer_orchestrator_api import TransferOrchestratorApi
 from fireblocks.api.travel_rule_api import TravelRuleApi
 from fireblocks.api.utxo_management_api import UTXOManagementApi
 from fireblocks.api.user_groups_api import UserGroupsApi

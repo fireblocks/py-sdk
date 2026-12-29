@@ -164,6 +164,7 @@ docs/AuditLogsApi.md
 docs/AuditorData.md
 docs/AuthorizationGroups.md
 docs/AuthorizationInfo.md
+docs/AutoApproveProtectedTagsOnVaultCreation.md
 docs/AutomationSettingsRequest.md
 docs/AutomationSettingsResponse.md
 docs/BalanceHistoryItemDto.md
@@ -194,6 +195,23 @@ docs/BpsFee.md
 docs/BulkProofOfOwnership.md
 docs/BulkSigningKey.md
 docs/BulkSigningKeyJob.md
+docs/BulkTransfer.md
+docs/BulkTransferAsset.md
+docs/BulkTransferBase.md
+docs/BulkTransferBatch.md
+docs/BulkTransferBatchesPagedResponse.md
+docs/BulkTransferDetails.md
+docs/BulkTransferListItem.md
+docs/BulkTransferListItemDetails.md
+docs/BulkTransferListSimulation.md
+docs/BulkTransferListSimulationDetails.md
+docs/BulkTransferListStatus.md
+docs/BulkTransferListStatusFilter.md
+docs/BulkTransferSimulation.md
+docs/BulkTransferSimulationBase.md
+docs/BulkTransferSimulationDetails.md
+docs/BulkTransferValidationSummary.md
+docs/BulkTransfersPagedResponse.md
 docs/BusinessEntityTypeEnum.md
 docs/BusinessIdentification.md
 docs/ByorkConfigResponse.md
@@ -337,6 +355,8 @@ docs/ConvertAssetsRequest.md
 docs/ConvertAssetsResponse.md
 docs/Cosigner.md
 docs/CosignerApiUser.md
+docs/CosignerVersion.md
+docs/CosignerVersionInstaller.md
 docs/CosignersApi.md
 docs/CosignersPaginatedResponse.md
 docs/CounterpartyGroup.md
@@ -350,6 +370,7 @@ docs/CreateBlockchainRequest.md
 docs/CreateBlockchainResponse.md
 docs/CreateBulkSigningKeys.md
 docs/CreateBulkSigningKeysResponse.md
+docs/CreateBulkTransferRequest.md
 docs/CreateConfigOperationRequest.md
 docs/CreateConnectionRequest.md
 docs/CreateConnectionResponse.md
@@ -400,6 +421,7 @@ docs/CreateWebhookMtlsConfigRequest.md
 docs/CreateWebhookOauthRequest.md
 docs/CreateWebhookRequest.md
 docs/CreateWorkflowExecutionRequestParamsInner.md
+docs/CurrentCosignerVersion.md
 docs/CustomRoutingDest.md
 docs/DAppAddressConfig.md
 docs/DVPSettlement.md
@@ -429,6 +451,7 @@ docs/Destination.md
 docs/DestinationConfig.md
 docs/DestinationTransferPeerPath.md
 docs/DestinationTransferPeerPathResponse.md
+docs/DestinationType.md
 docs/DirectAccess.md
 docs/DirectAccessProvider.md
 docs/DirectAccessProviderInfo.md
@@ -561,6 +584,12 @@ docs/FpsUkPaymentInfo.md
 docs/FreezeTransactionResponse.md
 docs/FunctionDoc.md
 docs/Funds.md
+docs/FundsAssessment.md
+docs/FundsAssessmentStatus.md
+docs/FundsAssessmentSummary.md
+docs/FundsBalance.md
+docs/FundsFeeCheck.md
+docs/FundsIssue.md
 docs/GasStationConfiguration.md
 docs/GasStationConfigurationResponse.md
 docs/GasStationPropertiesResponse.md
@@ -636,6 +665,8 @@ docs/InternalTransferDestination.md
 docs/InternalTransferResponse.md
 docs/InternalWalletsApi.md
 docs/InvalidParamaterValueError.md
+docs/InvalidTransferRequest.md
+docs/InvalidTransferRequestsPagedResponse.md
 docs/InvestApi.md
 docs/InvestAssetClass.md
 docs/InvestAverageAnnualTotalReturns.md
@@ -676,6 +707,7 @@ docs/JobCreated.md
 docs/JsActiveContract.md
 docs/KeyLinkApi.md
 docs/KeysApi.md
+docs/LatestCosignerVersion.md
 docs/LayerZeroAdapterCreateParams.md
 docs/LbtPaymentInfo.md
 docs/LeanAbiFunction.md
@@ -693,6 +725,7 @@ docs/ListApprovalsResponse.md
 docs/ListAssetsResponse.md
 docs/ListBlockchainsResponse.md
 docs/ListBlockchainsResponse2.md
+docs/ListBulkTransferAssetsResponse.md
 docs/ListLegalEntitiesResponse.md
 docs/ListOmnibusAddressesResponse.md
 docs/ListOwnedCollectionsResponse.md
@@ -848,6 +881,7 @@ docs/PolicyEditorV2Api.md
 docs/PolicyMetadataEntry.md
 docs/PolicyOperator.md
 docs/PolicyResponse.md
+docs/PolicyReview.md
 docs/PolicyRule.md
 docs/PolicyRuleCheckResult.md
 docs/PolicyRuleError.md
@@ -1105,6 +1139,7 @@ docs/StellarRippleCreateParamsDto.md
 docs/StepConfig.md
 docs/StepOperationConfig.md
 docs/StepResult.md
+docs/SubmitBulkTransferRequest.md
 docs/SubmitOrderRequirementRequest.md
 docs/SupportedBlockChainsResponse.md
 docs/SupportedBlockchain.md
@@ -1208,6 +1243,8 @@ docs/TagAttachmentOperationAction.md
 docs/TagType.md
 docs/TagsApi.md
 docs/TagsPagedResponse.md
+docs/TagsSettingApprovalRequest.md
+docs/TagsSettings.md
 docs/TemplatesPaginatedResponse.md
 docs/TempoApi.md
 docs/TempoTransferDestination.md
@@ -1279,6 +1316,7 @@ docs/TransferOperationFailureData.md
 docs/TransferOperationPreview.md
 docs/TransferOperationPreviewOutput.md
 docs/TransferOperationType.md
+docs/TransferOrchestratorApi.md
 docs/TransferPeerPathSubType.md
 docs/TransferPeerPathType.md
 docs/TransferPeerSubTypeEnum.md
@@ -1286,6 +1324,13 @@ docs/TransferPeerTypeEnum.md
 docs/TransferPeerTypeEnum2.md
 docs/TransferRail.md
 docs/TransferReceipt.md
+docs/TransferRequest.md
+docs/TransferRequestCounts.md
+docs/TransferRequestRow.md
+docs/TransferRequestState.md
+docs/TransferRequestStateFilter.md
+docs/TransferRequestStatusSummary.md
+docs/TransferRequestsPagedResponse.md
 docs/TransferValidationFailure.md
 docs/TravelRuleActionEnum.md
 docs/TravelRuleAddress.md
@@ -1357,6 +1402,7 @@ docs/UnstakeRequest.md
 docs/UpdateAssetUserMetadataRequest.md
 docs/UpdateAutomationSettingsRequest.md
 docs/UpdateBlockchainResponse.md
+docs/UpdateBulkTransferRequest.md
 docs/UpdateCallbackHandlerRequest.md
 docs/UpdateCallbackHandlerResponse.md
 docs/UpdateConnectedAccountCredentialsRequest.md
@@ -1368,6 +1414,8 @@ docs/UpdateLegalEntityRequest.md
 docs/UpdateOmnibusAddressDescriptionRequest.md
 docs/UpdateTagRequest.md
 docs/UpdateTokenOwnershipStatusDto.md
+docs/UpdateTransferRequestRequest.md
+docs/UpdateTransferRequestResponse.md
 docs/UpdateVaultAccountAssetAddressRequest.md
 docs/UpdateVaultAccountRequest.md
 docs/UpdateWebhookCustomHeadersRequest.md
@@ -1378,6 +1426,7 @@ docs/UpdateWorkflowStatusRequest.md
 docs/UpdateWorkflowStatusResponse.md
 docs/UpsertUtxoSelectionConfigRequest.md
 docs/UsWirePaymentInfo.md
+docs/UsdValuation.md
 docs/UsdcGatewayWalletAsset.md
 docs/UsdcGatewayWalletInfoResponse.md
 docs/UsdcGatewayWalletStatusResponse.md
@@ -1409,6 +1458,7 @@ docs/UtxoSelectionFilters.md
 docs/UtxoSelectionParams.md
 docs/UtxoSelectionStrategyEnum.md
 docs/ValidateAddressResponse.md
+docs/ValidateBulkTransferRequest.md
 docs/ValidateLayerZeroChannelResponse.md
 docs/ValidationKeyDto.md
 docs/Validator.md
@@ -1505,6 +1555,7 @@ fireblocks/api/tokenization_api.py
 fireblocks/api/tr_link_api.py
 fireblocks/api/trading_api.py
 fireblocks/api/transactions_api.py
+fireblocks/api/transfer_orchestrator_api.py
 fireblocks/api/travel_rule_api.py
 fireblocks/api/user_groups_api.py
 fireblocks/api/users_api.py
@@ -1687,6 +1738,7 @@ fireblocks/models/audit_log_entry.py
 fireblocks/models/auditor_data.py
 fireblocks/models/authorization_groups.py
 fireblocks/models/authorization_info.py
+fireblocks/models/auto_approve_protected_tags_on_vault_creation.py
 fireblocks/models/automation_settings_request.py
 fireblocks/models/automation_settings_response.py
 fireblocks/models/balance_history_item_dto.py
@@ -1715,6 +1767,23 @@ fireblocks/models/bps_fee.py
 fireblocks/models/bulk_proof_of_ownership.py
 fireblocks/models/bulk_signing_key.py
 fireblocks/models/bulk_signing_key_job.py
+fireblocks/models/bulk_transfer.py
+fireblocks/models/bulk_transfer_asset.py
+fireblocks/models/bulk_transfer_base.py
+fireblocks/models/bulk_transfer_batch.py
+fireblocks/models/bulk_transfer_batches_paged_response.py
+fireblocks/models/bulk_transfer_details.py
+fireblocks/models/bulk_transfer_list_item.py
+fireblocks/models/bulk_transfer_list_item_details.py
+fireblocks/models/bulk_transfer_list_simulation.py
+fireblocks/models/bulk_transfer_list_simulation_details.py
+fireblocks/models/bulk_transfer_list_status.py
+fireblocks/models/bulk_transfer_list_status_filter.py
+fireblocks/models/bulk_transfer_simulation.py
+fireblocks/models/bulk_transfer_simulation_base.py
+fireblocks/models/bulk_transfer_simulation_details.py
+fireblocks/models/bulk_transfer_validation_summary.py
+fireblocks/models/bulk_transfers_paged_response.py
 fireblocks/models/business_entity_type_enum.py
 fireblocks/models/business_identification.py
 fireblocks/models/byork_config_response.py
@@ -1848,6 +1917,8 @@ fireblocks/models/convert_assets_request.py
 fireblocks/models/convert_assets_response.py
 fireblocks/models/cosigner.py
 fireblocks/models/cosigner_api_user.py
+fireblocks/models/cosigner_version.py
+fireblocks/models/cosigner_version_installer.py
 fireblocks/models/cosigners_paginated_response.py
 fireblocks/models/counterparty_group.py
 fireblocks/models/counterparty_groups_paginated_response.py
@@ -1860,6 +1931,7 @@ fireblocks/models/create_blockchain_request.py
 fireblocks/models/create_blockchain_response.py
 fireblocks/models/create_bulk_signing_keys.py
 fireblocks/models/create_bulk_signing_keys_response.py
+fireblocks/models/create_bulk_transfer_request.py
 fireblocks/models/create_config_operation_request.py
 fireblocks/models/create_connection_request.py
 fireblocks/models/create_connection_response.py
@@ -1910,6 +1982,7 @@ fireblocks/models/create_webhook_mtls_config_request.py
 fireblocks/models/create_webhook_oauth_request.py
 fireblocks/models/create_webhook_request.py
 fireblocks/models/create_workflow_execution_request_params_inner.py
+fireblocks/models/current_cosigner_version.py
 fireblocks/models/custom_routing_dest.py
 fireblocks/models/d_app_address_config.py
 fireblocks/models/decoded_log.py
@@ -1936,6 +2009,7 @@ fireblocks/models/destination.py
 fireblocks/models/destination_config.py
 fireblocks/models/destination_transfer_peer_path.py
 fireblocks/models/destination_transfer_peer_path_response.py
+fireblocks/models/destination_type.py
 fireblocks/models/direct_access.py
 fireblocks/models/direct_access_provider.py
 fireblocks/models/direct_access_provider_info.py
@@ -2065,6 +2139,12 @@ fireblocks/models/fps_uk_payment_info.py
 fireblocks/models/freeze_transaction_response.py
 fireblocks/models/function_doc.py
 fireblocks/models/funds.py
+fireblocks/models/funds_assessment.py
+fireblocks/models/funds_assessment_status.py
+fireblocks/models/funds_assessment_summary.py
+fireblocks/models/funds_balance.py
+fireblocks/models/funds_fee_check.py
+fireblocks/models/funds_issue.py
 fireblocks/models/gas_station_configuration.py
 fireblocks/models/gas_station_configuration_response.py
 fireblocks/models/gas_station_properties_response.py
@@ -2137,6 +2217,8 @@ fireblocks/models/internal_transfer_address.py
 fireblocks/models/internal_transfer_destination.py
 fireblocks/models/internal_transfer_response.py
 fireblocks/models/invalid_paramater_value_error.py
+fireblocks/models/invalid_transfer_request.py
+fireblocks/models/invalid_transfer_requests_paged_response.py
 fireblocks/models/invest_asset_class.py
 fireblocks/models/invest_average_annual_total_returns.py
 fireblocks/models/invest_bps_fee.py
@@ -2174,6 +2256,7 @@ fireblocks/models/invest_yield_basis.py
 fireblocks/models/issue_api_user_pairing_token_response.py
 fireblocks/models/job_created.py
 fireblocks/models/js_active_contract.py
+fireblocks/models/latest_cosigner_version.py
 fireblocks/models/layer_zero_adapter_create_params.py
 fireblocks/models/lbt_payment_info.py
 fireblocks/models/lean_abi_function.py
@@ -2191,6 +2274,7 @@ fireblocks/models/list_approvals_response.py
 fireblocks/models/list_assets_response.py
 fireblocks/models/list_blockchains_response.py
 fireblocks/models/list_blockchains_response2.py
+fireblocks/models/list_bulk_transfer_assets_response.py
 fireblocks/models/list_legal_entities_response.py
 fireblocks/models/list_omnibus_addresses_response.py
 fireblocks/models/list_owned_collections_response.py
@@ -2339,6 +2423,7 @@ fireblocks/models/policy_currency.py
 fireblocks/models/policy_metadata_entry.py
 fireblocks/models/policy_operator.py
 fireblocks/models/policy_response.py
+fireblocks/models/policy_review.py
 fireblocks/models/policy_rule.py
 fireblocks/models/policy_rule_check_result.py
 fireblocks/models/policy_rule_error.py
@@ -2591,6 +2676,7 @@ fireblocks/models/stellar_ripple_create_params_dto.py
 fireblocks/models/step_config.py
 fireblocks/models/step_operation_config.py
 fireblocks/models/step_result.py
+fireblocks/models/submit_bulk_transfer_request.py
 fireblocks/models/submit_order_requirement_request.py
 fireblocks/models/supported_block_chains_response.py
 fireblocks/models/supported_blockchain.py
@@ -2601,6 +2687,8 @@ fireblocks/models/tag.py
 fireblocks/models/tag_attachment_operation_action.py
 fireblocks/models/tag_type.py
 fireblocks/models/tags_paged_response.py
+fireblocks/models/tags_setting_approval_request.py
+fireblocks/models/tags_settings.py
 fireblocks/models/templates_paginated_response.py
 fireblocks/models/tempo_transfer_destination.py
 fireblocks/models/tempo_transfer_destination_item.py
@@ -2766,6 +2854,13 @@ fireblocks/models/transfer_peer_type_enum.py
 fireblocks/models/transfer_peer_type_enum2.py
 fireblocks/models/transfer_rail.py
 fireblocks/models/transfer_receipt.py
+fireblocks/models/transfer_request.py
+fireblocks/models/transfer_request_counts.py
+fireblocks/models/transfer_request_row.py
+fireblocks/models/transfer_request_state.py
+fireblocks/models/transfer_request_state_filter.py
+fireblocks/models/transfer_request_status_summary.py
+fireblocks/models/transfer_requests_paged_response.py
 fireblocks/models/transfer_validation_failure.py
 fireblocks/models/travel_rule_action_enum.py
 fireblocks/models/travel_rule_address.py
@@ -2833,6 +2928,7 @@ fireblocks/models/unstake_request.py
 fireblocks/models/update_asset_user_metadata_request.py
 fireblocks/models/update_automation_settings_request.py
 fireblocks/models/update_blockchain_response.py
+fireblocks/models/update_bulk_transfer_request.py
 fireblocks/models/update_callback_handler_request.py
 fireblocks/models/update_callback_handler_response.py
 fireblocks/models/update_connected_account_credentials_request.py
@@ -2844,6 +2940,8 @@ fireblocks/models/update_legal_entity_request.py
 fireblocks/models/update_omnibus_address_description_request.py
 fireblocks/models/update_tag_request.py
 fireblocks/models/update_token_ownership_status_dto.py
+fireblocks/models/update_transfer_request_request.py
+fireblocks/models/update_transfer_request_response.py
 fireblocks/models/update_vault_account_asset_address_request.py
 fireblocks/models/update_vault_account_request.py
 fireblocks/models/update_webhook_custom_headers_request.py
@@ -2856,6 +2954,7 @@ fireblocks/models/upsert_utxo_selection_config_request.py
 fireblocks/models/us_wire_address.py
 fireblocks/models/us_wire_destination.py
 fireblocks/models/us_wire_payment_info.py
+fireblocks/models/usd_valuation.py
 fireblocks/models/usdc_gateway_wallet_asset.py
 fireblocks/models/usdc_gateway_wallet_info_response.py
 fireblocks/models/usdc_gateway_wallet_status_response.py
@@ -2885,6 +2984,7 @@ fireblocks/models/utxo_selection_filters.py
 fireblocks/models/utxo_selection_params.py
 fireblocks/models/utxo_selection_strategy_enum.py
 fireblocks/models/validate_address_response.py
+fireblocks/models/validate_bulk_transfer_request.py
 fireblocks/models/validate_layer_zero_channel_response.py
 fireblocks/models/validation_key_dto.py
 fireblocks/models/validator.py
@@ -3113,6 +3213,7 @@ test/test_audit_logs_api.py
 test/test_auditor_data.py
 test/test_authorization_groups.py
 test/test_authorization_info.py
+test/test_auto_approve_protected_tags_on_vault_creation.py
 test/test_automation_settings_request.py
 test/test_automation_settings_response.py
 test/test_balance_history_item_dto.py
@@ -3143,6 +3244,23 @@ test/test_bps_fee.py
 test/test_bulk_proof_of_ownership.py
 test/test_bulk_signing_key.py
 test/test_bulk_signing_key_job.py
+test/test_bulk_transfer.py
+test/test_bulk_transfer_asset.py
+test/test_bulk_transfer_base.py
+test/test_bulk_transfer_batch.py
+test/test_bulk_transfer_batches_paged_response.py
+test/test_bulk_transfer_details.py
+test/test_bulk_transfer_list_item.py
+test/test_bulk_transfer_list_item_details.py
+test/test_bulk_transfer_list_simulation.py
+test/test_bulk_transfer_list_simulation_details.py
+test/test_bulk_transfer_list_status.py
+test/test_bulk_transfer_list_status_filter.py
+test/test_bulk_transfer_simulation.py
+test/test_bulk_transfer_simulation_base.py
+test/test_bulk_transfer_simulation_details.py
+test/test_bulk_transfer_validation_summary.py
+test/test_bulk_transfers_paged_response.py
 test/test_business_entity_type_enum.py
 test/test_business_identification.py
 test/test_byork_config_response.py
@@ -3286,6 +3404,8 @@ test/test_convert_assets_request.py
 test/test_convert_assets_response.py
 test/test_cosigner.py
 test/test_cosigner_api_user.py
+test/test_cosigner_version.py
+test/test_cosigner_version_installer.py
 test/test_cosigners_api.py
 test/test_cosigners_paginated_response.py
 test/test_counterparty_group.py
@@ -3299,6 +3419,7 @@ test/test_create_blockchain_request.py
 test/test_create_blockchain_response.py
 test/test_create_bulk_signing_keys.py
 test/test_create_bulk_signing_keys_response.py
+test/test_create_bulk_transfer_request.py
 test/test_create_config_operation_request.py
 test/test_create_connection_request.py
 test/test_create_connection_response.py
@@ -3349,6 +3470,7 @@ test/test_create_webhook_mtls_config_request.py
 test/test_create_webhook_oauth_request.py
 test/test_create_webhook_request.py
 test/test_create_workflow_execution_request_params_inner.py
+test/test_current_cosigner_version.py
 test/test_custom_routing_dest.py
 test/test_d_app_address_config.py
 test/test_decoded_log.py
@@ -3376,6 +3498,7 @@ test/test_destination.py
 test/test_destination_config.py
 test/test_destination_transfer_peer_path.py
 test/test_destination_transfer_peer_path_response.py
+test/test_destination_type.py
 test/test_direct_access.py
 test/test_direct_access_provider.py
 test/test_direct_access_provider_info.py
@@ -3510,6 +3633,12 @@ test/test_fps_uk_payment_info.py
 test/test_freeze_transaction_response.py
 test/test_function_doc.py
 test/test_funds.py
+test/test_funds_assessment.py
+test/test_funds_assessment_status.py
+test/test_funds_assessment_summary.py
+test/test_funds_balance.py
+test/test_funds_fee_check.py
+test/test_funds_issue.py
 test/test_gas_station_configuration.py
 test/test_gas_station_configuration_response.py
 test/test_gas_station_properties_response.py
@@ -3585,6 +3714,8 @@ test/test_internal_transfer_destination.py
 test/test_internal_transfer_response.py
 test/test_internal_wallets_api.py
 test/test_invalid_paramater_value_error.py
+test/test_invalid_transfer_request.py
+test/test_invalid_transfer_requests_paged_response.py
 test/test_invest_api.py
 test/test_invest_asset_class.py
 test/test_invest_average_annual_total_returns.py
@@ -3625,6 +3756,7 @@ test/test_job_created.py
 test/test_js_active_contract.py
 test/test_key_link_api.py
 test/test_keys_api.py
+test/test_latest_cosigner_version.py
 test/test_layer_zero_adapter_create_params.py
 test/test_lbt_payment_info.py
 test/test_lean_abi_function.py
@@ -3642,6 +3774,7 @@ test/test_list_approvals_response.py
 test/test_list_assets_response.py
 test/test_list_blockchains_response.py
 test/test_list_blockchains_response2.py
+test/test_list_bulk_transfer_assets_response.py
 test/test_list_legal_entities_response.py
 test/test_list_omnibus_addresses_response.py
 test/test_list_owned_collections_response.py
@@ -3797,6 +3930,7 @@ test/test_policy_editor_v2_api.py
 test/test_policy_metadata_entry.py
 test/test_policy_operator.py
 test/test_policy_response.py
+test/test_policy_review.py
 test/test_policy_rule.py
 test/test_policy_rule_check_result.py
 test/test_policy_rule_error.py
@@ -4054,6 +4188,7 @@ test/test_stellar_ripple_create_params_dto.py
 test/test_step_config.py
 test/test_step_operation_config.py
 test/test_step_result.py
+test/test_submit_bulk_transfer_request.py
 test/test_submit_order_requirement_request.py
 test/test_supported_block_chains_response.py
 test/test_supported_blockchain.py
@@ -4065,6 +4200,8 @@ test/test_tag_attachment_operation_action.py
 test/test_tag_type.py
 test/test_tags_api.py
 test/test_tags_paged_response.py
+test/test_tags_setting_approval_request.py
+test/test_tags_settings.py
 test/test_templates_paginated_response.py
 test/test_tempo_api.py
 test/test_tempo_transfer_destination.py
@@ -4228,6 +4365,7 @@ test/test_transfer_operation_failure_data.py
 test/test_transfer_operation_preview.py
 test/test_transfer_operation_preview_output.py
 test/test_transfer_operation_type.py
+test/test_transfer_orchestrator_api.py
 test/test_transfer_peer_path_sub_type.py
 test/test_transfer_peer_path_type.py
 test/test_transfer_peer_sub_type_enum.py
@@ -4235,6 +4373,13 @@ test/test_transfer_peer_type_enum.py
 test/test_transfer_peer_type_enum2.py
 test/test_transfer_rail.py
 test/test_transfer_receipt.py
+test/test_transfer_request.py
+test/test_transfer_request_counts.py
+test/test_transfer_request_row.py
+test/test_transfer_request_state.py
+test/test_transfer_request_state_filter.py
+test/test_transfer_request_status_summary.py
+test/test_transfer_requests_paged_response.py
 test/test_transfer_validation_failure.py
 test/test_travel_rule_action_enum.py
 test/test_travel_rule_address.py
@@ -4303,6 +4448,7 @@ test/test_unstake_request.py
 test/test_update_asset_user_metadata_request.py
 test/test_update_automation_settings_request.py
 test/test_update_blockchain_response.py
+test/test_update_bulk_transfer_request.py
 test/test_update_callback_handler_request.py
 test/test_update_callback_handler_response.py
 test/test_update_connected_account_credentials_request.py
@@ -4314,6 +4460,8 @@ test/test_update_legal_entity_request.py
 test/test_update_omnibus_address_description_request.py
 test/test_update_tag_request.py
 test/test_update_token_ownership_status_dto.py
+test/test_update_transfer_request_request.py
+test/test_update_transfer_request_response.py
 test/test_update_vault_account_asset_address_request.py
 test/test_update_vault_account_request.py
 test/test_update_webhook_custom_headers_request.py
@@ -4326,6 +4474,7 @@ test/test_upsert_utxo_selection_config_request.py
 test/test_us_wire_address.py
 test/test_us_wire_destination.py
 test/test_us_wire_payment_info.py
+test/test_usd_valuation.py
 test/test_usdc_gateway_wallet_asset.py
 test/test_usdc_gateway_wallet_info_response.py
 test/test_usdc_gateway_wallet_status_response.py
@@ -4358,6 +4507,7 @@ test/test_utxo_selection_filters.py
 test/test_utxo_selection_params.py
 test/test_utxo_selection_strategy_enum.py
 test/test_validate_address_response.py
+test/test_validate_bulk_transfer_request.py
 test/test_validate_layer_zero_channel_response.py
 test/test_validation_key_dto.py
 test/test_validator.py

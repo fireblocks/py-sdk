@@ -40,12 +40,12 @@ class TestUpdateConnectedAccountCredentialsRequest(unittest.TestCase):
         model = UpdateConnectedAccountCredentialsRequest()
         if include_optional:
             return UpdateConnectedAccountCredentialsRequest(
-                creds = '[B@43f143b',
+                creds = '[B@23e0e688',
                 api_key = 'api_key_new_abc123'
             )
         else:
             return UpdateConnectedAccountCredentialsRequest(
-                creds = '[B@43f143b',
+                creds = '[B@23e0e688',
                 api_key = 'api_key_new_abc123',
         )
         """

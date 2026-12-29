@@ -86,6 +86,7 @@ class WebhookEvent(str, Enum):
     ORDER_DOT_UPDATED = 'order.updated'
     AUTOMATION_EXECUTION_DOT_UPDATE = 'automation_execution.update'
     LEDGER_DOT_CANTON_DOT_DEVELOPMENT_FUND_COUPON_RECEIVED = 'ledger.canton.development_fund_coupon_received'
+    BULK_TRANSFER_DOT_STATUS_DOT_UPDATE = 'bulk_transfer.status.update'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

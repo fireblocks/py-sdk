@@ -33,7 +33,7 @@ class PositionRelatedTransaction(BaseModel):
     tx_hash: Optional[StrictStr] = Field(default=None, description="On-chain transaction hash. Absent while the transaction is pending.", alias="txHash", json_schema_extra={"examples": ["0xabc123..."]})
     staking_operation: Optional[StrictStr] = Field(default=None, description="Staking operation type. One of APPROVE, STAKE, UNSTAKE, WITHDRAW, CLAIM_REWARDS, SPLIT, CONSOLIDATE, MERGE, TRANSFER, AUTHORIZE, ADD_TO_STAKE. Absent on legacy persisted rows.", alias="stakingOperation", json_schema_extra={"examples": ["STAKE"]})
     timestamp: datetime = Field(description="ISO timestamp when the transaction was initiated (send time).", json_schema_extra={"examples": ["2024-01-15T10:30:00Z"]})
-    status: StrictStr = Field(description="Transaction outcome.", json_schema_extra={"examples": ["COMPLETED"]})
+    status: StrictStr = Field(description="Transaction outcome. SUPERSEDED: another transaction on the same nonce (a speed-up or replacement) landed in its place.", json_schema_extra={"examples": ["COMPLETED"]})
     amount: Optional[StrictStr] = Field(default=None, description="Portion of position amount this transaction moved (native units). Absent on legacy rows.", json_schema_extra={"examples": ["32"]})
     tx_note: Optional[StrictStr] = Field(default=None, description="User-provided note from the transfer request. Omitted when not set.", alias="txNote", json_schema_extra={"examples": ["stake request of 32ETH created on 02.04.23"]})
     completion_time: Optional[datetime] = Field(default=None, description="ISO timestamp when Cosmos unbonding is scheduled to end. Absent on other chains.", alias="completionTime", json_schema_extra={"examples": ["2026-08-09T03:05:06.122864244Z"]})
@@ -52,8 +52,8 @@ class PositionRelatedTransaction(BaseModel):
     @field_validator('status')
     def status_validate_enum(cls, value):
         """Validates the enum"""
-        if value not in set(['PENDING', 'COMPLETED', 'FAILED']):
-            raise ValueError("must be one of enum values ('PENDING', 'COMPLETED', 'FAILED')")
+        if value not in set(['PENDING', 'COMPLETED', 'FAILED', 'SUPERSEDED']):
+            raise ValueError("must be one of enum values ('PENDING', 'COMPLETED', 'FAILED', 'SUPERSEDED')")
         return value
 
     model_config = ConfigDict(

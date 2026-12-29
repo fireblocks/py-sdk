@@ -61,6 +61,13 @@ class TestCosignersApi(unittest.TestCase):
         """
         pass
 
+    def test_get_cosigner_version(self) -> None:
+        """Test case for get_cosigner_version
+
+        Get cosigner version
+        """
+        pass
+
     def test_get_cosigners(self) -> None:
         """Test case for get_cosigners
 

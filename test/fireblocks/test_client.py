@@ -62,6 +62,7 @@ from fireblocks.api.tempo_api import TempoApi
 from fireblocks.api.tokenization_api import TokenizationApi
 from fireblocks.api.trading_api import TradingApi
 from fireblocks.api.transactions_api import TransactionsApi
+from fireblocks.api.transfer_orchestrator_api import TransferOrchestratorApi
 from fireblocks.api.travel_rule_api import TravelRuleApi
 from fireblocks.api.utxo_management_api import UTXOManagementApi
 from fireblocks.api.user_groups_api import UserGroupsApi
@@ -224,6 +225,9 @@ def test_get_trading(fireblocks_instance):
 
 def test_get_transactions(fireblocks_instance):
     assert isinstance(fireblocks_instance.transactions, TransactionsApi)
+
+def test_get_transfer_orchestrator(fireblocks_instance):
+    assert isinstance(fireblocks_instance.transfer_orchestrator, TransferOrchestratorApi)
 
 def test_get_travel_rule(fireblocks_instance):
     assert isinstance(fireblocks_instance.travel_rule, TravelRuleApi)

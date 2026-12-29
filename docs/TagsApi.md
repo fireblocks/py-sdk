@@ -9,6 +9,8 @@ Method | HTTP request | Description
 [**get_approval_request**](TagsApi.md#get_approval_request) | **GET** /tags/approval_requests/{id} | Get an approval request by id
 [**get_tag**](TagsApi.md#get_tag) | **GET** /tags/{tagId} | Get a tag
 [**get_tags**](TagsApi.md#get_tags) | **GET** /tags | Get list of tags
+[**get_tags_settings**](TagsApi.md#get_tags_settings) | **GET** /tags_settings | Get workspace tag settings
+[**update_auto_approve_protected_tags_on_vault_creation**](TagsApi.md#update_auto_approve_protected_tags_on_vault_creation) | **PUT** /tags_settings/auto_approve_protected_tags_on_vault_creation | Update automatic approval of protected tags
 [**update_tag**](TagsApi.md#update_tag) | **PATCH** /tags/{tagId} | Update a tag
 
 
@@ -388,6 +390,156 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Tags fetched successfully |  * X-Request-ID -  <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_tags_settings**
+> TagsSettings get_tags_settings()
+
+Get workspace tag settings
+
+Returns the effective workspace tag settings. A pending enable request does not change the effective setting. Available to all user roles, including viewers.
+
+### Example
+
+
+```python
+from fireblocks.models.tags_settings import TagsSettings
+from fireblocks.client import Fireblocks
+from fireblocks.client_configuration import ClientConfiguration
+from fireblocks.exceptions import ApiException
+from fireblocks.base_path import BasePath
+from pprint import pprint
+
+# load the secret key content from a file
+with open('your_secret_key_file_path', 'r') as file:
+    secret_key_value = file.read()
+
+# build the configuration
+configuration = ClientConfiguration(
+        api_key="your_api_key",
+        secret_key=secret_key_value,
+        base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
+)
+
+# Enter a context with an instance of the API client
+with Fireblocks(configuration) as fireblocks:
+
+    try:
+        # Get workspace tag settings
+        api_response = fireblocks.tags.get_tags_settings().result()
+        print("The response of TagsApi->get_tags_settings:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling TagsApi->get_tags_settings: %s\n" % e)
+```
+
+
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**TagsSettings**](TagsSettings.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Current workspace tag settings |  -  |
+**401** | The credentials are invalid |  -  |
+**0** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **update_auto_approve_protected_tags_on_vault_creation**
+> AutoApproveProtectedTagsOnVaultCreation update_auto_approve_protected_tags_on_vault_creation(auto_approve_protected_tags_on_vault_creation, idempotency_key=idempotency_key)
+
+Update automatic approval of protected tags
+
+Sets whether protected tags attached during vault account creation are approved automatically. Enabling is a workspace configuration change, so it triggers a configuration change approval request, and the setting stays disabled until the quorum approves that request. Disabling applies immediately and cancels a pending enable request. Requires an admin user.
+
+### Example
+
+
+```python
+from fireblocks.models.auto_approve_protected_tags_on_vault_creation import AutoApproveProtectedTagsOnVaultCreation
+from fireblocks.client import Fireblocks
+from fireblocks.client_configuration import ClientConfiguration
+from fireblocks.exceptions import ApiException
+from fireblocks.base_path import BasePath
+from pprint import pprint
+
+# load the secret key content from a file
+with open('your_secret_key_file_path', 'r') as file:
+    secret_key_value = file.read()
+
+# build the configuration
+configuration = ClientConfiguration(
+        api_key="your_api_key",
+        secret_key=secret_key_value,
+        base_path=BasePath.Sandbox, # or set it directly to a string "https://sandbox-api.fireblocks.io/v1"
+)
+
+# Enter a context with an instance of the API client
+with Fireblocks(configuration) as fireblocks:
+    auto_approve_protected_tags_on_vault_creation = fireblocks.AutoApproveProtectedTagsOnVaultCreation() # AutoApproveProtectedTagsOnVaultCreation | 
+    idempotency_key = 'idempotency_key_example' # str | A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. (optional)
+
+    try:
+        # Update automatic approval of protected tags
+        api_response = fireblocks.tags.update_auto_approve_protected_tags_on_vault_creation(auto_approve_protected_tags_on_vault_creation, idempotency_key=idempotency_key).result()
+        print("The response of TagsApi->update_auto_approve_protected_tags_on_vault_creation:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling TagsApi->update_auto_approve_protected_tags_on_vault_creation: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **auto_approve_protected_tags_on_vault_creation** | [**AutoApproveProtectedTagsOnVaultCreation**](AutoApproveProtectedTagsOnVaultCreation.md)|  | 
+ **idempotency_key** | **str**| A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. | [optional] 
+
+### Return type
+
+[**AutoApproveProtectedTagsOnVaultCreation**](AutoApproveProtectedTagsOnVaultCreation.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The setting has the requested value. When disabling, a pending enable request is cancelled. |  -  |
+**202** | A configuration change approval request was triggered. The setting is enabled only after the quorum approves it. |  * Location - URL of the configuration change approval request, &#x60;/v1/approvals/{requestId}&#x60; <br>  |
+**400** | The request body is invalid |  -  |
+**401** | The credentials are invalid |  -  |
+**403** | Operation is only allowed to admin users |  -  |
+**409** | An approval for this setting is already pending |  -  |
+**0** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

@@ -61,6 +61,20 @@ class TestTagsApi(unittest.TestCase):
         """
         pass
 
+    def test_get_tags_settings(self) -> None:
+        """Test case for get_tags_settings
+
+        Get workspace tag settings
+        """
+        pass
+
+    def test_update_auto_approve_protected_tags_on_vault_creation(self) -> None:
+        """Test case for update_auto_approve_protected_tags_on_vault_creation
+
+        Update automatic approval of protected tags
+        """
+        pass
+
     def test_update_tag(self) -> None:
         """Test case for update_tag
 

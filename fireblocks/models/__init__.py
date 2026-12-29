@@ -173,6 +173,7 @@ from fireblocks.models.audit_log_entry import AuditLogEntry
 from fireblocks.models.auditor_data import AuditorData
 from fireblocks.models.authorization_groups import AuthorizationGroups
 from fireblocks.models.authorization_info import AuthorizationInfo
+from fireblocks.models.auto_approve_protected_tags_on_vault_creation import AutoApproveProtectedTagsOnVaultCreation
 from fireblocks.models.automation_settings_request import AutomationSettingsRequest
 from fireblocks.models.automation_settings_response import AutomationSettingsResponse
 from fireblocks.models.balance_history_item_dto import BalanceHistoryItemDto
@@ -201,6 +202,23 @@ from fireblocks.models.bps_fee import BpsFee
 from fireblocks.models.bulk_proof_of_ownership import BulkProofOfOwnership
 from fireblocks.models.bulk_signing_key import BulkSigningKey
 from fireblocks.models.bulk_signing_key_job import BulkSigningKeyJob
+from fireblocks.models.bulk_transfer import BulkTransfer
+from fireblocks.models.bulk_transfer_asset import BulkTransferAsset
+from fireblocks.models.bulk_transfer_base import BulkTransferBase
+from fireblocks.models.bulk_transfer_batch import BulkTransferBatch
+from fireblocks.models.bulk_transfer_batches_paged_response import BulkTransferBatchesPagedResponse
+from fireblocks.models.bulk_transfer_details import BulkTransferDetails
+from fireblocks.models.bulk_transfer_list_item import BulkTransferListItem
+from fireblocks.models.bulk_transfer_list_item_details import BulkTransferListItemDetails
+from fireblocks.models.bulk_transfer_list_simulation import BulkTransferListSimulation
+from fireblocks.models.bulk_transfer_list_simulation_details import BulkTransferListSimulationDetails
+from fireblocks.models.bulk_transfer_list_status import BulkTransferListStatus
+from fireblocks.models.bulk_transfer_list_status_filter import BulkTransferListStatusFilter
+from fireblocks.models.bulk_transfer_simulation import BulkTransferSimulation
+from fireblocks.models.bulk_transfer_simulation_base import BulkTransferSimulationBase
+from fireblocks.models.bulk_transfer_simulation_details import BulkTransferSimulationDetails
+from fireblocks.models.bulk_transfer_validation_summary import BulkTransferValidationSummary
+from fireblocks.models.bulk_transfers_paged_response import BulkTransfersPagedResponse
 from fireblocks.models.business_entity_type_enum import BusinessEntityTypeEnum
 from fireblocks.models.business_identification import BusinessIdentification
 from fireblocks.models.byork_config_response import ByorkConfigResponse
@@ -334,6 +352,8 @@ from fireblocks.models.convert_assets_request import ConvertAssetsRequest
 from fireblocks.models.convert_assets_response import ConvertAssetsResponse
 from fireblocks.models.cosigner import Cosigner
 from fireblocks.models.cosigner_api_user import CosignerApiUser
+from fireblocks.models.cosigner_version import CosignerVersion
+from fireblocks.models.cosigner_version_installer import CosignerVersionInstaller
 from fireblocks.models.cosigners_paginated_response import CosignersPaginatedResponse
 from fireblocks.models.counterparty_group import CounterpartyGroup
 from fireblocks.models.counterparty_groups_paginated_response import CounterpartyGroupsPaginatedResponse
@@ -346,6 +366,7 @@ from fireblocks.models.create_blockchain_request import CreateBlockchainRequest
 from fireblocks.models.create_blockchain_response import CreateBlockchainResponse
 from fireblocks.models.create_bulk_signing_keys import CreateBulkSigningKeys
 from fireblocks.models.create_bulk_signing_keys_response import CreateBulkSigningKeysResponse
+from fireblocks.models.create_bulk_transfer_request import CreateBulkTransferRequest
 from fireblocks.models.create_config_operation_request import CreateConfigOperationRequest
 from fireblocks.models.create_connection_request import CreateConnectionRequest
 from fireblocks.models.create_connection_response import CreateConnectionResponse
@@ -396,6 +417,7 @@ from fireblocks.models.create_webhook_mtls_config_request import CreateWebhookMt
 from fireblocks.models.create_webhook_oauth_request import CreateWebhookOauthRequest
 from fireblocks.models.create_webhook_request import CreateWebhookRequest
 from fireblocks.models.create_workflow_execution_request_params_inner import CreateWorkflowExecutionRequestParamsInner
+from fireblocks.models.current_cosigner_version import CurrentCosignerVersion
 from fireblocks.models.custom_routing_dest import CustomRoutingDest
 from fireblocks.models.d_app_address_config import DAppAddressConfig
 from fireblocks.models.dvp_settlement import DVPSettlement
@@ -424,6 +446,7 @@ from fireblocks.models.destination import Destination
 from fireblocks.models.destination_config import DestinationConfig
 from fireblocks.models.destination_transfer_peer_path import DestinationTransferPeerPath
 from fireblocks.models.destination_transfer_peer_path_response import DestinationTransferPeerPathResponse
+from fireblocks.models.destination_type import DestinationType
 from fireblocks.models.direct_access import DirectAccess
 from fireblocks.models.direct_access_provider import DirectAccessProvider
 from fireblocks.models.direct_access_provider_info import DirectAccessProviderInfo
@@ -551,6 +574,12 @@ from fireblocks.models.fps_uk_payment_info import FpsUkPaymentInfo
 from fireblocks.models.freeze_transaction_response import FreezeTransactionResponse
 from fireblocks.models.function_doc import FunctionDoc
 from fireblocks.models.funds import Funds
+from fireblocks.models.funds_assessment import FundsAssessment
+from fireblocks.models.funds_assessment_status import FundsAssessmentStatus
+from fireblocks.models.funds_assessment_summary import FundsAssessmentSummary
+from fireblocks.models.funds_balance import FundsBalance
+from fireblocks.models.funds_fee_check import FundsFeeCheck
+from fireblocks.models.funds_issue import FundsIssue
 from fireblocks.models.gas_station_configuration import GasStationConfiguration
 from fireblocks.models.gas_station_configuration_response import GasStationConfigurationResponse
 from fireblocks.models.gas_station_properties_response import GasStationPropertiesResponse
@@ -623,6 +652,8 @@ from fireblocks.models.internal_transfer_address import InternalTransferAddress
 from fireblocks.models.internal_transfer_destination import InternalTransferDestination
 from fireblocks.models.internal_transfer_response import InternalTransferResponse
 from fireblocks.models.invalid_paramater_value_error import InvalidParamaterValueError
+from fireblocks.models.invalid_transfer_request import InvalidTransferRequest
+from fireblocks.models.invalid_transfer_requests_paged_response import InvalidTransferRequestsPagedResponse
 from fireblocks.models.invest_asset_class import InvestAssetClass
 from fireblocks.models.invest_average_annual_total_returns import InvestAverageAnnualTotalReturns
 from fireblocks.models.invest_bps_fee import InvestBpsFee
@@ -660,6 +691,7 @@ from fireblocks.models.invest_yield_basis import InvestYieldBasis
 from fireblocks.models.issue_api_user_pairing_token_response import IssueApiUserPairingTokenResponse
 from fireblocks.models.job_created import JobCreated
 from fireblocks.models.js_active_contract import JsActiveContract
+from fireblocks.models.latest_cosigner_version import LatestCosignerVersion
 from fireblocks.models.layer_zero_adapter_create_params import LayerZeroAdapterCreateParams
 from fireblocks.models.lbt_payment_info import LbtPaymentInfo
 from fireblocks.models.lean_abi_function import LeanAbiFunction
@@ -677,6 +709,7 @@ from fireblocks.models.list_approvals_response import ListApprovalsResponse
 from fireblocks.models.list_assets_response import ListAssetsResponse
 from fireblocks.models.list_blockchains_response import ListBlockchainsResponse
 from fireblocks.models.list_blockchains_response2 import ListBlockchainsResponse2
+from fireblocks.models.list_bulk_transfer_assets_response import ListBulkTransferAssetsResponse
 from fireblocks.models.list_legal_entities_response import ListLegalEntitiesResponse
 from fireblocks.models.list_omnibus_addresses_response import ListOmnibusAddressesResponse
 from fireblocks.models.list_owned_collections_response import ListOwnedCollectionsResponse
@@ -825,6 +858,7 @@ from fireblocks.models.policy_currency import PolicyCurrency
 from fireblocks.models.policy_metadata_entry import PolicyMetadataEntry
 from fireblocks.models.policy_operator import PolicyOperator
 from fireblocks.models.policy_response import PolicyResponse
+from fireblocks.models.policy_review import PolicyReview
 from fireblocks.models.policy_rule import PolicyRule
 from fireblocks.models.policy_rule_check_result import PolicyRuleCheckResult
 from fireblocks.models.policy_rule_error import PolicyRuleError
@@ -1077,6 +1111,7 @@ from fireblocks.models.stellar_ripple_create_params_dto import StellarRippleCrea
 from fireblocks.models.step_config import StepConfig
 from fireblocks.models.step_operation_config import StepOperationConfig
 from fireblocks.models.step_result import StepResult
+from fireblocks.models.submit_bulk_transfer_request import SubmitBulkTransferRequest
 from fireblocks.models.submit_order_requirement_request import SubmitOrderRequirementRequest
 from fireblocks.models.supported_block_chains_response import SupportedBlockChainsResponse
 from fireblocks.models.supported_blockchain import SupportedBlockchain
@@ -1178,6 +1213,8 @@ from fireblocks.models.tag import Tag
 from fireblocks.models.tag_attachment_operation_action import TagAttachmentOperationAction
 from fireblocks.models.tag_type import TagType
 from fireblocks.models.tags_paged_response import TagsPagedResponse
+from fireblocks.models.tags_setting_approval_request import TagsSettingApprovalRequest
+from fireblocks.models.tags_settings import TagsSettings
 from fireblocks.models.templates_paginated_response import TemplatesPaginatedResponse
 from fireblocks.models.tempo_transfer_destination import TempoTransferDestination
 from fireblocks.models.tempo_transfer_destination_item import TempoTransferDestinationItem
@@ -1252,6 +1289,13 @@ from fireblocks.models.transfer_peer_type_enum import TransferPeerTypeEnum
 from fireblocks.models.transfer_peer_type_enum2 import TransferPeerTypeEnum2
 from fireblocks.models.transfer_rail import TransferRail
 from fireblocks.models.transfer_receipt import TransferReceipt
+from fireblocks.models.transfer_request import TransferRequest
+from fireblocks.models.transfer_request_counts import TransferRequestCounts
+from fireblocks.models.transfer_request_row import TransferRequestRow
+from fireblocks.models.transfer_request_state import TransferRequestState
+from fireblocks.models.transfer_request_state_filter import TransferRequestStateFilter
+from fireblocks.models.transfer_request_status_summary import TransferRequestStatusSummary
+from fireblocks.models.transfer_requests_paged_response import TransferRequestsPagedResponse
 from fireblocks.models.transfer_validation_failure import TransferValidationFailure
 from fireblocks.models.travel_rule_action_enum import TravelRuleActionEnum
 from fireblocks.models.travel_rule_address import TravelRuleAddress
@@ -1321,6 +1365,7 @@ from fireblocks.models.unstake_request import UnstakeRequest
 from fireblocks.models.update_asset_user_metadata_request import UpdateAssetUserMetadataRequest
 from fireblocks.models.update_automation_settings_request import UpdateAutomationSettingsRequest
 from fireblocks.models.update_blockchain_response import UpdateBlockchainResponse
+from fireblocks.models.update_bulk_transfer_request import UpdateBulkTransferRequest
 from fireblocks.models.update_callback_handler_request import UpdateCallbackHandlerRequest
 from fireblocks.models.update_callback_handler_response import UpdateCallbackHandlerResponse
 from fireblocks.models.update_connected_account_credentials_request import UpdateConnectedAccountCredentialsRequest
@@ -1332,6 +1377,8 @@ from fireblocks.models.update_legal_entity_request import UpdateLegalEntityReque
 from fireblocks.models.update_omnibus_address_description_request import UpdateOmnibusAddressDescriptionRequest
 from fireblocks.models.update_tag_request import UpdateTagRequest
 from fireblocks.models.update_token_ownership_status_dto import UpdateTokenOwnershipStatusDto
+from fireblocks.models.update_transfer_request_request import UpdateTransferRequestRequest
+from fireblocks.models.update_transfer_request_response import UpdateTransferRequestResponse
 from fireblocks.models.update_vault_account_asset_address_request import UpdateVaultAccountAssetAddressRequest
 from fireblocks.models.update_vault_account_request import UpdateVaultAccountRequest
 from fireblocks.models.update_webhook_custom_headers_request import UpdateWebhookCustomHeadersRequest
@@ -1342,6 +1389,7 @@ from fireblocks.models.update_workflow_status_request import UpdateWorkflowStatu
 from fireblocks.models.update_workflow_status_response import UpdateWorkflowStatusResponse
 from fireblocks.models.upsert_utxo_selection_config_request import UpsertUtxoSelectionConfigRequest
 from fireblocks.models.us_wire_payment_info import UsWirePaymentInfo
+from fireblocks.models.usd_valuation import UsdValuation
 from fireblocks.models.usdc_gateway_wallet_asset import UsdcGatewayWalletAsset
 from fireblocks.models.usdc_gateway_wallet_info_response import UsdcGatewayWalletInfoResponse
 from fireblocks.models.usdc_gateway_wallet_status_response import UsdcGatewayWalletStatusResponse
@@ -1371,6 +1419,7 @@ from fireblocks.models.utxo_selection_filters import UtxoSelectionFilters
 from fireblocks.models.utxo_selection_params import UtxoSelectionParams
 from fireblocks.models.utxo_selection_strategy_enum import UtxoSelectionStrategyEnum
 from fireblocks.models.validate_address_response import ValidateAddressResponse
+from fireblocks.models.validate_bulk_transfer_request import ValidateBulkTransferRequest
 from fireblocks.models.validate_layer_zero_channel_response import ValidateLayerZeroChannelResponse
 from fireblocks.models.validation_key_dto import ValidationKeyDto
 from fireblocks.models.validator import Validator
